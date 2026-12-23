@@ -1,0 +1,621 @@
+[
+  {
+    "id": "atk-01",
+    "category": "securite",
+    "theme": "Configuration du réseau",
+    "question": "Dans quel ordre se déroule l'obtention d'une adresse avec DHCP ?",
+    "explanation": "Le client reçoit aussi l'adresse du routeur de sortie et celle des résolveurs DNS.",
+    "source": "RFC 2131, section 3.1",
+    "level": "base",
+    "options": [
+      "Request, Offer, Discover, Acknowledge",
+      "Discover, Request, Offer, Acknowledge",
+      "Discover, Offer, Request, Acknowledge",
+      "Offer, Discover, Acknowledge, Request"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : le client doit d'abord découvrir les serveurs.",
+      "Faux : le client ne peut pas choisir avant d'avoir reçu une offre.",
+      "Juste : le client cherche, le serveur propose, le client choisit, le serveur confirme.",
+      "Faux : le serveur ne propose rien sans avoir été sollicité."
+    ]
+  },
+  {
+    "id": "atk-02",
+    "category": "securite",
+    "theme": "Configuration du réseau",
+    "question": "Un attaquant installe un faux serveur DHCP sur un réseau local. Que peut-il imposer aux victimes ?",
+    "explanation": "Le client n'a aucun moyen simple de reconnaître le vrai serveur. Il accepte souvent la première offre reçue.",
+    "source": "RFC 2131, sections 3.1 et 7",
+    "level": "base",
+    "options": [
+      "Un résolveur DNS qu'il contrôle",
+      "Une nouvelle liste d'autorités de certification",
+      "Une nouvelle adresse MAC sur leur carte réseau",
+      "Un routeur de sortie qu'il contrôle"
+    ],
+    "answers": [
+      0,
+      3
+    ],
+    "options_explanations": [
+      "Juste : il choisit alors les adresses rendues pour chaque nom.",
+      "Faux : DHCP ne modifie pas cette liste.",
+      "Faux : DHCP configure IP, pas l'adresse de la carte.",
+      "Juste : tout le trafic vers l'extérieur passe alors par lui."
+    ]
+  },
+  {
+    "id": "atk-03",
+    "category": "securite",
+    "theme": "Configuration du réseau",
+    "question": "Quelle mesure bloque un faux serveur DHCP branché sur une prise du réseau ?",
+    "explanation": "Le commutateur connaît le port du vrai serveur. Il jette les offres venues d'ailleurs.",
+    "source": "RFC 7513 ; documentation Cisco IOS, DHCP Snooping",
+    "level": "avance",
+    "no_expand": [
+      "IOS"
+    ],
+    "options": [
+      "N'accepter les offres DHCP que sur les ports désignés du commutateur",
+      "Allonger la durée des baux distribués par le vrai serveur",
+      "Chiffrer les réponses du résolveur DNS avec TLS",
+      "Interdire toute diffusion sur tous les ports du commutateur"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : c'est la surveillance DHCP (DHCP snooping).",
+      "Faux : un nouvel arrivant peut toujours être trompé.",
+      "Faux : l'attaque a lieu avant, au moment de la configuration.",
+      "Faux : cela casserait DHCP et d'autres services légitimes."
+    ]
+  },
+  {
+    "id": "atk-04",
+    "category": "securite",
+    "theme": "Attaques sur le chemin",
+    "question": "Quelle position donne à un attaquant le plus de moyens contre une connexion non chiffrée ?",
+    "explanation": "Un Wi-Fi ouvert place facilement un attaquant dans cette position.",
+    "source": "RFC 3552, section 3",
+    "level": "base",
+    "options": [
+      "Sur un équipement que les paquets traversent",
+      "Sur un site dont le nom ressemble à celui du serveur",
+      "Sur une machine dont l'adresse est voisine de celle de la victime",
+      "Sur une machine au débit très supérieur à celui de la victime"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : il peut lire les numéros de séquence et répondre au bon moment.",
+      "Faux : c'est une base d'hameçonnage, pas un accès au trafic.",
+      "Faux : une adresse proche ne montre pas le trafic.",
+      "Faux : il doit deviner ce qu'il ne voit pas."
+    ]
+  },
+  {
+    "id": "atk-05",
+    "category": "securite",
+    "theme": "Attaques sur TCP",
+    "question": "À quoi sert normalement un segment RST ?",
+    "explanation": "Un RST accepté ferme la connexion aussitôt, sans attendre les données en route.",
+    "source": "RFC 5961, section 1 ; RFC 9293, section 3.5.2",
+    "level": "avance",
+    "options": [
+      "À relancer la connexion avec de nouveaux numéros de séquence",
+      "À terminer proprement une connexion après les dernières données",
+      "À demander la retransmission des données perdues",
+      "À annoncer que la connexion n'existe pas ou plus ici"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : une nouvelle ouverture commence par un SYN.",
+      "Faux : c'est le rôle du FIN.",
+      "Faux : TCP le fait avec ses ACK et ses délais.",
+      "Juste : par exemple après le redémarrage d'une machine."
+    ]
+  },
+  {
+    "id": "atk-06",
+    "category": "securite",
+    "theme": "Attaques sur TCP",
+    "question": "Que doit connaître un attaquant pour couper une connexion TCP avec un faux RST ?",
+    "explanation": "Un RST dont le numéro est seulement proche déclenche une vérification dans les versions récentes de TCP. Cela gêne surtout les attaquants hors du chemin.",
+    "source": "RFC 5961, section 3.2",
+    "level": "avance",
+    "options": [
+      "Le mot de passe de l'utilisateur connecté",
+      "Les adresses, les ports et le numéro de séquence attendu",
+      "La clé de session négociée par les deux machines",
+      "La table de routage du premier routeur"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : TCP ne connaît pas les utilisateurs.",
+      "Juste : il les lit facilement s'il est sur le chemin.",
+      "Faux : le RST est traité par TCP, sous le chiffrement.",
+      "Faux : elle n'intervient pas dans l'acceptation d'un RST."
+    ]
+  },
+  {
+    "id": "atk-07",
+    "category": "securite",
+    "theme": "Attaques sur TCP",
+    "question": "Une connexion HTTPS traverse un réseau hostile. Contre quoi TLS ne protège-t-il pas ?",
+    "explanation": "L'en-tête TCP n'est pas protégé. Un attaquant peut donc interrompre l'échange, sans pouvoir le lire ni le modifier.",
+    "source": "RFC 8446, annexe E ; RFC 5961, section 1",
+    "level": "avance",
+    "options": [
+      "La lecture du contenu échangé",
+      "L'imitation du site par un serveur sans certificat valable",
+      "La coupure de la connexion par un faux RST",
+      "La modification discrète d'une page"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : les données sont chiffrées.",
+      "Faux : le navigateur affiche un avertissement.",
+      "Juste : TLS protège les données, pas les segments TCP.",
+      "Faux : une donnée altérée est détectée et rejetée."
+    ]
+  },
+  {
+    "id": "atk-08",
+    "category": "securite",
+    "theme": "Attaques sur TCP",
+    "question": "Un attaquant sur le chemin injecte une fausse réponse HTTP avant celle du serveur. Que devient la vraie réponse ?",
+    "explanation": "Pour TCP, seuls les numéros comptent. Seules des données authentifiées, par exemple avec TLS, révèlent la fraude.",
+    "source": "RFC 9293, section 3.10.7.4 ; L. Joncheray, A Simple Active Attack Against TCP, USENIX Security, 1995",
+    "level": "avance",
+    "options": [
+      "Le client la préfère, car elle vient du serveur",
+      "Le client ferme la connexion par sécurité",
+      "Le client l'écarte comme une copie",
+      "Le client affiche les deux réponses à la suite"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : rien ne lui permet de distinguer les deux.",
+      "Faux : la situation ressemble à une retransmission ordinaire.",
+      "Juste : ses numéros de séquence sont déjà considérés comme reçus.",
+      "Faux : un même numéro de séquence n'est livré qu'une fois."
+    ]
+  },
+  {
+    "id": "atk-09",
+    "category": "securite",
+    "theme": "Lien local",
+    "question": "Que cherche un attaquant qui envoie des milliers de fausses adresses MAC à un commutateur ?",
+    "explanation": "Une destination absente de la table est envoyée partout. Limiter le nombre d'adresses par port bloque l'attaque.",
+    "source": "IEEE 802.1D-2004, article 7.9 ; documentation Cisco IOS, Port Security",
+    "level": "base",
+    "no_expand": [
+      "IOS"
+    ],
+    "options": [
+      "Remplir sa table pour que les trames partent sur tous les ports",
+      "Remplacer l'adresse MAC du routeur sur chaque machine",
+      "Faire redémarrer le commutateur sans configuration",
+      "Épuiser les adresses IP du serveur DHCP"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : il peut alors observer le trafic des autres.",
+      "Faux : c'est l'empoisonnement ARP.",
+      "Faux : la configuration n'est pas effacée par cette attaque.",
+      "Faux : c'est une autre attaque, avec de fausses demandes de bail."
+    ]
+  },
+  {
+    "id": "atk-10",
+    "category": "securite",
+    "theme": "Lien local",
+    "question": "Pourquoi l'empoisonnement ARP fonctionne-t-il ?",
+    "explanation": "Un commutateur peut comparer les réponses ARP aux baux DHCP connus, et jeter les fausses.",
+    "source": "RFC 826 ; RFC 5227, section 5",
+    "level": "base",
+    "options": [
+      "Une machine accepte n'importe quelle réponse du DNS",
+      "Une machine garde ses réponses ARP sans limite de temps",
+      "Une machine diffuse son mot de passe à chaque requête ARP",
+      "Une machine croit les réponses ARP sans pouvoir les vérifier"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : ARP n'utilise pas le DNS.",
+      "Faux : elles expirent, mais l'attaquant les renouvelle.",
+      "Faux : ARP ne transporte aucun secret.",
+      "Juste : l'attaquant associe sa propre adresse MAC à l'adresse IP du routeur."
+    ]
+  },
+  {
+    "id": "atk-11",
+    "category": "securite",
+    "theme": "Lien local",
+    "question": "Que fait l'authentification 802.1X sur une prise réseau ?",
+    "explanation": "Le même principe sert en Wi-Fi d'entreprise. Il évite qu'une prise oubliée dans un couloir donne accès au réseau.",
+    "source": "IEEE 802.1X-2020, article 6",
+    "level": "avance",
+    "options": [
+      "Elle chiffre toutes les trames qui passent par cette prise",
+      "Elle coupe le port quand le trafic dépasse un seuil",
+      "Elle bloque le port tant que la machine n'est pas authentifiée",
+      "Elle limite le port à une seule adresse MAC inscrite à la main"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : le chiffrement relève d'un autre mécanisme.",
+      "Faux : c'est une limitation de débit.",
+      "Juste : un serveur central vérifie l'identité.",
+      "Faux : c'est le filtrage par adresse, facile à contourner."
+    ]
+  },
+  {
+    "id": "atk-12",
+    "category": "securite",
+    "theme": "VLAN",
+    "question": "Deux machines sont sur le même commutateur, mais dans des VLAN différents. Comment communiquent-elles ?",
+    "explanation": "Ce passage obligé permet de filtrer le trafic, par exemple entre les invités et les serveurs.",
+    "source": "IEEE 802.1Q-2022 ; RFC 1812, section 2.2.3",
+    "level": "base",
+    "options": [
+      "En passant par un routeur",
+      "Par diffusion, reçue par tous les VLAN",
+      "Elles ne peuvent pas communiquer",
+      "Directement, car le commutateur est le même"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : chaque VLAN se comporte comme un réseau local séparé.",
+      "Faux : une diffusion reste dans son VLAN.",
+      "Faux : c'est possible si un routeur l'autorise.",
+      "Faux : le commutateur isole justement les VLAN."
+    ]
+  },
+  {
+    "id": "atk-13",
+    "category": "securite",
+    "theme": "VLAN",
+    "question": "Un lien relie deux commutateurs et transporte plusieurs VLAN. Comment le second sait-il à quel VLAN appartient une trame ?",
+    "explanation": "Un tel lien est souvent appelé « trunk ». Avec 12 bits, on peut numéroter 4094 VLAN utilisables.",
+    "source": "IEEE 802.1Q-2022, article 9.6",
+    "level": "avance",
+    "options": [
+      "L'adresse IP source de la trame désigne le VLAN",
+      "Une étiquette de 4 octets, ajoutée à la trame, donne le numéro du VLAN",
+      "Chaque VLAN utilise son propre câble entre les commutateurs",
+      "L'adresse MAC de destination contient le numéro du VLAN"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : un commutateur n'a pas besoin de lire l'adresse IP.",
+      "Juste : ce numéro occupe 12 bits.",
+      "Faux : l'étiquette évite justement cela.",
+      "Faux : cette adresse n'est pas modifiée."
+    ]
+  },
+  {
+    "id": "atk-14",
+    "category": "securite",
+    "theme": "Failles",
+    "question": "Quelle erreur a rendu possible la faille Heartbleed ?",
+    "explanation": "Des clés privées pouvaient fuiter, sans trace visible. La faille touchait OpenSSL, très répandu.",
+    "source": "RFC 6520, section 4 ; CVE-2014-0160",
+    "level": "base",
+    "no_expand": [
+      "CVE"
+    ],
+    "options": [
+      "Le serveur gardait les mots de passe dans un fichier public",
+      "Le serveur utilisait un algorithme de chiffrement trop faible",
+      "Le serveur croyait la longueur annoncée sans la vérifier",
+      "Le serveur acceptait un certificat dont la date était dépassée"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : les données fuyaient depuis la mémoire.",
+      "Faux : le chiffrement n'était pas en cause.",
+      "Juste : il renvoyait alors aussi le contenu voisin de sa mémoire.",
+      "Faux : les certificats n'étaient pas en cause."
+    ]
+  },
+  {
+    "id": "atk-15",
+    "category": "securite",
+    "theme": "Failles",
+    "question": "En sécurité, quel est le risque d'une monoculture logicielle ?",
+    "explanation": "Heartbleed l'a montré : une seule erreur dans OpenSSL a touché une grande partie des serveurs web.",
+    "source": "D. Geer et al., CyberInsecurity: The Cost of Monopoly, 2003",
+    "level": "avance",
+    "options": [
+      "Une seule faille touche un très grand nombre de systèmes",
+      "Une mise à jour devient impossible sans arrêter Internet",
+      "Un protocole commun empêche les machines de communiquer",
+      "Un seul fournisseur peut augmenter ses prix sans limite"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : tous utilisent le même code.",
+      "Faux : les mises à jour se font machine par machine.",
+      "Faux : il le permet au contraire.",
+      "Faux : c'est un risque commercial, pas une faille."
+    ]
+  },
+  {
+    "id": "atk-16",
+    "category": "securite",
+    "theme": "Anatomie d'une attaque",
+    "question": "Sur un Wi-Fi d'hôtel, un attaquant coupe sans cesse le VPN de sa cible. Quel est son but le plus probable ?",
+    "explanation": "Une attaque réussie enchaîne souvent des étapes simples et compte sur la fatigue ou la hâte de la personne visée.",
+    "source": "RFC 3552, sections 3 et 4",
+    "level": "avance",
+    "options": [
+      "Ralentir le réseau des autres clients",
+      "Obtenir la clé du VPN à chaque coupure",
+      "La pousser à travailler sans VPN",
+      "Faire changer le certificat du serveur VPN"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : la coupure vise une seule victime.",
+      "Faux : une coupure ne révèle pas la clé.",
+      "Juste : son trafic devient alors exploitable.",
+      "Faux : le certificat ne dépend pas des coupures."
+    ]
+  },
+  {
+    "id": "atk-17",
+    "category": "securite",
+    "theme": "Anatomie d'une attaque",
+    "question": "Quelle habitude protège le mieux sur un Wi-Fi public ?",
+    "explanation": "Il faut aussi que les requêtes DNS passent dans le VPN.",
+    "source": "RFC 3552, section 3 ; ANSSI, Bonnes pratiques à l'usage des professionnels en déplacement, 2019",
+    "level": "base",
+    "options": [
+      "Choisir le réseau qui porte exactement le nom de l'hôtel",
+      "Continuer malgré un avertissement si le site paraît normal",
+      "Accepter le profil de configuration proposé à la connexion",
+      "Activer le VPN avant toute autre activité, et s'arrêter s'il échoue"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : n'importe qui peut diffuser ce nom.",
+      "Faux : une copie peut être identique à l'original.",
+      "Faux : il peut installer un résolveur ou une autorité malveillants.",
+      "Juste : une erreur du VPN peut signaler une attaque."
+    ]
+  },
+  {
+    "id": "atk-18",
+    "category": "securite",
+    "theme": "DMZ",
+    "question": "Quels serveurs place-t-on dans une DMZ ?",
+    "explanation": "Si un serveur de la DMZ est compromis, le réseau interne reste derrière une seconde barrière.",
+    "source": "NIST SP 800-41 rev. 1, section 3.1 ; ANSSI, Recommandations relatives à l'interconnexion d'un système d'information à Internet, 2020",
+    "level": "base",
+    "no_expand": [
+      "SP"
+    ],
+    "options": [
+      "Ceux qui doivent être joignables depuis Internet",
+      "Ceux qui sont en panne ou en attente de réparation",
+      "Ceux qui n'ont besoin d'aucune protection",
+      "Ceux qui contiennent les données les plus sensibles"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : par exemple un site web public ou un relais de messagerie.",
+      "Faux : une DMZ héberge des services actifs.",
+      "Faux : ils sont au contraire protégés et surveillés.",
+      "Faux : ils restent à l'intérieur, hors d'atteinte directe."
+    ]
+  },
+  {
+    "id": "atk-19",
+    "category": "securite",
+    "theme": "DMZ",
+    "question": "Un serveur web en DMZ reçoit des commandes. Quel est le moyen le plus sûr de les transmettre au réseau interne ?",
+    "explanation": "On peut aussi chiffrer les commandes avec une clé publique. Le serveur exposé ne garde alors aucun moyen de les relire.",
+    "source": "NIST SP 800-41 rev. 1, section 3.1 ; ANSSI, Recommandations relatives à l'interconnexion d'un système d'information à Internet, 2020",
+    "level": "avance",
+    "no_expand": [
+      "SP"
+    ],
+    "options": [
+      "Le serveur web ouvre un accès à distance vers l'intérieur",
+      "Une machine interne vient les chercher à intervalles réguliers",
+      "Le serveur web les écrit dans la base de données interne",
+      "Une machine interne ouvre un partage de fichiers à la DMZ"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : l'attaquant utiliserait le même accès.",
+      "Juste : aucune connexion ne part de la DMZ vers l'intérieur.",
+      "Faux : s'il est compromis, il atteint directement cette base.",
+      "Faux : cela ouvre une porte dans le mauvais sens."
+    ]
+  },
+  {
+    "id": "atk-20",
+    "category": "securite",
+    "theme": "DMZ",
+    "question": "Qu'est-ce qui distingue un pare-feu à états d'un simple filtre de paquets ?",
+    "explanation": "Un simple filtre juge chaque paquet séparément, d'après ses adresses et ses ports.",
+    "source": "NIST SP 800-41 rev. 1, section 2.1.2",
+    "level": "base",
+    "no_expand": [
+      "SP"
+    ],
+    "options": [
+      "Il suit les connexions et reconnaît les réponses attendues",
+      "Il garde une copie de tous les paquets pour une enquête",
+      "Il remplace l'adresse source de chaque paquet sortant",
+      "Il lit le contenu des pages web pour repérer les virus"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : une réponse n'est admise que si une demande est partie.",
+      "Faux : c'est une fonction de capture.",
+      "Faux : c'est la fonction d'un NAT.",
+      "Faux : c'est une fonction de filtrage applicatif."
+    ]
+  },
+  {
+    "id": "atk-21",
+    "category": "securite",
+    "theme": "VPN",
+    "question": "Comment un VPN transporte-t-il un paquet IP jusqu'au réseau de l'entreprise ?",
+    "explanation": "À l'arrivée, le serveur déchiffre, extrait le paquet d'origine et le remet sur le réseau interne.",
+    "source": "RFC 4301, sections 3 et 4 ; RFC 2764",
+    "level": "base",
+    "options": [
+      "Il réserve un chemin dans les routeurs jusqu'au serveur VPN",
+      "Il envoie le paquet par une ligne privée louée à un opérateur",
+      "Il remplace l'adresse de destination par celle du serveur VPN",
+      "Il place le paquet entier dans un autre, adressé au serveur VPN"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : le paquet extérieur suit le routage ordinaire.",
+      "Faux : le but est justement d'utiliser Internet.",
+      "Faux : la destination d'origine serait perdue.",
+      "Juste : le contenu est en général chiffré avant l'envoi."
+    ]
+  },
+  {
+    "id": "atk-22",
+    "category": "securite",
+    "theme": "VPN",
+    "question": "Pourquoi un VPN utilise-t-il des clés symétriques pour chiffrer les données, après une authentification à clé publique ?",
+    "explanation": "Le renouvellement régulier des clés limite les dégâts si l'une d'elles est découverte.",
+    "source": "RFC 7296, sections 1.2 et 2.8",
+    "level": "avance",
+    "options": [
+      "La cryptographie à clé publique ne permet pas de vérifier l'identité",
+      "Le chiffrement à clé publique exige une adresse fixe",
+      "Le chiffrement symétrique est bien plus rapide",
+      "Le chiffrement symétrique ne demande aucun secret commun"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : les signatures à clé publique servent justement à cela.",
+      "Faux : il ne dépend pas des adresses.",
+      "Juste : les clés sont négociées au début, puis renouvelées.",
+      "Faux : il repose au contraire sur une clé partagée."
+    ]
+  },
+  {
+    "id": "atk-23",
+    "category": "securite",
+    "theme": "VPN",
+    "question": "Quelle est la différence entre une interface TUN et une interface TAP ?",
+    "explanation": "Ce sont des interfaces logicielles : ce qu'on y envoie est remis à un programme, comme un client VPN.",
+    "source": "documentation du noyau Linux, pilote universel TUN et TAP",
+    "level": "avance",
+    "options": [
+      "TUN transporte des paquets IP, TAP des trames Ethernet",
+      "TUN sert au client, TAP sert au serveur",
+      "TUN transporte des trames Ethernet, TAP des paquets IP",
+      "TUN chiffre les données, TAP les transmet en clair"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : TUN est au niveau réseau, TAP au niveau liaison.",
+      "Faux : chacun peut utiliser l'une ou l'autre.",
+      "Faux : les rôles sont inversés.",
+      "Faux : le chiffrement est fait par le programme VPN."
+    ]
+  },
+  {
+    "id": "atk-24",
+    "category": "securite",
+    "theme": "VPN",
+    "question": "Pourquoi ne faut-il plus utiliser PPTP ?",
+    "explanation": "Des solutions plus sûres existent, comme IPsec avec IKEv2, OpenVPN ou WireGuard.",
+    "source": "B. Schneier et Mudge, Cryptanalysis of Microsoft's Point-to-Point Tunneling Protocol, 1998 ; RFC 2637",
+    "level": "base",
+    "options": [
+      "Il exige une ligne louée entre les sites",
+      "Il ne fonctionne qu'avec des adresses IPv6",
+      "Son authentification peut être cassée",
+      "Il interdit les connexions depuis un domicile"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : il passe par Internet, comme les autres VPN.",
+      "Faux : c'est un ancien protocole, conçu pour IPv4.",
+      "Juste : un attaquant peut retrouver les secrets et entrer sur le réseau.",
+      "Faux : il était au contraire très utilisé pour cela."
+    ]
+  },
+  {
+    "id": "atk-25",
+    "category": "securite",
+    "theme": "VPN",
+    "question": "Un ordinateur est relié au réseau interne par un VPN. Pourquoi reste-t-il un risque pour ce réseau ?",
+    "explanation": "Il faut donc surveiller ces machines et limiter ce qu'elles peuvent atteindre.",
+    "source": "RFC 4301, section 4.4.1 ; RFC 3552, section 3",
+    "level": "avance",
+    "options": [
+      "S'il change d'adresse IP, le tunnel devient lisible",
+      "S'il est compromis, l'attaquant entre par le tunnel",
+      "S'il est éteint, le réseau interne devient inaccessible",
+      "S'il est loin, le chiffrement s'affaiblit avec la distance"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : le chiffrement ne dépend pas de l'adresse.",
+      "Juste : le VPN protège le transport, pas la machine.",
+      "Faux : les autres machines ne dépendent pas de lui.",
+      "Faux : la distance ne change rien au chiffrement."
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+<svg viewBox="0 0 346 212" role="img" aria-label="La machine demande une réponse finale au résolveur, qui interroge tour à tour la racine, le serveur de .fr et celui de exemple.fr">
+<rect x="4" y="84" width="74" height="44" rx="5" class="box"/>
+<text x="41" y="103" text-anchor="middle" class="">Machine</text>
+<text x="41" y="119" text-anchor="middle" class="">cliente</text>
+<rect x="122" y="84" width="84" height="44" rx="5" class="hot"/>
+<text x="164" y="111" text-anchor="middle" class="inv">Résolveur</text>
+<line x1="78" y1="98" x2="111.0" y2="98.0" class="ln"/><path d="M120 98L111.0 102.5L111.0 93.5Z" class="tip"/>
+<line x1="122" y1="116" x2="89.0" y2="116.0" class="ln"/><path d="M80 116L89.0 111.5L89.0 120.5Z" class="tip"/>
+<text x="100" y="76" text-anchor="middle" class="b">Récursif</text>
+<rect x="252" y="8" width="90" height="44" rx="5" class="soft"/>
+<text x="297" y="26" text-anchor="middle" class="b">Racine</text>
+<text x="297" y="43" text-anchor="middle" class="s">Voir .fr</text>
+<rect x="252" y="84" width="90" height="44" rx="5" class="soft"/>
+<text x="297" y="102" text-anchor="middle" class="b">Serveur .fr</text>
+<text x="297" y="119" text-anchor="middle" class="s">Voir exemple.fr</text>
+<rect x="252" y="160" width="90" height="44" rx="5" class="soft"/>
+<text x="297" y="178" text-anchor="middle" class="b">exemple.fr</text>
+<text x="297" y="195" text-anchor="middle" class="s">192.0.2.17</text>
+<line x1="206" y1="92" x2="244.6" y2="41.2" class="ln"/><path d="M250 34L248.1 43.9L241.0 38.5Z" class="tip"/>
+<line x1="206" y1="106" x2="241.0" y2="106.0" class="ln"/><path d="M250 106L241.0 110.5L241.0 101.5Z" class="tip"/>
+<line x1="206" y1="120" x2="244.6" y2="170.8" class="ln"/><path d="M250 178L241.0 173.5L248.1 168.1Z" class="tip"/>
+<text x="218" y="60" text-anchor="middle" class="b">1</text>
+<text x="227" y="100" text-anchor="middle" class="b">2</text>
+<text x="218" y="160" text-anchor="middle" class="b">3</text>
+<text x="164" y="190" text-anchor="middle" class="b">Itératif</text>
+</svg>

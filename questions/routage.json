@@ -1,0 +1,582 @@
+[
+  {
+    "id": "ip-09",
+    "category": "routage",
+    "theme": "Vecteur de distances",
+    "question": "Le routeur x a deux voisins : y à un coût de 3 et z à un coût de 1. y annonce la destination d à 4, z l'annonce à 7. Que retient x ?",
+    "explanation": "La règle est le minimum, sur tous les voisins, du coût du lien plus la distance annoncée.",
+    "source": "RFC 2453, section 3.4",
+    "level": "base",
+    "options": [
+      "d à 7, par z",
+      "d à 4, par y",
+      "d à 7, par y",
+      "d à 8, par z"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : c'est la distance annoncée par z, sans le coût du lien.",
+      "Faux : il faut ajouter le coût du lien vers y.",
+      "Juste : 3 + 4 = 7, contre 1 + 7 = 8 par z.",
+      "Faux : le lien vers z est moins cher, mais le total est plus élevé."
+    ]
+  },
+  {
+    "id": "ip-10",
+    "category": "routage",
+    "theme": "Vecteur de distances",
+    "question": "Que sait un routeur qui utilise un protocole à vecteur de distances ?",
+    "explanation": "Le routeur se fie à ses voisins sans voir le chemin. Cette ignorance est à l'origine du comptage à l'infini.",
+    "source": "RFC 2453, section 3.4",
+    "level": "base",
+    "options": [
+      "La liste ordonnée des routeurs jusqu'à chaque destination",
+      "La carte complète des routeurs et des liens du réseau",
+      "La liste des seuls réseaux directement reliés à ses voisins",
+      "Pour chaque destination, une distance et le prochain saut"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : c'est le cas d'un protocole à vecteur de chemins, comme BGP.",
+      "Faux : c'est le cas d'un protocole à état de liens.",
+      "Faux : il apprend aussi les destinations lointaines.",
+      "Juste : la distance vient de l'annonce, et le prochain saut est le voisin qui l'a envoyée."
+    ]
+  },
+  {
+    "id": "ip-11",
+    "category": "routage",
+    "theme": "Comptage à l'infini",
+    "question": "Coûts : x–y = 1 et y–z = 1. Le lien x–y tombe. Sans parade, quelle annonce de z trompe y ?",
+    "explanation": "y croit trouver un autre chemin et passe à 3. z suit avec 4, puis y avec 5, et ainsi de suite.",
+    "source": "RFC 2453, section 3.4.3",
+    "level": "avance",
+    "options": [
+      "« Je ne connais plus aucune route vers x »",
+      "« Je connais x, à une distance de 2 »",
+      "« Le lien entre x et y est tombé »",
+      "« Je suis à une distance de 1 de y »"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : cette annonce serait au contraire la bonne.",
+      "Juste : cette route passe par y lui-même, qui ne le sait pas.",
+      "Faux : un vecteur de distances ne décrit pas les liens.",
+      "Faux : cette information est exacte et sans danger."
+    ]
+  },
+  {
+    "id": "ip-12",
+    "category": "routage",
+    "theme": "Comptage à l'infini",
+    "question": "En quoi consiste l'horizon partagé (split horizon) ?",
+    "explanation": "Chaque voisin peut donc recevoir un vecteur différent. Avec le retour empoisonné, la route est annoncée à ce voisin avec un coût infini.",
+    "source": "RFC 2453, section 3.4.3",
+    "level": "avance",
+    "options": [
+      "Ne pas annoncer une route au voisin qui l'a fournie",
+      "Diviser le réseau en zones avec des tables séparées",
+      "N'annoncer que les routes de moins de 16 sauts",
+      "Annoncer chaque route à la moitié des voisins seulement"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : il ne peut donc pas la reprendre par erreur.",
+      "Faux : ce découpage existe dans d'autres protocoles, comme les zones d'OSPF.",
+      "Faux : c'est la limite de RIP, une autre parade.",
+      "Faux : le choix dépend de l'origine de la route, pas d'un partage."
+    ]
+  },
+  {
+    "id": "ip-13",
+    "category": "routage",
+    "theme": "Comptage à l'infini",
+    "question": "Dans quel cas l'horizon partagé ne suffit-il pas à éviter le comptage à l'infini ?",
+    "explanation": "L'information périmée tourne dans la boucle. Les mises à jour déclenchées réduisent le risque, et l'infini à 16 borne la durée.",
+    "source": "RFC 2453, sections 3.4.3 et 3.4.4",
+    "level": "avance",
+    "options": [
+      "Quand tous les liens du réseau ont le même coût",
+      "Quand la boucle passe par trois routeurs ou plus",
+      "Quand la boucle ne concerne que deux routeurs voisins",
+      "Quand le coût d'un lien diminue brusquement"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : l'égalité des coûts ne crée pas le problème.",
+      "Juste : chacun annonce la route à un voisin qui ne la lui a pas fournie.",
+      "Faux : c'est justement le cas qu'il règle.",
+      "Faux : une bonne nouvelle se propage sans boucle."
+    ]
+  },
+  {
+    "id": "ip-14",
+    "category": "routage",
+    "theme": "RIP",
+    "question": "Quelles affirmations sur RIP version 2 sont exactes ?",
+    "explanation": "Une route sans nouvelle pendant 180 secondes expire. Elle est encore annoncée à 16 pendant 120 secondes avant d'être supprimée.",
+    "source": "RFC 2453, sections 3.2, 3.6 et 3.8",
+    "level": "base",
+    "options": [
+      "Une distance de 16 signifie que la destination est inaccessible",
+      "La métrique dépend du débit de chaque lien traversé",
+      "Les annonces sont transportées par TCP, sur le port 179",
+      "Les annonces périodiques partent toutes les 30 secondes"
+    ],
+    "answers": [
+      0,
+      3
+    ],
+    "options_explanations": [
+      "Juste : le chemin le plus long compte donc 15 sauts.",
+      "Faux : RIP compte les sauts, quel que soit le débit.",
+      "Faux : ce port est celui de BGP. RIP utilise UDP, sur le port 520.",
+      "Juste : un léger décalage aléatoire évite leur synchronisation."
+    ]
+  },
+  {
+    "id": "rou-01",
+    "category": "routage",
+    "theme": "Principe",
+    "question": "De quoi un protocole de routage a-t-il besoin pour remplir la table d'un routeur ?",
+    "explanation": "Les familles de protocoles diffèrent par ce qu'elles échangent et par leur algorithme.",
+    "source": "RFC 1812, sections 2.2.3 et 7.1",
+    "level": "base",
+    "options": [
+      "D'un échange de messages entre routeurs et d'un calcul de chemins",
+      "D'un essai de chaque chemin possible avec des paquets de données",
+      "D'une copie des tables tenue à jour par un serveur central unique",
+      "D'une liste des échanges actifs et de la capacité qu'ils occupent"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : les messages décrivent le réseau, le calcul en tire les prochains sauts.",
+      "Faux : les paquets de données ne servent pas à explorer.",
+      "Faux : les routeurs calculent eux-mêmes leurs routes.",
+      "Faux : les routes ne dépendent pas des échanges."
+    ]
+  },
+  {
+    "id": "rou-02",
+    "category": "routage",
+    "theme": "État de liens",
+    "question": "Dans un protocole à état de liens, quel algorithme calcule les routes ?",
+    "explanation": "Dijkstra est aussi appelé « plus court chemin d'abord », d'où le nom d'OSPF.",
+    "source": "RFC 2328, sections 2.1 et 16.1",
+    "level": "base",
+    "options": [
+      "Diffie-Hellman",
+      "Bellman-Ford",
+      "Seau percé (leaky bucket)",
+      "Dijkstra"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : il sert à établir une clé secrète commune.",
+      "Faux : c'est la base des protocoles à vecteur de distances.",
+      "Faux : il sert à lisser un débit.",
+      "Juste : chaque routeur l'applique à la carte complète du réseau."
+    ]
+  },
+  {
+    "id": "rou-03",
+    "category": "routage",
+    "theme": "État de liens",
+    "question": "Quels messages permettent à un routeur de construire la carte du réseau dans un protocole à état de liens ?",
+    "explanation": "Dans une même zone, tous les routeurs reçoivent tous les LSA. Ils ont donc la même carte.",
+    "source": "RFC 2328, sections 7.1, 12 et 13",
+    "level": "base",
+    "options": [
+      "LSA pour découvrir ses voisins, HELLO pour décrire ses liens à tous",
+      "HELLO pour découvrir ses voisins, LSA pour décrire ses liens à tous",
+      "LSA envoyé à un routeur central, qui renvoie la carte à chaque routeur",
+      "HELLO pour découvrir ses voisins, puis sa table de routage envoyée à tous"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : les rôles sont inversés.",
+      "Juste : le premier reste local, le second est diffusé partout.",
+      "Faux : aucun routeur central ne calcule la carte.",
+      "Faux : envoyer sa table est le propre du vecteur de distances."
+    ]
+  },
+  {
+    "id": "rou-04",
+    "category": "routage",
+    "theme": "État de liens",
+    "question": "Pourquoi un message HELLO n'est-il jamais relayé, alors qu'un LSA l'est ?",
+    "explanation": "HELLO liste aussi les voisins entendus sans certitude de réciprocité. Un LSA n'annonce que des liens établis.",
+    "source": "RFC 2328, sections 7.1 et 13.3",
+    "level": "avance",
+    "options": [
+      "HELLO n'est envoyé qu'une fois, au démarrage du routeur",
+      "HELLO est chiffré avec une clé connue du seul voisin",
+      "HELLO contient toute la carte et serait trop lourd à relayer",
+      "HELLO vérifie qu'un voisin direct entend et est entendu"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : il est envoyé régulièrement, pour détecter les pannes.",
+      "Faux : ce n'est pas la raison, et ce n'est pas le cas par défaut.",
+      "Faux : il ne liste que les voisins entendus.",
+      "Juste : relayé, il ferait passer un routeur lointain pour un voisin."
+    ]
+  },
+  {
+    "id": "rou-05",
+    "category": "routage",
+    "theme": "État de liens",
+    "question": "Un LSA est inondé dans tout le réseau. Quelles affirmations sont exactes ?",
+    "explanation": "Le numéro de séquence permet de distinguer un LSA nouveau d'une copie déjà vue.",
+    "source": "RFC 2328, section 13",
+    "level": "avance",
+    "options": [
+      "Un routeur relaie un nouveau LSA une seule fois, à la première copie reçue",
+      "Un routeur peut recevoir plusieurs copies du même LSA",
+      "Un routeur ajoute ses propres liens au LSA avant de le relayer",
+      "Seuls les routeurs placés sur un plus court chemin relaient le LSA"
+    ],
+    "answers": [
+      0,
+      1
+    ],
+    "options_explanations": [
+      "Juste : les copies suivantes sont reconnues et ignorées.",
+      "Juste : elles arrivent par des voisins différents.",
+      "Faux : chaque routeur décrit ses liens dans son propre LSA.",
+      "Faux : l'inondation ne dépend pas des routes, qui restent à calculer."
+    ]
+  },
+  {
+    "id": "rou-06",
+    "category": "routage",
+    "theme": "État de liens",
+    "question": "À quoi sert le numéro de séquence d'un LSA ?",
+    "explanation": "Un LSA est identifié par son origine et daté par son numéro. Il a aussi un âge, qui finit par l'éliminer.",
+    "source": "RFC 2328, sections 12.1.6 et 13.1",
+    "level": "avance",
+    "options": [
+      "À reconnaître la version la plus récente",
+      "À compter les routeurs traversés par le LSA",
+      "À classer les liens du moins cher au plus cher",
+      "À remettre les paquets de données dans l'ordre"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : une copie ancienne ne remplace pas une nouvelle.",
+      "Faux : il ne change pas pendant l'inondation.",
+      "Faux : le coût de chaque lien est donné à part.",
+      "Faux : cela relève du transport."
+    ]
+  },
+  {
+    "id": "rou-07",
+    "category": "routage",
+    "theme": "Plus court chemin",
+    "question": "Les nombres sont les coûts des liens. Vers quel voisin A envoie-t-il un paquet destiné à B, et à quel coût total ?",
+    "explanation": "Le chemin le plus court en nombre de sauts n'est pas toujours le moins cher.",
+    "source": "RFC 2328, section 16.1 ; E. Dijkstra, A Note on Two Problems in Connexion with Graphs, 1959",
+    "level": "base",
+    "figure": "graphe",
+    "options": [
+      "Vers C, pour un coût de 9",
+      "Vers B, pour un coût de 5",
+      "Vers D, pour un coût de 4",
+      "Vers D, pour un coût de 7"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : A–C–D–B coûte 2 + 4 + 3.",
+      "Faux : le lien direct existe, mais il est plus cher.",
+      "Juste : A–D coûte 1 et D–B coûte 3.",
+      "Faux : A–D–E–B coûte 1 + 4 + 2. Passer directement de D à B coûte moins cher."
+    ]
+  },
+  {
+    "id": "rou-08",
+    "category": "routage",
+    "theme": "Comptage à l'infini",
+    "question": "Ce réseau utilise un vecteur de distances avec horizon partagé et retour empoisonné. Il a convergé, puis un routeur tombe en panne. Dans quel cas le comptage à l'infini est-il impossible ?",
+    "explanation": "Le retour empoisonné supprime les boucles à deux routeurs. Il faut encore un cycle d'au moins trois routeurs pour compter à l'infini.",
+    "source": "RFC 2453, section 3.4.3",
+    "level": "avance",
+    "figure": "graphe",
+    "options": [
+      "Panne de E",
+      "Panne de D",
+      "Panne de A",
+      "Panne de B"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : les boucles A–B–D et A–C–D subsistent.",
+      "Juste : les routeurs restants forment l'arbre C–A–B–E, sans boucle.",
+      "Faux : la boucle B–D–E subsiste.",
+      "Faux : la boucle A–C–D subsiste."
+    ]
+  },
+  {
+    "id": "rou-09",
+    "category": "routage",
+    "theme": "Comparaison",
+    "question": "Quel est le prix à payer pour passer d'un vecteur de distances à un état de liens ?",
+    "explanation": "Un vecteur de distances ne garde que des distances. Un état de liens garde tous les liens.",
+    "source": "RFC 2453, section 3.2 ; RFC 2328, section 2",
+    "level": "base",
+    "options": [
+      "Des boucles permanentes dès que le réseau dépasse 15 sauts",
+      "Une convergence plus lente quand un lien tombe en panne",
+      "Plus de mémoire, car chaque routeur garde la carte entière",
+      "Des tables différentes, car chaque routeur a sa propre carte"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : 15 sauts est la limite de RIP.",
+      "Faux : c'est l'un des défauts du vecteur de distances.",
+      "Juste : en échange, la convergence est plus rapide.",
+      "Faux : tous finissent avec la même carte."
+    ]
+  },
+  {
+    "id": "rou-10",
+    "category": "routage",
+    "theme": "Comparaison",
+    "question": "Un lien tombe dans un réseau à état de liens. Des boucles de routage peuvent-elles apparaître ?",
+    "explanation": "Le TTL limite les dégâts pendant ce court moment.",
+    "source": "RFC 1812, section 5.3.1 ; P. Francois et O. Bonaventure, Avoiding Transient Loops during the Convergence of Link-State Routing Protocols, IEEE Trans. on Networking, 2007",
+    "level": "avance",
+    "options": [
+      "Oui, brièvement, tant que les routeurs n'ont pas tous la même carte",
+      "Oui, durablement, jusqu'à ce qu'un administrateur redémarre les routeurs",
+      "Non, car l'algorithme de Dijkstra ne produit que des chemins sans boucle",
+      "Non, car les paquets sont mis en attente jusqu'à la fin du calcul"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : elles disparaissent quand tous ont reçu les LSA et recalculé.",
+      "Faux : les routeurs convergent d'eux-mêmes.",
+      "Faux : vrai pour une carte donnée, mais les cartes diffèrent un instant.",
+      "Faux : les routeurs continuent de relayer."
+    ]
+  },
+  {
+    "id": "rou-11",
+    "category": "routage",
+    "theme": "BGP",
+    "question": "Comment BGP évite-t-il les boucles entre AS ?",
+    "explanation": "BGP est un protocole à vecteur de chemins : il annonce le chemin, pas seulement une distance.",
+    "source": "RFC 4271, sections 5.1.2 et 9.1.2",
+    "level": "base",
+    "options": [
+      "Un AS garde la carte de tous les liens d'Internet et la recalcule",
+      "Un AS refuse toute route qui dépasse 15 sauts",
+      "Un AS rejette une route dont le chemin contient déjà son numéro",
+      "Un AS attend 180 secondes avant d'accepter une nouvelle route"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : BGP n'est pas un protocole à état de liens.",
+      "Faux : cette limite est celle de RIP.",
+      "Juste : chaque annonce porte la liste des AS traversés.",
+      "Faux : ce délai vient aussi de RIP."
+    ]
+  },
+  {
+    "id": "rou-12",
+    "category": "routage",
+    "theme": "BGP",
+    "question": "Qu'est-ce qui guide d'abord le choix d'une route par BGP ?",
+    "explanation": "Entre opérateurs, la route la plus courte n'est pas toujours celle qu'on veut utiliser.",
+    "source": "RFC 4271, section 9.1 ; RFC 1930, section 3",
+    "level": "avance",
+    "options": [
+      "Le débit disponible sur le lien le plus lent du chemin",
+      "Le délai mesuré en temps réel sur chaque chemin possible",
+      "Le nombre total de routeurs traversés jusqu'à la destination",
+      "La politique de l'opérateur, comme ses accords commerciaux"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : BGP ne connaît pas ce débit.",
+      "Faux : BGP ne mesure pas le délai.",
+      "Faux : BGP compte des AS, et seulement après la politique.",
+      "Juste : elle est examinée avant la longueur du chemin."
+    ]
+  },
+  {
+    "id": "rou-13",
+    "category": "routage",
+    "theme": "Interconnexion",
+    "question": "Quelle est la différence entre le transit et l'appairage (peering) ?",
+    "explanation": "L'appairage est souvent gratuit, car chacun y trouve son intérêt.",
+    "source": "W. Norton, The Internet Peering Playbook, 2014",
+    "level": "base",
+    "options": [
+      "Le transit passe par des liens privés, l'appairage par Internet",
+      "Le transit est réservé aux opérateurs de rang 1, l'appairage aux autres opérateurs",
+      "Le transit donne accès à tout Internet, l'appairage au réseau du partenaire et à ses clients",
+      "Le transit relie deux opérateurs de même taille, l'appairage un opérateur et un abonné"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : l'appairage se fait par un lien direct ou un point d'échange.",
+      "Faux : les opérateurs de rang 1 s'appairent entre eux.",
+      "Juste : le transit est payé par le client.",
+      "Faux : l'appairage peut lier des réseaux de toutes tailles."
+    ]
+  },
+  {
+    "id": "rou-14",
+    "category": "routage",
+    "theme": "Interconnexion",
+    "question": "Qu'est-ce qui caractérise un opérateur de rang 1 (tier 1) ?",
+    "explanation": "Ce terme décrit une position commerciale, pas un titre officiel.",
+    "source": "W. Norton, The Internet Peering Playbook, 2014",
+    "level": "avance",
+    "options": [
+      "Il atteint tout Internet sans acheter de transit",
+      "Il est désigné par l'ICANN pour gérer le cœur du réseau",
+      "Il possède le plus grand nombre d'abonnés de son pays",
+      "Il refuse tout accord d'appairage avec d'autres opérateurs"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : l'appairage avec les autres opérateurs de rang 1 lui suffit.",
+      "Faux : personne n'attribue ce statut.",
+      "Faux : la taille de la clientèle n'entre pas dans la définition.",
+      "Faux : sans appairage, il ne pourrait pas tout atteindre."
+    ]
+  },
+  {
+    "id": "rou-15",
+    "category": "routage",
+    "theme": "Passage à l'échelle",
+    "question": "Comment le routage passe-t-il à l'échelle dans un très grand réseau ?",
+    "explanation": "Cela suppose que des adresses voisines se trouvent au même endroit du réseau. Entre AS, le même principe s'applique avec BGP.",
+    "source": "RFC 2328, section 3 ; RFC 4632, section 3",
+    "level": "avance",
+    "options": [
+      "On remplace les protocoles par des routes saisies à la main",
+      "On donne à chaque routeur la carte complète, avec tous les liens",
+      "On le découpe en zones, résumées par leurs préfixes à l'extérieur",
+      "On allonge le délai entre deux mises à jour des routes"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : ce serait ingérable à chaque panne.",
+      "Faux : le calcul deviendrait trop long.",
+      "Juste : chaque routeur ne connaît en détail que sa zone.",
+      "Faux : la convergence deviendrait trop lente."
+    ]
+  },
+  {
+    "id": "rou-16",
+    "category": "routage",
+    "theme": "Principe",
+    "question": "Quelle est la différence entre acheminement (forwarding) et routage (routing) ?",
+    "explanation": "L'acheminement se fait en une fraction de microseconde. Le routage se met à jour quand le réseau change.",
+    "source": "RFC 1812, sections 2.2.3 et 5.2",
+    "level": "base",
+    "options": [
+      "L'acheminement construit la table, le routage choisit la sortie de chaque paquet",
+      "L'acheminement concerne le réseau local, le routage concerne Internet",
+      "L'acheminement est fait par les machines, le routage par les commutateurs",
+      "L'acheminement choisit la sortie de chaque paquet, le routage construit la table"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : les rôles sont inversés.",
+      "Faux : un routeur fait les deux, partout.",
+      "Faux : un commutateur ne fait pas de routage IP.",
+      "Juste : le premier lit la table, le second la prépare."
+    ]
+  },
+  {
+    "id": "rou-17",
+    "category": "routage",
+    "theme": "Histoire",
+    "question": "Vers 1979, ARPANET a remplacé son vecteur de distances par un état de liens. Pourquoi ?",
+    "explanation": "Le nouvel algorithme demandait environ trois fois plus de mémoire. Ses auteurs ont jugé ce coût acceptable, car il réagissait bien mieux aux pannes.",
+    "source": "J. McQuillan, I. Richer et E. Rosen, The New Routing Algorithm for the ARPANET, IEEE Trans. on Communications, 1980",
+    "level": "avance",
+    "options": [
+      "Les opérateurs voulaient choisir les routes selon leurs accords commerciaux",
+      "Les adresses étaient passées de 32 à 128 bits",
+      "Les routeurs n'avaient plus assez de mémoire pour garder les distances",
+      "Les pannes étaient mal gérées et les messages de routage prenaient trop de capacité"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : ce besoin est venu plus tard, avec BGP.",
+      "Faux : c'est le passage à IPv6, bien plus récent.",
+      "Faux : l'état de liens demande au contraire plus de mémoire.",
+      "Juste : la croissance du réseau aggravait les deux problèmes."
+    ]
+  },
+  {
+    "id": "rou-18",
+    "category": "routage",
+    "theme": "Vecteur de distances",
+    "question": "Des routeurs à vecteur de distances échangent leurs annonces dans un ordre quelconque, sans horloge commune. Le réseau est stable. Que peut-on dire du résultat final ?",
+    "explanation": "Les bonnes nouvelles se propagent vite. Ce sont les pannes qui posent problème.",
+    "source": "D. Bertsekas et R. Gallager, Data Networks, 2e éd., section 5.2.4",
+    "level": "avance",
+    "options": [
+      "Les distances ne se stabilisent que si les routeurs parlent en même temps",
+      "Les distances finales sont les mêmes, quel que soit l'ordre",
+      "Les distances finales dépendent du premier routeur qui parle",
+      "Les distances restent fausses pour les routeurs qui parlent en dernier"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : aucune synchronisation n'est nécessaire.",
+      "Juste : chaque routeur refait son calcul à chaque annonce, jusqu'à ce que plus rien ne change.",
+      "Faux : seul le nombre d'étapes peut changer.",
+      "Faux : ils reçoivent aussi toutes les annonces."
+    ]
+  }
+]

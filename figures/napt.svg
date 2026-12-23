@@ -1,0 +1,24 @@
+<svg viewBox="0 0 344 156" role="img" aria-label="Deux machines privées utilisent le même port 43267. Le routeur leur attribue les ports publics 40000 et 40001">
+<text x="4" y="16" text-anchor="start" class="b">Réseau privé</text>
+<text x="340" y="16" text-anchor="end" class="b">Internet</text>
+<rect x="4" y="26" width="104" height="40" rx="5" class="box"/>
+<text x="56" y="43" text-anchor="middle" class="">10.0.0.2</text>
+<text x="56" y="58" text-anchor="middle" class="">port 43267</text>
+<line x1="108" y1="46" x2="133.2" y2="68.1" class="ln"/><path d="M140 74L130.3 71.5L136.2 64.7Z" class="tip"/>
+<rect x="4" y="82" width="104" height="40" rx="5" class="box"/>
+<text x="56" y="99" text-anchor="middle" class="">10.0.0.3</text>
+<text x="56" y="114" text-anchor="middle" class="">port 43267</text>
+<line x1="108" y1="102" x2="132.6" y2="85.1" class="ln"/><path d="M140 80L135.1 88.8L130.0 81.4Z" class="tip"/>
+<rect x="142" y="50" width="60" height="54" rx="5" class="hot"/>
+<text x="172" y="73" text-anchor="middle" class="inv">Routeur</text>
+<text x="172" y="90" text-anchor="middle" class="inv">NAPT</text>
+<rect x="236" y="26" width="104" height="40" rx="5" class="box"/>
+<text x="288" y="43" text-anchor="middle" class="">203.0.113.5</text>
+<text x="288" y="58" text-anchor="middle" class="">port 40000</text>
+<line x1="202" y1="74" x2="227.2" y2="51.9" class="ln"/><path d="M234 46L230.2 55.3L224.3 48.5Z" class="tip"/>
+<rect x="236" y="82" width="104" height="40" rx="5" class="box"/>
+<text x="288" y="99" text-anchor="middle" class="">203.0.113.5</text>
+<text x="288" y="114" text-anchor="middle" class="">port 40001</text>
+<line x1="202" y1="80" x2="226.6" y2="96.9" class="ln"/><path d="M234 102L224.0 100.6L229.1 93.2Z" class="tip"/>
+<text x="172" y="146" text-anchor="middle" class="">Même adresse publique, ports différents</text>
+</svg>

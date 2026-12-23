@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a6470">
+  <title>Révision réseau</title>
+  <meta name="claude:search" content="Application de révision sur les réseaux, en français. On lit des fiches avec schémas et questions types, puis on se teste avec un quiz à répétition espacée, dans le style d'Anki. Niveaux bases et avancé. Sujets : couches, HTTP, DNS, DNSSEC, TCP et congestion, IP, NAT, routage, Ethernet, Wi-Fi, VLAN, attaques, DMZ et VPN. Présentation sobre, adaptée au téléphone.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <button id="btn-home" class="icon-btn" aria-label="Accueil" hidden>&#8592;</button>
+    <h1>Révision réseau</h1>
+    <span id="progress-label" class="progress-label"></span>
+  </header>
+  <div class="progress"><div id="progress-bar"></div></div>
+
+  <main id="app">
+    <nav id="mode-tabs" class="tabs" role="tablist">
+      <button id="tab-revise" class="tab" role="tab">Réviser</button>
+      <button id="tab-test" class="tab" role="tab">Se tester</button>
+    </nav>
+
+    <!-- Réviser : liste des fiches -->
+    <section id="screen-revise" class="screen" hidden>
+      <p class="intro">Les fiches de révision, à lire avant de te tester.</p>
+      <div id="fiche-list"></div>
+    </section>
+
+    <!-- Réviser : une fiche -->
+    <section id="screen-fiche" class="screen" hidden>
+      <p id="f-section" class="theme"></p>
+      <article id="f-body" class="fiche"></article>
+      <div class="actions two">
+        <button id="btn-fiche-prev" class="secondary">&#8592; Précédente</button>
+        <button id="btn-fiche-next" class="secondary">Suivante &#8594;</button>
+      </div>
+    </section>
+
+    <!-- Se tester : accueil -->
+    <section id="screen-home" class="screen" hidden>
+      <div class="completion">
+        <div class="completion-head">
+          <h2>Complétion</h2>
+          <button id="btn-reset" class="link-btn">Remettre à zéro</button>
+        </div>
+        <p id="c-score" class="score small"></p>
+        <div class="meter"><div id="c-bar"></div></div>
+        <ul id="c-detail" class="c-detail"></ul>
+        <p class="muted">Une question est acquise quand ta dernière réponse du premier coup est juste.</p>
+      </div>
+      <p class="intro">Choisis un niveau, une ou plusieurs catégories, le nombre de questions, puis lance le quiz. Certaines questions ont plusieurs bonnes réponses : coche tout ce qui est juste, puis valide. Une question ratée revient quelques questions plus tard, jusqu'à ce que tu la réussisses, et elle repassera en priorité lors des sessions suivantes. Ta progression reste dans ce navigateur.</p>
+      <h2>Niveau</h2>
+      <div id="level-list" class="chips"></div>
+      <h2>Catégories</h2>
+      <div id="category-list" class="cards"></div>
+      <h2>Nombre de questions</h2>
+      <div id="count-list" class="chips"></div>
+      <label class="toggle"><input type="checkbox" id="opt-shuffle" checked> Mélanger les questions et les propositions</label>
+      <button id="btn-start" class="primary">Commencer</button>
+      <p id="best-score" class="muted"></p>
+    </section>
+
+    <!-- Question -->
+    <section id="screen-quiz" class="screen" hidden>
+      <p id="q-theme" class="theme"></p>
+      <h2 id="q-text" class="question"></h2>
+      <div id="q-figure" class="q-figure" hidden></div>
+      <pre id="q-code" class="q-code" hidden></pre>
+      <p id="q-multi" class="muted" hidden>Plusieurs réponses possibles.</p>
+      <ol id="q-options" class="options"></ol>
+      <div id="q-feedback" class="feedback" hidden>
+        <p id="q-verdict" class="verdict"></p>
+        <p id="q-explanation"></p>
+        <p id="q-source" class="muted"></p>
+        <p id="q-again" class="again" hidden></p>
+      </div>
+      <div class="actions">
+        <button id="btn-validate" class="primary" disabled>Valider</button>
+        <button id="btn-next" class="primary" hidden>Question suivante</button>
+      </div>
+    </section>
+
+    <!-- Résultat -->
+    <section id="screen-result" class="screen" hidden>
+      <h2>Résultat</h2>
+      <p id="r-score" class="score"></p>
+      <p id="r-detail" class="muted"></p>
+      <div class="actions">
+        <button id="btn-retry-wrong" class="primary">Revoir mes erreurs</button>
+        <button id="btn-restart" class="secondary">Nouveau quiz</button>
+      </div>
+      <h3 id="r-wrong-title">Ratées du premier coup</h3>
+      <ol id="r-wrong" class="wrong-list"></ol>
+    </section>
+  </main>
+
+  <script src="data/categories.js"></script>
+  <script src="data/glossaire.js"></script>
+  <script src="data/questions.js"></script>
+  <script src="data/fiches.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

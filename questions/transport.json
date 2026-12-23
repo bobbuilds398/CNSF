@@ -1,0 +1,806 @@
+[
+  {
+    "id": "tra-01",
+    "category": "transport",
+    "theme": "Rôle du transport",
+    "question": "Quel est le rôle de la couche transport ?",
+    "explanation": "Ne pas confondre la couche transport avec TCP, qui n'est qu'un de ses protocoles.",
+    "source": "RFC 1122, section 1.1.3 ; RFC 768 ; RFC 9293",
+    "level": "base",
+    "options": [
+      "Répartir l'accès au lien entre les machines d'un même réseau",
+      "Offrir aux applications une communication de bout en bout",
+      "Offrir à toutes les applications une livraison fiable et ordonnée",
+      "Acheminer les paquets de routeur en routeur jusqu'à la destination"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : c'est le rôle de la couche liaison.",
+      "Juste : TCP garantit la livraison et l'ordre, UDP non.",
+      "Faux : c'est ce que fait TCP, mais pas UDP.",
+      "Faux : c'est le rôle de la couche réseau."
+    ]
+  },
+  {
+    "id": "tra-02",
+    "category": "transport",
+    "theme": "Rôle du transport",
+    "question": "Pourquoi un appel vocal utilise-t-il souvent UDP plutôt que TCP ?",
+    "explanation": "L'application ajoute alors ce qu'il lui faut, par exemple une date et un numéro sur chaque paquet.",
+    "source": "RFC 768 ; RFC 3550, section 1",
+    "level": "base",
+    "options": [
+      "TCP ne sait pas transporter des données non textuelles",
+      "UDP remet les paquets dans l'ordre plus vite que TCP",
+      "Un son retransmis arriverait trop tard pour être utile",
+      "UDP réserve une partie du débit pour la voix"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : TCP transporte n'importe quels octets.",
+      "Faux : UDP ne remet rien dans l'ordre.",
+      "Juste : mieux vaut perdre une syllabe que figer la conversation.",
+      "Faux : aucun de ces protocoles ne réserve de débit."
+    ]
+  },
+  {
+    "id": "tra-03",
+    "category": "transport",
+    "theme": "Ports et sockets",
+    "question": "Qu'est-ce qui identifie une connexion TCP de façon unique ?",
+    "explanation": "Un socket est une extrémité de l'échange. Le port n'est qu'une partie de son identité.",
+    "source": "RFC 9293, sections 3.1 et 4 ; RFC 6056, section 2",
+    "level": "base",
+    "options": [
+      "L'adresse IP et le port du serveur",
+      "Les adresses MAC et IP des deux machines",
+      "Le numéro de séquence initial du client",
+      "Les adresses IP et les ports des deux machines"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : tous les clients de ce serveur seraient confondus.",
+      "Faux : les adresses MAC changent à chaque saut.",
+      "Faux : deux connexions peuvent par hasard utiliser le même.",
+      "Juste : ces quatre valeurs distinguent deux connexions vers le même serveur."
+    ]
+  },
+  {
+    "id": "tra-04",
+    "category": "transport",
+    "theme": "Phases d'une connexion",
+    "question": "Pourquoi TCP commence-t-il par une phase d'établissement, contrairement à UDP ?",
+    "explanation": "Une connexion a trois phases : établissement, transfert, fermeture. UDP n'a que le transfert.",
+    "source": "RFC 9293, sections 3.3.2 et 3.5",
+    "level": "base",
+    "options": [
+      "Pour vérifier l'identité des deux machines avec un certificat",
+      "Pour fixer les numéros de séquence initiaux et préparer la mémoire",
+      "Pour mesurer le débit maximal avant l'envoi des données",
+      "Pour réserver un chemin fixe dans les routeurs traversés"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : c'est le travail de TLS, au-dessus de TCP.",
+      "Juste : cet état est ensuite libéré à la fermeture.",
+      "Faux : TCP découvre le débit pendant le transfert.",
+      "Faux : les routeurs ignorent la connexion."
+    ]
+  },
+  {
+    "id": "tra-05",
+    "category": "transport",
+    "theme": "Phases d'une connexion",
+    "question": "Un protocole attend une réponse, dans n'importe quelle phase de la connexion. Que faut-il toujours prévoir ?",
+    "explanation": "Sans délai, la mémoire réservée pour une machine disparue ne serait jamais libérée.",
+    "source": "RFC 1122, section 4.2.3.5 ; RFC 9293, section 3.8.3",
+    "level": "base",
+    "options": [
+      "Un blocage de toute autre connexion jusqu'à la réponse",
+      "Un délai au-delà duquel on réessaie, puis on abandonne",
+      "Un message qui demande au routeur l'état de la destination",
+      "Un second chemin réseau prêt à remplacer le premier"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : les autres connexions sont indépendantes.",
+      "Juste : l'autre machine peut disparaître à tout moment.",
+      "Faux : les routeurs ne suivent pas les connexions.",
+      "Faux : le choix du chemin revient à la couche réseau."
+    ]
+  },
+  {
+    "id": "tra-06",
+    "category": "transport",
+    "theme": "Bit alterné",
+    "question": "Dans le protocole du bit alterné, à quoi sert le numéro 0 ou 1 ?",
+    "explanation": "Un seul message est en attente à la fois. Deux valeurs suffisent donc, si le lien ne change pas l'ordre des messages.",
+    "source": "K. Bartlett, R. Scantlebury et P. Wilkinson, A Note on Reliable Full-Duplex Transmission over Half-Duplex Links, CACM, 1969",
+    "level": "base",
+    "options": [
+      "À signaler au récepteur si le message est corrompu",
+      "À distinguer un nouveau message d'une copie du précédent",
+      "À indiquer si le message contient des données ou un ACK",
+      "À compter les retransmissions déjà faites par l'émetteur"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : c'est le rôle de la somme de contrôle.",
+      "Juste : une retransmission garde le même numéro.",
+      "Faux : le type du message est indiqué autrement.",
+      "Faux : ce compteur reste chez l'émetteur."
+    ]
+  },
+  {
+    "id": "tra-07",
+    "category": "transport",
+    "theme": "Bit alterné",
+    "question": "Dans le protocole du bit alterné, un récepteur a déjà livré le message 0 et attend le 1. Il reçoit de nouveau le message 0. Que fait-il ?",
+    "explanation": "Il faut éviter le doublon pour l'application, tout en débloquant l'émetteur.",
+    "source": "K. Bartlett, R. Scantlebury et P. Wilkinson, A Note on Reliable Full-Duplex Transmission over Half-Duplex Links, CACM, 1969",
+    "level": "avance",
+    "options": [
+      "Il le garde jusqu'à l'arrivée du message 1",
+      "Il le jette et renvoie l'ACK 0",
+      "Il le livre et renvoie l'ACK 0",
+      "Il le jette sans rien répondre"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : ce contenu a déjà été livré.",
+      "Juste : l'ACK précédent s'est sans doute perdu.",
+      "Faux : l'application recevrait deux fois le même message.",
+      "Faux : l'émetteur continuerait à retransmettre sans fin."
+    ]
+  },
+  {
+    "id": "tra-08",
+    "category": "transport",
+    "theme": "Délai de retransmission",
+    "question": "Pourquoi le délai de retransmission doit-il dépasser le RTT ?",
+    "explanation": "Le RTT varie. TCP ajoute donc une marge, calculée à partir de ces variations.",
+    "source": "RFC 6298, sections 2 et 5",
+    "level": "base",
+    "options": [
+      "Sinon, les horloges des deux machines se décalent",
+      "Sinon, les messages arrivent dans le désordre",
+      "Sinon, le récepteur n'a pas le temps de livrer les données",
+      "Sinon, on retransmet des messages dont l'ACK est déjà en route"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : seule l'horloge de l'émetteur est utilisée.",
+      "Faux : le désordre vient des chemins et des files d'attente.",
+      "Faux : la livraison ne dépend pas de ce délai.",
+      "Juste : ces copies sont inutiles et chargent le réseau."
+    ]
+  },
+  {
+    "id": "tra-09",
+    "category": "transport",
+    "theme": "Délai de retransmission",
+    "question": "TCP retransmet un segment, puis reçoit son ACK. Sans autre information, pourquoi ne pas en tirer une mesure du RTT ?",
+    "explanation": "C'est la règle de Karn. L'option d'horodatage de TCP permet de lever l'ambiguïté.",
+    "source": "RFC 6298, section 3 ; RFC 7323, section 4",
+    "level": "avance",
+    "options": [
+      "L'ACK d'une copie est envoyé avec un délai volontaire",
+      "On ignore si l'ACK répond à l'original ou à la copie",
+      "Le récepteur refuse de dater les segments retransmis",
+      "La copie suit forcément un chemin plus long que l'original"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : rien ne distingue cet ACK d'un autre.",
+      "Juste : la mesure pourrait être bien trop longue ou trop courte.",
+      "Faux : ce n'est pas la raison, et l'horodatage lève justement le doute.",
+      "Faux : le chemin ne dépend pas de la retransmission."
+    ]
+  },
+  {
+    "id": "tra-10",
+    "category": "transport",
+    "theme": "Fenêtre glissante",
+    "question": "Un émetteur attend l'ACK de chaque message avant d'envoyer le suivant. L'envoi d'un message dure 1 ms et le RTT est de 19 ms. Quelle part du temps le lien est-il utilisé ?",
+    "explanation": "On suppose un ACK très court. Plus le RTT est grand devant le temps d'envoi, plus l'attente coûte cher.",
+    "source": "L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
+    "level": "avance",
+    "options": [
+      "Environ 5 %",
+      "Environ 50 %",
+      "Environ 95 %",
+      "Environ 19 %"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : 1 ms d'envoi pour un cycle de 1 + 19 = 20 ms.",
+      "Faux : ce serait le cas avec un RTT de 1 ms.",
+      "Faux : c'est la part du temps passée à attendre.",
+      "Faux : 19 est une durée en millisecondes, pas un pourcentage."
+    ]
+  },
+  {
+    "id": "tra-11",
+    "category": "transport",
+    "theme": "Fenêtre glissante",
+    "question": "Que signifie une fenêtre d'émission de 15 messages ?",
+    "explanation": "Quand un ACK arrive, la fenêtre glisse et de nouveaux messages peuvent partir.",
+    "source": "L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
+    "level": "base",
+    "options": [
+      "Jusqu'à 15 messages peuvent être en attente d'ACK",
+      "Un ACK est envoyé tous les 15 messages reçus",
+      "Un message est abandonné après 15 essais",
+      "Le prochain message envoyé portera le numéro 15"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : au-delà, l'émetteur attend un ACK.",
+      "Faux : le rythme des ACK est décidé par le récepteur.",
+      "Faux : la limite d'essais est un autre réglage.",
+      "Faux : la fenêtre est une quantité, pas un numéro."
+    ]
+  },
+  {
+    "id": "tra-12",
+    "category": "transport",
+    "theme": "Fenêtre glissante",
+    "question": "Avec des ACK cumulatifs, que signifie « ACK 6 » quand le numéro indique le prochain message attendu ?",
+    "explanation": "Un ACK perdu n'est donc pas grave : le suivant couvre aussi les messages précédents.",
+    "source": "RFC 9293, section 3.4 ; L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
+    "level": "base",
+    "options": [
+      "Tous les messages jusqu'au 5 sont bien arrivés",
+      "Le message 6 est arrivé, mais le 5 manque peut-être",
+      "Seul le message 6 est arrivé",
+      "Il reste 6 messages à envoyer"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : l'émetteur peut effacer leurs copies.",
+      "Faux : un ACK cumulatif ne laisse pas de trou derrière lui.",
+      "Faux : 6 est le numéro attendu, pas le dernier reçu.",
+      "Faux : l'ACK ne connaît pas la quantité restante."
+    ]
+  },
+  {
+    "id": "tra-13",
+    "category": "transport",
+    "theme": "Fenêtre glissante",
+    "question": "Les messages 1 à 6 sont envoyés. Seul le 3 est perdu. Que retransmet un émetteur Go-Back-N ?",
+    "explanation": "Go-Back-N simplifie le récepteur, au prix de retransmissions inutiles. La retransmission sélective demande une mémoire au récepteur.",
+    "source": "L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
+    "level": "avance",
+    "options": [
+      "Les messages 4, 5 et 6",
+      "Les messages 3, 4, 5 et 6",
+      "Les messages 1 à 6",
+      "Le message 3 seulement"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : il faut commencer par celui qui manque.",
+      "Juste : le récepteur a jeté tout ce qui suivait le message manquant.",
+      "Faux : 1 et 2 sont déjà acquittés.",
+      "Faux : ce serait la retransmission sélective."
+    ]
+  },
+  {
+    "id": "tra-14",
+    "category": "transport",
+    "theme": "Contrôle de flux",
+    "question": "À quoi sert le contrôle de flux ?",
+    "explanation": "Une fenêtre annoncée à 0 met l'émetteur en pause.",
+    "source": "RFC 9293, sections 3.1 et 3.8.6",
+    "level": "base",
+    "options": [
+      "À empêcher la perte de segments sur un lien radio",
+      "À garantir le même débit à toutes les connexions",
+      "À ne pas dépasser ce que le récepteur peut stocker",
+      "À ne pas dépasser ce que les routeurs peuvent absorber"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : il n'agit pas sur les erreurs de transmission.",
+      "Faux : TCP ne garantit aucun débit.",
+      "Juste : il annonce l'espace libre dans chaque segment.",
+      "Faux : c'est le contrôle de congestion."
+    ]
+  },
+  {
+    "id": "tra-15",
+    "category": "transport",
+    "theme": "Contrôle de flux",
+    "question": "Un lien offre 100 Mbit/s avec un RTT de 40 ms. Quelle fenêtre faut-il au minimum pour l'occuper en permanence ?",
+    "explanation": "C'est le produit du débit par le délai. Il mesure la quantité de données en route.",
+    "source": "RFC 7323, section 1.1",
+    "level": "avance",
+    "options": [
+      "500 ko",
+      "250 ko",
+      "4 Mo",
+      "64 ko"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : 100 Mbit/s × 0,04 s = 4 Mbit, soit 500 ko.",
+      "Faux : c'est le résultat avec 20 ms, soit la moitié du RTT.",
+      "Faux : 4 Mbit doivent être divisés par 8 pour obtenir des octets.",
+      "Faux : c'est la limite de TCP sans l'option d'agrandissement de la fenêtre."
+    ]
+  },
+  {
+    "id": "tra-16",
+    "category": "transport",
+    "theme": "Ouverture TCP",
+    "question": "Dans quel ordre les segments d'ouverture d'une connexion TCP sont-ils échangés ? Le signe + réunit deux drapeaux dans un même segment.",
+    "explanation": "Trois segments suffisent, car le serveur réunit son SYN et son ACK dans un seul segment.",
+    "source": "RFC 9293, section 3.5",
+    "level": "base",
+    "options": [
+      "SYN, puis SYN, puis ACK",
+      "SYN, puis ACK, puis SYN+ACK",
+      "ACK, puis SYN, puis SYN+ACK",
+      "SYN, puis SYN+ACK, puis ACK"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : le premier SYN du client doit aussi être acquitté.",
+      "Faux : le serveur n'envoie pas d'ACK séparé, il le réunit avec son SYN.",
+      "Faux : il n'y a encore rien à acquitter au départ.",
+      "Juste : chaque côté annonce son numéro initial et acquitte celui de l'autre."
+    ]
+  },
+  {
+    "id": "tra-17",
+    "category": "transport",
+    "theme": "Numéros de séquence",
+    "question": "Un client envoie un SYN avec le numéro 1000. La connexion s'établit, puis il envoie 500 octets. Quel numéro d'acquittement recevra-t-il ensuite ?",
+    "explanation": "TCP numérote les octets du flux. Le SYN et le FIN occupent chacun un numéro.",
+    "source": "RFC 9293, sections 3.4 et 3.5",
+    "level": "avance",
+    "options": [
+      "1002",
+      "501",
+      "1500",
+      "1501"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : TCP compte des octets, pas des segments.",
+      "Faux : les numéros partent du numéro initial, pas de zéro.",
+      "Faux : c'est le numéro du dernier octet reçu, l'ACK donne le suivant.",
+      "Juste : le SYN compte pour un numéro, les données vont donc de 1001 à 1500."
+    ]
+  },
+  {
+    "id": "tra-18",
+    "category": "transport",
+    "theme": "Fermeture TCP",
+    "question": "Que signifie l'envoi d'un FIN ?",
+    "explanation": "La connexion est alors à moitié fermée. Chaque sens se ferme séparément.",
+    "source": "RFC 9293, section 3.6",
+    "level": "base",
+    "options": [
+      "« La connexion a échoué, efface-la »",
+      "« Je n'ai plus de données à envoyer »",
+      "« J'ai bien reçu toutes tes données »",
+      "« Arrête d'envoyer, je n'écoute plus »"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : c'est le sens d'un RST.",
+      "Juste : on peut encore en recevoir de l'autre côté.",
+      "Faux : c'est le rôle d'un ACK.",
+      "Faux : l'autre côté peut continuer à envoyer."
+    ]
+  },
+  {
+    "id": "tra-19",
+    "category": "transport",
+    "theme": "Fermeture TCP",
+    "question": "Pourquoi une machine reste-t-elle un moment en TIME-WAIT après la fermeture ?",
+    "explanation": "La norme fixe cette attente à deux fois la MSL. C'est le côté qui ferme en premier qui y passe.",
+    "source": "RFC 9293, sections 3.3.2, 3.4.2 et 3.6.1",
+    "level": "avance",
+    "options": [
+      "Pour répondre si l'autre retransmet son FIN",
+      "Pour laisser l'application lire les dernières données",
+      "Pour mesurer le RTT avant la prochaine connexion",
+      "Pour écarter les vieux segments encore en route"
+    ],
+    "answers": [
+      0,
+      3
+    ],
+    "options_explanations": [
+      "Juste : cela arrive quand le dernier ACK s'est perdu.",
+      "Faux : les données restent lisibles sans cet état.",
+      "Faux : aucune mesure n'est faite dans cet état.",
+      "Juste : ils pourraient être pris pour ceux d'une nouvelle connexion identique."
+    ]
+  },
+  {
+    "id": "tra-20",
+    "category": "transport",
+    "theme": "Fermeture TCP",
+    "question": "Un serveur accumule des connexions en CLOSE-WAIT. Quelle est la cause la plus probable ?",
+    "explanation": "CLOSE-WAIT signifie : l'autre a fini, au tour du programme local de fermer.",
+    "source": "RFC 9293, sections 3.3.2 et 3.6",
+    "level": "avance",
+    "options": [
+      "Le serveur ferme toujours la connexion en premier",
+      "Les clients ne répondent plus aux segments du serveur",
+      "Le programme du serveur ne ferme pas ses connexions",
+      "Le réseau perd les derniers ACK envoyés par les clients"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : il passerait alors par TIME-WAIT.",
+      "Faux : leur FIN est bien arrivé.",
+      "Juste : l'autre côté a envoyé son FIN, et TCP attend l'ordre de fermer.",
+      "Faux : ce cas retient le serveur en LAST-ACK."
+    ]
+  },
+  {
+    "id": "tra-21",
+    "category": "transport",
+    "theme": "En-tête TCP",
+    "question": "Pourquoi l'en-tête TCP contient-il le champ Data Offset ?",
+    "explanation": "Ce champ compte des mots de 32 bits. Sa valeur va de 5 à 15.",
+    "source": "RFC 9293, section 3.1",
+    "level": "avance",
+    "options": [
+      "Les données peuvent être urgentes, il faut savoir où elles s'arrêtent",
+      "Les segments arrivent dans le désordre, il faut savoir où les ranger",
+      "Les options ont une longueur variable, il faut savoir où commencent les données",
+      "Les données peuvent être fragmentées, il faut savoir où les recoller"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : c'est le rôle d'un autre champ, peu utilisé.",
+      "Faux : c'est le rôle du numéro de séquence.",
+      "Juste : l'en-tête mesure de 20 à 60 octets.",
+      "Faux : la fragmentation est gérée par IP."
+    ]
+  },
+  {
+    "id": "tra-22",
+    "category": "transport",
+    "theme": "Congestion",
+    "question": "Quelle est la différence entre contrôle de flux et contrôle de congestion ?",
+    "explanation": "L'émetteur respecte la plus petite des deux limites.",
+    "source": "V. Jacobson et M. Karels, Congestion Avoidance and Control, SIGCOMM, 1988",
+    "level": "base",
+    "options": [
+      "Le premier protège le récepteur, le second protège le réseau",
+      "Le premier concerne UDP, le second concerne TCP",
+      "Le premier protège le réseau, le second protège le récepteur",
+      "Le premier est fait par les routeurs, le second par les machines"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : l'un regarde l'espace libre à l'arrivée, l'autre l'état des routeurs.",
+      "Faux : UDP n'offre ni l'un ni l'autre.",
+      "Faux : les rôles sont inversés.",
+      "Faux : les deux sont assurés par les machines d'extrémité."
+    ]
+  },
+  {
+    "id": "tra-23",
+    "category": "transport",
+    "theme": "Congestion",
+    "question": "La fenêtre annoncée par le récepteur est de 20 segments et la fenêtre de congestion est de 8. Il y a 5 segments envoyés et non acquittés. Combien de segments peuvent encore partir ?",
+    "explanation": "Fenêtre utilisable = min(fenêtre du récepteur, fenêtre de congestion) − données en route.",
+    "source": "RFC 5681, sections 2 et 3.1",
+    "level": "base",
+    "options": [
+      "8",
+      "3",
+      "15",
+      "23"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : les 5 segments déjà en route occupent une partie de la fenêtre.",
+      "Juste : la limite est la plus petite des deux fenêtres, 8, moins les 5 déjà en route.",
+      "Faux : ce calcul oublie la fenêtre de congestion.",
+      "Faux : les deux fenêtres ne s'additionnent pas."
+    ]
+  },
+  {
+    "id": "tra-24",
+    "category": "transport",
+    "theme": "Congestion",
+    "question": "Tous les émetteurs retransmettent les paquets perdus sans jamais ralentir. Par quel mécanisme cela provoque-t-il un effondrement de congestion ?",
+    "explanation": "Ce phénomène a été observé sur Internet en octobre 1986. Le remède est de ralentir quand des pertes apparaissent.",
+    "source": "V. Jacobson et M. Karels, Congestion Avoidance and Control, SIGCOMM, 1988",
+    "level": "avance",
+    "options": [
+      "Les files se vident trop vite, et les liens restent inutilisés entre deux envois",
+      "Les récepteurs refusent les copies, ce qui ferme toutes les connexions en même temps",
+      "Les routeurs perdent leurs routes, les paquets font demi-tour et saturent la source",
+      "Les files débordent, les pertes causent des copies, et ces copies remplissent les files"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : c'est l'inverse, elles restent pleines.",
+      "Faux : une copie est simplement ignorée.",
+      "Faux : le routage n'est pas la cause ici.",
+      "Juste : le réseau est plein, mais presque rien d'utile n'arrive."
+    ]
+  },
+  {
+    "id": "tra-25",
+    "category": "transport",
+    "theme": "Congestion",
+    "question": "Pourquoi une file d'attente immense dans un routeur ne règle-t-elle pas la congestion ?",
+    "explanation": "Une file absorbe une pointe passagère. Elle ne peut rien si le débit d'arrivée reste supérieur au débit de sortie.",
+    "source": "RFC 896 ; RFC 3168, section 1",
+    "level": "avance",
+    "options": [
+      "L'attente s'allonge jusqu'à déclencher des retransmissions inutiles",
+      "Les paquets sont jetés dès que la file dépasse la moitié",
+      "Les paquets sortent dans un ordre aléatoire quand la file est longue",
+      "Les paquets les plus anciens sont renvoyés à leur émetteur"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : les paquets arrivent, mais trop tard.",
+      "Faux : une file ordinaire jette quand elle est pleine.",
+      "Faux : une file simple respecte l'ordre d'arrivée.",
+      "Faux : un routeur ne renvoie pas les paquets."
+    ]
+  },
+  {
+    "id": "tra-26",
+    "category": "transport",
+    "theme": "Tahoe et Reno",
+    "question": "Que fait la fenêtre de congestion pendant le démarrage lent (slow start), sans perte ?",
+    "explanation": "Le démarrage est « lent » car il part de très bas, mais la croissance est exponentielle.",
+    "source": "RFC 5681, section 3.1",
+    "level": "avance",
+    "options": [
+      "Elle garde sa valeur jusqu'à la première perte",
+      "Elle est divisée par deux à chaque RTT",
+      "Elle double environ à chaque RTT",
+      "Elle augmente d'un segment à chaque RTT"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : elle grandit au contraire pour sonder le réseau.",
+      "Faux : sans perte, elle grandit pendant cette phase.",
+      "Juste : elle augmente d'un segment pour chaque segment acquitté.",
+      "Faux : c'est la phase suivante, l'évitement de congestion."
+    ]
+  },
+  {
+    "id": "tra-27",
+    "category": "transport",
+    "theme": "Tahoe et Reno",
+    "question": "Une connexion TCP Reno a une fenêtre de congestion de 16 segments, tous en route. Le délai de retransmission expire. Que deviennent le seuil et la fenêtre ?",
+    "explanation": "La fenêtre remonte vite jusqu'à 8, puis lentement au-delà.",
+    "source": "RFC 5681, section 3.1",
+    "level": "avance",
+    "options": [
+      "Seuil à 8, fenêtre à 8",
+      "Seuil à 8, fenêtre à 1",
+      "Seuil à 16, fenêtre à 1",
+      "Seuil à 1, fenêtre à 8"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : ce serait le cas après trois ACK dupliqués.",
+      "Juste : le seuil prend la moitié, et le démarrage lent recommence.",
+      "Faux : le seuil doit passer sous la valeur qui a posé problème.",
+      "Faux : les deux valeurs sont inversées, et 1 est trop bas pour le seuil."
+    ]
+  },
+  {
+    "id": "tra-28",
+    "category": "transport",
+    "theme": "Tahoe et Reno",
+    "question": "Pourquoi trois ACK dupliqués inquiètent-ils moins qu'une expiration du délai ?",
+    "explanation": "Reno renvoie aussitôt le segment manquant et réduit sa fenêtre de moitié, au lieu de repartir de 1.",
+    "source": "RFC 5681, section 3.2",
+    "level": "avance",
+    "options": [
+      "Ils prouvent que des segments continuent d'arriver",
+      "Ils prouvent que les routeurs ont réservé du débit",
+      "Ils prouvent que le segment n'est pas vraiment perdu",
+      "Ils prouvent que le récepteur a de la place en mémoire"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : chacun est envoyé à la réception d'un segment hors séquence.",
+      "Faux : les routeurs ne réservent rien.",
+      "Faux : on le considère au contraire comme perdu, et on le renvoie.",
+      "Faux : ce signal ne décrit pas la mémoire du récepteur."
+    ]
+  },
+  {
+    "id": "tra-29",
+    "category": "transport",
+    "theme": "Tahoe et Reno",
+    "question": "Un seul segment est perdu, et les suivants arrivent. Quelle est la différence de réaction entre Tahoe et Reno ?",
+    "explanation": "Reno ajoute la récupération rapide. Après l'expiration du délai, les deux se comportent de la même façon.",
+    "source": "K. Fall et S. Floyd, Simulation-based Comparisons of Tahoe, Reno, and SACK TCP, 1996",
+    "level": "avance",
+    "no_expand": [
+      "SACK"
+    ],
+    "options": [
+      "Tahoe garde sa fenêtre, Reno la réduit de moitié",
+      "Tahoe réduit la fenêtre de moitié, Reno repart de 1",
+      "Tahoe et Reno repartent tous les deux de 1",
+      "Tahoe repart d'une fenêtre de 1, Reno la réduit de moitié"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : Tahoe réagit aussi, et plus fort.",
+      "Faux : c'est l'inverse.",
+      "Faux : c'est vrai après l'expiration du délai, pas ici.",
+      "Juste : Reno traite une perte isolée avec plus de souplesse."
+    ]
+  },
+  {
+    "id": "tra-30",
+    "category": "transport",
+    "theme": "Vegas",
+    "question": "Quel signal TCP Vegas surveille-t-il pour ajuster sa fenêtre ?",
+    "explanation": "Vegas agit avant les pertes, pendant la phase d'évitement de congestion.",
+    "source": "L. Brakmo et L. Peterson, TCP Vegas: End to End Congestion Avoidance on a Global Internet, IEEE JSAC, 1995",
+    "level": "avance",
+    "no_expand": [
+      "JSAC"
+    ],
+    "options": [
+      "Un message envoyé par les routeurs",
+      "L'augmentation du RTT",
+      "Le nombre de segments perdus",
+      "La fenêtre annoncée par le récepteur"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : Vegas n'a besoin d'aucune aide des routeurs.",
+      "Juste : elle révèle que les files des routeurs se remplissent.",
+      "Faux : Tahoe et Reno attendent les pertes, Vegas cherche à les éviter.",
+      "Faux : elle sert au contrôle de flux, dans toutes les versions de TCP."
+    ]
+  },
+  {
+    "id": "tra-31",
+    "category": "transport",
+    "theme": "Vegas",
+    "question": "TCP Vegas compare le débit attendu, fenêtre / RTT minimal, au débit réel, fenêtre / RTT mesuré. L'écart devient grand. Que fait-il ?",
+    "explanation": "Deux seuils encadrent la décision. Entre les deux, Vegas ne change rien, ce qui évite les oscillations.",
+    "source": "L. Brakmo et L. Peterson, TCP Vegas: End to End Congestion Avoidance on a Global Internet, IEEE JSAC, 1995",
+    "level": "avance",
+    "no_expand": [
+      "JSAC"
+    ],
+    "options": [
+      "Il ramène sa fenêtre à 1 et relance le démarrage lent",
+      "Il garde sa fenêtre et attend la première perte pour agir",
+      "Il augmente sa fenêtre, car le lien semble sous-utilisé",
+      "Il réduit sa fenêtre, car des segments attendent dans les files"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : sans perte, il baisse seulement sa fenêtre d'un segment.",
+      "Faux : attendre la perte est le comportement de Reno.",
+      "Faux : c'est la réaction à un petit écart.",
+      "Juste : un grand écart signifie un RTT bien au-dessus du minimum."
+    ]
+  },
+  {
+    "id": "tra-32",
+    "category": "transport",
+    "theme": "TCP en résumé",
+    "question": "Un programme envoie deux messages de 100 octets avec TCP. Que peut recevoir l'autre programme lors de sa première lecture ?",
+    "explanation": "Une application qui échange des messages doit marquer elle-même leurs limites, comme HTTP avec Content-Length.",
+    "source": "RFC 9293, sections 2.2 et 3.4",
+    "level": "base",
+    "options": [
+      "Le second message avant le premier",
+      "Le premier message en double",
+      "100 octets, ou même moins",
+      "200 octets d'un seul bloc"
+    ],
+    "answers": [
+      2,
+      3
+    ],
+    "options_explanations": [
+      "Faux : TCP respecte toujours l'ordre du flux.",
+      "Faux : TCP élimine les doublons.",
+      "Juste : une lecture rend ce qui est disponible à cet instant.",
+      "Juste : TCP transporte un flux d'octets et ne garde pas les limites des messages."
+    ]
+  },
+  {
+    "id": "tra-33",
+    "category": "transport",
+    "theme": "TCP en résumé",
+    "question": "Tous les liens d'un réseau sont parfaitement fiables. TCP garde-t-il un intérêt entre deux machines distantes ?",
+    "explanation": "Des liens fiables ne font pas un chemin fiable.",
+    "source": "RFC 9293, sections 2.2 et 3.8 ; J. Saltzer, D. Reed et D. Clark, End-to-End Arguments in System Design, ACM TOCS, 1984",
+    "level": "avance",
+    "options": [
+      "Oui, car il évite de saturer le récepteur et le réseau",
+      "Oui, car un routeur saturé peut encore jeter des paquets",
+      "Non, car TCP ne fonctionne que si le réseau perd des paquets",
+      "Non, car des liens fiables suffisent à livrer toutes les données dans l'ordre"
+    ],
+    "answers": [
+      0,
+      1
+    ],
+    "options_explanations": [
+      "Juste : contrôle de flux et de congestion restent utiles.",
+      "Juste : les pertes ne viennent pas seulement des liens.",
+      "Faux : il fonctionne aussi très bien sans perte.",
+      "Faux : des paquets peuvent encore prendre des chemins différents."
+    ]
+  }
+]

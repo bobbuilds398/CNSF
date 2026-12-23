@@ -1,0 +1,18 @@
+<svg viewBox="0 0 344 212" role="img" aria-label="Fenêtre de congestion : après trois ACK dupliqués à 20, Tahoe repart de 1 et Reno de 10">
+<line x1="38" y1="170.0" x2="338" y2="170.0" class="grid"/>
+<text x="32" y="174.0" text-anchor="end" class="">0</text>
+<line x1="38" y1="105.0" x2="338" y2="105.0" class="grid"/>
+<text x="32" y="109.0" text-anchor="end" class="">10</text>
+<line x1="38" y1="40.0" x2="338" y2="40.0" class="grid"/>
+<text x="32" y="44.0" text-anchor="end" class="">20</text>
+<path d="M38.0 163.5L55.5 157.0L73.0 144.0L90.5 118.0L108.0 66.0L125.5 59.5L143.0 53.0L160.5 46.5L178.0 40.0L195.5 105.0L213.0 98.5L230.5 92.0L248.0 85.5L265.5 79.0L283.0 72.5L300.5 66.0L318.0 59.5" class="c1"/>
+<path d="M38.0 163.5L55.5 157.0L73.0 144.0L90.5 118.0L108.0 66.0L125.5 59.5L143.0 53.0L160.5 46.5L178.0 40.0L195.5 163.5L213.0 157.0L230.5 144.0L248.0 118.0L265.5 105.0L283.0 98.5L300.5 92.0L318.0 85.5" class="c2"/>
+<path d="M38.0 163.5L55.5 157.0L73.0 144.0L90.5 118.0L108.0 66.0L125.5 59.5L143.0 53.0L160.5 46.5L178.0 40.0" class="c1"/>
+<text x="184" y="24" text-anchor="middle" class="b">Trois ACK dupliqués</text>
+<text x="280" y="58" text-anchor="middle" class="b">Reno</text>
+<text x="322" y="130" text-anchor="middle" class="b">Tahoe</text>
+<text x="60" y="120" text-anchor="middle" class="">×2</text>
+<text x="132" y="42" text-anchor="middle" class="">+1</text>
+<text x="188" y="188" text-anchor="middle" class="">Temps, en RTT</text>
+<text x="38" y="206" text-anchor="start" class="s">Fenêtre en segments. Seuil initial : 16.</text>
+</svg>

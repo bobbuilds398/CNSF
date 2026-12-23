@@ -1,0 +1,568 @@
+[
+  {
+    "id": "sec-01",
+    "category": "dnssec",
+    "theme": "Objectifs",
+    "question": "Qu'apporte DNSSEC ?",
+    "explanation": "DNSSEC signe, il ne chiffre pas. DNS sur TLS et DNS sur HTTPS protègent la confidentialité, avec un autre objectif.",
+    "source": "RFC 4033, sections 3 et 4",
+    "level": "base",
+    "options": [
+      "La confidentialité des noms demandés par l'utilisateur",
+      "La preuve que les données n'ont pas été modifiées",
+      "La protection des serveurs contre le déni de service",
+      "La preuve que les données viennent bien de la zone"
+    ],
+    "answers": [
+      1,
+      3
+    ],
+    "options_explanations": [
+      "Faux : les échanges restent en clair.",
+      "Juste : c'est l'intégrité.",
+      "Faux : les réponses signées, plus grosses, peuvent même aggraver l'amplification.",
+      "Juste : c'est l'authentification de l'origine."
+    ]
+  },
+  {
+    "id": "sec-02",
+    "category": "dnssec",
+    "theme": "Clés",
+    "question": "Dans une zone qui sépare les deux rôles, que signe la KSK ?",
+    "explanation": "La KSK signe les clés, la ZSK signe les données. Seule la KSK est connue du parent, par son empreinte.",
+    "source": "RFC 9499, section 10 ; RFC 6781, section 3.1",
+    "level": "base",
+    "options": [
+      "L'ensemble des DNSKEY de la zone",
+      "Les enregistrements A, MX et TXT",
+      "Le DS publié dans la zone parente",
+      "La seule ZSK, isolée des autres clés"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : elle valide ainsi la ZSK qui s'y trouve.",
+      "Faux : c'est le rôle de la ZSK.",
+      "Faux : il est signé par le parent, avec sa propre clé.",
+      "Faux : la signature porte sur l'ensemble DNSKEY entier."
+    ]
+  },
+  {
+    "id": "sec-03",
+    "category": "dnssec",
+    "theme": "Clés",
+    "question": "Quel est l'intérêt de séparer KSK et ZSK ?",
+    "explanation": "Cette séparation est une pratique, pas une obligation. Certaines zones utilisent une clé unique pour les deux rôles.",
+    "source": "RFC 6781, section 3.1",
+    "level": "avance",
+    "options": [
+      "Permettre au parent de signer les données de la zone fille",
+      "Changer la clé qui signe les données sans rien demander au parent",
+      "Utiliser un algorithme différent pour chaque type de donnée",
+      "Garder secrète la clé publique qui vérifie les données"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : le parent ne signe que le DS.",
+      "Juste : seul un changement de KSK impose de modifier le DS.",
+      "Faux : les rôles des clés ne dépendent pas du type d'enregistrement.",
+      "Faux : les clés publiques sont toutes publiées dans la zone."
+    ]
+  },
+  {
+    "id": "sec-04",
+    "category": "dnssec",
+    "theme": "DS",
+    "question": "Où se trouve le DS de la zone exemple.fr, et qui le signe ?",
+    "explanation": "Le DS est l'exception notable : il porte le nom de la fille, mais il appartient au parent.",
+    "source": "RFC 4034, section 5 ; RFC 4035, section 2.4",
+    "level": "base",
+    "options": [
+      "Dans la zone .fr, signé par exemple.fr",
+      "Dans la zone exemple.fr, signé par exemple.fr",
+      "Dans la zone .fr, signé par .fr",
+      "Dans la zone racine, signé par la racine"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : une zone signe ses propres données.",
+      "Faux : la zone se garantirait elle-même, sans lien avec le parent.",
+      "Juste : le parent garantit ainsi la clé de sa fille.",
+      "Faux : la racine ne contient que les DS des TLD."
+    ]
+  },
+  {
+    "id": "sec-05",
+    "category": "dnssec",
+    "theme": "DS",
+    "question": "Quelle donnée le DS publie-t-il pour relier une zone à son parent ?",
+    "explanation": "Le DS contient aussi l'étiquette de la clé, son algorithme et le type d'empreinte.",
+    "source": "RFC 4034, section 5.1.4",
+    "level": "base",
+    "options": [
+      "La clé publique complète de la zone parente",
+      "La signature des données de la zone fille",
+      "L'empreinte d'une clé publique de la zone fille",
+      "La clé privée de la zone fille, chiffrée par le parent"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : elle se trouve dans le DNSKEY du parent.",
+      "Faux : les signatures se trouvent dans les RRSIG.",
+      "Juste : elle porte sur le nom et sur le contenu du DNSKEY.",
+      "Faux : une clé privée n'est jamais publiée."
+    ]
+  },
+  {
+    "id": "sec-06",
+    "category": "dnssec",
+    "theme": "Chaîne de confiance",
+    "question": "Un résolveur valide l'adresse de www.exemple.fr. De quelle donnée doit-il disposer à l'avance ?",
+    "explanation": "Une seule clé suffit : chaque niveau valide le suivant, par le DS puis le DNSKEY.",
+    "source": "RFC 4035, section 5",
+    "level": "base",
+    "options": [
+      "Le certificat TLS du site www.exemple.fr",
+      "La KSK de .fr et celle de exemple.fr",
+      "La KSK de la racine, ou son empreinte",
+      "La ZSK de exemple.fr"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : il ne joue aucun rôle dans DNSSEC.",
+      "Faux : il les obtient en suivant la chaîne.",
+      "Juste : c'est l'ancre de confiance.",
+      "Faux : il l'obtient dans la zone et la valide avec la KSK."
+    ]
+  },
+  {
+    "id": "sec-07",
+    "category": "dnssec",
+    "theme": "Chaîne de confiance",
+    "question": "Dans une zone .fr signée, quels enregistrements concernant la délégation de exemple.fr ne sont pas signés ?",
+    "explanation": "Un attaquant peut donc modifier un renvoi. Mais il ne peut pas produire de données valides pour une zone fille signée.",
+    "source": "RFC 4035, section 2.2",
+    "level": "avance",
+    "options": [
+      "La colle",
+      "La preuve qu'une délégation n'a pas de DS",
+      "Les NS de la délégation",
+      "Le DS de exemple.fr"
+    ],
+    "answers": [
+      0,
+      2
+    ],
+    "options_explanations": [
+      "Juste : ce sont des adresses fournies pour aider, sans autorité.",
+      "Faux : les NSEC et NSEC3 sont toujours signés.",
+      "Juste : seule la zone fille fait autorité sur eux.",
+      "Faux : il est signé, c'est le lien de confiance."
+    ]
+  },
+  {
+    "id": "sec-08",
+    "category": "dnssec",
+    "theme": "Preuve d'absence",
+    "question": "Quel est l'inconvénient de NSEC que NSEC3 cherche à réduire ?",
+    "explanation": "NSEC3 remplace les noms par des empreintes. Une attaque par dictionnaire reste possible hors ligne.",
+    "source": "RFC 4034, section 4 ; RFC 5155, section 1.1",
+    "level": "avance",
+    "options": [
+      "On peut lister tous les noms de la zone",
+      "La clé privée doit rester sur chaque serveur",
+      "Les réponses négatives ne vont pas en cache",
+      "Les réponses négatives ne sont pas signées"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : chaque NSEC révèle le nom suivant.",
+      "Faux : les NSEC sont signés à l'avance.",
+      "Faux : elles sont gardées selon le SOA.",
+      "Faux : elles le sont, avec NSEC comme avec NSEC3."
+    ]
+  },
+  {
+    "id": "sec-09",
+    "category": "dnssec",
+    "theme": "Preuve d'absence",
+    "question": "Quels réglages la RFC 9276 recommande-t-elle pour NSEC3 ?",
+    "explanation": "La même RFC conseille NSEC si l'on n'a pas besoin des propriétés de NSEC3.",
+    "source": "RFC 9276, section 3.1",
+    "level": "avance",
+    "options": [
+      "500 itérations et un sel changé chaque jour",
+      "100 itérations et un sel de 8 octets",
+      "Aucune itération supplémentaire et aucun sel",
+      "Aucune itération, mais un sel secret"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : des résolveurs refusent un tel nombre d'itérations.",
+      "Faux : c'est une ancienne habitude, désormais déconseillée.",
+      "Juste : ils coûtent du calcul sans réelle protection.",
+      "Faux : le sel est publié dans la zone, il ne peut pas être secret."
+    ]
+  },
+  {
+    "id": "sec-10",
+    "category": "dnssec",
+    "theme": "Validation",
+    "question": "La zone .fr est signée et prouve que exemple.fr n'a pas de DS. Comment un résolveur validant traite-t-il exemple.fr ?",
+    "explanation": "La preuve signée de l'absence de DS est essentielle. Sans elle, un attaquant pourrait effacer le DS et contourner la validation.",
+    "source": "RFC 4035, section 5.2 ; RFC 9499, section 11",
+    "level": "avance",
+    "options": [
+      "Comme une zone inexistante : il répond NXDOMAIN au client",
+      "Comme une zone validée : il active le drapeau AD",
+      "Comme une zone non signée : il accepte ses réponses",
+      "Comme une zone invalide : il répond SERVFAIL au client"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : la délégation existe bien.",
+      "Faux : rien n'a été authentifié pour cette zone.",
+      "Juste : c'est l'état « insecure » : rien n'est authentifié, rien n'est bloqué.",
+      "Faux : cet état suppose une chaîne qui aurait dû fonctionner."
+    ]
+  },
+  {
+    "id": "sec-11",
+    "category": "dnssec",
+    "theme": "Pannes",
+    "question": "Un nom renvoie SERVFAIL. La même requête avec « dig +cd » donne une adresse. Quelle est la cause la plus probable ?",
+    "explanation": "Il faut alors vérifier l'expiration des RRSIG et la correspondance entre le DS et les DNSKEY.",
+    "source": "RFC 4035, sections 3.2.2 et 5.5",
+    "level": "avance",
+    "options": [
+      "La validation DNSSEC échoue",
+      "Le serveur de la zone est arrêté",
+      "Le nom n'existe pas",
+      "Le TTL de l'adresse est trop court"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : le drapeau CD demande de ne pas bloquer la réponse sur la validation.",
+      "Faux : la seconde requête échouerait aussi, sauf copie en cache.",
+      "Faux : on obtiendrait NXDOMAIN dans les deux cas.",
+      "Faux : un TTL court ne provoque pas d'échec."
+    ]
+  },
+  {
+    "id": "sec-12",
+    "category": "dnssec",
+    "theme": "Pannes",
+    "question": "Une zone signée fonctionnait bien. Personne n'y touche pendant deux mois, et elle devient injoignable pour les résolveurs validants. Que s'est-il passé ?",
+    "explanation": "Il faut re-signer la zone avant l'échéance, de façon automatique, et surveiller les dates.",
+    "source": "RFC 4034, section 3.1.5 ; RFC 4035, section 5.3.1",
+    "level": "avance",
+    "options": [
+      "Son DS a expiré chez le parent",
+      "Son SOA a expiré chez le parent",
+      "Ses clés DNSKEY ont expiré",
+      "Ses signatures ont expiré"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : un DS a un TTL, mais pas de date de fin.",
+      "Faux : le SOA appartient à la zone, pas au parent.",
+      "Faux : un DNSKEY ne contient pas de date de validité.",
+      "Juste : chaque RRSIG a une date de fin."
+    ]
+  },
+  {
+    "id": "sec-13",
+    "category": "dnssec",
+    "theme": "Changement de clé",
+    "question": "Lors d'un changement de KSK, pourquoi garder l'ancienne clé un certain temps après la mise à jour du DS ?",
+    "explanation": "L'ancienne clé ne peut partir qu'après l'expiration du TTL de l'ancien DS.",
+    "source": "RFC 6781, section 4.1.2",
+    "level": "avance",
+    "options": [
+      "Des résolveurs ont encore l'ancien DS en cache",
+      "Le parent signe encore avec l'ancienne clé",
+      "L'ancienne clé sert à chiffrer la nouvelle",
+      "La nouvelle clé reste inactive pendant 30 jours"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : il leur faut une clé qui lui corresponde.",
+      "Faux : le parent n'utilise que ses propres clés.",
+      "Faux : DNSSEC ne chiffre pas les clés.",
+      "Faux : ce délai concerne les ancres suivies avec la RFC 5011."
+    ]
+  },
+  {
+    "id": "sec-14",
+    "category": "dnssec",
+    "theme": "Clé de la racine",
+    "question": "Quel événement a eu lieu dans la zone racine le 11 octobre 2026 ?",
+    "explanation": "C'est le deuxième changement de KSK de la racine, après celui du 11 octobre 2018.",
+    "source": "IANA, Root KSK Rollover ; RFC 5011, section 2.4.1",
+    "level": "avance",
+    "options": [
+      "La zone racine a été signée pour la première fois",
+      "La KSK-2017 a été révoquée et retirée de la zone racine",
+      "La KSK-2024 est apparue dans la zone racine pour la première fois",
+      "La KSK-2024 a commencé à signer à la place de la KSK-2017"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : elle l'est depuis 2010.",
+      "Faux : la révocation est prévue en 2027.",
+      "Faux : elle y figure depuis le 11 janvier 2025.",
+      "Juste : son étiquette est 38696, celle de l'ancienne 20326."
+    ]
+  },
+  {
+    "id": "sec-15",
+    "category": "dnssec",
+    "theme": "Objectifs",
+    "question": "Une réponse DNS a été validée avec DNSSEC. Quel risque reste possible ?",
+    "explanation": "DNSSEC garantit l'origine et l'intégrité des données, rien de plus. Un escroc peut très bien signer sa propre zone.",
+    "source": "RFC 4033, section 4",
+    "level": "base",
+    "options": [
+      "L'adresse a été modifiée avant d'arriver au résolveur",
+      "La réponse vient d'une zone qui n'est pas signée",
+      "Le site situé à cette adresse est malveillant",
+      "La réponse a été forgée par un tiers sans la clé de la zone"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : la signature ne correspondrait plus.",
+      "Faux : elle ne pourrait alors pas être validée.",
+      "Juste : DNSSEC garantit l'adresse publiée, pas l'honnêteté du site.",
+      "Faux : il ne pourrait pas produire une signature valide."
+    ]
+  },
+  {
+    "id": "sec-16",
+    "category": "dnssec",
+    "theme": "Validation",
+    "question": "Un ordinateur ne valide pas lui-même les signatures. Son résolveur les valide. Quel segment reste sans protection DNSSEC ?",
+    "explanation": "L'ordinateur doit pouvoir faire confiance à ce dernier segment, ou valider lui-même.",
+    "source": "RFC 4035, sections 3.2.1 et 4.9 ; RFC 3225",
+    "level": "avance",
+    "options": [
+      "Entre le serveur primaire et le secondaire",
+      "Entre le résolveur et l'ordinateur",
+      "Entre le résolveur et le serveur faisant autorité",
+      "Entre le résolveur et la racine"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : une zone altérée serait détectée à la validation.",
+      "Juste : l'ordinateur croit la réponse reçue, sans pouvoir la vérifier.",
+      "Faux : c'est justement ce que la validation protège.",
+      "Faux : le résolveur vérifie les données signées par la racine."
+    ]
+  },
+  {
+    "id": "sec-17",
+    "category": "dnssec",
+    "theme": "Signature",
+    "question": "Comment vérifie-t-on une signature numérique ?",
+    "explanation": "On signe une empreinte des données avec la clé privée. Tout le monde peut vérifier avec la clé publique.",
+    "source": "RFC 4034, section 3.1.8.1 ; NIST FIPS 186-5",
+    "level": "base",
+    "no_expand": [
+      "FIPS"
+    ],
+    "options": [
+      "Avec une clé secrète partagée par les deux correspondants",
+      "Avec la clé publique du signataire et les données reçues",
+      "Avec la clé privée du signataire et les données reçues",
+      "Avec la clé publique du destinataire et l'empreinte reçue"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : ce serait un code d'authentification, pas une signature.",
+      "Juste : la vérification échoue si l'un ou l'autre ne correspond pas.",
+      "Faux : la clé privée sert à signer et ne quitte pas son propriétaire.",
+      "Faux : le destinataire n'intervient pas dans la signature."
+    ]
+  },
+  {
+    "id": "sec-18",
+    "category": "dnssec",
+    "theme": "Cryptographie",
+    "question": "Quelles propriétés attend-on d'une fonction de hachage cryptographique ?",
+    "explanation": "On signe l'empreinte, plus courte que le message. C'est sûr, car on ne sait pas fabriquer deux messages de même empreinte.",
+    "source": "NIST FIPS 180-4 ; NIST SP 800-107 rev. 1, section 4",
+    "level": "base",
+    "no_expand": [
+      "SHA",
+      "SP",
+      "FIPS"
+    ],
+    "options": [
+      "Deux entrées proches donnent des empreintes proches",
+      "L'empreinte grandit avec la taille de l'entrée",
+      "On ne sait pas retrouver l'entrée à partir de l'empreinte",
+      "La même entrée donne toujours la même empreinte"
+    ],
+    "answers": [
+      2,
+      3
+    ],
+    "options_explanations": [
+      "Faux : un seul bit changé donne une empreinte très différente.",
+      "Faux : l'empreinte a une taille fixe, 256 bits pour SHA-256.",
+      "Juste : la fonction est à sens unique.",
+      "Juste : sans cela, aucune vérification ne serait possible."
+    ]
+  },
+  {
+    "id": "sec-19",
+    "category": "dnssec",
+    "theme": "Cryptographie",
+    "question": "Que prouve un certificat ?",
+    "explanation": "La confiance dépend du tiers : si une autorité de certification est compromise, elle peut certifier de fausses associations.",
+    "source": "RFC 5280, sections 3.2 et 4.1",
+    "level": "base",
+    "options": [
+      "Qu'un serveur possède une adresse IP donnée",
+      "Qu'un contenu est exact et sans danger",
+      "Qu'une clé privée a été transmise sans être lue",
+      "Qu'un tiers a associé une clé publique à une identité"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : un certificat de site web porte en général sur un nom.",
+      "Faux : il n'atteste rien sur le contenu.",
+      "Faux : il ne contient que la clé publique et ne dit rien du transport de la clé privée.",
+      "Juste : le tiers signe cette association avec sa propre clé privée."
+    ]
+  },
+  {
+    "id": "sec-20",
+    "category": "dnssec",
+    "theme": "Cryptographie",
+    "question": "Pourquoi ne pas choisir la plus grande taille de clé possible pour signer une zone ?",
+    "explanation": "On cherche un compromis entre la solidité, la taille des réponses et la fréquence des changements de clé.",
+    "source": "RFC 6781, section 3.4",
+    "level": "avance",
+    "options": [
+      "Les grandes clés ne peuvent pas être publiées dans le DNS",
+      "Les grandes clés doivent être changées plus souvent que les petites",
+      "Les grandes clés sont plus faciles à deviner que les petites",
+      "Les signatures et les réponses deviennent plus grosses et plus lentes à traiter"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : elles le peuvent, avec des réponses plus lourdes.",
+      "Faux : une clé plus grande résiste au contraire plus longtemps.",
+      "Faux : c'est l'inverse, à algorithme égal.",
+      "Juste : chaque réponse signée en paie le prix."
+    ]
+  },
+  {
+    "id": "sec-21",
+    "category": "dnssec",
+    "theme": "Zone signée",
+    "question": "Une zone est signée par une commande lancée à la main. On y modifie un enregistrement. Que faut-il faire avant de la publier ?",
+    "explanation": "Les serveurs récents peuvent signer automatiquement. La clé privée reste idéalement hors des serveurs exposés à Internet.",
+    "source": "RFC 6781, sections 3 et 4 ; RFC 4035, section 2",
+    "level": "avance",
+    "options": [
+      "Vider le cache des résolveurs qui valident les signatures",
+      "Demander au parent de signer l'enregistrement modifié",
+      "Augmenter le numéro de série du SOA et signer de nouveau la zone",
+      "Créer une nouvelle KSK et transmettre son DS au parent"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : on n'a pas accès à ces caches, le TTL s'en charge.",
+      "Faux : le parent ne signe que le DS, pas le contenu de la zone.",
+      "Juste : sinon les secondaires ne copient rien et l'ancienne signature ne correspond plus.",
+      "Faux : les clés ne changent pas quand les données changent."
+    ]
+  },
+  {
+    "id": "sec-22",
+    "category": "dnssec",
+    "theme": "Zone signée",
+    "question": "Une zone est signée, mais son DS n'a pas été transmis au parent. Que voit un résolveur validant ?",
+    "explanation": "Le NS délègue, le DS garantit la délégation. Il faut les deux.",
+    "source": "RFC 4035, sections 4.3 et 5.2",
+    "level": "avance",
+    "options": [
+      "Une zone ordinaire, sans protection DNSSEC",
+      "Une zone en erreur, qu'il refuse de résoudre",
+      "Une zone inconnue, car le parent ne la délègue pas",
+      "Une zone validée, car ses signatures sont correctes"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : la chaîne de confiance s'arrête au parent.",
+      "Faux : ce serait le cas avec un DS qui ne correspond à aucune clé.",
+      "Faux : la délégation repose sur les NS, qui existent toujours.",
+      "Faux : rien ne prouve que ses clés sont les bonnes."
+    ]
+  },
+  {
+    "id": "sec-23",
+    "category": "dnssec",
+    "theme": "Validation",
+    "question": "On interroge un résolveur de confiance avec « dig +dnssec ». Quel indice montre qu'il a validé la réponse ?",
+    "explanation": "Ce drapeau n'a de valeur que si l'on fait confiance au résolveur et au chemin qui mène à lui.",
+    "source": "RFC 4035, section 3.2.3 ; manuel de dig (BIND 9)",
+    "level": "base",
+    "no_expand": [
+      "AD"
+    ],
+    "options": [
+      "La réponse contient un RRSIG",
+      "Le drapeau ad est présent",
+      "Le statut est NOERROR",
+      "Le drapeau aa est présent"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : la signature est fournie, mais rien ne dit qu'elle a été vérifiée.",
+      "Juste : il signifie que le résolveur a vérifié les signatures.",
+      "Faux : un nom non signé donne aussi NOERROR.",
+      "Faux : il indique que le serveur fait autorité."
+    ]
+  }
+]

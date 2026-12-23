@@ -1,0 +1,23 @@
+<svg viewBox="0 0 344 190" role="img" aria-label="Internet, pare-feu externe, DMZ, pare-feu interne, réseau interne">
+<rect x="4" y="50" width="76" height="70" rx="8" class="box"/>
+<rect x="122" y="50" width="86" height="70" rx="8" class="zone"/>
+<rect x="252" y="50" width="88" height="70" rx="8" class="soft"/>
+<text x="42" y="89" text-anchor="middle" class="b">Internet</text>
+<text x="165" y="74" text-anchor="middle" class="b">DMZ</text>
+<text x="165" y="92" text-anchor="middle" class="s">web, relais</text>
+<text x="165" y="107" text-anchor="middle" class="s">de courrier</text>
+<text x="296" y="81" text-anchor="middle" class="b">Réseau</text>
+<text x="296" y="97" text-anchor="middle" class="b">interne</text>
+<rect x="96" y="36" width="10" height="98" class="hot"/>
+<rect x="226" y="36" width="10" height="98" class="hot"/>
+<text x="101" y="18" text-anchor="middle" class="">Pare-feu</text>
+<text x="101" y="31" text-anchor="middle" class="">externe</text>
+<text x="231" y="18" text-anchor="middle" class="">Pare-feu</text>
+<text x="231" y="31" text-anchor="middle" class="">interne</text>
+<line x1="20" y1="150" x2="118" y2="150" class="c1"/>
+<polygon points="124,150 114,145 114,155" class="tip"/>
+<text x="70" y="168" text-anchor="middle" class="s">services publiés</text>
+<line x1="330" y1="150" x2="214" y2="150" class="c1"/>
+<polygon points="208,150 218,145 218,155" class="tip"/>
+<text x="272" y="168" text-anchor="middle" class="s">pousse, vient chercher</text>
+</svg>

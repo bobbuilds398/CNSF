@@ -1,0 +1,533 @@
+[
+  {
+    "id": "dns-01",
+    "category": "dns",
+    "theme": "Espace de noms",
+    "question": "Quelle différence y a-t-il entre un domaine et une zone ?",
+    "explanation": "Le domaine .fr comprend tout ce qui se termine par .fr. La zone .fr ne contient que ce que son registre publie, dont les délégations.",
+    "source": "RFC 9499, section 7",
+    "level": "avance",
+    "options": [
+      "Le domaine est tout le sous-arbre, la zone exclut les parties déléguées",
+      "Le domaine est géré par l'ICANN, la zone par un hébergeur",
+      "Le domaine est public, la zone n'est visible que sur le réseau interne",
+      "Le domaine contient les noms, la zone contient les adresses"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : la délégation marque la limite de la zone.",
+      "Faux : la gestion est répartie par délégation, à tous les niveaux.",
+      "Faux : les zones publiques sont interrogeables par tous.",
+      "Faux : une zone contient des enregistrements de tous types."
+    ]
+  },
+  {
+    "id": "dns-02",
+    "category": "dns",
+    "theme": "Espace de noms",
+    "question": "Dans le fichier de la zone exemple.fr., on écrit « www.exemple.fr » sans point final. Quel nom obtient-on ?",
+    "explanation": "Un nom sans point final est relatif à l'origine de la zone. On écrit donc « www », ou le nom complet avec son point.",
+    "source": "RFC 1035, section 5.1",
+    "level": "avance",
+    "options": [
+      "www.exemple.fr.exemple.fr.",
+      "www.exemple.fr.",
+      "Aucun : le serveur refuse de charger le fichier",
+      "www."
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : un nom sans point final est complété par l'origine.",
+      "Faux : il fallait écrire le point final pour obtenir ce nom.",
+      "Faux : la syntaxe est valide, d'où un piège difficile à repérer.",
+      "Faux : l'origine s'ajoute au nom, elle ne le raccourcit pas."
+    ]
+  },
+  {
+    "id": "dns-03",
+    "category": "dns",
+    "theme": "Délégation",
+    "question": "Dans quel cas le parent doit-il fournir un enregistrement de colle (glue) ?",
+    "explanation": "Pour joindre ns1.exemple.fr, il faut demander son adresse à la zone exemple.fr, donc à ns1.exemple.fr. La colle rompt ce cercle.",
+    "source": "RFC 9499, section 7 ; RFC 1034, section 4.2.1",
+    "level": "avance",
+    "options": [
+      "Le serveur de noms est géré par une autre organisation",
+      "Le serveur de noms porte un nom situé dans la zone déléguée",
+      "La zone déléguée contient plus d'un serveur de noms",
+      "La zone déléguée est signée avec DNSSEC"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : s'il porte un nom hors de la zone, on peut le résoudre normalement.",
+      "Juste : sans son adresse, la résolution tournerait en rond.",
+      "Faux : leur nombre ne crée pas de dépendance circulaire.",
+      "Faux : c'est le DS qui est alors nécessaire."
+    ]
+  },
+  {
+    "id": "dns-04",
+    "category": "dns",
+    "theme": "Enregistrements",
+    "question": "Pourquoi ne peut-on pas placer un CNAME au sommet d'une zone ?",
+    "explanation": "Certains hébergeurs proposent un pseudo-type d'alias qui publie en réalité des enregistrements A et AAAA calculés.",
+    "source": "RFC 1034, section 3.6.2 ; RFC 1912, section 2.4",
+    "level": "avance",
+    "options": [
+      "Un CNAME ne peut désigner que des noms de la même zone",
+      "Un CNAME n'est jamais conservé par les caches",
+      "Le sommet d'une zone doit désigner une adresse IPv4 fixe",
+      "Le sommet porte déjà un SOA et des NS, incompatibles avec un CNAME"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : il peut désigner un nom de n'importe quelle zone.",
+      "Faux : il a un TTL, comme les autres enregistrements.",
+      "Faux : aucun enregistrement A n'est obligatoire au sommet.",
+      "Juste : un alias ne doit porter aucune autre donnée."
+    ]
+  },
+  {
+    "id": "dns-05",
+    "category": "dns",
+    "theme": "Enregistrements",
+    "question": "Un domaine publie deux MX : « 10 mx1 » et « 20 mx2 ». Que fait un serveur expéditeur ?",
+    "explanation": "À préférence égale, l'expéditeur choisit au hasard, ce qui répartit la charge.",
+    "source": "RFC 5321, section 5.1",
+    "level": "base",
+    "options": [
+      "Il essaie mx2, puis mx1 si mx2 ne répond pas",
+      "Il envoie deux tiers des messages à mx2 et un tiers à mx1",
+      "Il envoie chaque message aux deux serveurs à la fois",
+      "Il essaie mx1, puis mx2 si mx1 ne répond pas"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : la préférence n'est pas une note, la plus basse l'emporte.",
+      "Faux : les valeurs ne sont pas des poids.",
+      "Faux : une seule remise réussie suffit.",
+      "Juste : la valeur la plus basse est prioritaire."
+    ]
+  },
+  {
+    "id": "dns-06",
+    "category": "dns",
+    "theme": "Enregistrements",
+    "question": "Un administrateur modifie sa zone sur le serveur primaire, mais oublie de changer le Serial du SOA. Que se passe-t-il ?",
+    "explanation": "Les réponses deviennent alors différentes selon le serveur interrogé, une panne déroutante à diagnostiquer.",
+    "source": "RFC 1034, section 4.3.5 ; RFC 1035, section 3.3.13",
+    "level": "avance",
+    "options": [
+      "Le serveur primaire refuse toutes les requêtes",
+      "La zone parente supprime la délégation",
+      "Les résolveurs vident leur cache pour cette zone",
+      "Les serveurs secondaires gardent l'ancienne version"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : il sert la nouvelle version normalement.",
+      "Faux : le parent ne surveille pas ce numéro.",
+      "Faux : ils n'utilisent pas ce numéro pour gérer leur cache.",
+      "Juste : ils comparent les numéros et ne voient aucun changement."
+    ]
+  },
+  {
+    "id": "dns-07",
+    "category": "dns",
+    "theme": "Enregistrements",
+    "question": "Que signifie « ~all » à la fin d'un enregistrement SPF ?",
+    "explanation": "Le destinataire accepte souvent le message, mais le considère avec méfiance.",
+    "source": "RFC 7208, sections 2.6 et 5.1",
+    "level": "avance",
+    "options": [
+      "Un serveur absent de la liste n'est probablement pas autorisé",
+      "Le domaine ne se prononce pas sur les autres serveurs",
+      "Un serveur absent de la liste n'est assurément pas autorisé",
+      "Tous les serveurs sont autorisés à envoyer pour ce domaine"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : c'est l'échec modéré.",
+      "Faux : c'est le sens de « ?all ».",
+      "Faux : c'est le sens de « -all ».",
+      "Faux : c'est le sens de « +all »."
+    ]
+  },
+  {
+    "id": "dns-08",
+    "category": "dns",
+    "theme": "Résolution",
+    "question": "Un résolveur interroge un serveur racine pour www.exemple.fr. Que reçoit-il ?",
+    "explanation": "Le résolveur suit ensuite les renvois : .fr, puis exemple.fr, qui donne la réponse finale.",
+    "source": "RFC 1034, section 4.3.1 ; RFC 9499, section 6",
+    "level": "base",
+    "options": [
+      "La liste des serveurs qui font autorité pour .fr",
+      "La liste des serveurs qui font autorité pour exemple.fr",
+      "Une erreur, car la racine ne traite que les TLD",
+      "L'adresse de www.exemple.fr, trouvée par la racine"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : c'est une réponse itérative, aussi appelée renvoi.",
+      "Faux : la racine ne connaît que les TLD.",
+      "Faux : elle répond normalement, par un renvoi.",
+      "Faux : les serveurs racine ne font pas de récursion."
+    ]
+  },
+  {
+    "id": "dns-09",
+    "category": "dns",
+    "theme": "Résolution",
+    "question": "Qui fait habituellement une requête récursive, et à qui ?",
+    "explanation": "La machine délègue tout le travail. Le résolveur, lui, avance de renvoi en renvoi.",
+    "source": "RFC 9499, section 6",
+    "level": "base",
+    "options": [
+      "Le résolveur, à un serveur racine",
+      "La machine de l'utilisateur, à son résolveur",
+      "Un serveur racine, à un serveur de TLD",
+      "Le serveur primaire, à ses serveurs secondaires"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : cette requête reçoit une réponse itérative.",
+      "Juste : elle attend une réponse complète.",
+      "Faux : un serveur racine n'interroge personne.",
+      "Faux : ils échangent par transferts de zone."
+    ]
+  },
+  {
+    "id": "dns-10",
+    "category": "dns",
+    "theme": "Cache",
+    "question": "L'adresse d'un site doit changer dans trois jours. Son TTL est de 24 heures. Comment réduire la durée de la bascule ?",
+    "explanation": "Un cache applique le TTL reçu avec la donnée. La baisse n'agit donc qu'après l'expiration des anciennes copies.",
+    "source": "RFC 1034, section 3.6 ; RFC 2181, section 8",
+    "level": "base",
+    "options": [
+      "Baisser le TTL au moins 24 heures avant le changement",
+      "Demander à la racine de vider ses caches",
+      "Baisser le TTL au moment même du changement",
+      "Augmenter le TTL juste avant le changement"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : les copies à long TTL auront disparu au moment de la bascule.",
+      "Faux : la racine n'a aucun contrôle sur les caches des résolveurs.",
+      "Faux : les caches gardent l'ancienne valeur avec l'ancien TTL.",
+      "Faux : l'ancienne adresse resterait encore plus longtemps en cache."
+    ]
+  },
+  {
+    "id": "dns-11",
+    "category": "dns",
+    "theme": "Cache",
+    "question": "Le nom exemple.fr a une adresse IPv4, mais pas d'adresse IPv6. Que répond le serveur à une requête AAAA ?",
+    "explanation": "La réponse contient aussi le SOA de la zone, ce qui permet de garder l'absence en cache.",
+    "source": "RFC 2308, sections 2 et 5",
+    "level": "avance",
+    "options": [
+      "SERVFAIL, avec une réponse vide",
+      "NXDOMAIN, avec le SOA de la zone",
+      "NOERROR, avec l'adresse IPv4 à la place",
+      "NOERROR, avec une réponse vide"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : ce code signale un échec du serveur.",
+      "Faux : ce code signifie que le nom n'existe pour aucun type.",
+      "Faux : le serveur ne remplace pas un type par un autre.",
+      "Juste : le nom existe, mais pas avec ce type. On parle de NODATA."
+    ]
+  },
+  {
+    "id": "dns-12",
+    "category": "dns",
+    "theme": "DNS inverse",
+    "question": "Quel nom interroge-t-on pour trouver le PTR de 192.0.2.17 ?",
+    "explanation": "Un nom de domaine s'écrit du particulier au général, une adresse IP dans l'autre sens. L'inversion permet de déléguer par préfixe.",
+    "source": "RFC 1035, section 3.5",
+    "level": "avance",
+    "options": [
+      "192.0.2.17.arpa.",
+      "17.2.0.192.in-addr.arpa.",
+      "192.0.2.17.in-addr.arpa.",
+      "17.2.0.192.ip6.arpa."
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : il manque le domaine in-addr, et l'ordre est faux.",
+      "Juste : les octets sont inversés.",
+      "Faux : les octets doivent aller du plus précis au plus général.",
+      "Faux : ce domaine est réservé à IPv6."
+    ]
+  },
+  {
+    "id": "dns-13",
+    "category": "dns",
+    "theme": "DNS inverse",
+    "question": "Vous louez un serveur et vous possédez exemple.fr. Qui peut créer le PTR de l'adresse du serveur ?",
+    "explanation": "Beaucoup d'hébergeurs proposent ce réglage dans leur interface. Il est important pour un serveur de courrier.",
+    "source": "RFC 1912, section 2.1 ; RFC 2317",
+    "level": "avance",
+    "options": [
+      "Le bureau d'enregistrement où exemple.fr a été acheté",
+      "Le registre de .fr, sur demande du titulaire du nom",
+      "Vous-même, en ajoutant une ligne dans la zone exemple.fr",
+      "Le détenteur du bloc d'adresses, en général l'hébergeur"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : il gère les noms, pas les adresses.",
+      "Faux : la zone inverse ne dépend pas de .fr.",
+      "Faux : un PTR placé là ne serait jamais consulté pour cette adresse.",
+      "Juste : la zone inverse suit la délégation des adresses."
+    ]
+  },
+  {
+    "id": "dns-14",
+    "category": "dns",
+    "theme": "Attaques",
+    "question": "Quelles mesures rendent plus difficile l'empoisonnement du cache d'un résolveur ?",
+    "explanation": "L'identifiant ne compte que 16 bits. Le port ajoute une grande partie de l'aléa. DNSSEC apporte une protection de fond.",
+    "source": "RFC 5452, sections 3, 6 et 9.2",
+    "level": "avance",
+    "options": [
+      "Garder toutes les réponses en cache plus longtemps que leur TTL",
+      "Accepter les requêtes récursives de tout Internet",
+      "Ignorer les données sans rapport avec le domaine interrogé",
+      "Choisir un port source imprévisible pour chaque requête"
+    ],
+    "answers": [
+      2,
+      3
+    ],
+    "options_explanations": [
+      "Faux : une fausse réponse resterait plus longtemps, et c'est contraire à la norme.",
+      "Faux : un attaquant pourrait déclencher des requêtes à volonté.",
+      "Juste : un serveur ne peut pas parler au nom d'une autre zone.",
+      "Juste : l'attaquant doit le deviner en plus de l'identifiant."
+    ]
+  },
+  {
+    "id": "dns-15",
+    "category": "dns",
+    "theme": "Origine",
+    "question": "Quels défauts du fichier hosts.txt centralisé ont conduit à créer le DNS ?",
+    "explanation": "Le DNS répartit les données : chaque organisation gère sa partie, et tout le monde peut la lire.",
+    "source": "RFC 1034, section 2.1",
+    "level": "base",
+    "options": [
+      "Les copies étaient souvent déjà périmées à leur arrivée",
+      "Sa distribution demandait trop de trafic quand le réseau grandissait",
+      "Il ne pouvait contenir qu'un seul nom par adresse",
+      "Il empêchait d'utiliser un nom sans connexion permanente"
+    ],
+    "answers": [
+      0,
+      1
+    ],
+    "options_explanations": [
+      "Juste : les noms changeaient plus vite que la diffusion.",
+      "Juste : chaque machine téléchargeait le fichier entier.",
+      "Faux : le fichier acceptait plusieurs noms pour une machine.",
+      "Faux : une copie locale marchait au contraire hors connexion."
+    ]
+  },
+  {
+    "id": "dns-16",
+    "category": "dns",
+    "theme": "Place dans la pile",
+    "question": "À quelle couche appartient le DNS, et pourquoi ?",
+    "explanation": "Un protocole se place selon les services qu'il utilise, pas selon l'usage qu'on fait de ses réponses.",
+    "source": "RFC 1034, section 2.4 ; RFC 1035, section 4.2",
+    "level": "base",
+    "options": [
+      "Liaison, car il sert avant tout envoi",
+      "Transport, car il utilise le port 53",
+      "Réseau, car il fournit des adresses IP",
+      "Application, car il s'appuie sur UDP et TCP"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : une requête DNS traverse elle-même toute la pile.",
+      "Faux : un numéro de port sert justement à désigner une application.",
+      "Faux : donner des adresses ne suffit pas, il n'achemine aucun paquet.",
+      "Juste : il utilise les services de la couche transport."
+    ]
+  },
+  {
+    "id": "dns-17",
+    "category": "dns",
+    "theme": "Place dans la pile",
+    "question": "Dans quels cas une requête DNS passe-t-elle par TCP ?",
+    "explanation": "UDP évite l'ouverture d'une connexion avant chaque résolution. TCP reste obligatoire pour les serveurs.",
+    "source": "RFC 7766, sections 1, 4 et 5",
+    "level": "avance",
+    "options": [
+      "La zone demandée est signée par DNSSEC",
+      "Le nom demandé n'existe pas",
+      "Un serveur secondaire copie une zone entière",
+      "La réponse UDP est arrivée tronquée"
+    ],
+    "answers": [
+      2,
+      3
+    ],
+    "options_explanations": [
+      "Faux : UDP reste possible tant que la réponse n'est pas tronquée.",
+      "Faux : une réponse négative n'impose pas TCP, sauf si elle est tronquée.",
+      "Juste : ce transfert peut être volumineux et doit être complet.",
+      "Juste : le bit TC invite à recommencer avec TCP."
+    ]
+  },
+  {
+    "id": "dns-18",
+    "category": "dns",
+    "theme": "Résolution",
+    "question": "Dans une réponse de dig, on lit « flags: qr rd » sans « ra ». Que peut-on en conclure ?",
+    "explanation": "C'est la réponse typique d'un serveur racine ou de premier niveau.",
+    "source": "RFC 1035, section 4.1.1 ; RFC 9499, section 6",
+    "level": "avance",
+    "options": [
+      "Le client a posé la question deux fois et reçu une seule réponse",
+      "Le serveur propose la récursion, mais le client ne l'a pas demandée",
+      "Le serveur fait autorité sur la zone, donc la récursion est inutile",
+      "Le client a demandé la récursion, mais ce serveur ne la propose pas"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : aucun de ces bits ne compte les envois.",
+      "Faux : c'est l'inverse, rd signale la demande du client.",
+      "Faux : l'autorité est indiquée par aa, absent ici.",
+      "Juste : rd est recopié de la requête, ra serait posé par le serveur."
+    ]
+  },
+  {
+    "id": "dns-19",
+    "category": "dns",
+    "theme": "Attaques",
+    "question": "Un attaquant est sur le même Wi-Fi ouvert que sa victime. Pourquoi peut-il facilement falsifier une réponse DNS ?",
+    "explanation": "Le client garde la première réponse qui correspond à sa question. La vraie, arrivée trop tard, est ignorée.",
+    "source": "RFC 3833, sections 2.1 et 2.2",
+    "level": "avance",
+    "options": [
+      "Il peut modifier la zone sur le serveur faisant autorité",
+      "Il voit la requête et peut répondre avant le vrai résolveur",
+      "Il peut réduire le TTL de la réponse envoyée par le résolveur",
+      "Il connaît la clé privée qui protège les réponses DNS"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : être sur le même Wi-Fi n'y donne aucun accès.",
+      "Juste : il connaît l'identifiant et le port, et il est plus proche.",
+      "Faux : il ne modifie pas cette réponse, il en envoie une autre avant elle.",
+      "Faux : une réponse DNS classique n'est ni signée ni chiffrée."
+    ]
+  },
+  {
+    "id": "dns-20",
+    "category": "dns",
+    "theme": "Outil dig",
+    "question": "Dans une réponse de dig, que signale le drapeau « aa » ?",
+    "explanation": "Pour voir ce drapeau, on interroge directement un serveur de la zone, avec « dig @serveur nom ».",
+    "source": "RFC 1035, section 4.1.1 ; manuel de dig (BIND 9)",
+    "level": "base",
+    "options": [
+      "La réponse contient plusieurs adresses",
+      "Le serveur accepte les requêtes récursives",
+      "La réponse a été vérifiée avec DNSSEC",
+      "Le serveur qui répond fait autorité sur le nom demandé"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : le nombre de réponses figure sur la ligne ANSWER.",
+      "Faux : ce serait le drapeau ra.",
+      "Faux : ce serait le drapeau ad.",
+      "Juste : la réponse vient de sa zone, pas d'un cache."
+    ]
+  },
+  {
+    "id": "dns-21",
+    "category": "dns",
+    "theme": "Outil dig",
+    "question": "Quelle commande suit la délégation pas à pas, depuis la racine ?",
+    "explanation": "Cette commande montre à quel niveau une délégation est cassée.",
+    "source": "manuel de dig (BIND 9) ; RFC 1034, section 5.3.3",
+    "level": "base",
+    "options": [
+      "dig +trace www.exemple.fr",
+      "dig +short www.exemple.fr",
+      "dig @8.8.8.8 www.exemple.fr",
+      "dig -x www.exemple.fr"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : dig interroge lui-même chaque niveau.",
+      "Faux : cette option réduit l'affichage à la réponse.",
+      "Faux : elle pose la question à un résolveur précis.",
+      "Faux : cette option attend une adresse, pour une recherche inverse."
+    ]
+  },
+  {
+    "id": "dns-22",
+    "category": "dns",
+    "theme": "Rôle",
+    "question": "Quelle description du DNS est la plus juste ?",
+    "explanation": "Chaque enregistrement a un nom, un type, une valeur et un TTL.",
+    "source": "RFC 1034, sections 2.2 et 3.6",
+    "level": "base",
+    "options": [
+      "Un annuaire tenu par les opérateurs, qui associe des adresses IP à leurs abonnés",
+      "Une base de données centrale, qui associe chaque machine à une adresse IP",
+      "Une base de données répartie, qui associe des noms à des enregistrements de plusieurs types",
+      "Un protocole de routage, qui associe chaque nom à un chemin dans le réseau"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : cela décrit un registre d'adresses.",
+      "Faux : les données sont réparties entre de nombreux serveurs.",
+      "Juste : les adresses IP ne sont qu'un type parmi d'autres.",
+      "Faux : le DNS ne connaît pas les chemins."
+    ]
+  }
+]

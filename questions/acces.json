@@ -1,0 +1,706 @@
+[
+  {
+    "id": "acc-01",
+    "category": "acces",
+    "theme": "Partage du médium",
+    "question": "Quatre stations se partagent un canal. Une seule obtient tout le débit. Que vaut l'indice d'équité de Jain ?",
+    "explanation": "L'indice (Σx)² / (N·Σx²) va de 1/N, quand une station prend tout, à 1, quand toutes ont le même débit.",
+    "source": "R. Jain et al., A Quantitative Measure of Fairness, rapport technique 301 de Digital Equipment Corporation, 1984",
+    "level": "avance",
+    "options": [
+      "0",
+      "0,5",
+      "1",
+      "0,25"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : l'indice ne descend jamais sous 1/N.",
+      "Faux : ce serait le cas si deux stations se partageaient tout également.",
+      "Faux : cette valeur correspond à une équité parfaite.",
+      "Juste : F = x² / (4·x²) = 1/4, la valeur minimale pour 4 stations."
+    ]
+  },
+  {
+    "id": "acc-02",
+    "category": "acces",
+    "theme": "Partage du médium",
+    "question": "Dans quelle situation TDMA est-il le plus efficace ?",
+    "explanation": "TDMA attribue une tranche fixe à chacun. C'est idéal si chacun la remplit, et un gâchis dans le cas contraire.",
+    "source": "A. Tanenbaum et D. Wetherall, Computer Networks, 5e éd., section 4.1",
+    "level": "base",
+    "options": [
+      "Toutes les stations ont toujours des données, en quantités proches",
+      "Une station émet beaucoup et les autres presque jamais",
+      "Le nombre de stations change sans arrêt et sans prévenir",
+      "Les stations émettent rarement, par courtes rafales"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : aucune tranche n'est perdue et il n'y a pas de collision.",
+      "Faux : elle reste limitée à sa tranche.",
+      "Faux : il faudrait recalculer la répartition en permanence.",
+      "Faux : la plupart des tranches resteraient vides."
+    ]
+  },
+  {
+    "id": "acc-03",
+    "category": "acces",
+    "theme": "ALOHA",
+    "question": "Pourquoi la période de vulnérabilité d'ALOHA pur dure-t-elle deux durées de trame ?",
+    "explanation": "Avec une trame émise à t, les débuts dangereux vont de t − 1 à t + 1. En discrétisant, il ne reste que la même tranche.",
+    "source": "N. Abramson, Development of the ALOHANET, IEEE Trans. on Information Theory, vol. 31, n° 2, 1985",
+    "level": "avance",
+    "options": [
+      "Une trame peut être heurtée par toute trame commencée une durée avant ou après elle",
+      "L'émetteur attend l'acquittement pendant une seconde durée de trame",
+      "Chaque trame est émise deux fois de suite afin de limiter les pertes",
+      "Le signal doit faire l'aller-retour avant la fin de la trame"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : une durée avant et une durée après donnent deux durées de trame.",
+      "Faux : l'acquittement n'entre pas dans ce calcul.",
+      "Faux : ALOHA ne réémet qu'après un échec.",
+      "Faux : cette contrainte concerne la détection de collision de CSMA/CD."
+    ]
+  },
+  {
+    "id": "acc-04",
+    "category": "acces",
+    "theme": "ALOHA",
+    "question": "Quel est le débit maximal théorique d'ALOHA discrétisé, avec un grand nombre de stations ?",
+    "explanation": "S = G·e^(−G) est maximal pour G = 1 et vaut 1/e ≈ 0,368, soit le double d'ALOHA pur.",
+    "source": "L. Roberts, ALOHA Packet System With and Without Slots and Capture, 1975",
+    "level": "base",
+    "options": [
+      "Environ 37 %",
+      "Environ 74 %",
+      "Environ 50 %",
+      "Environ 18 %"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : 1/e, atteint pour G = 1.",
+      "Faux : ce serait 2/e, un doublement appliqué à la mauvaise variante.",
+      "Faux : aucune des deux variantes n'atteint cette valeur dans ce modèle.",
+      "Faux : c'est 1/(2e), le maximum d'ALOHA pur."
+    ]
+  },
+  {
+    "id": "acc-05",
+    "category": "acces",
+    "theme": "ALOHA",
+    "question": "Un réseau ALOHA pur fonctionne à G = 1. On augmente encore la charge offerte. Que fait le débit utile ?",
+    "explanation": "S = G·e^(−2G) décroît au-delà de G = 0,5. C'est pourquoi un réseau à contention a besoin d'un mécanisme de recul.",
+    "source": "N. Abramson, The Throughput of Packet Broadcasting Channels, IEEE Trans. on Communications, 1977",
+    "level": "avance",
+    "options": [
+      "Il augmente autant que la charge, car plus de trames sont émises",
+      "Il augmente, jusqu'à un maximum de 37 % environ",
+      "Il baisse, car les collisions augmentent plus vite que les succès",
+      "Il reste stable, car le canal est déjà saturé"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : les trames ajoutées en détruisent d'autres.",
+      "Faux : ce maximum est celui d'ALOHA discrétisé.",
+      "Juste : le maximum est atteint à G = 0,5.",
+      "Faux : la courbe redescend au lieu de former un plateau."
+    ]
+  },
+  {
+    "id": "acc-06",
+    "category": "acces",
+    "theme": "ALOHA",
+    "question": "N stations toujours actives utilisent ALOHA discrétisé. Quelle probabilité d'émission par tranche maximise l'utilisation ?",
+    "explanation": "U = N·p·(1−p)^(N−1). La dérivée s'annule pour p = 1/N.",
+    "source": "L. Roberts, ALOHA Packet System With and Without Slots and Capture, 1975",
+    "level": "avance",
+    "options": [
+      "1/2",
+      "1/(2N)",
+      "1/e",
+      "1/N"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : avec beaucoup de stations, presque toutes les tranches seraient en collision.",
+      "Faux : les stations seraient trop prudentes et laisseraient trop de tranches vides.",
+      "Faux : c'est la limite de l'utilisation, pas la probabilité à choisir.",
+      "Juste : en moyenne, une seule station émet par tranche."
+    ]
+  },
+  {
+    "id": "acc-07",
+    "category": "acces",
+    "theme": "ALOHA",
+    "question": "ALOHA discrétisé fonctionne à son point optimal, avec beaucoup de stations. Quelle part des tranches reste vide ?",
+    "explanation": "À G = 1 : 37 % de succès, 37 % de tranches vides et 26 % de collisions. Réduire les tranches vides augmenterait les collisions.",
+    "source": "L. Roberts, ALOHA Packet System With and Without Slots and Capture, 1975",
+    "level": "avance",
+    "options": [
+      "Environ 63 %",
+      "Environ 18 %",
+      "Environ 26 %",
+      "Environ 37 %"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : c'est la part totale des tranches sans succès.",
+      "Faux : c'est le débit maximal d'ALOHA pur.",
+      "Faux : c'est la part des tranches en collision.",
+      "Juste : e^(−1), autant que de tranches réussies."
+    ]
+  },
+  {
+    "id": "acc-08",
+    "category": "acces",
+    "theme": "Stabilisation",
+    "question": "Que règle le recul exponentiel binaire ?",
+    "explanation": "Après chaque collision, la fenêtre de tirage double, ce qui divise environ par deux la probabilité d'émettre dans une tranche donnée.",
+    "source": "IEEE 802.3-2022, article 4.2.3.2.5",
+    "level": "base",
+    "options": [
+      "Le rythme des tentatives, quand la charge est inconnue",
+      "La taille des trames, quand le taux d'erreur augmente",
+      "L'ordre de passage des stations, quand le canal est saturé",
+      "La puissance d'émission, quand le récepteur est éloigné"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : chaque échec indique que le nombre de stations actives était sous-estimé.",
+      "Faux : la taille n'est pas modifiée par ce mécanisme.",
+      "Faux : aucun ordre n'est imposé, le tirage reste aléatoire.",
+      "Faux : aucun lien avec la puissance."
+    ]
+  },
+  {
+    "id": "acc-09",
+    "category": "acces",
+    "theme": "Stabilisation",
+    "question": "Une station vient de réussir et garde une forte probabilité d'émission. Les autres ont beaucoup reculé. Comment s'appelle le phénomène qui en résulte ?",
+    "explanation": "Une borne haute sur la probabilité d'émission réduit cet effet. Une borne basse évite la famine des autres stations.",
+    "source": "K. K. Ramakrishnan et H. Yang, The Ethernet Capture Effect, IEEE Conference on Local Computer Networks, 1994",
+    "level": "avance",
+    "options": [
+      "L'effet de capture",
+      "Le problème de la station cachée",
+      "Le comptage à l'infini",
+      "La gigue de propagation"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : une station monopolise le canal pendant un moment.",
+      "Faux : il vient de la portée radio, pas du recul.",
+      "Faux : il concerne le routage à vecteur de distances.",
+      "Faux : c'est une variation du délai, sans lien avec l'accès au canal."
+    ]
+  },
+  {
+    "id": "acc-10",
+    "category": "acces",
+    "theme": "CSMA",
+    "question": "Que fait une station CSMA non persistante quand elle trouve le canal occupé ?",
+    "explanation": "Le non persistant échange du délai contre moins de collisions à forte charge.",
+    "source": "L. Kleinrock et F. Tobagi, Packet Switching in Radio Channels: Part I, IEEE Trans. on Communications, 1975",
+    "level": "base",
+    "options": [
+      "Elle émet quand même, mais avec une trame plus courte",
+      "Elle écoute sans arrêt et émet dès que le canal se libère",
+      "Elle attend la tranche suivante et émet avec une probabilité p",
+      "Elle attend un délai aléatoire, puis écoute de nouveau"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : aucune variante de CSMA ne fait cela.",
+      "Faux : c'est la variante 1-persistante.",
+      "Faux : c'est la variante p-persistante.",
+      "Juste : elle évite ainsi de partir en même temps que les autres."
+    ]
+  },
+  {
+    "id": "acc-11",
+    "category": "acces",
+    "theme": "CSMA",
+    "question": "Pourquoi des collisions restent-elles possibles avec CSMA ?",
+    "explanation": "L'écoute réduit le risque sans l'annuler. Il dépend surtout du rapport entre le délai de propagation et la durée d'une trame.",
+    "source": "L. Kleinrock et F. Tobagi, Packet Switching in Radio Channels: Part I, IEEE Trans. on Communications, 1975",
+    "level": "base",
+    "options": [
+      "Une trame déjà partie n'a pas encore atteint la station qui écoute",
+      "Les stations cessent d'écouter dès qu'elles ont une trame à envoyer",
+      "Plusieurs stations voient le canal se libérer au même moment",
+      "Deux stations du lien portent la même adresse MAC"
+    ],
+    "answers": [
+      0,
+      2
+    ],
+    "options_explanations": [
+      "Juste : le délai de propagation fausse l'écoute.",
+      "Faux : c'est l'inverse, elles écoutent juste avant d'émettre.",
+      "Juste : elles peuvent démarrer ensemble.",
+      "Faux : une collision vient de deux signaux simultanés, quelles que soient les adresses."
+    ]
+  },
+  {
+    "id": "acc-12",
+    "category": "acces",
+    "theme": "Ethernet",
+    "question": "Sur Ethernet partagé, une trame vient de subir sa 3e collision de suite. Parmi combien de valeurs la station tire-t-elle son attente ?",
+    "explanation": "Après la n-ième collision, K est tiré de 0 à 2^m − 1 avec m = min(n, 10). L'attente vaut K × 512 temps bit.",
+    "source": "IEEE 802.3-2022, articles 4.2.3.2.5 et 4.4.2",
+    "level": "base",
+    "options": [
+      "6",
+      "1024",
+      "3",
+      "8"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : la fenêtre double à chaque collision, elle ne s'ajoute pas.",
+      "Faux : ce maximum est atteint à partir de la 10e collision.",
+      "Faux : le nombre de valeurs n'est pas égal au nombre de collisions.",
+      "Juste : de 0 à 2³ − 1 = 7."
+    ]
+  },
+  {
+    "id": "acc-13",
+    "category": "acces",
+    "theme": "Ethernet",
+    "question": "Pourquoi une trame Ethernet doit-elle mesurer au moins 64 octets ?",
+    "explanation": "À 10 Mbit/s, 512 bits durent 51,2 µs. Une trame plus courte pourrait être terminée avant que la collision ne soit perçue.",
+    "source": "IEEE 802.3-2022, articles 4.2.3.3 et 4.4.2",
+    "level": "avance",
+    "options": [
+      "Pour que l'en-tête reste plus court que les données transportées",
+      "Pour que la somme de contrôle détecte toutes les erreurs de transmission",
+      "Pour que les commutateurs aient le temps de lire l'adresse de destination",
+      "Pour que l'émetteur émette encore quand une collision lointaine lui revient"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : le bourrage ne sert pas à améliorer ce rapport.",
+      "Faux : la détection ne dépend pas de ce minimum.",
+      "Faux : l'adresse se trouve dans les premiers octets.",
+      "Juste : la durée de la trame doit couvrir l'aller-retour."
+    ]
+  },
+  {
+    "id": "acc-14",
+    "category": "acces",
+    "theme": "Wi-Fi",
+    "question": "Les stations A et C sont hors de portée l'une de l'autre, mais la station B les entend toutes deux. A et C émettent vers B en même temps. Quel mécanisme vise ce problème ?",
+    "explanation": "C'est le problème de la station cachée. La réponse du récepteur prévient les stations que l'émetteur ne peut pas atteindre.",
+    "source": "IEEE 802.11-2020, article 10.3",
+    "level": "base",
+    "options": [
+      "Une écoute plus longue du canal",
+      "Le codage Manchester",
+      "CSMA/CD",
+      "RTS/CTS"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : A n'entendra jamais C, quelle que soit la durée.",
+      "Faux : il synchronise l'horloge et ne règle pas l'accès au canal.",
+      "Faux : A et C ne peuvent pas détecter une collision qui a lieu chez B.",
+      "Juste : C entend le CTS de B et se tait pendant la durée annoncée."
+    ]
+  },
+  {
+    "id": "acc-15",
+    "category": "acces",
+    "theme": "Wi-Fi",
+    "question": "En Wi-Fi, que devient le décompte aléatoire d'une station quand le canal redevient occupé ?",
+    "explanation": "Seules les tranches libres sont décomptées. Une station qui attend depuis longtemps finit donc par passer.",
+    "source": "IEEE 802.11-2020, article 10.3.4",
+    "level": "avance",
+    "options": [
+      "Il repart d'une nouvelle valeur tirée au hasard",
+      "Il passe à zéro, et la station émet aussitôt",
+      "Il se fige, puis reprend où il en était",
+      "Il continue, car le temps est le même pour tous"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : un nouveau tirage n'a lieu qu'après une tentative d'émission.",
+      "Faux : elle provoquerait une collision certaine.",
+      "Juste : la station conserve ainsi l'avantage de l'attente déjà faite.",
+      "Faux : plusieurs stations arriveraient à zéro pendant la trame et partiraient ensemble."
+    ]
+  },
+  {
+    "id": "acc-16",
+    "category": "acces",
+    "theme": "Wi-Fi",
+    "question": "Pourquoi un récepteur Wi-Fi attend-il seulement un SIFS avant d'envoyer son ACK ?",
+    "explanation": "La priorité entre trames passe par la durée des silences : plus l'attente est courte, plus la trame est prioritaire.",
+    "source": "IEEE 802.11-2020, article 10.3",
+    "level": "avance",
+    "options": [
+      "Pour laisser à l'émetteur le temps de détecter une collision",
+      "Pour doubler la fenêtre de contention de ses voisines",
+      "Pour que les stations cachées aient le temps d'émettre",
+      "Pour passer avant les stations qui attendent un DIFS"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : l'émetteur ne détecte pas de collision, il attend l'ACK.",
+      "Faux : cette fenêtre dépend de leurs propres échecs.",
+      "Faux : au contraire, on veut qu'elles se taisent.",
+      "Juste : l'intervalle plus court donne la priorité à l'acquittement."
+    ]
+  },
+  {
+    "id": "acc-17",
+    "category": "acces",
+    "theme": "Anneau à jeton",
+    "question": "Dans quel cas l'anneau à jeton a-t-il un net avantage sur Ethernet partagé ?",
+    "explanation": "Le jeton supprime les collisions et borne l'attente. En échange, il faut surveiller le jeton et l'attendre même quand le canal est libre.",
+    "source": "IEEE 802.5-1998",
+    "level": "avance",
+    "options": [
+      "Pannes fréquentes de stations, sans supervision du réseau",
+      "Faible charge, avec une seule station qui émet de temps en temps",
+      "Ajout et retrait continuels de stations, sans configuration",
+      "Forte charge, avec un délai d'attente qui doit rester borné"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : la perte du jeton bloque l'anneau.",
+      "Faux : elle devrait attendre le jeton pour rien.",
+      "Faux : chaque changement perturbe l'anneau.",
+      "Juste : chaque station est sûre de recevoir le jeton."
+    ]
+  },
+  {
+    "id": "acc-18",
+    "category": "acces",
+    "theme": "Couche liaison",
+    "question": "Quelles affirmations sur la couche liaison sont exactes ?",
+    "explanation": "La couche liaison comprend aussi la mise en trames et la détection d'erreurs.",
+    "source": "IEEE 802-2014, article 5 ; RFC 1122, section 1.1.3",
+    "level": "base",
+    "options": [
+      "Le contrôle d'accès au médium n'est qu'une partie de cette couche",
+      "Elle garantit la livraison jusqu'à la destination finale",
+      "Elle fait communiquer des machines raccordées au même lien",
+      "Elle choisit le chemin entre des réseaux différents"
+    ],
+    "answers": [
+      0,
+      2
+    ],
+    "options_explanations": [
+      "Juste : c'est pourquoi l'appeler « couche MAC » est imprécis.",
+      "Faux : elle ne connaît que le lien, et Ethernet ne garantit même pas cette étape.",
+      "Juste : au-delà, la couche réseau prend le relais.",
+      "Faux : c'est le rôle de la couche réseau."
+    ]
+  },
+  {
+    "id": "acc-19",
+    "category": "acces",
+    "theme": "Couche liaison",
+    "question": "Que fixe la MTU d'un lien ?",
+    "explanation": "Sur un médium partagé, une taille maximale évite aussi qu'une station garde le canal trop longtemps.",
+    "source": "RFC 894 ; IEEE 802.3-2022, article 3.2.7",
+    "level": "base",
+    "options": [
+      "La plus grande taille de paquet transportable dans une trame",
+      "La plus longue distance possible entre deux stations",
+      "Le plus grand nombre de stations raccordées au lien",
+      "La plus petite taille de trame autorisée sur le lien"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : elle vaut 1500 octets sur Ethernet ordinaire.",
+      "Faux : cette limite dépend du support physique.",
+      "Faux : la MTU ne concerne que la taille des données.",
+      "Faux : ce minimum existe sur Ethernet, mais il porte un autre nom."
+    ]
+  },
+  {
+    "id": "acc-20",
+    "category": "acces",
+    "theme": "Commutation",
+    "question": "Un commutateur reçoit une trame pour une adresse MAC absente de sa table. Que fait-il ?",
+    "explanation": "Il apprend les adresses en lisant l'adresse source des trames reçues. La réponse de la destination lui apprendra donc son port.",
+    "source": "IEEE 802.1D-2004, articles 7.7 et 7.8",
+    "level": "base",
+    "options": [
+      "Il l'envoie au routeur, qui connaît toutes les adresses",
+      "Il la jette et prévient la machine émettrice",
+      "Il l'envoie sur tous les ports, sauf celui d'arrivée",
+      "Il la garde jusqu'à ce que la destination se manifeste"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : il ne sait pas ce qu'est un routeur.",
+      "Faux : un commutateur ne renvoie pas d'erreur à l'émetteur.",
+      "Juste : c'est l'inondation, la destination la recevra si elle est là.",
+      "Faux : il n'attend pas pour relayer."
+    ]
+  },
+  {
+    "id": "acc-21",
+    "category": "acces",
+    "theme": "Couche liaison",
+    "question": "Du point de vue d'IP, qu'est-ce qu'un lien ?",
+    "explanation": "Plusieurs commutateurs reliés entre eux forment donc un seul lien pour IP.",
+    "source": "RFC 4903, section 2 ; RFC 4861, section 2.1",
+    "level": "avance",
+    "options": [
+      "Une connexion ouverte entre deux programmes",
+      "Un chemin complet entre une source et une destination",
+      "Un câble unique entre exactement deux machines",
+      "Des interfaces qui se joignent sans passer par un routeur"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : c'est une notion de la couche transport.",
+      "Faux : un chemin peut traverser plusieurs liens.",
+      "Faux : un lien peut réunir beaucoup de machines, avec ou sans fil.",
+      "Juste : un paquet y circule sans que son TTL diminue."
+    ]
+  },
+  {
+    "id": "acc-22",
+    "category": "acces",
+    "theme": "Couche liaison",
+    "question": "Pourquoi l'expression « adresse MAC » est-elle jugée imprécise ?",
+    "explanation": "L'expression reste d'usage courant, y compris ici. Il suffit de savoir ce qu'elle désigne.",
+    "source": "IEEE 802-2014, article 8 ; RFC 4861, section 2.1",
+    "level": "avance",
+    "no_expand": [
+      "MAC"
+    ],
+    "options": [
+      "L'adresse désigne une interface sur un lien, pas une règle d'accès au canal",
+      "L'adresse désigne un réseau, puis une machine dans ce réseau",
+      "L'adresse désigne un fabricant et change à chaque connexion",
+      "L'adresse désigne un ordinateur entier, pas une seule de ses cartes"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : « adresse de couche liaison » est plus exact.",
+      "Faux : c'est la structure d'une adresse IP.",
+      "Faux : son début peut indiquer le fabricant, mais elle reste en général stable.",
+      "Faux : chaque interface a au contraire la sienne."
+    ]
+  },
+  {
+    "id": "acc-23",
+    "category": "acces",
+    "theme": "Trames et erreurs",
+    "question": "Que fait une carte Ethernet quand le code de contrôle d'une trame reçue est faux ?",
+    "explanation": "Ce contrôle se trouve à la fin de la trame. Il est calculé pendant l'envoi.",
+    "source": "IEEE 802.3-2022, articles 3.2.9 et 4.2.4 ; P. Koopman, 32-Bit Cyclic Redundancy Codes for Internet Applications, DSN, 2002",
+    "level": "base",
+    "no_expand": [
+      "DSN"
+    ],
+    "options": [
+      "Elle demande aussitôt une nouvelle copie de la trame",
+      "Elle jette la trame sans prévenir l'émetteur",
+      "Elle transmet la trame avec un avertissement",
+      "Elle corrige les bits faux et transmet la trame"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : Ethernet n'a pas d'acquittement, contrairement au Wi-Fi.",
+      "Juste : une couche supérieure, comme TCP, retransmettra si besoin.",
+      "Faux : une trame corrompue n'est pas remise à IP.",
+      "Faux : ce code sert à détecter, pas à corriger."
+    ]
+  },
+  {
+    "id": "acc-24",
+    "category": "acces",
+    "theme": "Trames et erreurs",
+    "question": "Un code a une distance de Hamming minimale de 3. Que garantit-il ?",
+    "explanation": "Un simple bit de parité donne une distance de 2 : il détecte une erreur, sans pouvoir la corriger.",
+    "source": "R. Hamming, Error Detecting and Error Correcting Codes, Bell System Technical Journal, 1950",
+    "level": "avance",
+    "options": [
+      "Corriger 2 bits faux, ou bien détecter jusqu'à 3 bits faux",
+      "Ne corriger aucun bit faux, mais en détecter jusqu'à 3",
+      "Corriger 3 bits faux, ou bien détecter jusqu'à 6 bits faux",
+      "Corriger 1 bit faux, ou bien détecter jusqu'à 2 bits faux"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : 3 bits faux peuvent mener à un autre mot valide.",
+      "Faux : une distance de 3 permet déjà de corriger 1 bit.",
+      "Faux : ces valeurs dépassent la distance du code.",
+      "Juste : on détecte d − 1 erreurs, ou bien on en corrige (d − 1) / 2, arrondi en dessous."
+    ]
+  },
+  {
+    "id": "acc-25",
+    "category": "acces",
+    "theme": "Trames et erreurs",
+    "question": "Quand préfère-t-on corriger les erreurs à l'arrivée plutôt que retransmettre ?",
+    "explanation": "Un lien par satellite ou par radio utilise souvent des codes correcteurs. L'Ethernet classique sur câble, où les erreurs sont rares, se contente de détecter.",
+    "source": "A. Tanenbaum et D. Wetherall, Computer Networks, 5e éd., section 3.2",
+    "level": "avance",
+    "options": [
+      "Quand les données doivent rester confidentielles",
+      "Quand les erreurs sont fréquentes ou le trajet très long",
+      "Quand les erreurs sont rares et le trajet très court",
+      "Quand le récepteur ne sait pas détecter les erreurs"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : ces codes ne protègent pas le secret.",
+      "Juste : attendre une nouvelle copie coûterait trop de temps.",
+      "Faux : la redondance ajoutée à chaque trame serait gaspillée.",
+      "Faux : pour corriger, il faut d'abord détecter."
+    ]
+  },
+  {
+    "id": "acc-26",
+    "category": "acces",
+    "theme": "Trames et erreurs",
+    "question": "Une trame est délimitée par un octet spécial. Que faire si cet octet apparaît dans les données ?",
+    "explanation": "Le récepteur retrouve ainsi les limites de chaque trame, quel que soit son contenu.",
+    "source": "RFC 1662, section 4.2 ; A. Tanenbaum et D. Wetherall, Computer Networks, 5e éd., section 3.1",
+    "level": "avance",
+    "options": [
+      "Le précéder d'un octet d'échappement, retiré à l'arrivée",
+      "Le supprimer, car le récepteur saura le deviner",
+      "Refuser l'envoi et prévenir la couche du dessus",
+      "Découper les données en deux trames à cet endroit"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : c'est le remplissage d'octets (byte stuffing).",
+      "Faux : le récepteur ne pourrait pas le retrouver.",
+      "Faux : toutes les données doivent pouvoir être envoyées.",
+      "Faux : l'octet resterait à transmettre."
+    ]
+  },
+  {
+    "id": "acc-27",
+    "category": "acces",
+    "theme": "MTU et fragmentation",
+    "question": "Où un paquet IPv4 fragmenté est-il réassemblé ?",
+    "explanation": "Si un seul fragment se perd, tout le paquet est perdu.",
+    "source": "RFC 791, section 3.2",
+    "level": "base",
+    "options": [
+      "Dans le routeur suivant",
+      "Dans la machine de destination",
+      "Dans le commutateur de la destination",
+      "Dans le dernier routeur du chemin"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : il ne voit pas forcément tous les fragments.",
+      "Juste : les fragments peuvent prendre des chemins différents.",
+      "Faux : un commutateur ne traite pas les paquets IP.",
+      "Faux : rien n'oblige tous les fragments à passer par lui."
+    ]
+  },
+  {
+    "id": "acc-28",
+    "category": "acces",
+    "theme": "MTU et fragmentation",
+    "question": "Un paquet IPv6 est trop grand pour le lien suivant. Que fait le routeur ?",
+    "explanation": "C'est la base de la découverte de la MTU du chemin. Bloquer ces messages provoque des pannes difficiles à comprendre.",
+    "source": "RFC 8200, sections 4.5 et 5 ; RFC 8201",
+    "level": "avance",
+    "options": [
+      "Il le jette sans prévenir, selon le service au mieux",
+      "Il le fragmente et envoie les morceaux à la suite",
+      "Il le compresse pour le faire entrer dans la trame",
+      "Il le jette et prévient la source avec un message ICMPv6"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : la source ne pourrait pas découvrir la bonne taille.",
+      "Faux : en IPv6, seule la source peut fragmenter.",
+      "Faux : IPv6 ne prévoit pas cette opération.",
+      "Juste : la source réduit alors la taille de ses paquets."
+    ]
+  },
+  {
+    "id": "acc-29",
+    "category": "acces",
+    "theme": "Partage du médium",
+    "question": "Quel protocole d'accès évite les collisions par construction ?",
+    "explanation": "On distingue deux familles : le partage réglé, sans collision (TDMA, FDMA, jeton), et la contention (ALOHA, CSMA).",
+    "source": "A. Tanenbaum et D. Wetherall, Computer Networks, 5e éd., sections 4.1 et 4.2",
+    "level": "base",
+    "options": [
+      "L'anneau à jeton",
+      "CSMA/CD",
+      "ALOHA discrétisé",
+      "CSMA persistant"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : seule la station qui détient le jeton émet.",
+      "Faux : il détecte les collisions, il ne les empêche pas.",
+      "Faux : deux stations peuvent choisir la même tranche.",
+      "Faux : deux stations peuvent démarrer ensemble quand le canal se libère."
+    ]
+  }
+]

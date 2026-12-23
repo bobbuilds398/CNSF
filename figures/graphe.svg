@@ -1,0 +1,21 @@
+<svg viewBox="0 0 344 190" role="img" aria-label="Réseau de cinq routeurs. Coûts : A–B 5, A–C 2, A–D 1, B–D 3, C–D 4, B–E 2, D–E 4">
+<line x1="50" y1="40" x2="190" y2="40" class="c1"/>
+<line x1="50" y1="40" x2="50" y2="150" class="c1"/>
+<line x1="50" y1="40" x2="190" y2="150" class="c1"/>
+<line x1="190" y1="40" x2="190" y2="150" class="c1"/>
+<line x1="50" y1="150" x2="190" y2="150" class="c1"/>
+<line x1="190" y1="40" x2="300" y2="95" class="c1"/>
+<line x1="190" y1="150" x2="300" y2="95" class="c1"/>
+<circle cx="50" cy="40" r="17" class="node"/><text x="50" y="45" text-anchor="middle" class="b">A</text>
+<circle cx="190" cy="40" r="17" class="node"/><text x="190" y="45" text-anchor="middle" class="b">B</text>
+<circle cx="50" cy="150" r="17" class="node"/><text x="50" y="155" text-anchor="middle" class="b">C</text>
+<circle cx="190" cy="150" r="17" class="node"/><text x="190" y="155" text-anchor="middle" class="b">D</text>
+<circle cx="300" cy="95" r="17" class="node"/><text x="300" y="100" text-anchor="middle" class="b">E</text>
+<text x="120" y="32" text-anchor="middle" class="b">5</text>
+<text x="36" y="99" text-anchor="middle" class="b">2</text>
+<text x="130" y="88" text-anchor="middle" class="b">1</text>
+<text x="203" y="99" text-anchor="middle" class="b">3</text>
+<text x="120" y="169" text-anchor="middle" class="b">4</text>
+<text x="252" y="56" text-anchor="middle" class="b">2</text>
+<text x="252" y="143" text-anchor="middle" class="b">4</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg viewBox="0 0 344 210" role="img" aria-label="Ouverture TCP : SYN 1000, puis SYN 7000 et ACK 1001, puis ACK 7001">
+<text x="70" y="16" text-anchor="middle" class="b">Client</text>
+<text x="274" y="16" text-anchor="middle" class="b">Serveur</text>
+<line x1="70" y1="26" x2="70" y2="200" class="ln"/>
+<line x1="274" y1="26" x2="274" y2="200" class="ln"/>
+<line x1="70" y1="40" x2="274" y2="68" class="c1"/>
+<polygon points="274,68 264,61 265,71" class="tip"/>
+<text x="172" y="44" text-anchor="middle" class="">SYN, numéro 1000</text>
+<line x1="274" y1="92" x2="70" y2="120" class="c1"/>
+<polygon points="70,120 80,113 79,123" class="tip"/>
+<text x="172" y="87" text-anchor="middle" class="">SYN, numéro 7000 · ACK 1001</text>
+<line x1="70" y1="144" x2="274" y2="172" class="c1"/>
+<polygon points="274,172 264,165 265,175" class="tip"/>
+<text x="172" y="148" text-anchor="middle" class="">ACK 7001</text>
+<text x="64" y="196" text-anchor="end" class="s">établie</text>
+<text x="280" y="196" text-anchor="start" class="s">établie</text>
+</svg>

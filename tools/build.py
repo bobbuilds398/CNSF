@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Contrôle le contenu et génère data/questions.js et data/fiches.js.
+
+Usage : python3 tools/build.py   (nécessite : pip install markdown)
+- questions/*.json : les questions.
+- fiches/<catégorie>--<NN>-<nom>.md : une fiche par sujet. « {{fig:nom}} » insère
+  figures/nom.svg. Une fiche avancée commence par « <!-- avancé --> ». Dans « Questions types », « ? » ouvre une question, « ! » sa réponse.
+- data/glossaire.js : seule source des développés. La fiche des acronymes en est tirée.
+Le script s'arrête à la première série d'erreurs, sans rien écrire.
+"""
+import html
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+REQUIRED = {"id", "category", "theme", "question", "options", "answers",
+            "explanation", "options_explanations", "source", "level"}
+# Le contenu parle du sujet, jamais du support dont il vient.
+FORBIDDEN = re.compile(r"\b(cours|slides?|diapos?|diapositives?|vidéos?|polycopié|chapitre|professeur|support de|PDF)\b", re.I)
+# Sigles compris sans développé : codes, types à une lettre, noms propres.
+KNOWN = {"A", "AAAA", "NODATA", "NOERROR", "TXT", "IN", "N", "S", "G", "U", "F", "K", "M", "B", "C", "R", "P", "T",
+         "D", "I", "II", "J", "L", "W", "V", "Y", "ALOHA", "ALOHANET", "Q", "H",
+         "CA", "ISO",  # ISO est un nom (du grec isos), pas un sigle
+         "HELLO", "GET", "OK", "ANSWER", "WAIT", "CLOSE", "TIME", "LAST", "LISTEN", "SENT", "RCVD", "ESTABLISHED", "CLOSED",
+         "ACM", "TOCS", "CACM", "SIGCOMM", "USENIX", "BIND", "RAND", "QUIC"}  # QUIC est un nom depuis la RFC 9000
+
+
+def js_value(path):
+    text = path.read_text(encoding="utf-8")
+    return text[text.index("=") + 1:].strip().rstrip(";")
+
+
+def load_glossary():
+    return json.loads(js_value(ROOT / "data" / "glossaire.js"))
+
+
+def letters_match(key, meaning, glossary):
+    """Les lettres du sigle se retrouvent-elles, dans l'ordre, dans le développé ?"""
+    it = iter(meaning.lower())
+    return all(ch in it for ch in re.sub(r"[^a-z0-9]", "", key.lower()))
+
+
+def unknown_acronyms(text, glossary, extra=()):
+    text = re.sub(r"`[^`]*`|\{\{.*?\}\}|https?://\S+", " ", text)
+    keys = sorted(glossary, key=len, reverse=True)
+    for k in keys:
+        text = re.sub(r"(?<![\w/])" + re.escape(k) + r"(?![\w/])", " ", text)
+    found = set(re.findall(r"(?<![\w.])[A-Z][A-Z0-9]+(?![\w])", text))
+    return {f for f in found if f not in KNOWN and f not in extra and not f.isdigit()}
+
+
+def check_questions(questions, glossary, cats):
+    errors, seen = [], set()
+    for q in questions:
+        def err(msg):
+            errors.append(f"{q.get('id')} : {msg}")
+        missing = REQUIRED - q.keys()
+        if missing:
+            err(f"champs manquants {missing}")
+            continue
+        n = len(q["options"])
+        if q["id"] in seen:
+            err("identifiant en double")
+        seen.add(q["id"])
+        if q["category"] not in cats:
+            err("catégorie inconnue")
+        if n != 4 or len(q["options_explanations"]) != n:
+            err("il faut 4 propositions et 4 explications")
+            continue
+        if len(set(q["options"])) != n:
+            err("propositions identiques")
+        if not q["answers"] or len(q["answers"]) == n or any(not 0 <= a < n for a in q["answers"]):
+            err("index de réponse invalide")
+        for i, why in enumerate(q["options_explanations"]):
+            if not why.startswith("Juste : " if i in q["answers"] else "Faux : "):
+                err(f"l'explication {i} contredit la réponse")
+        if q["level"] not in ("base", "avance"):
+            err("niveau inconnu")
+        if len(q["source"].strip()) < 6:
+            err("source vide")
+        everything = " ".join([q["question"], q["explanation"], *q["options"], *q["options_explanations"]])
+        if FORBIDDEN.search(everything):
+            err(f"mention interdite « {FORBIDDEN.search(everything).group(0)} »")
+        wrong = [len(o) for i, o in enumerate(q["options"]) if i not in q["answers"]]
+        right = [len(q["options"][i]) for i in q["answers"]]
+        if max(right) > 1.25 * max(wrong) and max(right) - max(wrong) > 12:
+            err(f"bonne réponse trop longue ({max(right)} contre {max(wrong)})")
+        extra = set(q.get("glossary", {})) | set(q.get("no_expand", []))
+        unknown = unknown_acronyms(everything + " " + q["source"], glossary, extra)
+        if unknown:
+            err(f"sigles absents du glossaire {sorted(unknown)}")
+        if q["category"] != "acronymes":
+            for k, meaning in glossary.items():
+                if len(meaning) > 12 and meaning.lower() in everything.lower():
+                    err(f"développé écrit en dur « {meaning} »")
+    return errors
+
+
+def render_fiche(text):
+    import markdown
+
+    def figure(m):
+        svg = (ROOT / "figures" / f"{m.group(1)}.svg").read_text(encoding="utf-8")
+        return "<figure>" + svg.replace("\n", "") + "</figure>"
+
+    def qa(m):
+        q = markdown.markdown(m.group(1))[3:-4]
+        return f"<details><summary>{q}</summary>{markdown.markdown(m.group(2))}</details>"
+
+    text = re.sub(r"^\? (.+)\n! (.+)$", qa, text, flags=re.M)
+    text = re.sub(r"\{\{fig:([\w-]+)\}\}", figure, text)
+    return markdown.markdown(text, extensions=["tables", "sane_lists", "fenced_code"])
+
+
+def load_fiches(glossary, cats):
+    fiches, errors = [], []
+    for path in sorted((ROOT / "fiches").glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        section = path.stem.partition("--")[0]
+        title = next((l[2:].strip() for l in text.splitlines() if l.startswith("# ")), None)
+        if section not in cats or not title:
+            errors.append(f"{path.name} : catégorie inconnue ou titre absent")
+        if FORBIDDEN.search(text):
+            errors.append(f"{path.name} : mention interdite « {FORBIDDEN.search(text).group(0)} »")
+        if "## Questions types" not in text:
+            errors.append(f"{path.name} : questions types absentes")
+        unknown = unknown_acronyms(text, glossary)
+        if unknown:
+            errors.append(f"{path.name} : sigles absents du glossaire {sorted(unknown)}")
+        for k, meaning in glossary.items():
+            if len(meaning) > 12 and meaning.lower() in text.lower():
+                errors.append(f"{path.name} : développé écrit en dur « {meaning} »")
+        level = "avance" if text.startswith("<!-- avancé -->") else "base"
+        text = text.replace("<!-- avancé -->", "", 1)
+        fiches.append({"id": path.stem, "section": section, "title": title, "level": level, "html": render_fiche(text)})
+    rows = "".join(f"<tr><td><strong>{html.escape(k)}</strong></td><td>{html.escape(v)}</td></tr>"
+                   for k, v in sorted(glossary.items(), key=lambda kv: kv[0].lower()))
+    fiches.append({
+        "id": "acronymes--01-liste", "section": "acronymes", "title": "Liste des acronymes", "level": "base",
+        "html": "<h1>Liste des acronymes</h1><p>Chaque sigle, avec son sens dans sa langue d'origine. "
+                "Les majuscules correspondent aux lettres du sigle.</p>"
+                f"<table class=\"no-acr\"><thead><tr><th>Sigle</th><th>Sens</th></tr></thead><tbody>{rows}</tbody></table>",
+    })
+    return fiches, errors
+
+
+def write_js(name, variable, value):
+    out = ROOT / "data" / name
+    out.write_text("// Fichier généré par tools/build.py. Ne pas éditer.\n"
+                   f"window.{variable} = {json.dumps(value, ensure_ascii=False, indent=1)};\n", encoding="utf-8")
+    print(f"{len(value)} éléments -> data/{name}")
+
+
+def inline_figures(questions):
+    """Remplace le nom d'un schéma de question par son contenu, pour l'affichage."""
+    out = []
+    for q in questions:
+        if "figure" in q:
+            q = {**q, "figure": (ROOT / "figures" / f"{q['figure']}.svg").read_text(encoding="utf-8").replace("\n", "")}
+        out.append(q)
+    return out
+
+
+def main():
+    glossary = load_glossary()
+    cats = re.findall(r'id: "([\w-]+)"', (ROOT / "data" / "categories.js").read_text(encoding="utf-8"))
+    questions = []
+    for cat in cats:
+        for path in sorted((ROOT / "questions").glob("*.json")):
+            questions += [q for q in json.loads(path.read_text(encoding="utf-8")) if q["category"] == cat]
+    errors = [f"glossaire : lettres introuvables pour {k}" for k, v in glossary.items() if not letters_match(k, v, glossary)]
+    errors += check_questions(questions, glossary, cats)
+    fiches, fiche_errors = load_fiches(glossary, cats)
+    errors += fiche_errors
+    if errors:
+        sys.exit("\n".join(errors) + f"\n{len(errors)} erreur(s), rien n'a été écrit.")
+    write_js("questions.js", "QUIZ_QUESTIONS", inline_figures(questions))
+    write_js("fiches.js", "QUIZ_FICHES", fiches)
+
+
+if __name__ == "__main__":
+    main()

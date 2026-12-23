@@ -1,0 +1,1166 @@
+[
+  {
+    "id": "acr-01",
+    "category": "acronymes",
+    "theme": "Accès au médium",
+    "question": "Dans un réseau local, que signifie MAC ?",
+    "explanation": "Les adresses MAC tirent leur nom de cette sous-couche.",
+    "source": "IEEE 802-2014",
+    "level": "base",
+    "options": [
+      "Medium Access Control",
+      "Main Access Carrier",
+      "Message Address Code",
+      "Multiple Address Channel"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : le contrôle de l'accès au médium, une sous-couche de la couche liaison.",
+      "Faux : il n'y a pas de porteuse principale.",
+      "Faux : en cryptographie, le même sigle signifie Message Authentication Code, un autre sens.",
+      "Faux : ce sigle ne désigne pas un type de canal."
+    ],
+    "no_expand": [
+      "MAC"
+    ]
+  },
+  {
+    "id": "acr-02",
+    "category": "acronymes",
+    "theme": "Accès au médium",
+    "question": "Que signifient les lettres CD dans CSMA/CD ?",
+    "explanation": "La méthode a été conçue pour Ethernet sur câble partagé.",
+    "source": "IEEE 802.3-2022, article 4",
+    "level": "base",
+    "options": [
+      "Carrier Delay",
+      "Collision Detection",
+      "Channel Division",
+      "Collision Deferral"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : il ne s'agit pas d'un délai.",
+      "Juste : la station écoute pendant qu'elle émet.",
+      "Faux : le partage du canal en parts fixes est une autre famille de méthodes.",
+      "Faux : attendre que le canal soit libre fait déjà partie de CSMA."
+    ],
+    "no_expand": [
+      "CSMA/CD"
+    ]
+  },
+  {
+    "id": "acr-03",
+    "category": "acronymes",
+    "theme": "Accès au médium",
+    "question": "Que signifient les lettres CA dans CSMA/CA ?",
+    "explanation": "C'est la méthode d'accès de base du Wi-Fi.",
+    "source": "IEEE 802.11-2020, article 10.3",
+    "level": "base",
+    "options": [
+      "Carrier Adjustment",
+      "Channel Allocation",
+      "Collision Avoidance",
+      "Collision Acknowledgment"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : la porteuse n'est pas modifiée.",
+      "Faux : aucun canal n'est attribué à l'avance.",
+      "Juste : on cherche à éviter les collisions, faute de pouvoir les détecter.",
+      "Faux : l'acquittement confirme une trame reçue, pas une collision."
+    ],
+    "no_expand": [
+      "CSMA/CA"
+    ]
+  },
+  {
+    "id": "acr-04",
+    "category": "acronymes",
+    "theme": "Accès au médium",
+    "question": "Que signifie TDMA ?",
+    "explanation": "FDMA applique la même idée aux fréquences.",
+    "source": "A. Tanenbaum et D. Wetherall, Computer Networks, 5e éd., section 2.5",
+    "level": "base",
+    "options": [
+      "Token Driven Medium Access",
+      "Transmission Demand Multiple Access",
+      "Time Division Multiple Access",
+      "Time Delayed Media Access"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : le jeton est une autre méthode d'accès.",
+      "Faux : la tranche est attribuée d'avance, pas à la demande.",
+      "Juste : chaque station reçoit des tranches de temps.",
+      "Faux : il n'est pas question de retard, mais de découpage."
+    ],
+    "no_expand": [
+      "TDMA"
+    ]
+  },
+  {
+    "id": "acr-05",
+    "category": "acronymes",
+    "theme": "Wi-Fi",
+    "question": "Que signifie NAV en Wi-Fi ?",
+    "explanation": "Il permet l'écoute virtuelle : la station se tait sans même écouter le signal.",
+    "source": "IEEE 802.11-2020, article 10.3",
+    "level": "base",
+    "options": [
+      "Network Allocation Vector",
+      "Network Address Validation",
+      "Node Access Verification",
+      "Neighbor Activity View"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : le compteur qui indique jusqu'à quand le canal est réservé.",
+      "Faux : ce sigle n'a pas de rapport avec les adresses.",
+      "Faux : aucune vérification d'identité n'est en jeu.",
+      "Faux : la station ne tient pas une liste de ses voisines."
+    ],
+    "no_expand": [
+      "NAV"
+    ]
+  },
+  {
+    "id": "acr-06",
+    "category": "acronymes",
+    "theme": "Wi-Fi",
+    "question": "Quel sigle désigne le silence le plus court, qui précède un ACK en Wi-Fi ?",
+    "explanation": "Le SIFS est plus court que le DIFS, ce qui donne la priorité à l'acquittement.",
+    "source": "IEEE 802.11-2020, article 10.3.2.3",
+    "level": "base",
+    "no_expand": [
+      "CW",
+      "DIFS",
+      "NAV",
+      "SIFS"
+    ],
+    "options": [
+      "DIFS",
+      "NAV",
+      "CW",
+      "SIFS"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : il est plus long et précède une nouvelle trame de données.",
+      "Faux : c'est un compteur de réservation, pas un silence.",
+      "Faux : c'est la fenêtre dans laquelle on tire l'attente aléatoire.",
+      "Juste : il est réservé aux réponses prioritaires."
+    ]
+  },
+  {
+    "id": "acr-07",
+    "category": "acronymes",
+    "theme": "Wi-Fi",
+    "question": "Que signifie l'échange RTS/CTS ?",
+    "explanation": "Les deux messages annoncent la durée de l'échange aux stations voisines.",
+    "source": "IEEE 802.11-2020, article 10.3",
+    "level": "base",
+    "options": [
+      "Request To Send, puis Clear To Send",
+      "Route To Station, puis Connect To Station",
+      "Ready To Sync, puis Confirm To Sync",
+      "Repeat The Signal, puis Cancel The Signal"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : une demande, puis un accord.",
+      "Faux : aucune route n'est calculée.",
+      "Faux : il ne s'agit pas de synchronisation.",
+      "Faux : aucune répétition n'est demandée."
+    ],
+    "no_expand": [
+      "CTS",
+      "RTS",
+      "RTS/CTS"
+    ]
+  },
+  {
+    "id": "acr-08",
+    "category": "acronymes",
+    "theme": "Accès au médium",
+    "question": "Que signifie FDDI ?",
+    "explanation": "Il fonctionnait à 100 Mbit/s et servait surtout de dorsale.",
+    "source": "ISO 9314-2:1989",
+    "level": "base",
+    "options": [
+      "Frequency Division Data Interface",
+      "Fully Duplexed Device Interconnection",
+      "Fiber Distributed Data Interface",
+      "Fast Digital Data Interchange"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : l'accès repose sur un jeton, pas sur les fréquences.",
+      "Faux : ce n'est pas un bus de périphériques.",
+      "Juste : un anneau double à jeton sur fibre optique.",
+      "Faux : ce n'est pas un format d'échange."
+    ],
+    "no_expand": [
+      "FDDI"
+    ]
+  },
+  {
+    "id": "acr-09",
+    "category": "acronymes",
+    "theme": "Architecture",
+    "question": "Que signifie OSI ?",
+    "explanation": "Ce modèle de référence compte 7 couches.",
+    "source": "ISO 7498-1:1994",
+    "level": "base",
+    "options": [
+      "Open Standard for Internet",
+      "Open Systems Interconnection",
+      "Online Services Infrastructure",
+      "Ordered Stack of Interfaces"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : le modèle a été conçu indépendamment d'Internet.",
+      "Juste : l'interconnexion des systèmes ouverts.",
+      "Faux : le modèle ne décrit pas des services en ligne.",
+      "Faux : l'expression décrit l'idée, mais ce n'est pas le nom."
+    ],
+    "no_expand": [
+      "OSI"
+    ]
+  },
+  {
+    "id": "acr-10",
+    "category": "acronymes",
+    "theme": "Transport",
+    "question": "Que signifie UDP ?",
+    "explanation": "Il ajoute à IP des ports et une somme de contrôle, et presque rien d'autre.",
+    "source": "RFC 768",
+    "level": "base",
+    "options": [
+      "Unordered Data Packet",
+      "Universal Delivery Protocol",
+      "User Datagram Protocol",
+      "Unified Data Protocol"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : l'ordre n'est pas garanti, mais ce n'est pas le sens du sigle.",
+      "Faux : au contraire, la livraison n'est pas garantie.",
+      "Juste : chaque message est un datagramme indépendant.",
+      "Faux : il n'unifie pas d'autres protocoles."
+    ],
+    "no_expand": [
+      "UDP"
+    ]
+  },
+  {
+    "id": "acr-11",
+    "category": "acronymes",
+    "theme": "Transport",
+    "question": "Que signifie TCP ?",
+    "explanation": "Il fournit un flux fiable et ordonné au-dessus d'IP.",
+    "source": "RFC 9293",
+    "level": "base",
+    "options": [
+      "Transfer Checking Program",
+      "Terminal Communication Procedure",
+      "Transport Connection Protocol",
+      "Transmission Control Protocol"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : c'est un protocole, pas un programme.",
+      "Faux : il ne se limite pas aux terminaux.",
+      "Faux : il établit une connexion, mais ce n'est pas son nom.",
+      "Juste : il contrôle la transmission de bout en bout."
+    ],
+    "no_expand": [
+      "TCP"
+    ]
+  },
+  {
+    "id": "acr-12",
+    "category": "acronymes",
+    "theme": "Résolution d'adresses",
+    "question": "Quel protocole trouve l'adresse MAC qui correspond à une adresse IPv4 sur un lien ?",
+    "explanation": "En IPv6, ce rôle revient à la découverte de voisins, portée par ICMP version 6.",
+    "source": "RFC 826",
+    "level": "base",
+    "no_expand": [
+      "ARP",
+      "DNS",
+      "ICMP",
+      "RIP"
+    ],
+    "options": [
+      "RIP",
+      "ARP",
+      "DNS",
+      "ICMP"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : il échange des routes entre routeurs.",
+      "Juste : il diffuse la question sur le réseau local, et la machine concernée répond.",
+      "Faux : il associe des noms à des valeurs.",
+      "Faux : il transporte des messages d'erreur et de diagnostic."
+    ]
+  },
+  {
+    "id": "acr-13",
+    "category": "acronymes",
+    "theme": "NAT",
+    "question": "Que signifie le P de NAPT ?",
+    "explanation": "La traduction des ports permet à plusieurs machines de partager une seule adresse.",
+    "source": "RFC 3022",
+    "level": "base",
+    "options": [
+      "Port",
+      "Public",
+      "Private",
+      "Protocol"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : les numéros de port sont traduits en plus des adresses.",
+      "Faux : une adresse publique est utilisée, mais ce n'est pas le sens de la lettre.",
+      "Faux : les adresses internes sont privées, mais ce n'est pas le sens de la lettre.",
+      "Faux : le protocole de transport n'est pas modifié."
+    ],
+    "no_expand": [
+      "NAPT"
+    ]
+  },
+  {
+    "id": "acr-14",
+    "category": "acronymes",
+    "theme": "NAT",
+    "question": "Que signifie CGN ?",
+    "explanation": "L'abonné n'a alors plus d'adresse IPv4 publique à lui seul.",
+    "source": "RFC 6888",
+    "level": "base",
+    "options": [
+      "Central Global Name",
+      "Carrier-Grade NAT",
+      "Common Gateway Network",
+      "Customer Gateway Node"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : ce sigle ne concerne pas les noms.",
+      "Juste : un NAT placé chez l'opérateur, partagé entre des abonnés.",
+      "Faux : ce n'est pas un réseau commun de passerelles.",
+      "Faux : au contraire, l'équipement est chez l'opérateur."
+    ],
+    "no_expand": [
+      "CGN"
+    ]
+  },
+  {
+    "id": "acr-15",
+    "category": "acronymes",
+    "theme": "NAT",
+    "question": "Que fait un serveur STUN ?",
+    "explanation": "STUN aide à établir un chemin direct entre deux machines placées derrière des NAT.",
+    "source": "RFC 8489 ; RFC 8656 ; RFC 8445",
+    "level": "base",
+    "options": [
+      "Il choisit le meilleur chemin parmi les candidats",
+      "Il traduit les adresses à la place du routeur",
+      "Il indique à une machine son adresse et son port publics",
+      "Il relaie tout le trafic entre les deux machines"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : c'est le rôle d'ICE.",
+      "Faux : c'est le NAT lui-même qui traduit.",
+      "Juste : ce sont ceux que le NAT a choisis.",
+      "Faux : c'est le rôle de TURN."
+    ]
+  },
+  {
+    "id": "acr-16",
+    "category": "acronymes",
+    "theme": "Adressage",
+    "question": "Que signifie CIDR ?",
+    "explanation": "Cette méthode a introduit la notation avec barre oblique, comme 10.0.0.0/8.",
+    "source": "RFC 4632",
+    "level": "base",
+    "options": [
+      "Common Internet Domain Registry",
+      "Centralized IP Distribution Rules",
+      "Compressed Internet Data Record",
+      "Classless Inter-Domain Routing"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : il ne s'agit pas d'un registre de noms.",
+      "Faux : l'attribution des adresses n'est pas centralisée ainsi.",
+      "Faux : aucune compression n'est en jeu.",
+      "Juste : un routage sans les anciennes classes A, B et C."
+    ],
+    "no_expand": [
+      "CIDR"
+    ]
+  },
+  {
+    "id": "acr-17",
+    "category": "acronymes",
+    "theme": "Routage",
+    "question": "Que signifie RIP ?",
+    "explanation": "C'est un protocole à vecteur de distances, limité à 15 sauts.",
+    "source": "RFC 2453",
+    "level": "base",
+    "options": [
+      "Remote Interface Procedure",
+      "Route Inspection Packet",
+      "Routing Information Protocol",
+      "Reliable Internet Protocol"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : ce n'est pas un appel à distance.",
+      "Faux : il ne sert pas à tracer un chemin.",
+      "Juste : les routeurs échangent leurs informations de routage.",
+      "Faux : il ne fiabilise pas les échanges."
+    ],
+    "no_expand": [
+      "RIP"
+    ]
+  },
+  {
+    "id": "acr-18",
+    "category": "acronymes",
+    "theme": "DNS",
+    "question": "Que signifie DNS dans les normes de l'Internet ?",
+    "explanation": "On trouve aussi Domain Name Server, qui désigne seulement un serveur de ce système.",
+    "source": "RFC 1034",
+    "level": "base",
+    "options": [
+      "Domain Name System",
+      "Distributed Node Search",
+      "Data Naming Standard",
+      "Dynamic Network Service"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : l'ensemble formé par l'espace de noms, les serveurs et les résolveurs.",
+      "Faux : la base est distribuée, mais elle ne recherche pas des nœuds.",
+      "Faux : ce n'est pas une règle de nommage des données.",
+      "Faux : ce service attribuerait plutôt des adresses."
+    ],
+    "no_expand": [
+      "DNS"
+    ]
+  },
+  {
+    "id": "acr-19",
+    "category": "acronymes",
+    "theme": "DNS",
+    "question": "Que signifie FQDN ?",
+    "explanation": "Son point final, souvent omis, représente la racine.",
+    "source": "RFC 9499, section 2",
+    "level": "base",
+    "options": [
+      "Fully Qualified Domain Name",
+      "Frequently Queried Domain Name",
+      "First Queried Domain Node",
+      "Formal Query for a Domain Name"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : un nom complet, jusqu'à la racine.",
+      "Faux : la popularité du nom ne compte pas.",
+      "Faux : l'ordre d'interrogation n'est pas en jeu.",
+      "Faux : c'est un nom, pas une requête."
+    ],
+    "no_expand": [
+      "FQDN"
+    ]
+  },
+  {
+    "id": "acr-20",
+    "category": "acronymes",
+    "theme": "DNS",
+    "question": "Que signifient les lettres cc dans ccTLD ?",
+    "explanation": "Les domaines génériques, comme .com et .org, forment l'autre grande famille.",
+    "source": "RFC 9499, section 2",
+    "level": "base",
+    "options": [
+      "common center",
+      "country-code",
+      "certified community",
+      "commercial category"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : ce n'est pas un centre de gestion.",
+      "Juste : un code de pays, comme .fr ou .dk.",
+      "Faux : aucune certification n'est en jeu.",
+      "Faux : .com est un domaine générique."
+    ],
+    "no_expand": [
+      "TLD",
+      "ccTLD",
+      "gTLD"
+    ]
+  },
+  {
+    "id": "acr-21",
+    "category": "acronymes",
+    "theme": "DNS",
+    "question": "Dans le DNS, que signifie SOA ?",
+    "explanation": "Il contient le numéro de version de la zone et ses durées de synchronisation.",
+    "source": "RFC 1035, section 3.3.13",
+    "level": "base",
+    "options": [
+      "Source Of Answer",
+      "Start Of Authority",
+      "Service Oriented Architecture",
+      "State Of Address"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : il ne désigne pas l'origine d'une réponse.",
+      "Juste : l'enregistrement qui marque le début de la zone.",
+      "Faux : ce sens existe en génie logiciel, pas dans le DNS.",
+      "Faux : il décrit une zone, pas une adresse."
+    ],
+    "no_expand": [
+      "SOA"
+    ]
+  },
+  {
+    "id": "acr-22",
+    "category": "acronymes",
+    "theme": "DNS",
+    "question": "Quel type d'enregistrement associe une adresse IP à un nom ?",
+    "explanation": "C'est le sens inverse des enregistrements A et AAAA.",
+    "source": "RFC 1035, section 3.2.2 ; RFC 3596",
+    "level": "base",
+    "no_expand": [
+      "CNAME",
+      "MX",
+      "NS",
+      "PTR"
+    ],
+    "options": [
+      "PTR",
+      "MX",
+      "NS",
+      "CNAME"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : il se trouve sous in-addr.arpa ou ip6.arpa.",
+      "Faux : il indique les serveurs de courrier d'un domaine.",
+      "Faux : il indique les serveurs de noms d'une zone.",
+      "Faux : il associe un nom à un autre nom."
+    ]
+  },
+  {
+    "id": "acr-23",
+    "category": "acronymes",
+    "theme": "DNS",
+    "question": "Que signifie SPF dans le domaine du courrier ?",
+    "explanation": "En routage, le même sigle signifie Shortest Path First.",
+    "source": "RFC 7208",
+    "level": "base",
+    "options": [
+      "Security Policy Framework",
+      "Spam Prevention Filter",
+      "Sender Policy Framework",
+      "Secure Post Forwarding"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : une confusion fréquente, mais la norme parle bien d'expéditeur.",
+      "Faux : il aide à lutter contre le spam, mais ne filtre pas lui-même.",
+      "Juste : un cadre pour déclarer les expéditeurs autorisés.",
+      "Faux : au contraire, la redirection de messages le met souvent en échec."
+    ],
+    "no_expand": [
+      "SPF"
+    ]
+  },
+  {
+    "id": "acr-24",
+    "category": "acronymes",
+    "theme": "DNS",
+    "question": "Que signifie TTL ?",
+    "explanation": "Dans l'en-tête IPv4, le même sigle compte en pratique les sauts restants.",
+    "source": "RFC 1034, section 3.6",
+    "level": "base",
+    "options": [
+      "Time To Load",
+      "Time To Live",
+      "Total Transfer Length",
+      "Trusted Transport Layer"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : il ne mesure pas un temps de chargement.",
+      "Juste : une durée de vie, en secondes dans le DNS.",
+      "Faux : ce n'est pas une taille.",
+      "Faux : aucun lien avec la sécurité."
+    ],
+    "no_expand": [
+      "TTL"
+    ]
+  },
+  {
+    "id": "acr-25",
+    "category": "acronymes",
+    "theme": "DNSSEC",
+    "question": "Quel sigle désigne l'enregistrement du parent qui contient l'empreinte de la clé de la zone fille ?",
+    "explanation": "Sans cet enregistrement, la zone fille est traitée comme non signée.",
+    "source": "RFC 4034, section 5",
+    "level": "base",
+    "no_expand": [
+      "DS",
+      "NSEC",
+      "RRSIG",
+      "SOA"
+    ],
+    "options": [
+      "DS",
+      "RRSIG",
+      "NSEC",
+      "SOA"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : il relie deux niveaux de la chaîne de confiance.",
+      "Faux : il contient une signature.",
+      "Faux : il prouve l'absence d'un nom ou d'un type.",
+      "Faux : il décrit la zone elle-même."
+    ]
+  },
+  {
+    "id": "acr-26",
+    "category": "acronymes",
+    "theme": "DNSSEC",
+    "question": "Que signifie KSK ?",
+    "explanation": "Les données de la zone, elles, sont signées par la ZSK.",
+    "source": "RFC 9499, section 10",
+    "level": "base",
+    "options": [
+      "Key Signing Key",
+      "Key Storage Kit",
+      "Known Secure Key",
+      "Kernel Session Key"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : une clé qui signe des clés.",
+      "Faux : il ne s'agit pas d'un matériel de stockage.",
+      "Faux : une clé connue d'avance est une ancre de confiance.",
+      "Faux : aucun lien avec le système d'exploitation."
+    ],
+    "no_expand": [
+      "KSK"
+    ]
+  },
+  {
+    "id": "acr-27",
+    "category": "acronymes",
+    "theme": "DNSSEC",
+    "question": "Que signifie RRSIG ?",
+    "explanation": "Il contient aussi une date de début et une date de fin de validité.",
+    "source": "RFC 4034, section 3",
+    "level": "base",
+    "options": [
+      "Resource Record SIGnature",
+      "Root Registry SIGnal",
+      "Remote Request SIGning",
+      "Recursive Resolver SIGnature"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : la signature d'un ensemble d'enregistrements.",
+      "Faux : ce n'est pas un message de la racine.",
+      "Faux : les requêtes ne sont pas signées par DNSSEC.",
+      "Faux : un résolveur ne signe rien, il vérifie."
+    ],
+    "no_expand": [
+      "RRSIG"
+    ]
+  },
+  {
+    "id": "acr-28",
+    "category": "acronymes",
+    "theme": "DNSSEC",
+    "question": "Quel drapeau d'une requête DNS demande de joindre les signatures à la réponse ?",
+    "explanation": "La commande « dig +dnssec » place ce drapeau.",
+    "source": "RFC 3225 ; RFC 4035, section 3.2",
+    "level": "base",
+    "no_expand": [
+      "AD",
+      "CD",
+      "DO"
+    ],
+    "options": [
+      "AD",
+      "NAV",
+      "DO",
+      "CD"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : dans une réponse, il indique que le résolveur a validé les données.",
+      "Faux : ce sigle appartient au Wi-Fi, pas au DNS.",
+      "Juste : il signale que le client sait recevoir les données DNSSEC.",
+      "Faux : il demande au résolveur de ne pas bloquer une donnée non valide."
+    ]
+  },
+  {
+    "id": "acr-29",
+    "category": "acronymes",
+    "theme": "DNS",
+    "question": "Quelle organisation coordonne la racine du DNS et les TLD ?",
+    "explanation": "Elle assure aussi les fonctions de l'IANA, dont la gestion du contenu de la zone racine.",
+    "source": "ICANN, Bylaws, article 1",
+    "level": "base",
+    "no_expand": [
+      "ICANN",
+      "IEEE",
+      "IETF",
+      "ITU"
+    ],
+    "options": [
+      "IEEE",
+      "IETF",
+      "ITU",
+      "ICANN"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : elle publie notamment les normes d'Ethernet et du Wi-Fi.",
+      "Faux : elle rédige les normes techniques d'Internet, sans gérer la racine.",
+      "Faux : elle coordonne les télécommunications internationales, dont les fréquences.",
+      "Juste : elle coordonne les noms et les numéros uniques d'Internet."
+    ]
+  },
+  {
+    "id": "acr-30",
+    "category": "acronymes",
+    "theme": "DNS",
+    "question": "Que signifie NXDOMAIN ?",
+    "explanation": "Un échec du serveur ou de la validation donne un autre code : SERVFAIL.",
+    "source": "RFC 2308, section 2.1 ; RFC 1035, section 4.1.1",
+    "level": "base",
+    "options": [
+      "Non-Existent Domain",
+      "No Exchange for Domain",
+      "Next Domain",
+      "Name Expired Domain"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : le nom demandé n'existe pour aucun type.",
+      "Faux : l'absence de serveur de courrier ne donne pas ce code.",
+      "Faux : ce n'est pas un renvoi vers un autre domaine.",
+      "Faux : un nom expiré peut conduire à ce code, mais ce n'est pas son sens."
+    ],
+    "no_expand": [
+      "NXDOMAIN",
+      "SERVFAIL"
+    ]
+  },
+  {
+    "id": "acr-31",
+    "category": "acronymes",
+    "theme": "Liaison",
+    "question": "Que signifie MTU ?",
+    "explanation": "On lit aussi « Maximum Transfer Unit », avec le même sens.",
+    "source": "RFC 791, section 3.2",
+    "level": "base",
+    "options": [
+      "Minimum Transfer Unit",
+      "Multiple Trunk Usage",
+      "Main Transport Unit",
+      "Maximum Transmission Unit"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : c'est un maximum, pas un minimum.",
+      "Faux : la MTU ne concerne pas les liens entre commutateurs.",
+      "Faux : ce n'est pas une unité de la couche transport.",
+      "Juste : la plus grande taille de paquet transportable dans une trame."
+    ],
+    "no_expand": [
+      "MTU"
+    ]
+  },
+  {
+    "id": "acr-32",
+    "category": "acronymes",
+    "theme": "Transport",
+    "question": "En TCP, que signifient RTT et RTO ?",
+    "explanation": "Le second se calcule à partir du premier, avec une marge.",
+    "source": "RFC 6298",
+    "level": "base",
+    "options": [
+      "Receiver Timer Test et Receiver Timer Option",
+      "Round-Trip Time et Retransmission TimeOut",
+      "Real Transfer Time et Real Transfer Offset",
+      "Routing Table Time et Routing Table Order"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : le délai est géré par l'émetteur.",
+      "Juste : la durée d'un aller-retour, et le délai avant de retransmettre.",
+      "Faux : ces expressions n'existent pas en TCP.",
+      "Faux : ces notions ne concernent pas le routage."
+    ],
+    "no_expand": [
+      "RTO",
+      "RTT"
+    ]
+  },
+  {
+    "id": "acr-33",
+    "category": "acronymes",
+    "theme": "Transport",
+    "question": "Que signifie MSL en TCP ?",
+    "explanation": "L'état TIME-WAIT dure deux fois cette valeur.",
+    "source": "RFC 9293, section 3.4.2",
+    "level": "base",
+    "no_expand": [
+      "MSL",
+      "MSS"
+    ],
+    "options": [
+      "Minimum Sequence Limit",
+      "Multiple Stream Link",
+      "Maximum Segment Lifetime",
+      "Maximum Segment Length"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : aucun sigle de TCP n'a ce sens.",
+      "Faux : une connexion TCP ne porte qu'un flux par sens.",
+      "Juste : la durée maximale de survie d'un segment dans le réseau.",
+      "Faux : la taille maximale d'un segment se dit autrement, avec le sigle MSS."
+    ]
+  },
+  {
+    "id": "acr-34",
+    "category": "acronymes",
+    "theme": "Routage",
+    "question": "Que signifient OSPF et LSA ?",
+    "explanation": "« Open » indique que la spécification est publique.",
+    "source": "RFC 2328",
+    "level": "base",
+    "options": [
+      "Open Shortest Path First et Link State Advertisement",
+      "Optimal Static Path Finder et Last Segment Acknowledged",
+      "Open System Protocol Forwarding et Local Subnet Address",
+      "Ordered Shortest Path Flow et Link Speed Average"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : un protocole de routage, et les annonces qu'il diffuse.",
+      "Faux : les routes d'OSPF ne sont pas statiques.",
+      "Faux : OSPF ne vient pas du modèle OSI.",
+      "Faux : une annonce contient des coûts, pas une vitesse moyenne."
+    ],
+    "no_expand": [
+      "LSA",
+      "OSPF"
+    ]
+  },
+  {
+    "id": "acr-35",
+    "category": "acronymes",
+    "theme": "Routage",
+    "question": "Que signifient BGP et AS ?",
+    "explanation": "Chaque AS a un numéro unique, attribué par un registre régional.",
+    "source": "RFC 4271",
+    "level": "base",
+    "options": [
+      "Border Gateway Protocol et Autonomous System",
+      "Broadcast Gateway Path et Active Session",
+      "Basic Gateway Protocol et Address Space",
+      "Border Group Policy et Allocated Subnet"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : le protocole de routage entre opérateurs, et le réseau de chacun.",
+      "Faux : BGP n'utilise pas la diffusion.",
+      "Faux : BGP sert aux frontières entre réseaux.",
+      "Faux : la politique compte dans BGP, mais ce n'est pas son nom."
+    ],
+    "no_expand": [
+      "AS",
+      "BGP"
+    ]
+  },
+  {
+    "id": "acr-36",
+    "category": "acronymes",
+    "theme": "Routage",
+    "question": "Que signifient RIB et FIB ?",
+    "explanation": "La seconde est tirée de la première.",
+    "source": "RFC 3222, section 5.3",
+    "level": "base",
+    "options": [
+      "Routing Information Base et Forwarding Information Base",
+      "Router Interface Buffer et Frame Interface Buffer",
+      "Routing Instance Border et Forwarding Instance Border",
+      "Remote Internet Block et Fixed Internet Block"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : les routes apprises, et celles utilisées pour relayer.",
+      "Faux : ce ne sont pas des mémoires de paquets.",
+      "Faux : le B désigne une base d'informations.",
+      "Faux : ces sigles ne désignent pas des adresses."
+    ],
+    "no_expand": [
+      "FIB",
+      "RIB"
+    ]
+  },
+  {
+    "id": "acr-37",
+    "category": "acronymes",
+    "theme": "Circuits",
+    "question": "Que signifient MPLS et LSR ?",
+    "explanation": "« Multiprotocole » car il peut transporter autre chose qu'IP.",
+    "source": "RFC 3031, section 2",
+    "level": "base",
+    "options": [
+      "MultiProtocol Label Switching et Label Switching Router",
+      "Managed Private Line Service et Leased Service Router",
+      "Multiple Path Load Sharing et Load Sharing Router",
+      "Minimum Path Link State et Link State Router"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : une commutation par étiquettes, et le routeur qui la pratique.",
+      "Faux : MPLS sert à vendre ce genre de service, mais ce n'est pas son sens.",
+      "Faux : répartir la charge est un usage possible, pas le nom.",
+      "Faux : ce n'est pas un protocole à état de liens."
+    ],
+    "no_expand": [
+      "LER",
+      "LSR",
+      "MPLS"
+    ]
+  },
+  {
+    "id": "acr-38",
+    "category": "acronymes",
+    "theme": "Configuration",
+    "question": "Que signifie DHCP ?",
+    "explanation": "L'adresse est prêtée pour une durée limitée, appelée bail.",
+    "source": "RFC 2131",
+    "level": "base",
+    "options": [
+      "Direct Hardware Communication Protocol",
+      "Domain Host Control Protocol",
+      "Distributed Host Connection Protocol",
+      "Dynamic Host Configuration Protocol"
+    ],
+    "answers": [
+      3
+    ],
+    "options_explanations": [
+      "Faux : il ne s'occupe pas du matériel.",
+      "Faux : il ne gère pas les noms de domaine.",
+      "Faux : il configure les machines, il ne les connecte pas entre elles.",
+      "Juste : il donne à une machine son adresse et ses réglages."
+    ],
+    "no_expand": [
+      "DHCP"
+    ]
+  },
+  {
+    "id": "acr-39",
+    "category": "acronymes",
+    "theme": "Sécurité",
+    "question": "Que signifie DMZ ?",
+    "explanation": "L'image vient de la zone tampon entre deux territoires.",
+    "source": "NIST SP 800-41 rev. 1 ; RFC 2828",
+    "level": "base",
+    "no_expand": [
+      "DMZ",
+      "SP"
+    ],
+    "options": [
+      "DeMilitarized Zone",
+      "Data Monitoring Zone",
+      "Direct Management Zone",
+      "Domain Master Zone"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : une zone tampon entre Internet et le réseau interne.",
+      "Faux : la surveillance y est utile, mais ce n'est pas son nom.",
+      "Faux : elle ne sert pas à l'administration.",
+      "Faux : ce sigle n'a pas de lien avec le DNS."
+    ]
+  },
+  {
+    "id": "acr-40",
+    "category": "acronymes",
+    "theme": "Sécurité",
+    "question": "Que signifient VPN et VLAN ?",
+    "explanation": "Virtuel veut dire que la séparation est logique, pas physique.",
+    "source": "RFC 2764 ; IEEE 802.1Q-2022",
+    "level": "base",
+    "options": [
+      "Variable Private Node et Variable Local Area Node",
+      "Virtual Private Network et Virtual Local Area Network",
+      "Virtual Path Number et Virtual Link Address Name",
+      "Verified Public Network et Verified Link Access Number"
+    ],
+    "answers": [
+      1
+    ],
+    "options_explanations": [
+      "Faux : le V signifie virtuel dans les deux cas.",
+      "Juste : un tunnel à travers un réseau public, et un réseau local découpé par logiciel.",
+      "Faux : ces sigles ne désignent pas des identifiants.",
+      "Faux : le P signifie privé, et non public."
+    ],
+    "no_expand": [
+      "VLAN",
+      "VPN"
+    ]
+  },
+  {
+    "id": "acr-41",
+    "category": "acronymes",
+    "theme": "Sécurité",
+    "question": "Que signifient IPsec et IKE ?",
+    "explanation": "Les deux fonctionnent ensemble dans beaucoup de VPN.",
+    "source": "RFC 4301 ; RFC 7296",
+    "level": "base",
+    "options": [
+      "Internet Protocol Security et Internet Key Exchange",
+      "Integrated Protocol Service et Initial Key Exchange",
+      "Internal Packet Security et Internal Key Encryption",
+      "Internet Private Section et Internet Knowledge Engine"
+    ],
+    "answers": [
+      0
+    ],
+    "options_explanations": [
+      "Juste : la protection des paquets IP, et l'échange de clés qui la prépare.",
+      "Faux : l'échange de clés se répète, il n'est pas seulement initial.",
+      "Faux : le I désigne Internet dans les deux cas.",
+      "Faux : ces expressions n'existent pas."
+    ],
+    "no_expand": [
+      "IKE",
+      "IPsec"
+    ]
+  },
+  {
+    "id": "acr-42",
+    "category": "acronymes",
+    "theme": "Normalisation",
+    "question": "Que signifient IETF et IESG ?",
+    "explanation": "Leurs documents publics s'appellent des RFC.",
+    "source": "RFC 2026 ; RFC 3710",
+    "level": "base",
+    "options": [
+      "Internet Exchange Traffic Forum et Internet Exchange Service Group",
+      "Internet Education Task Force et Internet Education Support Group",
+      "Internet Engineering Task Force et Internet Engineering Steering Group",
+      "International Electronic Task Force et International Electronic Standards Group"
+    ],
+    "answers": [
+      2
+    ],
+    "options_explanations": [
+      "Faux : les points d'échange sont un autre sujet.",
+      "Faux : leur mission est technique.",
+      "Juste : ceux qui écrivent les standards, et le groupe qui les approuve.",
+      "Faux : le I désigne Internet, pas international."
+    ],
+    "no_expand": [
+      "IESG",
+      "IETF"
+    ]
+  }
+]
