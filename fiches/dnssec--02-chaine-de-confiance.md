@@ -33,7 +33,7 @@ La séparation est une **convention**, pas une obligation : une clé unique peut
 
 ## Ce qui n'est pas signé
 
-- Les NS de **délégation**, côté parent, et la **colle** ne sont pas signés : le parent n'a pas autorité sur eux.
+- Les NS de **délégation**, côté parent, et les **glue records** ne sont pas signés : le parent n'a pas autorité sur eux.
 - Le **DS**, lui, est signé par le parent.
 - Les NS au **sommet** de la zone fille sont signés par la fille.
 

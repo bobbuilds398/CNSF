@@ -21,9 +21,9 @@ Le DNS est une **application** : il utilise surtout UDP, sur le port 53, et TCP 
 - **Zone** : la partie de ce sous-arbre gérée par un même fichier de zone, sans les sous-parties déléguées.
 - **Délégation** : la zone parente publie les NS de la zone fille.
 
-## La colle (*glue*)
+## Le *glue record* (enregistrement de colle)
 
-Si le serveur de `exemple.fr` s'appelle `ns1.exemple.fr`, il faut son adresse pour demander son adresse. Le parent fournit donc aussi un enregistrement d'adresse : la **colle**. Elle n'est indispensable que si le nom du serveur se trouve **dans la zone déléguée**.
+Si le serveur de `exemple.fr` s'appelle `ns1.exemple.fr`, il faut son adresse pour demander son adresse. Le parent fournit donc aussi l'adresse de ce serveur, dans un **glue record**. Il n'est indispensable que si le nom du serveur se trouve **dans la zone déléguée**.
 
 ## Qui administre
 
@@ -39,7 +39,7 @@ Si le serveur de `exemple.fr` s'appelle `ns1.exemple.fr`, il faut son adresse po
 ? Quelle différence entre un domaine et une zone ?
 ! Le domaine est tout le sous-arbre sous un nom. La zone est la partie gérée ensemble, sans les sous-domaines délégués.
 
-? Quand la colle est-elle indispensable ?
+? Une zone est déléguée à un serveur de noms. Quand le parent doit-il aussi publier un glue record ?
 ! Quand le serveur de noms porte un nom situé dans la zone qu'il sert. Sinon, il faudrait déjà avoir interrogé la zone pour trouver son serveur.
 
 ? Pourquoi hosts.txt a-t-il été abandonné ?

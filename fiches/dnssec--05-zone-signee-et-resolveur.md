@@ -6,7 +6,7 @@
 ## Mettre en place une zone signée
 
 1. Créer la KSK et la ZSK.
-2. Publier les DNSKEY dans la zone et signer les données de la zone (tout, sauf les NS de délégation et la colle).
+2. Publier les DNSKEY dans la zone et signer les données de la zone (tout, sauf les NS de délégation et les glue records).
 3. Vérifier la zone avant de continuer.
 4. Transmettre le **DS** au parent, souvent par le bureau d'enregistrement.
 5. Surveiller les dates d'expiration des RRSIG.
