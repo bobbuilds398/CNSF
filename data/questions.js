@@ -538,7 +538,7 @@ window.QUIZ_QUESTIONS = [
   "theme": "Normalisation",
   "question": "À l'IETF, comment l'approbation d'un standard est-elle décidée ?",
   "explanation": "L'IETF travaille par consensus. Une position « Discuss » bloque le document tant que le point soulevé n'est pas résolu.",
-  "source": "RFC 2026, section 6.1.2 ; RFC 7282",
+  "source": "RFC 2026, section 6.1.2 ; RFC 7282 ; IESG, Ballot Procedures for Documents, 2025",
   "level": "avance",
   "options": [
    "Vote pondéré des entreprises membres, selon leur cotisation annuelle",
@@ -1021,7 +1021,7 @@ window.QUIZ_QUESTIONS = [
   "theme": "DNS inverse",
   "question": "Vous louez un serveur et vous possédez exemple.fr. Qui peut créer le PTR de l'adresse du serveur ?",
   "explanation": "Beaucoup d'hébergeurs proposent ce réglage dans leur interface. Il est important pour un serveur de courrier.",
-  "source": "RFC 1912, section 2.1 ; RFC 2317",
+  "source": "RFC 1035, section 3.5 ; RFC 2317",
   "level": "avance",
   "options": [
    "Le bureau d'enregistrement où exemple.fr a été acheté",
@@ -1950,7 +1950,7 @@ window.QUIZ_QUESTIONS = [
   "theme": "Bit alterné",
   "question": "Dans le protocole du bit alterné, à quoi sert le numéro 0 ou 1 ?",
   "explanation": "Un seul message est en attente à la fois. Deux valeurs suffisent donc, si le lien ne change pas l'ordre des messages.",
-  "source": "K. Bartlett, R. Scantlebury et P. Wilkinson, A Note on Reliable Full-Duplex Transmission over Half-Duplex Links, CACM, 1969",
+  "source": "K. Bartlett, R. Scantlebury et P. Wilkinson, A Note on Reliable Full-Duplex Transmission over Half-Duplex Links, CACM, 1969 ; L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
   "level": "base",
   "options": [
    "À signaler au récepteur si le message est corrompu",
@@ -1974,7 +1974,7 @@ window.QUIZ_QUESTIONS = [
   "theme": "Bit alterné",
   "question": "Dans le protocole du bit alterné, un récepteur a déjà livré le message 0 et attend le 1. Il reçoit de nouveau le message 0. Que fait-il ?",
   "explanation": "Il faut éviter le doublon pour l'application, tout en débloquant l'émetteur.",
-  "source": "K. Bartlett, R. Scantlebury et P. Wilkinson, A Note on Reliable Full-Duplex Transmission over Half-Duplex Links, CACM, 1969",
+  "source": "K. Bartlett, R. Scantlebury et P. Wilkinson, A Note on Reliable Full-Duplex Transmission over Half-Duplex Links, CACM, 1969 ; L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
   "level": "avance",
   "options": [
    "Il le garde jusqu'à l'arrivée du message 1",
@@ -2022,7 +2022,7 @@ window.QUIZ_QUESTIONS = [
   "theme": "Délai de retransmission",
   "question": "TCP retransmet un segment, puis reçoit son ACK. Sans autre information, pourquoi ne pas en tirer une mesure du RTT ?",
   "explanation": "C'est la règle de Karn. L'option d'horodatage de TCP permet de lever l'ambiguïté.",
-  "source": "RFC 6298, section 3 ; RFC 7323, section 4",
+  "source": "RFC 6298, section 3",
   "level": "avance",
   "options": [
    "L'ACK d'une copie est envoyé avec un délai volontaire",
@@ -3582,7 +3582,7 @@ window.QUIZ_QUESTIONS = [
   "theme": "Comparaison",
   "question": "Quel est le prix à payer pour passer d'un vecteur de distances à un état de liens ?",
   "explanation": "Un vecteur de distances ne garde que des distances. Un état de liens garde tous les liens.",
-  "source": "RFC 2453, section 3.2 ; RFC 2328, section 2",
+  "source": "J. McQuillan, I. Richer et E. Rosen, The New Routing Algorithm for the ARPANET, IEEE Trans. on Communications, 1980 ; RFC 2453, section 3.2",
   "level": "base",
   "options": [
    "Des boucles permanentes dès que le réseau dépasse 15 sauts",
@@ -3870,7 +3870,7 @@ window.QUIZ_QUESTIONS = [
   "theme": "ALOHA",
   "question": "Pourquoi la période de vulnérabilité d'ALOHA pur dure-t-elle deux durées de trame ?",
   "explanation": "Avec une trame émise à t, les débuts dangereux vont de t − 1 à t + 1. En discrétisant, il ne reste que la même tranche.",
-  "source": "N. Abramson, Development of the ALOHANET, IEEE Trans. on Information Theory, vol. 31, n° 2, 1985",
+  "source": "N. Abramson, The ALOHA System, Fall Joint Computer Conference, 1970",
   "level": "avance",
   "options": [
    "Une trame peut être heurtée par toute trame commencée une durée avant ou après elle",
@@ -4674,7 +4674,7 @@ window.QUIZ_QUESTIONS = [
   "theme": "Attaques sur TCP",
   "question": "Une connexion HTTPS traverse un réseau hostile. Contre quoi TLS ne protège-t-il pas ?",
   "explanation": "L'en-tête TCP n'est pas protégé. Un attaquant peut donc interrompre l'échange, sans pouvoir le lire ni le modifier.",
-  "source": "RFC 8446, annexe E ; RFC 5961, section 1",
+  "source": "RFC 3552, section 4.5.2 ; RFC 5961, section 1",
   "level": "avance",
   "options": [
    "La lecture du contenu échangé",
@@ -4944,7 +4944,7 @@ window.QUIZ_QUESTIONS = [
   "theme": "DMZ",
   "question": "Quels serveurs place-t-on dans une DMZ ?",
   "explanation": "Si un serveur de la DMZ est compromis, le réseau interne reste derrière une seconde barrière.",
-  "source": "NIST SP 800-41 rev. 1, section 3.1 ; ANSSI, Recommandations relatives à l'interconnexion d'un système d'information à Internet, 2020",
+  "source": "NIST SP 800-41 rev. 1, section 3.1 ; ANSSI, Recommandations relatives à l'interconnexion d'un SI à Internet, 2020, section 2.1",
   "level": "base",
   "no_expand": [
    "SP"
@@ -4971,7 +4971,7 @@ window.QUIZ_QUESTIONS = [
   "theme": "DMZ",
   "question": "Un serveur web en DMZ reçoit des commandes. Quel est le moyen le plus sûr de les transmettre au réseau interne ?",
   "explanation": "On peut aussi chiffrer les commandes avec une clé publique. Le serveur exposé ne garde alors aucun moyen de les relire.",
-  "source": "NIST SP 800-41 rev. 1, section 3.1 ; ANSSI, Recommandations relatives à l'interconnexion d'un système d'information à Internet, 2020",
+  "source": "NIST SP 800-41 rev. 1, section 3.1 ; ANSSI, Recommandations relatives à l'interconnexion d'un SI à Internet, 2020, section 2.2.2",
   "level": "avance",
   "no_expand": [
    "SP"
@@ -6197,7 +6197,7 @@ window.QUIZ_QUESTIONS = [
   "theme": "Sécurité",
   "question": "Que signifie DMZ ?",
   "explanation": "L'image vient de la zone tampon entre deux territoires.",
-  "source": "NIST SP 800-41 rev. 1 ; RFC 2828",
+  "source": "NIST SP 800-41 rev. 1",
   "level": "base",
   "no_expand": [
    "DMZ",

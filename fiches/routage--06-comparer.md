@@ -34,7 +34,7 @@ Ici, si D tombe, il reste C–A–B–E, sans cycle. Si A tombe, il reste le cyc
 ## Questions types
 
 ? Quel algorithme utilise un protocole à état de liens ?
-! Dijkstra, appliqué par chaque routeur à la carte complète.
+! L'algorithme de Dijkstra. Chaque routeur l'applique à la carte complète du réseau pour trouver le chemin le moins cher vers chaque destination.
 
 ? Sur ce réseau, la panne de E peut-elle provoquer un comptage à l'infini ?
-! Oui. Les cycles A–B–D et A–C–D subsistent.
+! Oui. E disparaît, mais A, B, C et D restent reliés en boucles, comme A–B–D et A–C–D. Ils peuvent donc continuer à s'annoncer une ancienne route vers E, avec une distance qui augmente à chaque tour.

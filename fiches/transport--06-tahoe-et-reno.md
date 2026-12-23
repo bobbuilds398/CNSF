@@ -3,6 +3,11 @@
 
 **On accélère tant que tout passe. On freine à la première perte.**
 
+## Les deux mots à connaître
+
+- **Fenêtre de congestion** : nombre de segments que l'émetteur peut avoir en route sans avoir reçu leur ACK.
+- **Seuil** : limite sous laquelle la fenêtre grandit vite, et à partir de laquelle elle grandit lentement.
+
 {{fig:fenetre}}
 
 ## Les deux vitesses
@@ -19,7 +24,7 @@
 | Délai expiré | Seuil = moitié, fenêtre = 1 | Seuil = moitié, fenêtre = 1 |
 | Trois ACK dupliqués | Seuil = moitié, fenêtre = 1 | Seuil = moitié, fenêtre = **moitié** |
 
-Avec une fenêtre de 16 : le seuil passe à 8. Après un délai expiré, la fenêtre repart de 1.
+Exemple : la fenêtre est de 16 et le délai de retransmission expire. Le seuil passe à 8, la moitié de 16, et la fenêtre repart de 1. Elle double jusqu'à 8, puis augmente de 1 par RTT.
 
 ## Pourquoi Reno est plus souple
 
@@ -36,5 +41,5 @@ Avec une fenêtre de 16 : le seuil passe à 8. Après un délai expiré, la fen�
 ? Pourquoi dit-on « démarrage lent » alors que la fenêtre double ?
 ! Il part d'une très petite fenêtre, au lieu d'envoyer d'un coup tout ce que le récepteur accepte.
 
-? Fenêtre de 20, trois ACK dupliqués avec Reno. Et ensuite ?
-! Le seuil et la fenêtre passent à 10, puis la fenêtre augmente d'environ 1 par RTT.
+? La fenêtre de congestion est de 20 segments. L'émetteur, qui utilise Reno, reçoit trois ACK dupliqués. Que fait-il, étape par étape ?
+! 1) Il en déduit qu'un segment est perdu, mais que les suivants arrivent : la congestion est modérée. 2) Il renvoie aussitôt le segment manquant. 3) Il divise la fenêtre par deux : 20 / 2 = 10. Le seuil prend la même valeur. 4) La fenêtre est déjà au seuil, donc pas de démarrage lent : elle grandit d'un segment par RTT, soit 10, 11, 12… Tahoe, lui, serait reparti de 1.

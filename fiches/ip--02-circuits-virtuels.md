@@ -43,4 +43,4 @@ Table d'un LSR :
 ! Les routeurs devraient garder une ligne par échange, et chaque petit message attendrait l'établissement du circuit.
 
 ? Avec la table ci-dessus, que devient un paquet reçu sur le port 2 avec l'étiquette 5 ?
-! Il sort par le port 3 avec l'étiquette 9.
+! Le routeur cherche la ligne « port d'entrée 2, étiquette 5 ». Elle indique la sortie : port 3, étiquette 9. Il remplace donc l'étiquette 5 par 9 et envoie le paquet par le port 3.

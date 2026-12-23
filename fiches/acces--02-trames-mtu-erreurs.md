@@ -39,4 +39,4 @@ Un seul fragment perdu : tout le paquet est perdu.
 ! Ils peuvent passer par d'autres routeurs. Attendre et stocker les morceaux le ralentirait.
 
 ? Un code a une distance de 5. Que peut-il faire ?
-! Détecter jusqu'à 4 erreurs, ou en corriger jusqu'à 2.
+! La distance est le nombre de bits qui séparent au moins deux mots valides. Avec 5, jusqu'à 4 bits faux ne donnent jamais un autre mot valide : l'erreur se voit. Avec 2 bits faux au plus, le mot d'origine reste le plus proche : on peut corriger.

@@ -98,6 +98,7 @@ window.QUIZ_GLOSSARY = {
   "RTS/CTS": "Request To Send / Clear To Send",
   "RTT": "Round-Trip Time",
   "SERVFAIL": "SERVer FAILure",
+  "SI": "Système d'Information",
   "SIFS": "Short Inter-Frame Space",
   "SMTP": "Simple Mail Transfer Protocol",
   "SOA": "Start Of Authority",

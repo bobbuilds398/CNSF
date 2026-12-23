@@ -37,4 +37,4 @@ Exemple : 1 à 6 envoyés, 3 perdu. Go-Back-N renvoie 3, 4, 5, 6. La retransmiss
 ! Non. Elle limite la quantité de messages en attente d'ACK. Elle ne donne pas de numéro.
 
 ? Le bit alterné est-il une fenêtre glissante ?
-! Oui, avec une fenêtre de taille 1.
+! Oui, avec une fenêtre de taille 1 : un seul message peut être en attente d'ACK. L'émetteur ne passe au suivant qu'après l'avoir reçu.

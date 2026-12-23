@@ -1057,7 +1057,7 @@
     "theme": "Sécurité",
     "question": "Que signifie DMZ ?",
     "explanation": "L'image vient de la zone tampon entre deux territoires.",
-    "source": "NIST SP 800-41 rev. 1 ; RFC 2828",
+    "source": "NIST SP 800-41 rev. 1",
     "level": "base",
     "no_expand": [
       "DMZ",

@@ -293,7 +293,7 @@
     "theme": "DNS inverse",
     "question": "Vous louez un serveur et vous possédez exemple.fr. Qui peut créer le PTR de l'adresse du serveur ?",
     "explanation": "Beaucoup d'hébergeurs proposent ce réglage dans leur interface. Il est important pour un serveur de courrier.",
-    "source": "RFC 1912, section 2.1 ; RFC 2317",
+    "source": "RFC 1035, section 3.5 ; RFC 2317",
     "level": "avance",
     "options": [
       "Le bureau d'enregistrement où exemple.fr a été acheté",

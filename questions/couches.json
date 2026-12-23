@@ -537,7 +537,7 @@
     "theme": "Normalisation",
     "question": "À l'IETF, comment l'approbation d'un standard est-elle décidée ?",
     "explanation": "L'IETF travaille par consensus. Une position « Discuss » bloque le document tant que le point soulevé n'est pas résolu.",
-    "source": "RFC 2026, section 6.1.2 ; RFC 7282",
+    "source": "RFC 2026, section 6.1.2 ; RFC 7282 ; IESG, Ballot Procedures for Documents, 2025",
     "level": "avance",
     "options": [
       "Vote pondéré des entreprises membres, selon leur cotisation annuelle",

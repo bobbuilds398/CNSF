@@ -40,7 +40,7 @@ Il annonce que la connexion n'existe pas ici, par exemple après un redémarrage
 ## Questions types
 
 ? Le client envoie SYN avec le numéro 1000. Que contient la réponse du serveur ?
-! Un SYN avec son propre numéro initial, et un ACK de valeur 1001.
+! Un SYN avec le numéro initial choisi par le serveur, et un ACK de valeur 1001. Le SYN compte pour un numéro : 1001 signifie « j'ai reçu 1000, j'attends 1001 ».
 
 ? Quelle différence entre FIN et RST ?
 ! FIN ferme proprement un sens, après les dernières données. RST interrompt les deux sens immédiatement.

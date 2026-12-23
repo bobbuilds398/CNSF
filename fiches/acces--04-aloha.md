@@ -46,4 +46,4 @@ Si N stations émettent chacune avec une probabilité `p` par tranche :
 ! Une trame émise à l'instant t entre en collision avec toute trame commencée entre t − 1 et t + 1, en durées de trame.
 
 ? Dix stations toujours actives utilisent ALOHA discrétisé. Quelle probabilité choisir, et pour quelle utilisation ?
-! p = 1/10. U = (1 − 1/10)^9 ≈ 0,387.
+! p = 1/10, soit 1/N : en moyenne, une seule station émet par tranche. L'utilisation est la probabilité qu'une station émette et que les 9 autres se taisent : U = 10 × 1/10 × (9/10)^9 ≈ 0,387, soit 38,7 % des tranches.

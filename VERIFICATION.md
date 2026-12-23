@@ -15,16 +15,25 @@ Tous les calculs ont été refaits.
 
 ## Comparé au texte des documents, par extraits
 
-RFC 1034, 1035, 1122, 1812, 2131, 2308, 2453, 2663, 2993, 3031, 3222, 3596, 4035, 4787, 4861, 4903, 5011, 5155, 5452, 5681, 5961, 6298, 6598, 6781, 7020, 7208, 7766, 8200, 8445, 8767, 9110, 9112, 9276, 9293, 9364, 9499.
+- **RFC** : 768, 791, 826, 894, 896, 1034, 1035, 1122, 1662, 1812, 1912, 1918, 1930, 1958, 2026, 2131, 2181, 2308, 2317, 2453, 2637, 2663, 2764, 2993, 3022, 3031, 3168, 3222, 3225, 3550, 3552, 3596, 3710, 3833, 4033, 4034, 4035, 4274, 4291, 4632, 4787, 4861, 4903, 5011, 5155, 5227, 5452, 5681, 5961, 6056, 6298, 6520, 6598, 6781, 6888, 7020, 7208, 7282, 7513, 7766, 8200, 8201, 8445, 8489, 8656, 8767, 9110, 9112, 9276, 9293, 9364, 9499.
+- **Articles et livres** : Abramson, 1970 ; Bartlett et al., 1969 ; Brakmo et Peterson, 1995 ; Fall et Floyd, 1996 ; Joncheray, 1995 ; Khanna et Zinky, 1989 ; Kleinrock et Tobagi, 1975 ; McQuillan et al., 1980 ; Peterson et Davie, section 2.5 ; Roberts, 1975 ; Saltzer et al., 1984.
+- **Guides** : ANSSI, interconnexion à Internet, 2020 ; NIST SP 800-41, sections 2.1.2 et 3.1 ; IESG, procédure de vote ; ancres de confiance de l'IANA.
+- **Tables des matières ou extraits publics** : IEEE 802, articles 5 et 8 ; IEEE 802.1D, articles 7.7 à 7.9 ; IEEE 802.1X, article 6 ; IEEE 802.3, article 4.2.3.2.5 ; ISO 7498-1, articles 6 et 7 ; ISO 9314-2, titre.
 
-McQuillan et al., 1980 ; Khanna et Zinky, 1989 ; NIST SP 800-41, sections 2.1.2 et 3.1 ; ancres de confiance de l'IANA.
+## Vérifié en partie
 
-## Non relu directement
+Ces RFC sont longues. Seule une partie de leur texte a pu être lue, et elle ne contenait pas toutes les sections citées : 2328, 4271, 4301, 5280, 7296.
 
-- Normes IEEE 802.1Q, 802.3, 802.5 et 802.11, normes ISO, documents de l'ANSSI : les numéros d'articles cités sont à confirmer.
-- La plupart des livres et articles de recherche cités.
-- Les autres RFC citées, dont 768, 791, 826, 3552, 4034, 4301, 6520, 7296 et 8446.
-- La source de la question sur le sens de DMZ.
+## Pas encore vérifié
+
+- RFC 5321, section 5.1.
+- IEEE 802.1Q, article 9.6 ; IEEE 802.3, articles 3.2.7, 3.2.9, 4.2.3.3 et 4.4.2 ; IEEE 802.5 ; numéros d'articles d'IEEE 802.11.
+- Tanenbaum et Wetherall ; Bertsekas et Gallager ; Norton ; Baran ; Jain ; Hamming ; Ramakrishnan et Yang ; Francois et Bonaventure ; Jacobson et Karels ; Schneier et Mudge ; Geer et al. ; Deering ; Dijkstra ; Abramson, 1977.
+- La source de la question sur l'usage d'un VPN en Wi-Fi public.
+
+## Sources corrigées après vérification
+
+Onze questions citaient un document qui n'appuyait pas bien la réponse, ou une référence imprécise. Les réponses étaient justes, seules les sources ont changé : acc-03, acr-39, atk-07, atk-18, atk-19, cou-23, dns-13, rou-09, tra-06, tra-07, tra-09.
 
 ## Points où des documents courants se trompent
 

@@ -40,7 +40,7 @@ Le chemin direct n'est pas toujours le plus court.
 ## Questions types
 
 ? Un routeur x a deux voisins : y à 2, z à 5. y annonce d à 6, z annonce d à 1. Que choisit x ?
-! Via y : 2 + 6 = 8. Via z : 5 + 1 = 6. x choisit z, à 6.
+! x ajoute le coût pour joindre chaque voisin à la distance que ce voisin annonce. Par y : 2 + 6 = 8. Par z : 5 + 1 = 6. Il choisit donc z comme prochain saut, avec une distance de 6.
 
 ? Que contient un vecteur de distances ?
 ! La liste des destinations connues, avec la distance de chacune. Pas les chemins, ni la carte.

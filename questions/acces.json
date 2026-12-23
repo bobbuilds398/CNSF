@@ -53,7 +53,7 @@
     "theme": "ALOHA",
     "question": "Pourquoi la période de vulnérabilité d'ALOHA pur dure-t-elle deux durées de trame ?",
     "explanation": "Avec une trame émise à t, les débuts dangereux vont de t − 1 à t + 1. En discrétisant, il ne reste que la même tranche.",
-    "source": "N. Abramson, Development of the ALOHANET, IEEE Trans. on Information Theory, vol. 31, n° 2, 1985",
+    "source": "N. Abramson, The ALOHA System, Fall Joint Computer Conference, 1970",
     "level": "avance",
     "options": [
       "Une trame peut être heurtée par toute trame commencée une durée avant ou après elle",

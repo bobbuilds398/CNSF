@@ -345,7 +345,7 @@
     "theme": "Comparaison",
     "question": "Quel est le prix à payer pour passer d'un vecteur de distances à un état de liens ?",
     "explanation": "Un vecteur de distances ne garde que des distances. Un état de liens garde tous les liens.",
-    "source": "RFC 2453, section 3.2 ; RFC 2328, section 2",
+    "source": "J. McQuillan, I. Richer et E. Rosen, The New Routing Algorithm for the ARPANET, IEEE Trans. on Communications, 1980 ; RFC 2453, section 3.2",
     "level": "base",
     "options": [
       "Des boucles permanentes dès que le réseau dépasse 15 sauts",

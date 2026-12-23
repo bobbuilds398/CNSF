@@ -36,7 +36,7 @@ La première est annoncée. La seconde est une **estimation** de l'émetteur.
 ## Questions types
 
 ? Fenêtre du récepteur : 20. Fenêtre de congestion : 8. Déjà en route : 5. Combien peut-on envoyer ?
-! 3 segments : min(20, 8) − 5.
+! La plus petite des deux fenêtres fixe la limite : 8 segments en route au maximum. Il y en a déjà 5, donc on peut encore en envoyer 8 − 5 = 3.
 
 ? Pourquoi agrandir les files ne suffit-il pas ?
 ! La file absorbe une pointe, mais pas une surcharge durable. Elle ajoute surtout du délai.

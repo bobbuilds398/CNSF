@@ -46,7 +46,7 @@ SPF liste, dans un TXT, les serveurs autorisés à envoyer du courrier pour un d
 ## Questions types
 
 ? Un domaine a deux MX, de préférence 10 et 20. Lequel est contacté en premier ?
-! Celui de préférence 10. L'autre sert de secours.
+! Celui de préférence 10, car la valeur la plus basse est prioritaire. L'autre sert de secours si le premier ne répond pas.
 
 ? Pourquoi ne peut-on pas mettre un CNAME au sommet d'une zone ?
 ! Le sommet porte obligatoirement SOA et NS. Or un nom avec un CNAME ne doit porter aucune autre donnée.

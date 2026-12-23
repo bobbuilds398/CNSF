@@ -43,7 +43,7 @@
 ! L'émetteur doit encore émettre quand la collision la plus lointaine lui revient. 512 bits couvrent l'aller-retour maximal prévu à 10 Mbit/s, soit 51,2 µs.
 
 ? Après la 3e collision, quelles sont les attentes possibles à 10 Mbit/s ?
-! K vaut de 0 à 7, donc de 0 à 7 × 51,2 = 358,4 µs.
+! Après la n-ième collision, la station tire un nombre K entre 0 et 2^n − 1. Ici n = 3, donc K va de 0 à 7. Chaque unité vaut 512 temps bit, soit 51,2 µs à 10 Mbit/s. L'attente va donc de 0 à 7 × 51,2 = 358,4 µs.
 
 ? Pourquoi CSMA/CD a-t-il disparu des réseaux commutés ?
 ! Chaque machine a son propre lien en duplex intégral avec le commutateur. Le médium n'est plus partagé.

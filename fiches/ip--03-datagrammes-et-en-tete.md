@@ -38,7 +38,7 @@
 ## Questions types
 
 ? Pourquoi la somme de contrôle IPv4 change-t-elle à chaque routeur ?
-! Le TTL diminue, donc l'en-tête change.
+! Chaque routeur diminue le TTL de 1. Ce champ fait partie de l'en-tête, que la somme de contrôle protège : il faut donc la recalculer.
 
 ? Que se passerait-il sans TTL ?
 ! Un paquet pris dans une boucle tournerait sans fin. Les boucles finiraient par remplir les liens.

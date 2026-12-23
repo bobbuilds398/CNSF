@@ -36,7 +36,7 @@ Des adresses au même préfixe se trouvent **au même endroit** du réseau. C'es
 ## Questions types
 
 ? 10.0.5.70/26 et 10.0.5.130 sont-elles sur le même réseau ?
-! Non. La première est dans le bloc 64 à 127, la seconde dans le bloc 128 à 191.
+! Non. Un /26 laisse 6 bits libres, donc des blocs de 64 adresses : 0 à 63, 64 à 127, 128 à 191, 192 à 255. 70 est dans le deuxième bloc, 130 dans le troisième.
 
 ? Comment couper 192.168.2.0/24 en deux moitiés ?
 ! 192.168.2.0/25 (de 0 à 127) et 192.168.2.128/25 (de 128 à 255). Le 25e bit les distingue.

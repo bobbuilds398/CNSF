@@ -153,7 +153,7 @@
     "theme": "Attaques sur TCP",
     "question": "Une connexion HTTPS traverse un réseau hostile. Contre quoi TLS ne protège-t-il pas ?",
     "explanation": "L'en-tête TCP n'est pas protégé. Un attaquant peut donc interrompre l'échange, sans pouvoir le lire ni le modifier.",
-    "source": "RFC 8446, annexe E ; RFC 5961, section 1",
+    "source": "RFC 3552, section 4.5.2 ; RFC 5961, section 1",
     "level": "avance",
     "options": [
       "La lecture du contenu échangé",
@@ -423,7 +423,7 @@
     "theme": "DMZ",
     "question": "Quels serveurs place-t-on dans une DMZ ?",
     "explanation": "Si un serveur de la DMZ est compromis, le réseau interne reste derrière une seconde barrière.",
-    "source": "NIST SP 800-41 rev. 1, section 3.1 ; ANSSI, Recommandations relatives à l'interconnexion d'un système d'information à Internet, 2020",
+    "source": "NIST SP 800-41 rev. 1, section 3.1 ; ANSSI, Recommandations relatives à l'interconnexion d'un SI à Internet, 2020, section 2.1",
     "level": "base",
     "no_expand": [
       "SP"
@@ -450,7 +450,7 @@
     "theme": "DMZ",
     "question": "Un serveur web en DMZ reçoit des commandes. Quel est le moyen le plus sûr de les transmettre au réseau interne ?",
     "explanation": "On peut aussi chiffrer les commandes avec une clé publique. Le serveur exposé ne garde alors aucun moyen de les relire.",
-    "source": "NIST SP 800-41 rev. 1, section 3.1 ; ANSSI, Recommandations relatives à l'interconnexion d'un système d'information à Internet, 2020",
+    "source": "NIST SP 800-41 rev. 1, section 3.1 ; ANSSI, Recommandations relatives à l'interconnexion d'un SI à Internet, 2020, section 2.2.2",
     "level": "avance",
     "no_expand": [
       "SP"

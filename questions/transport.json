@@ -125,7 +125,7 @@
     "theme": "Bit alterné",
     "question": "Dans le protocole du bit alterné, à quoi sert le numéro 0 ou 1 ?",
     "explanation": "Un seul message est en attente à la fois. Deux valeurs suffisent donc, si le lien ne change pas l'ordre des messages.",
-    "source": "K. Bartlett, R. Scantlebury et P. Wilkinson, A Note on Reliable Full-Duplex Transmission over Half-Duplex Links, CACM, 1969",
+    "source": "K. Bartlett, R. Scantlebury et P. Wilkinson, A Note on Reliable Full-Duplex Transmission over Half-Duplex Links, CACM, 1969 ; L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
     "level": "base",
     "options": [
       "À signaler au récepteur si le message est corrompu",
@@ -149,7 +149,7 @@
     "theme": "Bit alterné",
     "question": "Dans le protocole du bit alterné, un récepteur a déjà livré le message 0 et attend le 1. Il reçoit de nouveau le message 0. Que fait-il ?",
     "explanation": "Il faut éviter le doublon pour l'application, tout en débloquant l'émetteur.",
-    "source": "K. Bartlett, R. Scantlebury et P. Wilkinson, A Note on Reliable Full-Duplex Transmission over Half-Duplex Links, CACM, 1969",
+    "source": "K. Bartlett, R. Scantlebury et P. Wilkinson, A Note on Reliable Full-Duplex Transmission over Half-Duplex Links, CACM, 1969 ; L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
     "level": "avance",
     "options": [
       "Il le garde jusqu'à l'arrivée du message 1",
@@ -197,7 +197,7 @@
     "theme": "Délai de retransmission",
     "question": "TCP retransmet un segment, puis reçoit son ACK. Sans autre information, pourquoi ne pas en tirer une mesure du RTT ?",
     "explanation": "C'est la règle de Karn. L'option d'horodatage de TCP permet de lever l'ambiguïté.",
-    "source": "RFC 6298, section 3 ; RFC 7323, section 4",
+    "source": "RFC 6298, section 3",
     "level": "avance",
     "options": [
       "L'ACK d'une copie est envoyé avec un délai volontaire",

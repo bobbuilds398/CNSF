@@ -39,7 +39,7 @@ Content-Length: 1256
 ## Questions types
 
 ? Comment un serveur sait-il quel site est demandé quand il en héberge dix ?
-! Il lit l'en-tête Host de la requête.
+! Il lit l'en-tête Host de la requête, qui contient le nom du site. L'adresse IP ne suffit pas, puisque les dix sites partagent la même.
 
 ? À quoi sert Content-Length ?
 ! Il donne la taille du corps en octets. TCP transporte un flux sans limites de messages, il faut donc dire où le corps s'arrête.
