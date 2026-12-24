@@ -779,7 +779,7 @@ window.QUIZ_QUESTIONS = [
   "id": "dns-03",
   "category": "dns",
   "theme": "Délégation",
-  "question": "Dans le DNS, la zone .fr confie la gestion de exemple.fr à d'autres serveurs de noms : c'est une délégation. Dans quel cas la zone .fr doit-elle aussi donner l'adresse IP de ces serveurs, dans un « glue record » (enregistrement de colle) ?",
+  "question": "Dans le DNS, la zone .fr confie la gestion de exemple.fr à d'autres serveurs de noms : c'est une délégation. Dans quel cas la zone .fr doit-elle aussi donner l'adresse IP de ces serveurs, dans un « glue record » (enregistrement de rattachement) ?",
   "explanation": "Pour joindre ns1.exemple.fr, il faut demander son adresse à la zone exemple.fr, donc à ns1.exemple.fr. Le « glue record », placé dans la zone .fr, donne cette adresse et rompt le cercle.",
   "source": "RFC 9499, section 7 ; RFC 1034, section 4.2.1",
   "level": "avance",
@@ -2335,7 +2335,7 @@ window.QUIZ_QUESTIONS = [
   "theme": "Congestion",
   "question": "Quelle est la différence entre contrôle de flux et contrôle de congestion ?",
   "explanation": "L'émetteur respecte la plus petite des deux limites.",
-  "source": "V. Jacobson et M. Karels, Congestion Avoidance and Control, SIGCOMM, 1988",
+  "source": "V. Jacobson et M. Karels, Congestion Avoidance and Control, novembre 1988, version révisée de l'article de SIGCOMM 1988",
   "level": "base",
   "options": [
    "Le premier protège le récepteur, le second protège le réseau",
@@ -2383,7 +2383,7 @@ window.QUIZ_QUESTIONS = [
   "theme": "Congestion",
   "question": "Tous les émetteurs retransmettent les paquets perdus sans jamais ralentir. Par quel mécanisme cela provoque-t-il un effondrement de congestion ?",
   "explanation": "Ce phénomène a été observé sur Internet en octobre 1986. Le remède est de ralentir quand des pertes apparaissent.",
-  "source": "V. Jacobson et M. Karels, Congestion Avoidance and Control, SIGCOMM, 1988",
+  "source": "V. Jacobson et M. Karels, Congestion Avoidance and Control, novembre 1988, version révisée de l'article de SIGCOMM 1988",
   "level": "avance",
   "options": [
    "Les files se vident trop vite, et les liens restent inutilisés entre deux envois",
@@ -3070,7 +3070,7 @@ window.QUIZ_QUESTIONS = [
   "theme": "Circuits et paquets",
   "question": "Qu'est-ce qui caractérise la commutation de paquets par datagrammes, comme dans IP, par rapport à la commutation de circuits ?",
   "explanation": "Un circuit garantit une capacité, mais il faut l'établir et elle est perdue pendant les silences.",
-  "source": "RFC 1812, section 2.2 ; P. Baran, On Distributed Communications, RAND, 1964",
+  "source": "RFC 1812, section 2.2 ; P. Baran, On Distributed Communications: I. Introduction to Distributed Communications Networks, RAND, mémorandum 3420, 1964",
   "level": "base",
   "options": [
    "Aucun chemin n'est réservé avant l'envoi des données",
@@ -3411,7 +3411,7 @@ window.QUIZ_QUESTIONS = [
   "theme": "État de liens",
   "question": "Dans un protocole à état de liens, quel algorithme calcule les routes ?",
   "explanation": "Dijkstra est aussi appelé « plus court chemin d'abord », d'où le nom d'OSPF.",
-  "source": "RFC 2328, sections 2.1 et 16.1",
+  "source": "RFC 2328, sections 1.1 et 16.1",
   "level": "base",
   "options": [
    "Diffie-Hellman",
@@ -3606,10 +3606,10 @@ window.QUIZ_QUESTIONS = [
   "theme": "Comparaison",
   "question": "Un lien tombe dans un réseau à état de liens. Des boucles de routage peuvent-elles apparaître ?",
   "explanation": "Le TTL limite les dégâts pendant ce court moment.",
-  "source": "RFC 1812, section 5.3.1 ; P. Francois et O. Bonaventure, Avoiding Transient Loops during the Convergence of Link-State Routing Protocols, IEEE Trans. on Networking, 2007",
+  "source": "RFC 1812, section 5.3.1 ; P. Francois et O. Bonaventure, Avoiding Transient Loops during the Convergence of Link-State Routing Protocols, Transactions on Networking (IEEE et ACM), 2007",
   "level": "avance",
   "options": [
-   "Oui, brièvement, tant que les routeurs n'ont pas tous la même carte",
+   "Oui, brièvement, tant que les routeurs n'ont pas tous mis à jour leur table",
    "Oui, durablement, jusqu'à ce qu'un administrateur redémarre les routeurs",
    "Non, car l'algorithme de Dijkstra ne produit que des chemins sans boucle",
    "Non, car les paquets sont mis en attente jusqu'à la fin du calcul"
@@ -3618,7 +3618,7 @@ window.QUIZ_QUESTIONS = [
    0
   ],
   "options_explanations": [
-   "Juste : elles disparaissent quand tous ont reçu les LSA et recalculé.",
+   "Juste : elles disparaissent quand tous ont reçu les LSA, recalculé leurs chemins et mis à jour leur table.",
    "Faux : les routeurs convergent d'eux-mêmes.",
    "Faux : vrai pour une carte donnée, mais les cartes diffèrent un instant.",
    "Faux : les routeurs continuent de relayer."
@@ -3822,7 +3822,7 @@ window.QUIZ_QUESTIONS = [
   "theme": "Partage du médium",
   "question": "Quatre stations se partagent un canal. Une seule obtient tout le débit. Que vaut l'indice d'équité de Jain ?",
   "explanation": "L'indice (Σx)² / (N·Σx²) va de 1/N, quand une station prend tout, à 1, quand toutes ont le même débit.",
-  "source": "R. Jain et al., A Quantitative Measure of Fairness, rapport technique 301 de Digital Equipment Corporation, 1984",
+  "source": "R. Jain, D. Chiu et W. Hawe, A Quantitative Measure of Fairness and Discrimination for Resource Allocation in Shared Computer Systems, rapport technique 301 de Digital Equipment Corporation, 1984",
   "level": "avance",
   "options": [
    "0",
@@ -4014,7 +4014,7 @@ window.QUIZ_QUESTIONS = [
   "theme": "Stabilisation",
   "question": "Sur un canal partagé, une station vient de réussir et garde une forte probabilité d'émission. Les autres, après des collisions, ont beaucoup réduit la leur. Comment s'appelle le phénomène qui en résulte ?",
   "explanation": "Une borne haute sur la probabilité d'émission réduit cet effet. Une borne basse évite la famine des autres stations.",
-  "source": "K. K. Ramakrishnan et H. Yang, The Ethernet Capture Effect, IEEE Conference on Local Computer Networks, 1994",
+  "source": "K. K. Ramakrishnan et H. Yang, The Ethernet Capture Effect: Analysis and Solution, IEEE Conference on Local Computer Networks, 1994",
   "level": "avance",
   "options": [
    "L'effet de capture",
@@ -4919,8 +4919,8 @@ window.QUIZ_QUESTIONS = [
   "category": "securite",
   "theme": "Anatomie d'une attaque",
   "question": "Quelle habitude protège le mieux sur un Wi-Fi public ?",
-  "explanation": "Il faut aussi que les requêtes DNS passent dans le VPN.",
-  "source": "RFC 3552, section 3 ; ANSSI, Bonnes pratiques à l'usage des professionnels en déplacement, 2019",
+  "explanation": "Il faut aussi que les requêtes DNS passent dans le VPN. Si le Wi-Fi impose d'abord une page de connexion, n'y saisis aucun mot de passe et n'ouvre rien d'autre avant le VPN.",
+  "source": "RFC 3552, section 3 ; ANSSI, Recommandations sur le nomadisme numérique, version 2.0, 2023, sections 3.3.6 et 3.4.3",
   "level": "base",
   "options": [
    "Choisir le réseau qui porte exactement le nom de l'hôtel",

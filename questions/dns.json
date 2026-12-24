@@ -51,7 +51,7 @@
     "id": "dns-03",
     "category": "dns",
     "theme": "Délégation",
-    "question": "Dans le DNS, la zone .fr confie la gestion de exemple.fr à d'autres serveurs de noms : c'est une délégation. Dans quel cas la zone .fr doit-elle aussi donner l'adresse IP de ces serveurs, dans un « glue record » (enregistrement de colle) ?",
+    "question": "Dans le DNS, la zone .fr confie la gestion de exemple.fr à d'autres serveurs de noms : c'est une délégation. Dans quel cas la zone .fr doit-elle aussi donner l'adresse IP de ces serveurs, dans un « glue record » (enregistrement de rattachement) ?",
     "explanation": "Pour joindre ns1.exemple.fr, il faut demander son adresse à la zone exemple.fr, donc à ns1.exemple.fr. Le « glue record », placé dans la zone .fr, donne cette adresse et rompt le cercle.",
     "source": "RFC 9499, section 7 ; RFC 1034, section 4.2.1",
     "level": "avance",

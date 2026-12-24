@@ -1,36 +1,128 @@
 # Protéger le lien local
 
-**Sur un même lien, les machines se croient sur parole. C'est au commutateur de contrôler.**
+**Sur un même réseau local, les machines se croient sur parole. C'est au commutateur de contrôler ce qu'elles disent.**
 
-## Les attaques
+:::situation
+Une entreprise a 40 bureaux et une prise réseau libre dans le couloir. Un visiteur y branche un petit ordinateur. Le pare-feu de l'entreprise est excellent, mais il regarde vers Internet. Le visiteur, lui, est déjà **à l'intérieur**. Que peut-il faire, et qui peut l'en empêcher ?
+:::
+
+## Les mots à connaître
+
+- **Adresse MAC** : l'adresse d'une carte réseau sur le lien local.
+- **Commutateur** (*switch*) : l'appareil qui relie les machines et envoie chaque trame vers la bonne prise.
+- **Port** : ici, une prise du commutateur, et non un port de TCP.
+- **ARP** : le protocole qui trouve l'adresse MAC correspondant à une adresse IP du même réseau.
+
+## Première attaque : noyer le commutateur
+
+Le commutateur apprend tout seul. Quand une trame arrive, il note l'adresse MAC de l'expéditeur et le port d'entrée dans une table. Si une destination est absente de la table, il envoie la trame **partout**, pour être sûr qu'elle arrive.
+
+L'inondation d'adresses MAC exploite ce comportement : l'attaquant envoie des milliers de fausses adresses pour remplir la table.
+
+```reseau
+titre: Quand la table est pleine, tout le monde reçoit tout
+hauteur: 95
+* a pc 0 0 Alice
+* s commutateur 1 0.5 Commutateur
+* b serveur 2 0 Serveur
+* x attaquant 2 1 Attaquant
+a - s
+s - b
+s - x
+étape a > s > b  :: La table est saine. Le commutateur sait où se trouve le serveur. L'attaquant ne reçoit rien.
+étape ! x > s  :: Des milliers d'adresses inventées remplissent la table. Les vraies n'y trouvent plus de place.
+étape a > s > b  :: Alice écrit au serveur. L'adresse du serveur n'est plus dans la table, donc la trame part sur tous les ports. Le serveur la reçoit toujours.
+étape ! s > x  :: L'attaquant reçoit aussi cette trame. Il peut lire tout ce qui n'est pas chiffré.
+```
+
+:::exemple
+Un commutateur de 48 ports peut retenir 8192 adresses. Sans limite, une seule prise peut remplir toute la table.
+
+L'administrateur autorise **2 adresses par port**, par exemple un ordinateur et un téléphone. Au pire, les 48 ports en déclarent 48 × 2 = **96**. La table est alors remplie à 96 ÷ 8192, soit environ **1,2 %**. L'inondation est devenue impossible.
+:::
+
+## Deuxième attaque : mentir avec ARP
+
+Pour sortir du réseau, Alice doit connaître l'adresse MAC du routeur. Elle la demande avec ARP, et croit la réponse. Elle accepte même parfois une réponse qu'elle n'a pas demandée.
+
+L'empoisonnement ARP, ou *ARP spoofing*, consiste à annoncer : « l'adresse du routeur, c'est moi ».
+
+```echange
+titre: Le trafic d'Alice passe par l'attaquant
+acteurs: Alice | Attaquant | Routeur
+Alice > Routeur : qui a 192.168.1.1 ? :: La question ARP est diffusée à tout le réseau local. L'attaquant la reçoit aussi.
+Routeur > Alice : c'est moi, MAC R :: Alice note la bonne réponse, pour un temps limité.
+Attaquant !> Alice : c'est moi, MAC X :: Rien ne prouve que cette réponse est vraie, et rien n'indique qu'elle est fausse. Alice remplace l'adresse notée.
+Alice > Attaquant : vers Internet :: Alice croit écrire au routeur. Ses trames portent l'adresse MAC de l'attaquant.
+Attaquant !> Routeur : paquets relayés :: L'attaquant transmet les paquets pour que tout semble fonctionner. Il est maintenant **sur le chemin**.
+```
+
+Les réponses ARP expirent. L'attaquant répète donc son mensonge régulièrement.
+
+:::analogie
+Dans un immeuble, quelqu'un colle le nom du gardien sur sa propre boîte aux lettres. Le facteur y dépose le courrier du gardien, car il lit seulement l'étiquette. L'analogie a une limite : ici, l'attaquant remet ensuite chaque lettre au vrai gardien, donc personne ne se plaint.
+:::
+
+## Les autres portes d'entrée
 
 | Attaque | Principe | Effet |
 | --- | --- | --- |
-| Inondation d'adresses MAC | Remplir la table du commutateur | Il envoie les trames partout |
-| Empoisonnement ARP | Annoncer « l'adresse du routeur, c'est moi » | Le trafic passe par l'attaquant |
 | Faux serveur DHCP | Répondre avant le vrai | Mauvais routeur, mauvais DNS |
 | Prise libre | Se brancher | Accès au réseau interne |
 
-## Les protections
+## Le commutateur contrôle
+
+À chaque attaque correspond une protection, installée là où tout le trafic passe.
 
 | Protection | Ce qu'elle fait |
 | --- | --- |
-| Limite d'adresses par port | Bloque l'inondation |
-| Surveillance DHCP | N'accepte les offres que du bon port |
-| Contrôle ARP | Compare les réponses ARP aux baux connus |
-| 802.1X | Ouvre le port après authentification |
-| Ports inutilisés coupés | Supprime l'accès facile |
+| Limite d'adresses par port | Elle bloque l'inondation. |
+| Surveillance DHCP | Elle n'accepte les offres que du bon port. |
+| Contrôle ARP | Il compare les réponses ARP aux baux connus. |
+| 802.1X | Il ouvre le port après authentification. |
+| Ports inutilisés coupés | Ils suppriment l'accès facile. |
+
+Deux de ces protections travaillent ensemble. La surveillance DHCP note quelle adresse IP a été donnée à quelle adresse MAC. Le contrôle ARP relit ce registre et jette toute annonce qui le contredit.
+
+La norme 802.1X agit encore plus tôt, avant que la machine ait accès au réseau.
+
+```echange
+titre: 802.1X : montrer patte blanche avant d'entrer
+acteurs: Machine | Commutateur | Serveur / central
+Machine > Commutateur : je me branche :: Le port est relié, mais fermé. Seuls les messages d'authentification passent.
+Commutateur > Machine : qui es-tu ? :: Le commutateur demande une identité.
+Machine > Commutateur : identité et preuve :: Par exemple un certificat ou un mot de passe.
+Commutateur > Serveur central : est-ce valable ? :: Le commutateur ne décide pas seul. Un serveur central connaît les comptes de toute l'entreprise.
+Serveur central > Commutateur : oui :: L'identité est vérifiée.
+Commutateur = ouvre le port :: Le trafic ordinaire passe enfin. Sans réponse positive, le port reste fermé.
+```
+
+Le Wi-Fi d'entreprise utilise le même principe. Attention : 802.1X vérifie l'entrée, il ne chiffre pas les trames. Le chiffrement relève d'un autre mécanisme.
+
+:::piege
+« Je suis sur un commutateur, donc personne ne voit mon trafic. » C'est vrai seulement si personne ne triche. On peut noyer sa table ou mentir avec ARP. De même, un filtre par adresse MAC seul est faible : une adresse circule en clair et se copie facilement.
+:::
+
+Ces protections se complètent, mais aucune n'est parfaite. Chiffrer au-dessus, avec TLS ou un VPN, reste nécessaire : si un attaquant reçoit une copie, il ne peut pas la lire.
 
 ## À retenir
 
-- « Je suis sur un commutateur, donc personne ne voit mon trafic » est **faux** : on peut le tromper.
-- Un filtre par adresse MAC seul est faible : une adresse se copie facilement.
-- Chiffrer au-dessus (TLS, VPN) reste nécessaire.
+- Le commutateur envoie partout les trames dont il ne connaît pas la destination.
+- ARP ne vérifie rien : un menteur peut se faire passer pour le routeur.
+- La limite d'adresses par port, la surveillance DHCP, le contrôle ARP et 802.1X se règlent sur le commutateur.
+- Une adresse MAC n'est pas une preuve d'identité.
+- Le chiffrement reste la dernière protection quand le lien local est trompé.
 
 ## Questions types
 
-? Pourquoi remplir la table d'un commutateur permet-il d'espionner ?
-! Les vraies adresses n'y trouvent plus de place. Leurs trames, de destination inconnue, partent sur tous les ports.
+? Un attaquant remplit la table d'un commutateur avec de fausses adresses MAC. Pourquoi cela lui permet-il d'espionner les autres ?
+! Les vraies adresses ne trouvent plus de place dans la table. Quand une trame leur est destinée, le commutateur ne sait plus par quel port l'envoyer. Il l'envoie donc sur tous les ports, y compris celui de l'attaquant. Limiter le nombre d'adresses par port empêche de remplir la table.
 
-? ARP vérifie-t-il qui répond ?
-! Non. Une machine accepte une réponse sans preuve, et parfois même sans avoir posé de question.
+? Alice reçoit une réponse ARP qui annonce une nouvelle adresse MAC pour le routeur. Que vérifie son ordinateur ?
+! Rien. ARP ne prévoit aucune preuve, et une machine accepte parfois une réponse sans avoir posé de question. C'est pourquoi le contrôle doit se faire ailleurs : le commutateur compare l'annonce aux baux DHCP connus et jette celles qui sont fausses.
+
+? Une entreprise autorise seulement une liste d'adresses MAC sur ses prises. Pourquoi 802.1X est-il préférable ?
+! Une adresse MAC est visible sur le lien et se copie facilement, donc elle ne prouve rien. Avec 802.1X, la machine doit fournir une preuve, comme un certificat, vérifiée par un serveur central. Le port reste fermé tant que cette vérification n'a pas réussi.
+
+? Toutes ces protections sont en place. Pourquoi continuer à utiliser TLS ou un VPN ?
+! Une protection peut être mal réglée ou absente sur un seul équipement, et le trafic sort ensuite du réseau local. Le chiffrement protège les données elles-mêmes. Même si quelqu'un reçoit une copie des trames, il ne peut pas en lire le contenu.

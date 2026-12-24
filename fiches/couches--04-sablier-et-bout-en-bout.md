@@ -1,38 +1,135 @@
 # Le sablier et le principe de bout en bout
 
-**Beaucoup de technologies en bas, beaucoup d'applications en haut, un seul protocole au milieu : IP.**
+**Beaucoup de technologies en bas, beaucoup d'applications en haut, un seul protocole au milieu : IP. Et l'intelligence est placée aux extrémités, pas dans le réseau.**
+
+:::situation
+Une équipe invente une nouvelle liaison radio. Une autre invente une nouvelle messagerie. Les deux équipes ne se connaissent pas. Pourtant, dès le premier jour, la messagerie fonctionne sur cette radio, sans que personne n'ait modifié les routeurs du monde entier. Qu'est-ce qui rend cela possible ?
+:::
+
+## Les mots à connaître
+
+- **Couche de convergence** : la couche commune par laquelle tout le monde passe pour se comprendre.
+- **Extrémités** : les deux machines qui communiquent, par exemple ton téléphone et un serveur.
+- **Bout en bout** : ce qui se fait entre les extrémités, sans compter sur les machines du milieu.
 
 ## Le sablier
 
-| Niveau | Largeur | Exemples |
-| --- | --- | --- |
-| Applications | Large | HTTP, DNS, SMTP |
-| Transport | Moyen | TCP, UDP |
-| Réseau | **Étroit** | IP |
-| Liaison | Large | Ethernet, Wi-Fi, fibre |
+Dessine les protocoles par couche : le haut est large, le bas aussi, et le milieu est étroit.
 
-- IP est la **couche de convergence** : une nouvelle technologie de liaison ou une nouvelle application n'a qu'à s'entendre avec lui.
-- Revers : ce qui est au milieu est très difficile à changer. Le passage d'IPv4 à IPv6 dure depuis des décennies.
+```reseau
+titre: Tout passe par IP
+hauteur: 66
+* h boite 0 0 HTTP
+* s boite 1 0 SMTP
+* d boite 2 0 DNS
+* t boite 0.6 1 TCP
+* u boite 1.4 1 UDP
+* i boite! 1 2 IP
+* e boite 0 3 Ethernet
+* w boite 1 3 Wi-Fi
+* f boite 2 3 Fibre
+h - t
+s - t
+d - u
+t - i
+u - i
+i - e
+i - w
+i - f
+étape h > t > i > w :: Une page web passe par TCP, puis par IP, puis par le Wi-Fi. HTTP ignore quelle liaison sera utilisée.
+étape d > u > i > f :: Une question DNS passe souvent par UDP, puis par le même IP. Le chemin est différent en haut et en bas, mais identique au centre.
+étape i :: IP est la **partie étroite**. Une nouvelle application ou une nouvelle liaison n'a qu'un seul protocole à connaître : lui.
+```
+
+:::exemple
+Imagine 5 applications et 4 technologies de liaison.
+
+Sans couche commune, chaque application doit être adaptée à chaque liaison : 5 × 4 = **20 adaptations**. Une cinquième liaison en demande 5 de plus.
+
+Avec IP au milieu, chacun s'adapte une seule fois : 5 + 4 = **9 adaptations**. Une cinquième liaison n'en demande qu'**une**.
+:::
+
+Ce succès a un revers. Ce qui est au milieu est utilisé par tous, donc très difficile à changer. Le passage d'IPv4 à IPv6 dure depuis des décennies : il touche les machines, les routeurs et les applications, sans qu'on puisse arrêter Internet pendant les travaux.
+
+:::piege
+« La partie étroite est TCP, puisque presque tout l'utilise. » Non : le transport offre plusieurs choix, dont TCP et UDP. IP est le seul passage obligé. HTTP est lui aussi très répandu, mais il fait partie du haut, qui est large.
+:::
 
 ## Le principe de bout en bout
 
-Les garanties sont placées dans les machines d'extrémité, pas dans les routeurs.
+Où placer les garanties, comme « tout est bien arrivé » ? La réponse d'Internet est : **dans les machines d'extrémité**. Voici pourquoi un contrôle à chaque saut ne suffit pas.
 
-- Seules les extrémités savent ce dont l'application a besoin : la voix veut un délai court, un fichier veut une copie exacte.
+```echange
+titre: Chaque routeur confirme, et pourtant le paquet se perd
+acteurs: Toi | Routeur | Serveur
+Toi > Routeur : paquet 7 :: Tu envoies un morceau de fichier.
+Routeur > Toi : bien reçu :: Le routeur confirme. À son niveau, tout va bien.
+Routeur = panne : mémoire effacée :: Il tombe en panne **avant** de transmettre. Le paquet 7 n'existe plus.
+--- avec un contrôle de bout en bout
+Toi = rien reçu du serveur :: Tu attendais une confirmation du **serveur**, pas du routeur. Elle ne vient pas.
+Toi > Routeur : paquet 7 encore :: Tu renvoies donc le paquet. Le routeur a redémarré, ou un autre chemin est utilisé.
+Routeur > Serveur : paquet 7 :: Cette fois, il est transmis.
+Serveur ~> Toi : bien reçu, de bout en bout :: Seule cette confirmation prouve l'arrivée. Elle traverse le routeur, qui la relaie sans la lire.
+```
+
+Un contrôle sur un lien peut rester utile pour gagner du temps, par exemple en Wi-Fi, où les pertes sont fréquentes. Mais il **ne remplace pas** la vérification finale.
+
+Ce principe apporte trois autres avantages :
+
 - Les routeurs restent simples, donc rapides.
-- Un nouveau transport se déploie sans changer les routeurs.
-- On peut construire du fiable au-dessus du non fiable. L'inverse n'est pas possible : on ne retire pas un délai déjà ajouté.
+- Un nouveau protocole de transport se déploie en modifiant les extrémités, sans changer les routeurs.
+- Chaque application choisit ce dont elle a besoin. Un fichier veut une copie exacte, la voix veut un délai court.
+
+## Pourquoi la voix préfère perdre un paquet
+
+Un son est envoyé toutes les 20 ms et met 40 ms à arriver. Le son 3 se perd.
+
+```temps
+titre: Ce que l'oreille reçoit, selon le réseau
+axe: 0..240 ms
+Au mieux : 40-60 1 | 60-80 2 | 80-100 3 x | 100-120 4 | 120-140 5 :: Le son 3 manque : un trou de 20 ms, à peine audible. La conversation continue à l'heure.
+Fiable : 40-60 1 | 60-80 2 | 80-180 attente~ | 180-200 3 | 200-220 4 | 220-240 5 :: À 100 ms, le récepteur voit arriver le 4 sans le 3. Sa demande met 40 ms, la copie met 40 ms. Le 3 arrive à 180 ms, et tout ce qui suit a pris 100 ms de retard.
+```
+
+On peut construire du fiable au-dessus du non fiable : c'est ce que fait TCP. L'inverse est impossible, car une application ne peut pas retirer un délai que le réseau a déjà ajouté.
 
 ## Internet a évolué plus qu'il n'a été conçu
 
-- Premier message d'ARPANET : 29 octobre 1969.
-- Les protocoles ont été utilisés pendant leur mise au point. Certains choix provisoires sont restés.
-- Les standards viennent de l'IETF : consensus approximatif, puis évaluation par l'IESG.
+```chrono
+titre: Quelques repères
+1969 : Premier message d'ARPANET, le 29 octobre :: C'est l'ancêtre d'Internet. Le réseau sert alors qu'il est encore en chantier.
+1984 : L'argument de bout en bout est publié :: Saltzer, Reed et Clark mettent des mots sur un choix déjà pratiqué.
+2001 : Un exposé sur le sablier, à l'IETF :: L'image existait déjà. Steve Deering invite à surveiller la « taille » du sablier, sa partie étroite, tenue par IP.
+```
+
+Les protocoles ont été utilisés pendant leur mise au point. Certains choix provisoires sont donc restés, faute de pouvoir tout arrêter pour les remplacer.
+
+Les standards viennent de l'IETF, où l'on participe à titre individuel. On n'y vote pas.
+
+```flux
+titre: Comment un standard est approuvé
+Discussion dans un groupe de travail :: Toute personne intéressée peut y participer.
+Consensus approximatif :: Tout le monde n'est pas forcément d'accord, mais les objections sérieuses ont été examinées.
+Évaluation par l'IESG :: Chaque membre donne une position, par exemple Yes, No Objection ou Discuss. Un Discuss bloque le texte jusqu'à la résolution du point soulevé.
+```
+
+## À retenir
+
+- IP est le centre étroit du sablier : on innove en haut et en bas sans y toucher.
+- Ce qui est au centre est utilisé par tous, donc très difficile à remplacer.
+- Seules les extrémités peuvent vérifier que tout est arrivé.
+- On construit du fiable sur du non fiable, mais on ne retire pas un délai déjà ajouté.
 
 ## Questions types
 
-? Pourquoi est-il si difficile de remplacer IPv4 ?
-! Tout le monde l'utilise pour se comprendre. Il faut changer les machines, les routeurs et les applications, sans interrompre le service.
+? IPv6 existe depuis longtemps, mais IPv4 est toujours là. Pourquoi est-il si difficile de le remplacer ?
+! IPv4 est au centre du sablier : toutes les machines s'en servent pour se comprendre. Le remplacer demande de modifier les ordinateurs, les routeurs et une partie des applications, qui appartiennent à des propriétaires différents. Et cela doit se faire sans interrompre le service. Les deux versions doivent donc cohabiter longtemps.
 
-? Pourquoi ne pas rendre la couche réseau fiable ?
-! Les retransmissions ajouteraient un délai à tous, y compris aux applications qui préfèrent perdre un paquet. Et un contrôle de bout en bout resterait nécessaire.
+? Un opérateur veut rendre la couche réseau fiable, en renvoyant chaque paquet perdu. Quels sont les deux problèmes ?
+! D'abord, les retransmissions ajoutent un délai pour tout le monde, y compris pour la voix, qui préfère perdre un paquet que l'attendre. Ensuite, cela ne suffirait pas : un routeur peut tomber en panne après avoir confirmé un paquet. Un contrôle entre les extrémités resterait nécessaire, et le travail serait fait deux fois.
+
+? Une équipe invente un nouveau protocole de transport. Pourquoi peut-elle le déployer sans demander aux opérateurs de changer leurs routeurs ?
+! Un routeur lit l'en-tête IP pour choisir la sortie, et n'a pas besoin de connaître le transport. Il suffit donc que les deux extrémités comprennent le nouveau protocole. En pratique, les boîtiers qui lisent le transport, comme un NAT, peuvent quand même gêner : ils s'écartent de ce principe.
+
+? À l'IETF, un texte plaît à la majorité d'un groupe de travail. Cela suffit-il pour qu'il devienne un standard ?
+! Non. L'IETF ne vote pas : il faut un consensus approximatif, donc que les objections sérieuses aient été examinées, même si elles sont minoritaires. Le texte est ensuite évalué par l'IESG. Si l'un de ses membres prend la position Discuss, le texte attend que son point soit résolu.

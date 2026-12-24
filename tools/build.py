@@ -14,6 +14,8 @@ import pathlib
 import re
 import sys
 
+import schemas
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REQUIRED = {"id", "category", "theme", "question", "options", "answers",
             "explanation", "options_explanations", "source", "level"}
@@ -101,6 +103,12 @@ def check_questions(questions, glossary, cats):
 def render_fiche(text):
     import markdown
 
+    def md(s):
+        return markdown.markdown(s, extensions=["tables", "sane_lists"])
+
+    def inline(s):
+        return re.sub(r"^<p>(.*)</p>$", r"\1", markdown.markdown(s), flags=re.S)
+
     def figure(m):
         svg = (ROOT / "figures" / f"{m.group(1)}.svg").read_text(encoding="utf-8")
         return "<figure>" + svg.replace("\n", "") + "</figure>"
@@ -110,13 +118,17 @@ def render_fiche(text):
         return f"<details><summary>{q}</summary>{markdown.markdown(m.group(2))}</details>"
 
     text = re.sub(r"^\? (.+)\n! (.+)$", qa, text, flags=re.M)
+    text, drawn = schemas.render_blocks(text, md, inline)
+    drawn += len(re.findall(r"\{\{fig:", text))
     text = re.sub(r"\{\{fig:([\w-]+)\}\}", figure, text)
-    return markdown.markdown(text, extensions=["tables", "sane_lists", "fenced_code"])
+    page = markdown.markdown(text, extensions=["tables", "sane_lists", "fenced_code"])
+    # Espaces insécables : pas de « ? » ni de guillemet seul en début ou en fin de ligne.
+    return drawn, re.sub(r" (?=[?!:;»])|(?<=«) ", "\u00a0", page)
 
 
-def load_fiches(glossary, cats):
+def load_fiches(glossary, cats, pattern="*.md"):
     fiches, errors = [], []
-    for path in sorted((ROOT / "fiches").glob("*.md")):
+    for path in sorted((ROOT / "fiches").glob(pattern)):
         text = path.read_text(encoding="utf-8")
         section = path.stem.partition("--")[0]
         title = next((l[2:].strip() for l in text.splitlines() if l.startswith("# ")), None)
@@ -134,7 +146,17 @@ def load_fiches(glossary, cats):
                 errors.append(f"{path.name} : développé écrit en dur « {meaning} »")
         level = "avance" if text.startswith("<!-- avancé -->") else "base"
         text = text.replace("<!-- avancé -->", "", 1)
-        fiches.append({"id": path.stem, "section": section, "title": title, "level": level, "html": render_fiche(text)})
+        try:
+            drawn, page = render_fiche(text)
+        except schemas.SchemaError as e:
+            errors.append(f"{path.name} : {e}")
+            continue
+        for need in ("## À retenir", ":::situation"):
+            if need not in text:
+                errors.append(f"{path.name} : « {need} » absent")
+        if drawn < 2:
+            errors.append(f"{path.name} : {drawn} schéma, il en faut au moins 2")
+        fiches.append({"id": path.stem, "section": section, "title": title, "level": level, "html": page})
     rows = "".join(f"<tr><td><strong>{html.escape(k)}</strong></td><td>{html.escape(v)}</td></tr>"
                    for k, v in sorted(glossary.items(), key=lambda kv: kv[0].lower()))
     fiches.append({

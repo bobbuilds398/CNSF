@@ -1,43 +1,124 @@
 <!-- avancé -->
 # Anneau à jeton (IEEE 802.5)
 
-**Un jeton circule de station en station. Seule celle qui le détient peut émettre : il n'y a jamais de collision.**
+**Un jeton circule de station en station. Seule celle qui le détient peut émettre : il n'y a donc jamais de collision, et l'attente est bornée.**
 
-## Fonctionnement
+:::situation
+Une usine relie 50 machines. Chacune doit envoyer ses mesures régulièrement, et aucune ne doit attendre plus d'une demi-seconde. Avec Ethernet partagé, l'attente dépend du hasard : une station malchanceuse peut enchaîner les collisions. Peut-on garantir à chacune que son tour viendra, et à quel moment au plus tard ?
+:::
 
-1. Le jeton tourne sur l'anneau.
-2. Une station qui veut émettre le capture et le transforme en trame, avec ses données et une adresse de destination.
-3. Chaque station répète la trame. Le destinataire la copie au passage.
-4. La trame revient à l'émetteur, qui la retire et libère un jeton.
+## Les mots à connaître
 
-## Les champs à connaître
+- **Jeton** : une petite trame spéciale qui donne le droit d'émettre. Il n'y en a qu'un.
+- **Anneau** : chaque station reçoit de sa voisine d'un côté et transmet à celle de l'autre côté, toujours dans le même sens.
+- **Moniteur actif** : la station chargée de surveiller le bon fonctionnement de l'anneau.
 
-- **Contrôle d'accès**, un octet : 3 bits de priorité (P), 1 bit de jeton (T), 1 bit de surveillance (M) et 3 bits de réservation (R).
-- **État de trame** : le bit A signale que le destinataire a reconnu son adresse, le bit C qu'il a copié la trame. C'est un acquittement rudimentaire.
-- **Moniteur actif** : la station qui surveille l'anneau. Elle met le bit M à 1 au passage d'une trame. Si la trame repasse avec M à 1, personne ne l'a retirée, et le moniteur s'en charge.
+## Le voyage d'une trame
 
-## Priorité et réservation
+La station A veut écrire à la station C.
 
-- Une station peut inscrire un niveau dans les bits R d'une trame qui passe.
-- Le jeton suivant est émis à cette priorité. Seules les stations de priorité au moins égale peuvent le prendre.
+```reseau
+titre: A envoie une trame à C
+hauteur: 74
+* a rond 1 0 A
+* b rond 2 1 B
+* c rond 1 2 C
+* d rond 0 1 D
+a > b
+b > c
+c > d
+d > a
+étape d > a :: Le jeton libre tourne sur l'anneau. D n'a rien à envoyer, elle le passe aussitôt à A.
+étape a :: A **capture** le jeton. Elle le transforme en trame, avec ses données et l'adresse de C.
+étape a > b :: B reçoit la trame. Elle ne lui est pas destinée, donc B la **répète** simplement vers C.
+étape b > c :: C reconnaît son adresse et **copie** la trame. Elle le signale dans deux bits à la fin, puis la répète elle aussi.
+étape c > d > a :: La trame poursuit son tour et revient à A.
+étape a :: A lit les deux bits : C a bien copié la trame. A **retire** la trame de l'anneau.
+étape a > b :: A libère un nouveau jeton. C'est au tour de B, si elle a quelque chose à dire.
+```
 
-## Forces et limites
+:::analogie
+Dans une réunion, un bâton de parole passe de main en main. On parle quand on le tient, et on le passe aussitôt si l'on n'a rien à dire. L'image s'arrête là : dans l'anneau, ce que l'on dit fait lui aussi tout le tour avant de revenir à celui qui a parlé.
+:::
 
-- Délai d'attente **borné** et bon comportement à forte charge.
-- À faible charge, il faut attendre le jeton même si personne ne parle.
-- La perte du jeton ou une rupture de l'anneau bloque tout, d'où le moniteur et les anneaux doubles, comme dans FDDI.
+## Mieux que TDMA quand certains se taisent
+
+Le jeton est un TDMA qui **saute les stations muettes**.
+
+```temps
+titre: A et C ont deux trames, B et D n'ont rien
+axe: 0..8 tranches
+TDMA : 0-1 A! | 1-2 vide_ | 2-3 C! | 3-4 vide_ | 4-5 A! | 5-6 vide_ | 6-7 C! | 7-8 vide_ :: Chaque station garde sa tranche. Celles de B et de D restent vides : la quatrième trame ne se termine qu'après 7 tranches.
+Jeton : 0-1 A! | 1.2-2.2 C! | 2.4-3.4 A! | 3.6-4.6 C! :: B et D passent le jeton aussitôt. Il ne reste entre les trames que le temps de le transmettre : tout est fini en moins de 5 tranches.
+```
+
+:::exemple
+Dans l'usine, supposons que chaque station garde la parole 10 ms au plus.
+
+- Au pire, les 49 autres machines parlent toutes avant la nôtre : 49 × 10 = **490 ms**, plus le temps de passage du jeton, supposé ici inférieur à 10 ms. La demi-seconde est respectée.
+- Si personne d'autre ne parle, l'attente se réduit au temps que met le jeton pour arriver.
+
+Cette limite est **garantie** tant que l'anneau fonctionne et que toutes les machines ont la même priorité. Ethernet partagé ne peut pas la promettre, car son attente est tirée au hasard.
+:::
+
+## L'octet de contrôle d'accès
+
+Un octet du jeton et de la trame suffit pour gérer l'anneau.
+
+```champs
+titre: Les 8 bits du contrôle d'accès
+Priorité : P! | P! | P! | T | M | R | R | R :: Trois bits **P** donnent le niveau du jeton, de 0 à 7. Une station moins prioritaire que ce niveau ne peut pas le prendre.
+Jeton ou trame : P | P | P | T! | M | R | R | R :: Le bit **T** dit si ce qui passe est un jeton libre ou une trame.
+Surveillance : P | P | P | T | M! | R | R | R :: Le bit **M** appartient au moniteur actif. Il sert à repérer une trame qui tourne sans fin.
+Réservation : P | P | P | T | M | R! | R! | R! :: Dans les trois bits **R**, une station demande que le prochain jeton soit émis à son niveau.
+```
+
+La réservation fonctionne ainsi. Une station pressée, de niveau 5, voit passer la trame d'une autre. Elle inscrit 5 dans les bits R. Quand l'émetteur récupère sa trame, il libère un jeton de priorité 5. Seules les stations de niveau **5 ou plus** peuvent le prendre.
+
+## Comment l'émetteur sait que tout va bien
+
+À la fin de la trame, l'état de trame contient deux bits : **A** (adresse reconnue) et **C** (trame copiée). L'émetteur les met à 0, et le destinataire les change au passage. C'est un acquittement rudimentaire, sans message supplémentaire.
+
+| Bit A | Bit C | Ce que l'émetteur comprend |
+| --- | --- | --- |
+| 0 | 0 | Personne n'a reconnu l'adresse |
+| 1 | 0 | La station est là, mais n'a pas copié la trame |
+| 1 | 1 | La trame a été copiée |
+
+## Quand quelque chose tourne mal
+
+Si l'émetteur tombe en panne avant de retirer sa trame, elle tourne sans fin et le jeton ne revient jamais. Le moniteur actif s'en charge.
+
+```champs
+titre: Le moniteur repère une trame orpheline
+Trame émise : trame {3} | M = 0 {1.2} :: L'émetteur laisse toujours le bit M à 0.
+1er passage au moniteur : trame {3} | M = 1! {1.2} :: Le moniteur met M à 1. Normalement, la trame est ensuite retirée par son émetteur, et il ne la revoit jamais.
+2e passage au moniteur : trame {3} | M = 1 x {1.2} :: Il revoit la trame avec M à 1 : elle a donc fait un tour de trop. Personne ne l'a retirée, il la **supprime** et l'anneau peut repartir.
+```
+
+La perte du jeton ou une rupture de l'anneau bloquent aussi tout le monde. Le moniteur surveille le jeton. Contre les ruptures, certains réseaux, comme FDDI, ont un **anneau double**.
+
+:::piege
+« Sans collision, l'anneau à jeton est toujours meilleur. » À faible charge, c'est l'inverse. Une station seule à parler doit attendre le passage du jeton, même si l'anneau est vide. Sur Ethernet partagé, elle émet aussitôt.
+:::
 
 ## À retenir
 
-- Le jeton est un TDMA qui saute les stations muettes : une station sans données passe aussitôt le jeton.
+- Seule la station qui tient le jeton émet : pas de collision, et une attente **bornée**.
+- L'émetteur retire lui-même sa trame, puis libère un jeton.
+- Les bits A et C servent d'acquittement, le bit M repère les trames orphelines.
+- Très bon à forte charge, moins bon à faible charge, et fragile sans surveillance.
 
 ## Questions types
 
-? À quoi sert le bit M ?
-! À repérer une trame orpheline. Le moniteur le met à 1 au premier passage. S'il revoit la trame avec M à 1, il la retire.
+? Une trame fait le tour de l'anneau. À quoi sert son bit M ?
+! Il sert à repérer une trame orpheline, que son émetteur n'a pas retirée. Le moniteur actif met M à 1 au premier passage. En temps normal, la trame est retirée avant de revenir devant lui. S'il la revoit avec M à 1, elle a donc fait un tour de trop : il la supprime, sinon elle occuperait l'anneau pour toujours.
 
-? Comment l'émetteur sait-il que sa trame a été copiée ?
-! La trame lui revient. Le bit A indique que l'adresse a été reconnue, le bit C que la trame a été copiée.
+? Sur un anneau à jeton, le destinataire n'envoie pas de message de réponse. Comment l'émetteur sait-il que sa trame a été copiée ?
+! La trame continue son tour après le destinataire et revient à l'émetteur. Au passage, le destinataire a modifié deux bits : A signale qu'il a reconnu son adresse, et C qu'il a copié la trame. L'émetteur les lit avant de retirer la trame. Si A vaut 1 et C vaut 0, le destinataire est présent mais n'a pas pu copier.
 
-? Dans quel cas l'anneau à jeton est-il moins bon qu'Ethernet partagé ?
-! À faible charge : il faut attendre le passage du jeton, alors qu'Ethernet émet aussitôt.
+? Dans quel cas l'anneau à jeton est-il moins bon qu'Ethernet partagé, et dans quel cas est-il meilleur ?
+! Il est moins bon à faible charge : une station seule doit attendre le jeton alors que personne ne parle, tandis qu'Ethernet émettrait aussitôt. Il est meilleur à forte charge : aucune collision ne gaspille le canal, et chaque station est sûre de recevoir le jeton après un temps limité.
+
+? Pourquoi dit-on que le jeton est un TDMA qui saute les stations muettes ?
+! Dans les deux cas, les stations parlent chacune à leur tour, sans collision. Mais TDMA réserve une tranche fixe, perdue si la station n'a rien à dire. Avec le jeton, une station sans données le passe aussitôt à la suivante. Le temps qu'elle n'utilise pas profite donc aux autres.

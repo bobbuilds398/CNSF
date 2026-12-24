@@ -1,48 +1,141 @@
 # Wi-Fi (IEEE 802.11)
 
-**En radio, on ne peut pas détecter une collision pendant qu'on émet. Le Wi-Fi cherche donc à les éviter, avec CSMA/CA, et acquitte les trames adressées à une seule station.**
+**En radio, on ne peut pas détecter une collision pendant qu'on émet. Le Wi-Fi cherche donc à les éviter, avec CSMA/CA, et il acquitte les trames adressées à une seule station.**
+
+:::situation
+Dans un café, la borne Wi-Fi est au centre. Anna est assise à gauche, Chris à droite, derrière un mur épais. Tous deux captent la borne, mais ils ne se captent pas entre eux. Anna écoute, n'entend rien et émet. Chris écoute, n'entend rien non plus et émet. La borne reçoit deux signaux mélangés et ne comprend rien. Pourtant, chacun a respecté la règle.
+:::
+
+## Les mots à connaître
+
+- **ACK** : la réponse qui confirme qu'une trame est bien arrivée.
+- **DIFS** : le silence à observer avant une nouvelle trame.
+- **SIFS** : un silence plus court, réservé aux réponses comme l'ACK.
+- **CW** : la fenêtre dans laquelle la station tire son attente au hasard.
+
+## Pourquoi ne pas faire comme Ethernet ?
+
+Avec CSMA/CD, on écoute pendant qu'on émet. En radio, cela échoue pour deux raisons. Le signal émis par une station **couvre** celui des autres, bien plus faible à l'arrivée. Et la collision se produit chez le **récepteur**, où l'émetteur n'entend pas forcément la même chose.
+
+Le Wi-Fi fait donc autrement. Il **évite** les collisions autant que possible, puis **déduit** un échec de l'absence d'ACK.
 
 ## CSMA/CA pas à pas
 
-1. Canal libre pendant un DIFS : émettre.
-2. Sinon, tirer un décompte aléatoire dans la fenêtre CW. Il ne diminue que lorsque le canal est **libre**, et se **fige** lorsqu'il est occupé.
-3. Décompte à zéro : émettre la trame entière.
-4. Le récepteur attend un SIFS, plus court qu'un DIFS, puis envoie un ACK. Il est donc prioritaire sur toute nouvelle trame.
-5. Pas d'ACK : la trame est considérée comme perdue, et on recommence avec une fenêtre plus grande.
+```flux
+titre: Envoyer une trame en Wi-Fi
+Écouter pendant un DIFS :: Si le canal reste libre tout ce temps, émettre.
+Sinon, tirer un décompte :: Un nombre au hasard dans la fenêtre CW. Il ne diminue que lorsque le canal est **libre**, et se **fige** quand il est occupé.
+À zéro, émettre la trame entière :: Impossible de s'arrêter en route : on n'entend pas la collision.
+Attendre l'ACK :: Le récepteur répond après un SIFS.
+Pas d'ACK ? Recommencer :: La trame est considérée comme perdue. La fenêtre s'agrandit avant le nouvel essai.
+```
+
+Anna et Bruno, qui s'entendent, attendent la fin d'une trame. Anna a tiré 3, Bruno a tiré 5.
+
+```temps
+titre: Deux stations décomptent en même temps
+axe: 0..30 tranches de temps
+Anna : 0-3 DIFS_ | 3-6 3 2 1~ | 6-13 Trame! :: Après un DIFS de silence, Anna décompte ses 3 tranches. Elle arrive à zéro la première et émet.
+Borne : 14-17 ACK! :: La borne attend seulement un SIFS, de 13 à 14, puis envoie son ACK. Plus court qu'un DIFS, ce silence lui donne la **priorité** sur toute nouvelle trame.
+Bruno : 0-3 DIFS_ | 3-6 5 4 3~ | 6-17 figé à 2_ | 17-20 DIFS_ | 20-22 2 1~ | 22-29 Trame! :: Bruno décompte aussi, mais le canal devient occupé alors qu'il lui reste 2. Il **se fige**, puis reprend à 2 après un nouveau DIFS. Son attente n'est pas perdue : il finira par passer.
+```
+
+:::pourquoi
+Si le décompte continuait pendant la trame d'Anna, plusieurs stations arriveraient à zéro avant sa fin. Elles partiraient toutes ensemble dès la libération du canal.
+:::
 
 ## Station cachée, station exposée
 
-{{fig:cachee}}
+```reseau
+titre: La station cachée : Anna et Chris ne s'entendent pas
+hauteur: 90
+zone -0.35 -0.3 1.3 1 Portée d'Anna
+zone 0.7 0.05 2.35 1.3
+* a pc 0 0.4 Anna
+* b antenne 1 0.4 Borne
+* c pc 2 0.4 Chris
+étape a > b : trame :: Anna trouve le canal libre et émet vers la borne. Son signal s'arrête avant Chris.
+étape c > b : trame :: Chris écoute à son tour. Il n'entend pas Anna, même en écoutant très longtemps : il émet aussi. Le second cadre montre sa portée.
+étape ! b :: Collision ! Les deux signaux se mélangent **chez la borne**. Ni Anna ni Chris ne le remarquent.
+```
 
-- **Cachée** : A et C ne s'entendent pas. Toutes deux trouvent le canal libre et leurs trames se heurtent chez B.
-- **Exposée** : une station se tait parce qu'elle entend un voisin, alors que son émission n'aurait gêné personne.
+La **station exposée** est le problème inverse. Une station se tait alors que son émission n'aurait gêné personne.
 
-## RTS/CTS
+```reseau
+titre: La station exposée : Bruno se tait pour rien
+hauteur: 90
+zone -0.4 -0.3 2.4 1 Portée de Karim
+zone 0.6 0.05 3.4 1.3
+* a pc 0 0.4 Anna
+* k pc 1 0.4 Karim
+* b pc 2 0.4 Bruno
+* d pc 3 0.4 Dina
+étape k > a : trame :: Karim envoie une trame à Anna, à gauche. Le premier cadre montre sa portée : elle s'arrête avant Dina.
+étape b :: Bruno entend Karim, trouve le canal occupé et attend.
+étape b > d : trame :: Pourtant, sa trame pour Dina n'aurait gêné aucune des deux réceptions : Dina n'entend pas Karim, et Anna n'entend pas Bruno, dont la portée est le second cadre. Le canal est sous-utilisé.
+```
 
-- L'émetteur demande la parole (RTS), le récepteur l'accorde (CTS). Les deux messages annoncent la durée de l'échange.
-- La station cachée n'entend pas le RTS, mais elle **entend le CTS** et se tait.
-- Elle note la durée dans son NAV : c'est l'**écoute virtuelle**, qui complète l'écoute physique.
-- Le coût en temps n'est rentable que pour les longues trames.
+## RTS/CTS : demander la parole
 
-## Ethernet et Wi-Fi
+Puisque Chris entend la borne, c'est à elle de le prévenir.
 
-| | CSMA/CD | CSMA/CA |
-| --- | --- | --- |
-| Collision | Détectée, émission interrompue | Évitée autant que possible, déduite de l'absence d'ACK |
-| Acquittement | Non | Oui |
-| Recul aléatoire | Après une collision | Aussi avant d'émettre, si le canal était occupé |
+```echange
+titre: La borne fait taire la station cachée
+acteurs: Anna | Borne | Chris
+Anna > Borne : RTS :: Anna demande la parole avec un message très court, qui annonce la durée de l'échange. Chris ne l'entend pas.
+Borne > Anna : CTS :: La borne accorde la parole. Le CTS annonce aussi la durée restante.
+Borne > Chris : le même CTS :: C'est le même signal radio : **Chris l'entend aussi**.
+Chris = NAV : silence :: Il note la durée dans son NAV, un minuteur, et se tait jusqu'à la fin. C'est l'**écoute virtuelle** : il sait le canal occupé sans l'entendre.
+Anna > Borne : données :: Anna envoie sa longue trame sans être gênée par Chris.
+Borne > Anna : ACK :: La trame est confirmée. Le NAV de Chris arrive à son terme, et le canal est de nouveau ouvert à tous.
+```
+
+L'écoute virtuelle **complète** l'écoute physique du canal, elle ne la remplace pas.
+
+:::exemple
+Supposons que l'échange RTS/CTS coûte 100 µs, et qu'une trame sur cinq soit perdue à cause d'une station cachée.
+
+- Trame longue de 2000 µs : on perd en moyenne 2000 / 5 = 400 µs par envoi. Payer 100 µs est **rentable**.
+- Trame courte de 100 µs : on perd en moyenne 100 / 5 = 20 µs. Payer 100 µs **coûte plus cher** que le problème.
+
+Voilà pourquoi on réserve RTS/CTS aux longues trames.
+:::
+
+:::piege
+« RTS/CTS supprime toutes les collisions. » Deux RTS peuvent encore se heurter. Mais ils sont très courts, donc on perd bien moins de temps qu'avec deux longues trames.
+:::
+
+## Ethernet partagé et Wi-Fi
+
+```duel
+titre: Deux réponses au même problème
+# CSMA/CD
+- Collision détectée, émission interrompue
+- Pas d'ACK
+- Recul aléatoire après une collision
+# CSMA/CA
+- Collision évitée autant que possible, sinon déduite de l'absence d'ACK
+- ACK si une seule station est visée
+- Recul aussi **avant** d'émettre, si le canal était occupé
+```
 
 ## À retenir
 
 - Le problème se joue au **récepteur**, alors que l'écoute se fait à l'**émetteur**.
+- Le décompte se fige quand le canal est occupé, puis reprend où il en était.
+- Le SIFS est plus court que le DIFS : l'ACK passe toujours en premier.
+- La station cachée n'entend pas le RTS, mais elle entend le CTS et se tait.
 
 ## Questions types
 
-? Pourquoi le Wi-Fi n'utilise-t-il pas CSMA/CD ?
-! En radio, le signal émis couvre celui des autres : une station n'entend pas la collision. Et celle-ci a lieu chez le récepteur, où l'émetteur n'entend pas forcément la même chose.
+? Ethernet partagé détecte les collisions pendant l'émission. Pourquoi le Wi-Fi ne peut-il pas faire pareil ?
+! En radio, le signal que la station émet est bien plus fort que ceux qu'elle reçoit : il les couvre. De plus, la collision a lieu chez le récepteur. L'émetteur peut très bien ne rien entendre d'anormal, par exemple si l'autre station est hors de sa portée. Le Wi-Fi se fie donc à l'ACK : s'il manque, la trame est considérée comme perdue.
 
-? Comment RTS/CTS protège-t-il d'une station cachée ?
-! La station cachée n'entend pas le RTS, mais elle entend le CTS du récepteur. Elle y lit la durée de l'échange, la note dans son NAV et se tait.
+? A et C ne s'entendent pas, mais B les entend toutes les deux. Comment RTS/CTS évite-t-il que C gêne une trame de A vers B ?
+! A envoie d'abord un RTS, que C n'entend pas. B répond par un CTS, et C l'entend puisqu'elle est à portée de B. Le CTS contient la durée de l'échange. C la note dans son NAV et reste silencieuse jusqu'à la fin, même si le canal lui paraît libre.
 
-? Pourquoi le SIFS est-il plus court que le DIFS ?
-! Pour que l'ACK ou le CTS parte avant toute nouvelle trame : les autres stations attendent plus longtemps.
+? Pourquoi le récepteur attend-il un SIFS, et non un DIFS, avant d'envoyer son ACK ?
+! Le SIFS est plus court. Quand la trame se termine, les stations qui veulent émettre doivent attendre un DIFS entier. Le récepteur commence donc avant elles, et elles trouvent le canal occupé. L'ACK ne peut pas être doublé par une nouvelle trame.
+
+? Une station a un décompte de 4 quand le canal redevient occupé. Que fait-elle, et pourquoi est-ce juste envers elle ?
+! Elle fige son décompte à 4. Quand le canal est resté libre pendant un DIFS, elle reprend à 4 au lieu de tirer un nouveau nombre. Elle garde ainsi le bénéfice de l'attente déjà faite : plus elle attend, plus son tour approche.

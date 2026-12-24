@@ -174,7 +174,7 @@
     "theme": "État de liens",
     "question": "Dans un protocole à état de liens, quel algorithme calcule les routes ?",
     "explanation": "Dijkstra est aussi appelé « plus court chemin d'abord », d'où le nom d'OSPF.",
-    "source": "RFC 2328, sections 2.1 et 16.1",
+    "source": "RFC 2328, sections 1.1 et 16.1",
     "level": "base",
     "options": [
       "Diffie-Hellman",
@@ -369,10 +369,10 @@
     "theme": "Comparaison",
     "question": "Un lien tombe dans un réseau à état de liens. Des boucles de routage peuvent-elles apparaître ?",
     "explanation": "Le TTL limite les dégâts pendant ce court moment.",
-    "source": "RFC 1812, section 5.3.1 ; P. Francois et O. Bonaventure, Avoiding Transient Loops during the Convergence of Link-State Routing Protocols, IEEE Trans. on Networking, 2007",
+    "source": "RFC 1812, section 5.3.1 ; P. Francois et O. Bonaventure, Avoiding Transient Loops during the Convergence of Link-State Routing Protocols, Transactions on Networking (IEEE et ACM), 2007",
     "level": "avance",
     "options": [
-      "Oui, brièvement, tant que les routeurs n'ont pas tous la même carte",
+      "Oui, brièvement, tant que les routeurs n'ont pas tous mis à jour leur table",
       "Oui, durablement, jusqu'à ce qu'un administrateur redémarre les routeurs",
       "Non, car l'algorithme de Dijkstra ne produit que des chemins sans boucle",
       "Non, car les paquets sont mis en attente jusqu'à la fin du calcul"
@@ -381,7 +381,7 @@
       0
     ],
     "options_explanations": [
-      "Juste : elles disparaissent quand tous ont reçu les LSA et recalculé.",
+      "Juste : elles disparaissent quand tous ont reçu les LSA, recalculé leurs chemins et mis à jour leur table.",
       "Faux : les routeurs convergent d'eux-mêmes.",
       "Faux : vrai pour une carte donnée, mais les cartes diffèrent un instant.",
       "Faux : les routeurs continuent de relayer."

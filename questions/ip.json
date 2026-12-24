@@ -441,7 +441,7 @@
     "theme": "Circuits et paquets",
     "question": "Qu'est-ce qui caractérise la commutation de paquets par datagrammes, comme dans IP, par rapport à la commutation de circuits ?",
     "explanation": "Un circuit garantit une capacité, mais il faut l'établir et elle est perdue pendant les silences.",
-    "source": "RFC 1812, section 2.2 ; P. Baran, On Distributed Communications, RAND, 1964",
+    "source": "RFC 1812, section 2.2 ; P. Baran, On Distributed Communications: I. Introduction to Distributed Communications Networks, RAND, mémorandum 3420, 1964",
     "level": "base",
     "options": [
       "Aucun chemin n'est réservé avant l'envoi des données",

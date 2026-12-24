@@ -5,7 +5,7 @@
     "theme": "Partage du médium",
     "question": "Quatre stations se partagent un canal. Une seule obtient tout le débit. Que vaut l'indice d'équité de Jain ?",
     "explanation": "L'indice (Σx)² / (N·Σx²) va de 1/N, quand une station prend tout, à 1, quand toutes ont le même débit.",
-    "source": "R. Jain et al., A Quantitative Measure of Fairness, rapport technique 301 de Digital Equipment Corporation, 1984",
+    "source": "R. Jain, D. Chiu et W. Hawe, A Quantitative Measure of Fairness and Discrimination for Resource Allocation in Shared Computer Systems, rapport technique 301 de Digital Equipment Corporation, 1984",
     "level": "avance",
     "options": [
       "0",
@@ -197,7 +197,7 @@
     "theme": "Stabilisation",
     "question": "Sur un canal partagé, une station vient de réussir et garde une forte probabilité d'émission. Les autres, après des collisions, ont beaucoup réduit la leur. Comment s'appelle le phénomène qui en résulte ?",
     "explanation": "Une borne haute sur la probabilité d'émission réduit cet effet. Une borne basse évite la famine des autres stations.",
-    "source": "K. K. Ramakrishnan et H. Yang, The Ethernet Capture Effect, IEEE Conference on Local Computer Networks, 1994",
+    "source": "K. K. Ramakrishnan et H. Yang, The Ethernet Capture Effect: Analysis and Solution, IEEE Conference on Local Computer Networks, 1994",
     "level": "avance",
     "options": [
       "L'effet de capture",

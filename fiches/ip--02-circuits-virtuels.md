@@ -1,46 +1,148 @@
 <!-- avancé -->
 # Circuits virtuels et MPLS
 
-**On prépare le chemin d'abord. Ensuite, chaque routeur ne lit qu'une étiquette.**
+**On prépare le chemin d'abord. Ensuite, chaque routeur ne lit qu'une petite étiquette pour savoir où envoyer le paquet.**
 
-## Commutation de circuits
+:::situation
+Un opérateur relie le siège d'une entreprise, à Paris, à son usine de Marseille. Deux trafics partent vers la même destination : les appels vocaux, qui exigent un délai court, et une sauvegarde de 500 Go, qui peut prendre son temps. L'opérateur a deux chemins : un rapide et un plus long. Avec un routage IP ordinaire, qui ne regarde que la destination, les deux trafics prendraient le même. Comment les séparer ?
+:::
 
-1. **Établir** le chemin. 2. **Transférer**. 3. **Libérer**.
+## Les mots à connaître
 
-- Avantage : capacité connue, chemin choisi, relais très simple.
-- Inconvénient : délai d'établissement, capacité perdue pendant les silences, circuits à refaire en cas de panne.
+- **Circuit virtuel** : un chemin préparé d'avance, qui occupe une ligne dans la table de chaque routeur traversé. Un numéro, le VCID, désigne cette ligne.
+- **Étiquette** (*label*) : le numéro que MPLS place devant l'en-tête IP. Elle joue le même rôle que le VCID.
+- **LER** : le routeur en bordure du réseau MPLS. Il classe les paquets et pose l'étiquette.
+- **LSR** : le routeur à l'intérieur. Il relaie en lisant seulement l'étiquette.
+- **FEC** : un ensemble de paquets traités de la même façon, par exemple « les appels vocaux vers Marseille ».
 
-Le téléphone classique réservait un circuit physique. Un **circuit virtuel** occupe une ligne dans la table des routeurs, désignée par un numéro (VCID). Il peut aussi réserver de la capacité, mais ce n'est pas obligatoire.
+## L'idée de départ : le circuit
 
-## MPLS
+Dans un réseau à circuits, un échange a toujours trois phases.
 
-| Élément | Rôle |
-| --- | --- |
-| LER | En bordure : classe le paquet et pose l'étiquette |
-| LSR | À l'intérieur : relaie selon l'étiquette |
-| FEC | Ensemble de paquets traités de la même façon |
+```echange
+titre: Établir, transférer, libérer
+acteurs: Paris | Routeur A | Routeur B | Marseille
+--- 1. Établir
+Paris > Marseille : ouvrir un circuit :: La demande traverse tout le chemin. Au passage, A et B ajoutent chacun une ligne dans leur table.
+Marseille > Paris : circuit prêt :: Paris a dû attendre un aller-retour complet avant d'envoyer la moindre donnée.
+--- 2. Transférer
+Paris > Marseille : données :: A et B relaient vite : ils lisent un numéro de circuit et suivent la ligne préparée. Tous les paquets prennent le **même chemin**.
+--- 3. Libérer
+Paris > Marseille : fermer :: A et B effacent leur ligne. La place redevient disponible.
+```
 
-## L'échange d'étiquettes
+Le téléphone classique réservait un circuit **physique**, avec une capacité fixe. Un circuit **virtuel** n'est qu'une ligne de table. Il peut aussi réserver de la capacité, mais ce n'est pas obligatoire.
 
-Table d'un LSR :
+```duel
+titre: Réserver un circuit, est-ce une bonne affaire ?
+# Avantages
+- La capacité réservée est connue
+- L'opérateur choisit le chemin
+- Le relais est très simple
+# Inconvénients
+- Il faut attendre l'établissement
+- La capacité est perdue pendant les silences
+- Une panne oblige à refaire les circuits
+```
+
+:::exemple
+Un lien de 10 Mbit/s accueille des circuits qui réservent 1 Mbit/s chacun. Il en accepte donc **10**, pas un de plus.
+
+Chaque utilisateur n'émet que 10 % du temps. En moyenne, le lien transporte 10 × 1 × 0,1 = **1 Mbit/s**. Les 9 autres sont réservés, mais vides : **90 %** de la capacité est perdue.
+:::
+
+## MPLS : des étiquettes dans un réseau IP
+
+MPLS reprend l'idée du chemin préparé. L'opérateur crée ici deux FEC, une par trafic.
+
+```reseau
+titre: Deux trafics, une destination, deux chemins
+hauteur: 92
+* p pc 0 0 Paris
+* e routeur 1 0 LER E
+* h routeur 2 0 LSR H
+* s routeur 3 0 LER S
+* m pc 4 0 Usine
+* b routeur 1 1 LSR B
+* c routeur 3 1 LSR C
+p - e
+e - h
+h - s
+e - b
+b - c
+c - s
+s - m
+étape p > e : IP :: Un paquet de voix arrive, sans étiquette. Le LER d'entrée, E, l'examine **une seule fois**. Il reconnaît la FEC « voix » et lui associe l'étiquette 25.
+étape e > h : 25 :: Le paquet part sur le chemin rapide, avec l'étiquette 25 devant l'en-tête IP.
+étape h > s : 38 :: Le LSR H lit 25, sans regarder l'adresse IP. Sa table dit : sortie vers S, nouvelle étiquette 38. Il **échange** l'étiquette et relaie.
+étape s > m : IP :: Le LER de sortie, S, retire l'étiquette. L'usine reçoit un paquet IP normal et ignore tout de MPLS. En pratique, l'avant-dernier routeur, ici H, retire souvent l'étiquette à sa place, pour lui éviter une lecture.
+étape e > b : 26 :: La sauvegarde a la même destination, mais une autre FEC. E lui donne l'étiquette 26 et l'envoie vers B.
+étape b > c > s :: Elle suit le chemin long. B et C échangent l'étiquette à leur tour, puis S la retire.
+```
+
+Voici le même paquet de voix, observé à trois endroits.
+
+```champs
+titre: L'étiquette change, le paquet IP reste le même
+Avant le réseau MPLS : En-tête IP {3} | Voix {3}
+Entre E et H : 25! {1} | En-tête IP {3} | Voix {3}
+Entre H et S : 38! {1} | En-tête IP {3} | Voix {3}
+```
+
+## Une étiquette ne vaut qu'entre deux voisins
+
+Voici un autre LSR, qui tient compte du port d'entrée. Deux voisins lui envoient des paquets avec le même numéro.
 
 | Entrée | Étiquette | Sortie | Nouvelle étiquette |
 | --- | --- | --- | --- |
-| Port 1 | 5 | Port 3 | 8 |
-| Port 2 | 5 | Port 3 | 9 |
+| Port 1 | 25 | Port 3 | 48 |
+| Port 2 | 25 | Port 3 | 49 |
 
-- Une étiquette ne vaut qu'**entre deux voisins** : pas de coordination globale, numéros courts.
-- La même étiquette d'arrivée peut désigner deux circuits si les ports diffèrent.
+```reseau
+titre: Même étiquette d'arrivée, deux circuits
+hauteur: 90
+* x routeur 0 0 Voisin X
+* y routeur 0 1 Voisin Y
+* l routeur 1.5 0.5 LSR
+* z routeur 3 0.5 Voisin Z
+x - l
+y - l
+l - z
+étape x > l : 25 :: Le paquet de X entre par le port 1 avec l'étiquette 25. Le LSR lit la première ligne.
+étape l > z : 48 :: Il repart par le port 3 avec l'étiquette 48.
+étape y > l : 25 :: Le paquet de Y porte aussi 25, mais il entre par le port **2**. C'est donc la deuxième ligne.
+étape l > z : 49 :: Il repart par le même port 3, avec l'étiquette 49. Z peut encore distinguer les deux circuits.
+```
 
-## À quoi cela sert
+:::pourquoi
+Avec des numéros uniques dans tout le réseau, chaque nouveau chemin demanderait une coordination générale, et les numéros seraient plus longs. Ici, deux voisins se mettent d'accord entre eux. Le même numéro peut resservir ailleurs.
+:::
 
-- Répartir le trafic à sa guise, séparer la voix des gros transferts.
-- C'est une technique d'**acheminement** : il faut toujours un protocole de routage pour connaître le réseau.
+:::analogie
+C'est comme un vestiaire. Le ticket n° 25 désigne ton manteau dans **ce** vestiaire. Dans un autre, le n° 25 désigne le manteau de quelqu'un d'autre, et cela ne gêne personne.
+:::
+
+:::piege
+« MPLS remplace le routage. » Non : c'est une technique d'**acheminement**. Pour choisir les chemins et remplir les tables d'étiquettes, il faut connaître le réseau, donc utiliser un protocole de routage. MPLS ne chiffre rien non plus.
+:::
+
+## À retenir
+
+- Un circuit s'établit, s'utilise, puis se libère. Un circuit virtuel est une ligne dans des tables.
+- Le LER classe le paquet dans une FEC et pose l'étiquette. Les LSR ne lisent que l'étiquette et l'échangent.
+- Une étiquette n'a de sens qu'entre deux voisins.
+- MPLS permet de répartir le trafic à sa guise, même vers une seule destination.
 
 ## Questions types
 
 ? Pourquoi ne pas ouvrir un circuit pour chaque échange entre deux machines d'Internet ?
-! Les routeurs devraient garder une ligne par échange, et chaque petit message attendrait l'établissement du circuit.
+! Les routeurs devraient garder une ligne par échange, et ils en voient passer un nombre immense. De plus, chaque petit message attendrait l'établissement du circuit, soit un aller-retour, avant de partir. L'attente serait souvent plus longue que le transfert.
 
-? Avec la table ci-dessus, que devient un paquet reçu sur le port 2 avec l'étiquette 5 ?
-! Le routeur cherche la ligne « port d'entrée 2, étiquette 5 ». Elle indique la sortie : port 3, étiquette 9. Il remplace donc l'étiquette 5 par 9 et envoie le paquet par le port 3.
+? Un LSR suit la table donnée plus haut. Que devient un paquet reçu sur le port 2 avec l'étiquette 25 ?
+! Le routeur cherche la ligne « port d'entrée 2, étiquette 25 ». Elle indique la sortie : port 3, étiquette 49. Il remplace donc 25 par 49 et envoie le paquet par le port 3. Il n'a pas lu l'adresse IP.
+
+? Un opérateur veut séparer la voix et les sauvegardes, qui vont au même endroit. Comment MPLS l'y aide-t-il ?
+! Il définit deux FEC, une par type de trafic. Le LER d'entrée classe chaque paquet et pose une étiquette différente selon la FEC. Chaque étiquette suit son propre chemin, alors que la destination IP est la même.
+
+? Une fibre est coupée sur le trajet d'un circuit. Que se passe-t-il, et pourquoi est-ce plus gênant qu'avec des datagrammes ?
+! Tous les circuits qui passaient par cette fibre sont rompus, car leur chemin est inscrit dans les tables. Il faut les établir de nouveau ailleurs, ou basculer sur un chemin préparé d'avance. Avec des datagrammes, rien n'est attaché à un échange : dès que les tables de routage sont à jour, les paquets suivants passent ailleurs.

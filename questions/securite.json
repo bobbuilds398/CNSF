@@ -398,8 +398,8 @@
     "category": "securite",
     "theme": "Anatomie d'une attaque",
     "question": "Quelle habitude protège le mieux sur un Wi-Fi public ?",
-    "explanation": "Il faut aussi que les requêtes DNS passent dans le VPN.",
-    "source": "RFC 3552, section 3 ; ANSSI, Bonnes pratiques à l'usage des professionnels en déplacement, 2019",
+    "explanation": "Il faut aussi que les requêtes DNS passent dans le VPN. Si le Wi-Fi impose d'abord une page de connexion, n'y saisis aucun mot de passe et n'ouvre rien d'autre avant le VPN.",
+    "source": "RFC 3552, section 3 ; ANSSI, Recommandations sur le nomadisme numérique, version 2.0, 2023, sections 3.3.6 et 3.4.3",
     "level": "base",
     "options": [
       "Choisir le réseau qui porte exactement le nom de l'hôtel",

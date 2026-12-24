@@ -2,7 +2,7 @@
 
 ## Méthode
 
-Les 253 questions et les 57 fiches ont été relues par quatre relectures automatiques (IA) indépendantes. Aucun enseignant humain ne les a contrôlées.
+Les 253 questions et les fiches ont été relues par quatre relectures automatiques (IA) indépendantes. Aucun enseignant humain ne les a contrôlées.
 
 | Relecture | Ce qu'elle cherche | Remarques |
 | --- | --- | --- |
@@ -13,6 +13,8 @@ Aucune bonne réponse n'était fausse. Les remarques portaient sur des propositi
 
 Tous les calculs ont été refaits.
 
+Les 56 fiches ont ensuite été réécrites, avec plus de contexte, d'explications et de schémas. Quatre nouvelles relectures automatiques les ont contrôlées, comme élève et comme enseignant, avec les 253 questions. Elles ont corrigé une quarantaine de points, dont une analogie inversée sur ARP. Les nombres des exemples sont inventés pour l'illustration.
+
 ## Comparé au texte des documents, par extraits
 
 - **RFC** : 768, 791, 826, 894, 896, 1034, 1035, 1122, 1662, 1812, 1912, 1918, 1930, 1958, 2026, 2131, 2181, 2308, 2317, 2453, 2637, 2663, 2764, 2993, 3022, 3031, 3168, 3222, 3225, 3550, 3552, 3596, 3710, 3833, 4033, 4034, 4035, 4274, 4291, 4632, 4787, 4861, 4903, 5011, 5155, 5227, 5452, 5681, 5961, 6056, 6298, 6520, 6598, 6781, 6888, 7020, 7208, 7282, 7513, 7766, 8200, 8201, 8445, 8489, 8656, 8767, 9110, 9112, 9276, 9293, 9364, 9499.
@@ -20,20 +22,24 @@ Tous les calculs ont été refaits.
 - **Guides** : ANSSI, interconnexion à Internet, 2020 ; NIST SP 800-41, sections 2.1.2 et 3.1 ; IESG, procédure de vote ; ancres de confiance de l'IANA.
 - **Tables des matières ou extraits publics** : IEEE 802, articles 5 et 8 ; IEEE 802.1D, articles 7.7 à 7.9 ; IEEE 802.1X, article 6 ; IEEE 802.3, article 4.2.3.2.5 ; ISO 7498-1, articles 6 et 7 ; ISO 9314-2, titre.
 
+Pour les livres et les normes payantes, le contrôle porte sur la table des matières publique : le titre de la section correspond, son texte n'a pas été lu. C'est le cas de IEEE 802.3 (articles 3.2.7, 3.2.9, 4.2.3.3 et 4.4.2, édition 2017 et non 2022), de Tanenbaum et Wetherall, et de Bertsekas et Gallager.
+
+Contrôlés aussi : Hamming ; Jain, Chiu et Hawe (référence) ; Francois et Bonaventure ; Jacobson et Karels ; Schneier et Mudge ; Geer et al. ; Norton ; Deering (titre et date) ; Dijkstra ; Baran ; Ramakrishnan et Yang (référence) ; ANSSI, nomadisme numérique, version 2.0, 2023 ; RFC 1042, 3032 et 4034.
+
 ## Vérifié en partie
 
-Ces RFC sont longues. Seule une partie de leur texte a pu être lue, et elle ne contenait pas toutes les sections citées : 2328, 4271, 4301, 5280, 7296.
+Ces RFC sont longues, et la fin de leur texte n'a pas pu être lue : 2328, 4271, 4301, 5280, 7296. Rien de lu dans la RFC 7296 ne dit que le chiffrement symétrique est plus rapide (question atk-22), et la RFC 4301 n'appuie atk-25 qu'indirectement. Ces réponses relèvent de connaissances courantes.
 
 ## Pas encore vérifié
 
-- RFC 5321, section 5.1.
-- IEEE 802.1Q, article 9.6 ; IEEE 802.3, articles 3.2.7, 3.2.9, 4.2.3.3 et 4.4.2 ; IEEE 802.5 ; numéros d'articles d'IEEE 802.11.
-- Tanenbaum et Wetherall ; Bertsekas et Gallager ; Norton ; Baran ; Jain ; Hamming ; Ramakrishnan et Yang ; Francois et Bonaventure ; Jacobson et Karels ; Schneier et Mudge ; Geer et al. ; Deering ; Dijkstra ; Abramson, 1977.
-- La source de la question sur l'usage d'un VPN en Wi-Fi public.
+- RFC 5321, section 5.1 (dns-05).
+- Numéros d'articles d'IEEE 802.11, d'IEEE 802.1Q (9.6) et d'IEEE 802.5 : aucune table des matières publique trouvée.
+- Abramson, 1977 : référence vue, article non lu.
+- Articles L. 122-4 et L. 122-5 du Code de la propriété intellectuelle : résumé non comparé au texte.
 
 ## Sources corrigées après vérification
 
-Onze questions citaient un document qui n'appuyait pas bien la réponse, ou une référence imprécise. Les réponses étaient justes, seules les sources ont changé : acc-03, acr-39, atk-07, atk-18, atk-19, cou-23, dns-13, rou-09, tra-06, tra-07, tra-09.
+Dix-neuf questions citaient un document qui n'appuyait pas bien la réponse, ou une référence imprécise. Les réponses étaient justes, seules les sources ont changé : acc-03, acr-39, atk-07, atk-18, atk-19, cou-23, dns-13, rou-09, tra-06, tra-07, tra-09, puis acc-01, acc-09, atk-17, ip-25, rou-02, rou-10, tra-22 et tra-24. La réponse de rou-10 a aussi été précisée.
 
 ## Points où des documents courants se trompent
 

@@ -1,36 +1,130 @@
 # Observer le trafic avec Wireshark
 
-**Wireshark copie les trames que la carte réseau reçoit et les affiche couche par couche.**
+**Wireshark copie les trames que la carte réseau envoie et reçoit, puis les affiche couche par couche.**
+
+:::situation
+Un site met du temps à s'ouvrir. Est-ce la recherche du nom, le réseau, ou le serveur qui est lent ? Tout se passe en 92 millisecondes, dans des messages invisibles. Tu lances une capture sur **ta** machine : 400 paquets s'affichent en quelques secondes. Il faut maintenant trouver les sept qui t'intéressent, puis les faire parler.
+:::
+
+## Les mots à connaître
+
+- **Capture** : l'enregistrement des trames qui passent par une carte réseau.
+- **Filtre** : une condition qui ne garde qu'une partie des trames.
+- **Commutateur** : l'appareil qui relie les machines d'un réseau local par câble.
+- **Diffusion** : une trame adressée à toutes les machines du réseau local.
 
 ## Les deux filtres
 
-| Filtre | Quand | Exemple |
-| --- | --- | --- |
-| De capture | Avant : choisit ce qui est enregistré | `port 53` |
-| D'affichage | Après : choisit ce qui est montré | `dns`, `ip.addr == 192.0.2.1`, `tcp.port == 443` |
+Ils n'agissent pas au même moment, et leurs syntaxes sont **différentes**.
 
-Les deux syntaxes sont **différentes**.
+```flux
+titre: Le chemin d'une trame dans Wireshark
+La carte réseau voit passer la trame :: Rien n'est encore enregistré.
+Le filtre de capture décide de l'enregistrer :: Il s'écrit par exemple `port 53`. Ce qu'il refuse est **perdu** : impossible d'y revenir après.
+Le fichier de capture garde la trame :: On peut le relire plus tard, autant de fois qu'on veut.
+Le filtre d'affichage décide de la montrer :: Il s'écrit par exemple `dns`. Ce qu'il masque reste dans le fichier : il suffit d'effacer le filtre pour tout revoir.
+```
 
-## Ce qu'on voit, ce qu'on ne voit pas
+| Ce que tu veux voir | Filtre d'affichage |
+| --- | --- |
+| Les échanges DNS | `dns` |
+| Une seule machine | `ip.addr == 192.0.2.1` |
+| Un seul port TCP | `tcp.port == 443` |
 
-- Sur un commutateur : ses propres trames et les diffusions, pas les échanges entre voisins.
-- Sur un Wi-Fi ouvert : les trames des autres sont captables, car elles sont en clair.
-- Avec TLS : les adresses, les ports, les tailles et en général le nom du site restent visibles, pas le contenu.
+:::piege
+Écrire `port 53` dans la barre d'affichage provoque une erreur : c'est la syntaxe de l'autre filtre. Une adresse seule n'est pas non plus un filtre : il faut écrire `ip.addr ==` devant.
+:::
+
+## Ce que ta carte voit passer
+
+Wireshark montre ce que la carte reçoit, pas ce qui circule ailleurs. Tout dépend donc de l'endroit où tu es branché.
+
+```reseau
+titre: Toi, Alice et Bob sur un même commutateur
+hauteur: 88
+* a pc 0 0 Alice
+* s commutateur 1 0 Commutateur
+* b pc 2 0 Bob
+* t pc 1 1 Toi
+a - s
+s - b
+s - t
+étape a > s > b :: Alice écrit à Bob. Le commutateur sait sur quelle prise se trouve Bob, et n'envoie la trame que là. **Tu ne vois rien.**
+étape a > s > t :: Alice envoie une diffusion, par exemple une question ARP. Le commutateur la copie vers toutes les autres prises, dont la tienne. Tu la vois, et Bob aussi.
+étape t > s > b :: Tu écris à Bob. Tu vois ta propre trame, puis sa réponse.
+```
+
+Il existe une exception passagère. Quand le commutateur ne sait pas encore où se trouve le destinataire, il envoie la trame partout.
+
+Pour observer ce trafic légitimement, l'administrateur configure un **port de recopie** : le commutateur envoie sur une prise une copie des trames choisies.
+
+En Wi-Fi, la radio porte dans toute la pièce. Sur un réseau **ouvert**, sans mot de passe ni chiffrement, les trames des autres peuvent être captées et lues. C'est une bonne raison d'utiliser TLS, qui protège le contenu même dans ce cas.
+
+## Ce que le chiffrement cache
+
+```champs
+titre: Le même paquet, vu dans une capture
+Sans TLS : Adresses IP! | Ports! | Page demandée! {1.3} :: Tout est lisible : la page, le texte tapé, et même un mot de passe.
+Avec TLS : Adresses IP! | Ports! | illisible~ {1.3} :: Le contenu est chiffré. Restent visibles les adresses, les ports, les tailles et l'heure. Le **nom du site** l'est aussi en général, car il est envoyé au début de l'ouverture TLS.
+```
 
 ## Lire une capture
 
-1. Repérer l'échange DNS : la requête, puis la réponse avec le même identifiant.
-2. Repérer l'ouverture TCP : SYN, SYN et ACK, ACK.
-3. Suivre le flux TCP pour lire l'échange complet.
+Voici ce qui se passe quand tu ouvres une page sans chiffrement. L'heure est donnée en millisecondes (ms).
+
+```echange
+titre: Sept paquets, du nom à la page
+acteurs: Toi | Résolveur | Serveur
+Toi > Résolveur : 0 ms : exemple.fr ? :: Tu demandes l'adresse du site. Cette requête DNS porte un identifiant tiré au hasard, par exemple 0x3a7f.
+Résolveur > Toi : 18 ms : 192.0.2.80 :: La réponse porte **le même identifiant**. C'est ainsi que tu associes la réponse à la question.
+Toi > Serveur : 19 ms : SYN :: Début de l'ouverture TCP. SYN demande l'ouverture d'une connexion.
+Serveur > Toi : 43 ms : SYN, ACK :: Le serveur accepte (ACK) et demande lui aussi l'ouverture (SYN).
+Toi > Serveur : 43 ms : ACK :: Tu confirmes. La connexion est ouverte.
+Toi > Serveur : 44 ms : GET / :: La demande HTTP part.
+Serveur > Toi : 92 ms : 200 OK :: La page arrive. La commande « Suivre le flux TCP » affiche tout ce dialogue d'un seul bloc.
+```
+
+:::exemple
+Où est passé le temps ?
+
+- Recherche du nom : 18 − 0 = **18 ms**.
+- Ouverture TCP : 43 − 19 = **24 ms**. C'est la durée d'un aller-retour (RTT) jusqu'au serveur.
+- Demande et réponse : 92 − 44 = **48 ms**. L'aller-retour en prend 24. Le serveur a donc travaillé environ 48 − 24 = **24 ms**.
+
+Si le serveur était surchargé, c'est surtout ce dernier nombre qui grandirait. Si le chemin vers le serveur était lent, l'ouverture TCP serait longue elle aussi.
+:::
+
+```temps
+titre: Les trois phases, sur 92 ms
+axe: 0..96 ms
+Nom : 0-18 DNS!
+Connexion : 19-43 TCP!
+Page : 44-56 aller! | 56-80 serveur~ | 80-92 !
+```
+
+Dans la dernière ligne, la demande fait l'aller, le serveur travaille, puis la page fait le retour (la petite case de droite).
+
+:::pourquoi
+L'identifiant DNS sert aussi à la sécurité. Un attaquant qui ne voit pas ta requête doit le deviner pour te faire accepter une fausse réponse. Il a 65536 valeurs possibles, car il tient sur 16 bits. C'est un petit obstacle, utile mais insuffisant.
+:::
 
 ## À retenir
 
-- On ne capture que sur un réseau où l'on est autorisé à le faire.
+- Le filtre de capture choisit ce qui est enregistré. Le filtre d'affichage choisit ce qui est montré.
+- Sur un commutateur, tu vois tes trames et les diffusions, pas les échanges entre voisins.
+- TLS cache le contenu, mais pas les adresses, les ports, les tailles ni, en général, le nom du site.
+- Ne capture que sur un réseau où tu as **l'autorisation** de le faire : les échanges des autres sont privés.
 
 ## Questions types
 
-? Comment afficher seulement le trafic d'une machine ?
-! Avec le filtre d'affichage `ip.addr == ` suivi de son adresse.
+? Tu as capturé 400 paquets. Comment afficher seulement ceux de la machine 192.0.2.1, sans perdre les autres ?
+! Avec le filtre d'affichage `ip.addr == 192.0.2.1`. Il garde les paquets dont cette adresse est la source ou la destination. Les autres sont seulement masqués : ils reviennent dès qu'on efface le filtre. Un filtre de capture, lui, les aurait éliminés pour toujours.
+
+? Ton ordinateur est branché sur un commutateur. Pourquoi Wireshark ne montre-t-il pas les échanges entre deux voisins ?
+! Le commutateur apprend sur quelle prise se trouve chaque adresse MAC, et n'envoie une trame que vers la prise concernée. Celles des voisins n'arrivent donc même pas à ta carte réseau, et Wireshark ne peut pas montrer ce qu'elle n'a pas reçu. Seules les diffusions et tes propres trames sont visibles. Un administrateur peut configurer un port de recopie pour en voir plus.
 
 ? Pourquoi une réponse DNS porte-t-elle le même identifiant que la requête ?
-! Pour que le client associe la réponse à sa question. C'est aussi un petit obstacle pour un attaquant qui ne voit pas la requête.
+! Une machine peut poser plusieurs questions à la fois, et les réponses peuvent revenir dans le désordre. L'identifiant permet d'associer chaque réponse à sa question. Il gêne aussi un attaquant qui ne voit pas la requête : une fausse réponse avec le mauvais identifiant est ignorée.
+
+? Une personne observe une connexion protégée par TLS. Que peut-elle apprendre malgré le chiffrement ?
+! Elle voit les adresses IP, les ports, la taille et le moment des échanges, et en général le nom du site, envoyé au début de l'ouverture TLS. Elle ne voit ni la page demandée ni son contenu. Le chiffrement protège ce que tu dis, mais ne cache pas complètement à qui tu parles.

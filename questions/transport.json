@@ -510,7 +510,7 @@
     "theme": "Congestion",
     "question": "Quelle est la différence entre contrôle de flux et contrôle de congestion ?",
     "explanation": "L'émetteur respecte la plus petite des deux limites.",
-    "source": "V. Jacobson et M. Karels, Congestion Avoidance and Control, SIGCOMM, 1988",
+    "source": "V. Jacobson et M. Karels, Congestion Avoidance and Control, novembre 1988, version révisée de l'article de SIGCOMM 1988",
     "level": "base",
     "options": [
       "Le premier protège le récepteur, le second protège le réseau",
@@ -558,7 +558,7 @@
     "theme": "Congestion",
     "question": "Tous les émetteurs retransmettent les paquets perdus sans jamais ralentir. Par quel mécanisme cela provoque-t-il un effondrement de congestion ?",
     "explanation": "Ce phénomène a été observé sur Internet en octobre 1986. Le remède est de ralentir quand des pertes apparaissent.",
-    "source": "V. Jacobson et M. Karels, Congestion Avoidance and Control, SIGCOMM, 1988",
+    "source": "V. Jacobson et M. Karels, Congestion Avoidance and Control, novembre 1988, version révisée de l'article de SIGCOMM 1988",
     "level": "avance",
     "options": [
       "Les files se vident trop vite, et les liens restent inutilisés entre deux envois",

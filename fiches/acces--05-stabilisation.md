@@ -1,43 +1,114 @@
 <!-- avancé -->
 # Stabiliser la contention
 
-**La meilleure probabilité d'émission est 1/N, mais personne ne connaît N. Chaque station l'estime à partir de ses succès et de ses échecs.**
+**La meilleure probabilité d'émission est 1/N, mais personne ne connaît N, le nombre de stations actives. Chaque station s'en approche seule, à partir de ses succès et de ses échecs.**
+
+:::situation
+Dix ordinateurs se partagent un canal découpé en tranches de temps. Chacun émet avec une probabilité de 1/10 à chaque tranche, et tout va bien : c'est le réglage idéal pour dix. À 9 heures, cinquante machines sont actives. Avec le même réglage, cinq d'entre elles parlent en moyenne à chaque tranche, et presque plus rien ne passe. Aucune ne sait combien sont les autres. Comment s'adapter ?
+:::
+
+## Les mots à connaître
+
+- **p** : la probabilité qu'une station émette dans une tranche donnée.
+- **Recul** (*backoff*) : le fait d'émettre moins souvent après un échec.
+- **CW** : la fenêtre de contention, c'est-à-dire l'ensemble des attentes parmi lesquelles une station tire au sort.
+- **Stabiliser** : garder un bon débit même quand la charge change.
+
+## Un réglage fixe ne tient pas
+
+```courbe
+titre: Utilisation du canal selon le nombre de stations
+x: 0..60 stations actives
+y: 0..0.6 utilisation
+serie p = 0,1 fixe : 1,0.1 2,0.18 3,0.243 4,0.292 5,0.328 6,0.354 7,0.372 8,0.383 9,0.387 10,0.387 11,0.384 12,0.377 14,0.356 16,0.329 18,0.300 20,0.270 24,0.213 28,0.163 32,0.122 36,0.090 40,0.066 44,0.047 48,0.034 52,0.024 56,0.017 60,0.012
+serie p = 1/N : 2,0.5 3,0.444 4,0.422 5,0.410 6,0.402 8,0.393 10,0.387 15,0.381 20,0.377 30,0.374 40,0.373 60,0.371
+repere 10,0.387 10 :: Avec 10 stations : le réglage fixe p = 1/10 est parfait pour dix stations. Les deux courbes se touchent.
+repere 50,0.029 50 :: Avec 50 stations : le même réglage donne moins de 3 % d'utilisation. Avec p = 1/50, on garderait environ 37 %.
+```
 
 ## Le recul exponentiel binaire
 
-- Après une collision : `p ← p/2`. Après k échecs, la probabilité est de l'ordre de 2^(−k).
-- Après un succès : `p ← min(2p, pmax)`, ou directement `p ← pmax`.
-- L'information vient d'un acquittement absent (sans fil) ou de l'écoute de sa propre émission (câble).
+La station part d'une idée simple. Une **collision** suggère que les stations actives sont plus nombreuses que prévu : elle devient plus prudente. Un **succès** suggère le contraire : elle devient plus audacieuse.
 
-## Deux bornes, deux problèmes réglés
+- Après une collision : `p` devient `p/2`. Après k échecs, la probabilité est de l'ordre de `2^(−k)`.
+- Après un succès : `p` devient `min(2p, pmax)`, ou remonte directement à `pmax`.
 
-| Réglage | Problème évité |
-| --- | --- |
-| Une borne **basse** `pmin` | La **famine** : une station malchanceuse recule tellement qu'elle n'émet presque plus |
-| Une borne **haute** `pmax` nettement sous 1 | L'**effet de capture** : la station qui vient de réussir garde le canal pour elle |
+Pour savoir si elle a échoué, la station remarque l'absence d'acquittement (sans fil), ou écoute sa propre émission (sur un câble).
 
-Un débit mesuré au-dessus de la limite théorique n'est donc pas forcément une bonne nouvelle : il peut trahir un effet de capture, avec une équité correcte sur la durée mais mauvaise à court terme.
+:::exemple
+Trente-deux stations sont actives, donc l'idéal est p = 1/32. Une station démarre à p = 1/2.
 
-## La fenêtre de contention
+- En divisant par deux : 1/2, 1/4, 1/8, 1/16, **1/32**. Il suffit de **4 échecs**.
+- En retirant 0,01 à chaque échec, il faudrait passer de 0,5 à 0,03 environ, soit **47 échecs**.
 
-Ethernet et le Wi-Fi ne tirent pas une probabilité à chaque tranche. Ils tirent **un nombre au hasard** dans une fenêtre CW, puis attendent ce nombre de tranches.
+Diviser donne vite le bon ordre de grandeur, même quand on part très loin du but.
+:::
 
-- Collision : CW double. Succès : CW revient à sa valeur minimale.
-- Loi **uniforme** et non géométrique : la station est sûre de tenter sa chance en CW tranches au plus.
-- En Wi-Fi, on ne décompte que les tranches **libres**.
+## En pratique : une fenêtre de contention
+
+Ethernet et le Wi-Fi ne tirent pas au sort à chaque tranche. Ils tirent **une seule fois** un nombre entre 0 et CW − 1, puis attendent ce nombre de tranches. Doubler CW revient à peu près à diviser `p` par deux.
+
+```champs
+titre: La fenêtre s'élargit à chaque échec (valeurs simplifiées)
+Départ, CW = 4 : 0 à 3! {4} | _ {28} :: La station tire une attente parmi 4 valeurs. Avec peu de voisines, c'est suffisant.
+1re collision, CW = 8 : 0 à 7! {8} | _ {24} :: La fenêtre double. Deux stations qui se sont heurtées ont moins de chances de tirer le même nombre.
+2e collision, CW = 16 : 0 à 15! {16} | _ {16} :: Elle double encore : la station émet en moyenne deux fois moins souvent qu'à l'étape précédente.
+3e collision, CW = 32 : 0 à 31! {32} :: Les tentatives de toutes les stations s'étalent sur 32 tranches.
+Succès, CW = 4 : 0 à 3! {4} | _ {28} :: La fenêtre revient d'un coup à sa valeur minimale. C'est rapide, mais un peu optimiste si le canal est toujours chargé.
+```
+
+```duel
+titre: Deux façons de tirer au sort
+# À chaque tranche
+- Avec une probabilité p
+- Loi géométrique
+- Attente sans limite : avec p = 1/8, encore 34 % de chances de n'avoir rien tenté après 8 tranches
+# Une fois, dans CW
+- Un nombre entre 0 et CW − 1
+- Loi uniforme
+- Attente bornée : avec CW = 8, la station tente sa chance en 8 tranches au plus
+```
+
+En Wi-Fi, on ne décompte que les tranches **libres**. L'attente est donc bornée en tranches libres, pas en secondes.
+
+## Deux dérives, deux bornes
+
+Le recul simple a un défaut : il aide celui qui gagne et pénalise celui qui perd.
+
+```temps
+titre: Une station garde le canal
+axe: 0..8 tranches
+Zoé : 0-1 choc x | 1-2 oui! | 2-3 oui! | 3-4 oui! | 4-5 oui! | 5-6 choc x | 6-7 oui! | 7-8 oui! :: Après la collision de la tranche 0, Zoé réussit la première. Sa probabilité remonte au maximum, et elle enchaîne les succès.
+Max : 0-1 choc x | 1-5 recul_ | 5-6 choc x | 6-8 recul_ :: Max a reculé, puis retente à la tranche 5. Il tombe sur Zoé, nouvelle collision : il recule **encore plus**. L'écart se creuse.
+```
+
+- L'**effet de capture** : la station qui vient de réussir garde le canal pour elle pendant un moment. On le limite avec une borne **haute** `pmax`, nettement inférieure à 1.
+- La **famine** : une station malchanceuse recule tellement qu'elle n'émet presque plus. On l'évite avec une borne **basse** `pmin`.
+
+Un petit calcul montre l'ampleur du problème. Si Zoé émet avec p = 1/2 et Max avec p = 1/32, Zoé réussit dans 1/2 × 31/32 ≈ 48 % des tranches, et Max dans 1/32 × 1/2 ≈ 1,6 %. Zoé passe **31 fois plus souvent**.
+
+:::piege
+« Je mesure un débit supérieur à la limite théorique de 37 %, mon protocole est excellent. » Méfie-toi. Cette limite suppose beaucoup de stations qui se comportent toutes de la même façon. La dépasser peut trahir un effet de capture : une station parle seule, donc sans collision. L'équité peut sembler correcte sur une heure, si chacune domine à son tour, et être très mauvaise sur une seconde.
+:::
 
 ## À retenir
 
-- Doubler CW revient à diviser `p` par deux.
+- La bonne probabilité dépend du nombre de stations actives, que personne ne connaît.
+- Une collision divise `p` par deux, ce qui revient à doubler CW. Un succès la fait remonter.
+- `pmax` limite l'effet de capture, `pmin` évite la famine.
+- Une fenêtre de contention borne l'attente et ne demande qu'un tirage par tentative.
 - Utilisation et équité se règlent ensemble, jamais l'une sans l'autre.
 
 ## Questions types
 
-? Pourquoi diviser p par deux, plutôt que le réduire un peu ?
-! Le nombre de stations actives peut être bien plus grand que prévu. Une baisse multiplicative atteint le bon ordre de grandeur en un nombre logarithmique d'étapes.
+? Après une collision, une station divise sa probabilité d'émission par deux. Pourquoi ne pas la réduire seulement un peu ?
+! Le nombre de stations actives peut être bien plus grand que prévu, par exemple 100 au lieu de 5. Une petite baisse demanderait de très nombreuses collisions avant d'atteindre une valeur raisonnable. Une division répétée change d'ordre de grandeur en quelques étapes : leur nombre augmente comme le logarithme de N, et non comme N.
 
-? Qu'est-ce que l'effet de capture ?
-! Une station qui vient de réussir garde une probabilité élevée, alors que les autres ont reculé. Elle monopolise le canal pendant un moment.
+? Deux stations se partagent un canal. L'une vient de réussir, l'autre sort de trois collisions. Que risque-t-il d'arriver ?
+! C'est l'effet de capture. La première garde une probabilité d'émission élevée, alors que la seconde a divisé la sienne plusieurs fois. La première réussit donc presque toujours et reste audacieuse, tandis que l'autre recule encore à chaque collision. Une borne haute sur la probabilité limite cet effet.
 
-? Quel est l'avantage d'une fenêtre de contention sur un tirage à chaque tranche ?
-! L'attente est bornée : la station tente sa chance en CW tranches au plus. Et un seul tirage suffit par tentative.
+? Quel est l'avantage de tirer un nombre dans une fenêtre, plutôt que de tirer au sort à chaque tranche ?
+! L'attente est bornée. Avec une fenêtre CW, la station est sûre de tenter sa chance en CW tranches au plus, alors qu'un tirage répété peut échouer très longtemps par malchance. De plus, un seul tirage suffit pour chaque tentative.
+
+? À quoi sert de fixer une probabilité minimale d'émission ?
+! Sans elle, une station malchanceuse pourrait diviser sa probabilité tant de fois qu'elle n'émettrait presque plus jamais, même une fois le canal redevenu calme : c'est la famine. La borne basse lui garantit de retenter assez souvent pour constater que la situation s'est améliorée.

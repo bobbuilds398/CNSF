@@ -292,6 +292,42 @@
     });
     if (!FICHES.length) box.textContent = "Aucune fiche pour l'instant.";
   }
+  // Schéma lu étape par étape : l'étape en cours ressort, avec son explication dessous.
+  function guide(fig) {
+    var total = Number(fig.dataset.n), step = 1;
+    var nav = document.createElement("div");
+    nav.className = "pas-nav";
+    function button(label, cls, onClick) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = label; b.className = cls;
+      b.addEventListener("click", onClick);
+      nav.appendChild(b);
+      return b;
+    }
+    var prev = button("←", "pas-prev", function () { go(step - 1); });
+    prev.setAttribute("aria-label", "Étape précédente");
+    var next = button("", "pas-next", function () { go(step + 1); });
+    var all = button("Tout voir", "pas-all", function () {
+      var guided = fig.classList.toggle("guide");
+      all.textContent = guided ? "Tout voir" : "Pas à pas";
+      prev.hidden = next.hidden = !guided;
+    });
+    function go(n) {
+      step = n;
+      Array.prototype.forEach.call(fig.querySelectorAll("[data-s]"), function (e) {
+        var s = Number(e.getAttribute("data-s"));
+        e.classList.toggle("on", s === step);
+        e.classList.toggle("vu", s < step);
+      });
+      prev.disabled = step === 1;
+      next.disabled = step === total;
+      next.textContent = "Étape " + step + " / " + total + " →";
+    }
+    fig.classList.add("guide");
+    fig.querySelector(".pas-txt").setAttribute("aria-live", "polite");
+    fig.appendChild(nav);
+    go(1);
+  }
   function openFiche(i) {
     currentFiche = i;
     var f = FICHES[i];
@@ -307,6 +343,7 @@
       a.target = "_blank"; a.rel = "noopener";
     });
     expandIn($("f-body"));
+    Array.prototype.forEach.call($("f-body").querySelectorAll(".pas"), guide);
     $("btn-fiche-prev").disabled = i === 0;
     $("btn-fiche-next").disabled = i === FICHES.length - 1;
     show("fiche");

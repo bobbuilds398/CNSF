@@ -2,39 +2,116 @@
 
 **Un message à la fois, un numéro qui vaut 0 ou 1 : c'est le plus simple des protocoles fiables.**
 
-## Le fonctionnement
+:::situation
+Une sonde envoie ses mesures à un ordinateur par un lien qui perd parfois des messages. Elle envoie « 20 degrés », puis encore « 20 degrés ». L'ordinateur reçoit deux fois le même texte. Est-ce une nouvelle mesure, ou une copie de la première ? Et si rien n'arrive, comment la sonde peut-elle le savoir ?
+:::
 
-1. L'émetteur envoie le message 0 et lance un minuteur.
-2. Le récepteur livre le message et renvoie ACK 0.
-3. L'émetteur passe au message 1, et ainsi de suite.
-4. Sans ACK à temps, l'émetteur **retransmet avec le même numéro**.
+## Les mots à connaître
+
+- **ACK** : un petit message qui veut dire « j'ai bien reçu ».
+- **RTT** : la durée d'un aller-retour entre les deux machines.
+- **Minuteur** : un compte à rebours lancé à chaque envoi. S'il se termine sans ACK, l'émetteur suppose une perte. On appelle cette durée le RTO.
+
+## Quand tout va bien
+
+L'émetteur envoie un message, attend son ACK, puis passe au suivant. Les numéros alternent : 0, 1, 0, 1.
+
+```echange
+titre: Deux messages sans perte
+acteurs: Émetteur | Récepteur
+Émetteur > Récepteur : message 0 :: L'émetteur envoie, garde une copie et lance son minuteur.
+Récepteur > Émetteur : ACK 0 :: Le récepteur livre le message à l'application, puis confirme : « j'ai reçu le 0 ».
+Émetteur > Récepteur : message 1 :: L'ACK est arrivé à temps. L'émetteur efface sa copie du 0 et passe au 1.
+Récepteur > Émetteur : ACK 1 :: Même principe. Le message suivant reprendra le numéro 0.
+```
 
 ## Quand quelque chose se perd
 
-| Perte | Ce qui se passe |
-| --- | --- |
-| Le message | Le minuteur expire, le message est renvoyé |
-| L'ACK | Le message est renvoyé, le récepteur reconnaît la copie, la **jette** et **renvoie l'ACK** |
+L'émetteur ne voit jamais la perte elle-même. Il voit seulement que l'ACK n'arrive pas. Il **retransmet alors avec le même numéro**.
 
-Sans numéro, le récepteur ne saurait pas si le second message est une copie ou un nouveau message identique.
+```echange
+titre: Le message se perd, puis un ACK se perd
+pente: 10
+acteurs: Émetteur | Récepteur
+--- Cas 1 : le message se perd
+Émetteur x> Récepteur : message 0 :: Le message disparaît. Le récepteur ne sait même pas qu'il a existé.
+Émetteur = le minuteur expire :: Aucun ACK n'est venu. L'émetteur suppose une perte.
+Émetteur > Récepteur : message 0, de nouveau :: Il renvoie sa copie, avec le même numéro.
+Récepteur > Émetteur : ACK 0 :: Le récepteur attendait le 0 : il le livre et confirme.
+--- Cas 2 : l'ACK se perd
+Émetteur > Récepteur : message 1 :: Le message arrive bien. Le récepteur le livre et attend maintenant un 0.
+Récepteur x> Émetteur : ACK 1 :: Cette fois, c'est la confirmation qui disparaît.
+Émetteur = le minuteur expire :: Pour l'émetteur, la situation est la même que dans le cas 1. Il ne peut pas les distinguer.
+Émetteur > Récepteur : message 1, de nouveau :: Il renvoie donc un message déjà reçu.
+Récepteur = déjà livré : jeté :: Le récepteur attendait un 0 et reçoit un 1. Il reconnaît une copie et ne la livre pas une seconde fois.
+Récepteur > Émetteur : ACK 1 :: Il **renvoie quand même l'ACK**. Sans lui, l'émetteur retransmettrait sans fin.
+```
 
-## Choisir le délai
+:::pourquoi
+Un seul bit suffit, car un seul message est en attente à la fois. Le récepteur doit seulement distinguer « le nouveau » du « précédent ». Cela suppose que le lien ne change pas l'ordre des messages : une très vieille copie du 0 pourrait sinon passer pour un nouveau 0.
+:::
 
-- Il doit être supérieur au RTT, avec une marge. Trop court : des copies inutiles. Trop long : une reprise lente.
-- Pour mesurer le RTT, l'émetteur peut dater son message, et le récepteur renvoie cette date. Une seule horloge suffit donc.
+## Choisir le délai du minuteur
 
-## La limite
+Le délai doit dépasser le RTT, avec une marge, car le RTT varie.
 
-L'émetteur passe son temps à attendre. Avec un ACK très court :
+- **Trop court** : on retransmet alors que l'ACK est déjà en route. Ces copies inutiles chargent le réseau.
+- **Trop long** : après une vraie perte, on attend pour rien.
 
-`utilisation = temps d'envoi / (temps d'envoi + RTT)`
+Il faut donc mesurer le RTT. Mais un message retransmis fausse la mesure :
 
-Pour 1 ms d'envoi et 19 ms de RTT, elle vaut 5 %.
+```echange
+titre: Un ACK ambigu après une retransmission
+acteurs: Émetteur | Récepteur
+Émetteur > Récepteur : message, à 0 ms :: L'original part.
+Émetteur = 100 ms : minuteur expiré :: Le délai était trop court, mais l'émetteur l'ignore.
+Émetteur > Récepteur : copie, à 100 ms :: La copie part, avec le même numéro.
+Récepteur > Émetteur : ACK, arrivé à 110 ms :: Répond-il à l'original ou à la copie ? Le RTT vaut 110 ms dans le premier cas, 10 ms dans le second. Rien ne permet de trancher.
+```
+
+TCP ignore donc les mesures faites sur un segment retransmis : c'est la **règle de Karn**. Une autre solution lève le doute. L'émetteur écrit l'heure d'envoi dans son message, et le récepteur renvoie cette date telle quelle. L'émetteur compare avec sa propre horloge : **une seule horloge** suffit, les deux machines n'ont pas besoin d'être à la même heure.
+
+## La limite : on attend presque tout le temps
+
+:::exemple
+Envoyer un message prend 1 ms, et le RTT est de 19 ms. L'ACK est si court qu'on néglige sa durée.
+
+- Un cycle complet dure 1 + 19 = **20 ms**.
+- Le lien ne travaille que pendant 1 ms.
+- Utilisation : 1 / 20 = **5 %**. Les 95 % restants sont de l'attente.
+
+La formule générale est `temps d'envoi / (temps d'envoi + RTT)`.
+:::
+
+```temps
+titre: Un envoi de 1 ms, puis 19 ms d'attente
+axe: 0..40 ms
+Lien : 0-1 ! | 1-20 attente~ | 20-21 ! | 21-40 attente~
+```
+
+Sur un lien rapide et long, ce gaspillage est énorme. Le remède est d'envoyer plusieurs messages sans attendre : c'est la fenêtre glissante.
+
+:::piege
+« Le récepteur reçoit une copie, il peut l'ignorer en silence. » Non. La copie signale que son ACK s'est sans doute perdu. S'il se tait, l'émetteur reste bloqué sur ce message.
+:::
+
+## À retenir
+
+- L'émetteur envoie, attend l'ACK, et retransmet **avec le même numéro** si le minuteur expire.
+- Le numéro sert à reconnaître une copie. La copie est jetée, mais **toujours acquittée**.
+- Le délai doit dépasser le RTT, avec une marge.
+- Le protocole est fiable, mais lent : un seul message par aller-retour.
 
 ## Questions types
 
-? Pourquoi un seul bit suffit-il ?
-! Un seul message est en attente à la fois. Il faut seulement distinguer le message courant du précédent. Cela suppose que le lien ne change pas l'ordre des messages.
+? Pourquoi un numéro sur un seul bit suffit-il dans ce protocole ?
+! Un seul message est en attente à la fois. Le récepteur doit donc seulement distinguer le message courant du précédent, ce que deux valeurs permettent. Il faut aussi que le lien garde l'ordre des messages, pour qu'une vieille copie n'arrive pas beaucoup plus tard.
 
-? Le récepteur attend le message 1 et reçoit le message 0. Que fait-il ?
-! Il le jette, car il l'a déjà livré, et renvoie ACK 0. Son ACK précédent s'est sans doute perdu.
+? Le récepteur a livré le message 0 et attend le message 1. Il reçoit de nouveau le message 0. Que fait-il, et pourquoi ?
+! Il jette le message, car l'application l'a déjà reçu. Puis il renvoie ACK 0, car son ACK précédent s'est sans doute perdu. Sans cette réponse, l'émetteur continuerait à retransmettre le 0 et n'enverrait jamais le 1.
+
+? L'envoi d'un message prend 2 ms et le RTT est de 38 ms. Quelle part du temps le lien est-il utilisé ?
+! Un cycle dure 2 + 38 = 40 ms, dont 2 ms d'envoi. L'utilisation est de 2 / 40, soit 5 %. Pour faire mieux sans changer de lien, il faut envoyer d'autres messages pendant l'attente.
+
+? Pourquoi TCP ne mesure-t-il pas le RTT sur un segment retransmis ?
+! Parce qu'il ne sait pas si l'ACK répond à l'original ou à la copie. La mesure pourrait être beaucoup trop longue ou beaucoup trop courte. L'horodatage lève cette ambiguïté, car l'ACK renvoie la date du message qui l'a provoqué.
