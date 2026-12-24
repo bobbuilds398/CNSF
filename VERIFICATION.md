@@ -32,7 +32,7 @@ Ces RFC sont longues, et la fin de leur texte n'a pas pu être lue : 2328, 4271,
 
 ## Pas encore vérifié
 
-- RFC 5321, section 5.1 (dns-05).
+- RFC 5321, section 5.1 (dns-05) : texte trop long pour être lu en entier. La RFC 974, plus ancienne, confirme la réponse.
 - Numéros d'articles d'IEEE 802.11, d'IEEE 802.1Q (9.6) et d'IEEE 802.5 : aucune table des matières publique trouvée.
 - Abramson, 1977 : référence vue, article non lu.
 - Articles L. 122-4 et L. 122-5 du Code de la propriété intellectuelle : résumé non comparé au texte.
