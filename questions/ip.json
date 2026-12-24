@@ -52,7 +52,7 @@
     "category": "ip",
     "theme": "IPv6",
     "question": "Un particulier reçoit un préfixe IPv6 en /56. Combien de sous-réseaux /64 peut-il créer ?",
-    "explanation": "Chaque sous-réseau /64 garde 64 bits pour l'identifiant d'interface.",
+    "explanation": "Chaque sous-réseau /64 garde 64 bits pour désigner les machines.",
     "source": "RFC 4291, section 2.5.4",
     "level": "base",
     "options": [
@@ -139,7 +139,7 @@
     ],
     "options_explanations": [
       "Faux : la traduction ne change pas le routage.",
-      "Juste : seuls les en-têtes sont traduits.",
+      "Juste : en général, seuls les en-têtes sont traduits.",
       "Juste : la table des correspondances est perdue.",
       "Faux : le NAPT ne chiffre rien."
     ]
@@ -187,9 +187,9 @@
     ],
     "options_explanations": [
       "Faux : le port découvert avec STUN ne sert alors à rien.",
-      "Juste : le port découvert avec STUN reste alors valable pour le pair.",
+      "Juste : le port découvert avec STUN reste alors valable pour le correspondant.",
       "Faux : le canal se refermerait aussitôt.",
-      "Faux : le hasard n'aide pas le pair à connaître le port."
+      "Faux : le hasard n'aide pas le correspondant à connaître le port."
     ]
   },
   {
@@ -365,7 +365,7 @@
     "id": "ip-22",
     "category": "ip",
     "theme": "Plus long préfixe",
-    "question": "Un ordinateur possède cette table de routage. Quelle ligne sert pour un paquet envoyé à 8.8.8.8 ?",
+    "question": "Un ordinateur possède cette table de routage. La passerelle est le prochain saut. L'interface est la sortie utilisée : eth0 est la carte réseau, tun0 est un tunnel. Quelle ligne sert pour un paquet envoyé à 8.8.8.8 ?",
     "explanation": "Quand plusieurs lignes correspondent, le préfixe le plus long l'emporte. L'ordre des lignes ne compte pas.",
     "source": "RFC 1812, section 5.2.4.3",
     "level": "base",
@@ -390,7 +390,7 @@
     "id": "ip-23",
     "category": "ip",
     "theme": "Plus long préfixe",
-    "question": "Un ordinateur connecté à un VPN possède cette table de routage. tun0 est le tunnel VPN et 203.0.113.9 est l'adresse du serveur VPN. À quoi sert la ligne 5 ?",
+    "question": "Un ordinateur connecté à un VPN possède cette table de routage. La passerelle est le prochain saut. eth0 est la carte réseau, tun0 est le tunnel VPN, et 203.0.113.9 est l'adresse du serveur VPN. À quoi sert la ligne 5 ?",
     "explanation": "Un /32 désigne une seule adresse et l'emporte sur toutes les autres lignes.",
     "source": "RFC 1812, section 5.2.4.3",
     "level": "avance",
@@ -439,7 +439,7 @@
     "id": "ip-25",
     "category": "ip",
     "theme": "Circuits et paquets",
-    "question": "Qu'est-ce qui caractérise la commutation de paquets par datagrammes, comme dans IP, par rapport à la commutation de circuits ?",
+    "question": "Le téléphone classique ouvre un circuit pour chaque appel. IP, lui, envoie des datagrammes. Qu'est-ce qui caractérise la méthode d'IP ?",
     "explanation": "Un circuit garantit une capacité, mais il faut l'établir et elle est perdue pendant les silences.",
     "source": "RFC 1812, section 2.2 ; P. Baran, On Distributed Communications: I. Introduction to Distributed Communications Networks, RAND, mémorandum 3420, 1964",
     "level": "base",
@@ -479,7 +479,7 @@
     ],
     "options_explanations": [
       "Faux : il n'est pas consulté par ces routeurs.",
-      "Faux : ce serait du routage par la source.",
+      "Faux : la machine émettrice ne connaît pas ces routeurs. C'est l'opérateur qui prépare le chemin.",
       "Faux : MPLS évite cette recherche à chaque saut.",
       "Juste : c'est l'échange d'étiquettes."
     ]
@@ -513,7 +513,7 @@
     "category": "ip",
     "theme": "MPLS",
     "question": "Qu'est-ce qu'une FEC dans un réseau MPLS ?",
-    "explanation": "L'opérateur choisit les critères, par exemple la destination ou la qualité de service. Il peut ainsi répartir le trafic à sa guise.",
+    "explanation": "L'opérateur choisit les critères, par exemple la destination ou le type de trafic, comme la voix. Il peut ainsi répartir le trafic à sa guise.",
     "source": "RFC 3031, section 2.2",
     "level": "avance",
     "no_expand": [

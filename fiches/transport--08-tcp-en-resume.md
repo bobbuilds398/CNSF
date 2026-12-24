@@ -79,7 +79,7 @@ Après SYN = 1000, un client envoie 500 octets, puis un FIN.
 | Fiabilité et ordre | Numéros, ACK, retransmission |
 | Récepteur lent | Fenêtre annoncée |
 | Réseau chargé | Fenêtre de congestion |
-| Début commun | SYN, puis SYN+ACK, puis ACK |
+| Se mettre d'accord au départ | SYN, puis SYN+ACK, puis ACK |
 | Fin propre | FIN dans chaque sens (« je n'ai plus rien à envoyer »), puis TIME-WAIT |
 
 ## Et si tous les liens étaient parfaits ?

@@ -12,6 +12,8 @@ Lundi, 9 heures. Lina branche son ordinateur portable sur une prise de la salle 
 - **Bail** (*lease*) : la durée pendant laquelle la machine peut utiliser l'adresse reçue.
 - **Routeur de sortie** : la machine à qui l'on confie tout ce qui quitte le réseau local.
 - **Diffusion** (*broadcast*) : un message envoyé à toutes les machines du réseau local.
+- **Port** : ici, une prise du commutateur, et non un port de TCP.
+- **HTTPS** : HTTP transporté dans TLS, qui chiffre les échanges. Le navigateur vérifie aussi le **certificat** du site, sa carte d'identité.
 
 ## L'arrivée normale, en quatre messages
 
@@ -38,7 +40,7 @@ acteurs: Lina | Faux serveur | Vrai serveur
 Lina > Vrai serveur : Discover, en diffusion :: La question part vers toutes les machines. Le faux serveur la reçoit donc aussi.
 Faux serveur !> Lina : Offer piégée :: Elle est bien formée, mais désigne le routeur ou le résolveur DNS de l'attaquant.
 Vrai serveur > Lina : Offer correcte :: Elle arrive un peu plus tard. Rien ne dit à l'ordinateur que c'est la bonne.
-Lina > Faux serveur : Request :: L'ordinateur choisit l'offre arrivée en tête. Ce message part aussi en diffusion : le vrai serveur comprend que son offre n'est pas retenue.
+Lina > Vrai serveur : Request, en diffusion :: L'ordinateur choisit l'offre arrivée en tête, celle du faux serveur. Ce message part vers toutes les machines : le vrai serveur comprend que son offre n'est pas retenue.
 Faux serveur !> Lina : Acknowledge :: La connexion fonctionne, donc Lina ne remarque rien.
 ```
 
@@ -56,7 +58,7 @@ Tu arrives dans une gare inconnue et tu demandes ton chemin à voix haute. Un in
 
 - Avec un **routeur** piégé, tout le trafic vers l'extérieur passe par l'attaquant.
 - Avec un **résolveur** piégé, l'attaquant choisit l'adresse rendue pour chaque nom.
-- Le **profil de configuration** est un fichier de réglages que la personne accepte d'installer. Il est le plus grave : une autorité de certification est un organisme que le navigateur croit pour vérifier les sites. DHCP, lui, ne peut pas modifier cette liste.
+- Le **profil de configuration** est un fichier de réglages que la personne accepte d'installer. Il est le plus grave : une autorité de certification est un organisme que le navigateur croit pour vérifier les sites. Le navigateur garde une liste de ces organismes, et un profil accepté peut y ajouter un organisme malveillant. DHCP, lui, ne peut pas modifier cette liste.
 
 :::exemple
 Lina reçoit un bail piégé de 8 heures à 9 h. L'équipe informatique débranche le faux serveur à 10 h. Le problème est-il réglé ?
@@ -84,6 +86,8 @@ s - l
 étape ! f > s  :: La prise du faux serveur n'est pas désignée. Une machine ordinaire n'a aucune raison d'envoyer une offre : le commutateur la jette.
 ```
 
+En IPv6, une machine apprend son routeur par un autre message, l'annonce de routeur (*Router Advertisement*). Un attaquant peut aussi l'imiter. Le commutateur doit donc filtrer ces annonces de la même façon : cette protection se nomme `RA Guard`.
+
 On complète avec des prises protégées, qui exigent une authentification, et un Wi-Fi invité séparé du réseau de travail.
 
 :::piege
@@ -96,7 +100,8 @@ On complète avec des prises protégées, qui exigent une authentification, et u
 
 ```flux
 titre: Les bons réflexes loin de chez soi
-Activer le VPN d'abord :: Avant toute autre activité. Le trafic est chiffré jusqu'à un serveur de confiance, même si le routeur local est piégé.
+Activer le VPN d'abord :: Un VPN est un tunnel chiffré vers un serveur de confiance. Si le Wi-Fi impose une page de connexion, passe-la sans saisir de mot de passe important, puis active le VPN avant toute autre activité.
+Bloquer ce qui sort du tunnel :: Un faux serveur DHCP peut envoyer des routes plus précises que celle du VPN : une partie du trafic évite alors le tunnel. Garde ton client VPN à jour, et active l'option qui bloque tout trafic hors du tunnel.
 Faire passer le DNS dedans :: Sinon, le résolveur local peut encore mentir sur les adresses.
 Refuser les profils inconnus :: Aucun Wi-Fi public n'a besoin de modifier tes réglages de confiance.
 Écouter les avertissements :: Un certificat refusé peut être le seul signe visible de l'attaque.
@@ -104,10 +109,10 @@ Refuser les profils inconnus :: Aucun Wi-Fi public n'a besoin de modifier tes r�
 
 ## À retenir
 
-- DHCP suit quatre messages : Discover, Offer, Request, Acknowledge.
+- DHCP suit quatre messages : Discover (chercher), Offer (proposer), Request (demander), Acknowledge (confirmer).
 - Le client ne peut pas vérifier qui lui répond, et garde souvent la première offre.
 - Un faux serveur impose un routeur ou un résolveur, mais pas une autorité de certification.
-- Sur ton réseau, le commutateur filtre les offres. Ailleurs, active le VPN avant tout, DNS compris.
+- Sur ton réseau, le commutateur filtre les offres DHCP et, en IPv6, les annonces de routeur. Ailleurs, active le VPN avant tout, DNS compris.
 
 ## Questions types
 
@@ -121,4 +126,4 @@ Refuser les profils inconnus :: Aucun Wi-Fi public n'a besoin de modifier tes r�
 ! Avec le routeur, il voit passer tout le trafic qui sort du réseau local. Avec le résolveur, il choisit l'adresse rendue pour chaque nom, et peut donc envoyer la victime vers une autre machine. Dans les deux cas, un site en HTTPS garde sa protection : sans certificat valable, l'attaquant déclenche un avertissement.
 
 ? Pourquoi faut-il activer le VPN avant d'ouvrir sa messagerie sur un Wi-Fi d'hôtel, et non après ?
-! Les réglages du réseau viennent d'un inconnu, et tout ce qui part avant le VPN dépend d'eux. Une fois le VPN actif, le trafic est chiffré jusqu'à un serveur de confiance. Il faut aussi que les requêtes DNS passent dans le VPN, sinon le résolveur local peut encore donner de fausses adresses.
+! Les réglages du réseau viennent d'un inconnu, et tout ce qui part avant le VPN dépend d'eux. Une fois le VPN actif, le trafic qui passe par le tunnel est chiffré jusqu'à un serveur de confiance. Il faut aussi que les requêtes DNS passent dans le VPN, sinon le résolveur local peut encore donner de fausses adresses.

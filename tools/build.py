@@ -25,7 +25,7 @@ FORBIDDEN = re.compile(r"\b(cours|slides?|diapos?|diapositives?|vidéos?|polycop
 KNOWN = {"A", "AAAA", "NODATA", "NOERROR", "TXT", "IN", "N", "S", "G", "U", "F", "K", "M", "B", "C", "R", "P", "T",
          "D", "I", "II", "J", "L", "W", "V", "Y", "ALOHA", "ALOHANET", "Q", "H",
          "CA", "ISO",  # ISO est un nom (du grec isos), pas un sigle
-         "HELLO", "GET", "OK", "ANSWER", "WAIT", "CLOSE", "TIME", "LAST", "LISTEN", "SENT", "RCVD", "ESTABLISHED", "CLOSED",
+         "HELLO", "HELO", "NOTIFY", "GET", "POST", "CLOSING", "CUBIC", "OK", "ANSWER", "WAIT", "CLOSE", "TIME", "LAST", "LISTEN", "SENT", "RCVD", "ESTABLISHED", "CLOSED",
          "ACM", "TOCS", "CACM", "SIGCOMM", "USENIX", "BIND", "RAND", "QUIC"}  # QUIC est un nom depuis la RFC 9000
 
 

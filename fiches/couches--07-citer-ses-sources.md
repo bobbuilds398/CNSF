@@ -58,16 +58,19 @@ Dans du code, la citation se place juste au-dessus de l'élément repris :
 # Début du code repris
 # Source : https://example.com/lire-requete
 # Auteur : C. Martin, licence MIT
+# Texte de la licence : voir LICENCES.txt
 # Modifié : délai maximal de 5 s ajouté
 def lire_requete(connexion):
     ...
 # Fin du code repris
 ```
 
+La licence MIT est courte et très répandue. Elle autorise la réutilisation, à condition de garder la mention de droit d'auteur et le **texte complet** de la licence. La nommer ne suffit donc pas : on joint ce texte au programme, ici dans `LICENCES.txt`.
+
 ```champs
 titre: Ce que chaque ligne apporte au lecteur
 Source : adresse de la page exacte! :: Le lecteur peut **vérifier**. L'accueil du site ne suffit pas, il devrait tout fouiller.
-Auteur : nom | licence :: L'auteur est reconnu, et le lecteur sait à quelles conditions il peut réutiliser à son tour.
+Auteur et droits : nom | licence :: L'auteur est reconnu, et le lecteur sait à quelles conditions il peut réutiliser à son tour.
 Modifications : ce qui a changé! :: Ton apport devient visible. Sans cette ligne, on ne saurait pas distinguer ton travail de l'original.
 ```
 
@@ -76,7 +79,7 @@ Revenons au programme d'Inès : 240 lignes, dont 36 dans la fonction reprise.
 
 - Part reprise : 36 / 240 = 0,15, soit **15 %** du programme.
 - Lignes de cette fonction restées identiques : 36 − 12 = **24**.
-- Lignes écrites sans modèle : 240 − 36 = **204**, soit **85 %**.
+- Lignes écrites par Inès elle-même : 240 − 36 = **204**, soit **85 %**. Une partie suit l'idée de l'article, qu'elle cite aussi.
 
 Sans citation, si quelqu'un reconnaît la fonction, il doutera des 240 lignes. Avec une citation, le partage est clair, et les 204 autres lignes sont portées à son crédit.
 :::

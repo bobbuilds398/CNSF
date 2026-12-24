@@ -68,7 +68,7 @@ Comment savoir si un LSA est nouveau ? Il porte un **numéro de séquence**, que
 
 ## Dijkstra à la main
 
-La carte est complète. A cherche maintenant le chemin le moins cher vers chacun. La règle : à chaque étape, on **fige** le routeur non figé le plus proche, puis on regarde si passer par lui raccourcit d'autres chemins.
+La carte est complète. A cherche maintenant le chemin le moins cher vers chacun. **Figer** un routeur, c'est déclarer que sa distance est définitive. La règle : à chaque étape, on fige le routeur le plus proche parmi ceux qui ne le sont pas encore. Puis on regarde si passer par lui raccourcit d'autres chemins.
 
 ```reseau
 titre: A calcule ses routes
@@ -112,7 +112,7 @@ Pourquoi peut-on figer le plus proche sans risque ? Tout autre chemin vers lui p
 
 ## Quand un lien tombe
 
-Le lien A–D est coupé. A et D ne reçoivent plus leurs HELLO, donc chacun émet un nouveau LSA sans ce lien. Tous mettent leur carte à jour et recalculent. A trouve alors B à 5 en direct, et D à 2 + 4 = 6 par C.
+Le lien A–D est coupé. A et D remarquent la coupure : souvent leur interface, la prise réseau, la signale tout de suite, sinon les HELLO cessent d'arriver. Chacun émet alors un nouveau LSA sans ce lien. Tous mettent leur carte à jour et recalculent. A trouve alors B à 5 en direct, et D à 2 + 4 = 6 par C.
 
 Mais pendant un court instant, les cartes diffèrent.
 

@@ -87,7 +87,7 @@ def parse(src, kind):
     """Sépare le titre, les options « clé: valeur » connues et les lignes de contenu."""
     opts, rows = {}, []
     for raw in src.strip("\n").splitlines():
-        m = re.match(r"(titre|acteurs|hauteur|pente|x|y|axe)\s*:\s*(.+)$", raw)
+        m = re.match(r"(titre|acteurs|hauteur|pente|pas|x|y|axe)\s*:\s*(.+)$", raw)
         if m and m[1] not in opts:
             opts[m[1]] = m[2].strip()
         elif raw.strip():
@@ -435,17 +435,18 @@ def courbe(src, inline):
     while v <= y1 + 1e-9:
         g += line(left, Y(v), W - 14, Y(v), "grid") + text(left - 5, Y(v) + 4, f"{v:g}".replace(".", ","), "s", "end")
         v += s
-    v, s = x0, nice(x1 - x0, 8)
+    v, s = x0, float(opts.get("pas", 0)) or nice(x1 - x0, 8)
     while v <= x1 + 1e-9:
         g += text(X(v), bottom + 15, f"{v:g}".replace(".", ","), "s")
         v += s
     g += text((left + W) / 2, bottom + 31, xn, "s")
-    colors, k, steps, marks = ["c1", "c2", "c3"], 0, [], ""
+    colors, k, steps, marks, series = ["c1", "c2", "c3"], 0, [], "", []
     for raw in rows:
         content, note = split_note(raw)
         if m := re.match(r"serie\s+(.+?)\s+:\s+(.+)$", content):
             pts = m[2].split()
             pts = [tuple(map(float, p.split(","))) if "," in p else (x0 + i, float(p)) for i, p in enumerate(pts)]
+            series.append(pts)
             d = "M" + "L".join(f"{X(a):.1f} {Y(b):.1f}" for a, b in pts)
             g += f'<path d="{d}" class="{colors[k % 3]}"/>'
             g += line(left + 4 + k * 100, bottom + 44, left + 22 + k * 100, bottom + 44, colors[k % 3])
@@ -458,9 +459,12 @@ def courbe(src, inline):
             steps.append(note)
             px, py = X(float(m[1])), Y(float(m[2]))
             half = width_of(m[3]) / 2
+            here = (float(m[1]), float(m[2]))
+            # Le point prend la couleur de sa courbe : la première qui y passe.
+            owner = next((i for i, pts in enumerate(series) if here in pts), 1)
             fit(m[3], W - 10, title)
             up = py - 16 if py > top + 12 else py + 20
-            marks += (f'<g data-s="{len(steps)}"><circle cx="{px:.1f}" cy="{py:.1f}" r="5" class="d2"/>'
+            marks += (f'<g data-s="{len(steps)}"><circle cx="{px:.1f}" cy="{py:.1f}" r="5" class="{("d1", "d2")[owner % 2]}"/>'
                       + block(min(max(px, half + 3), W - half - 3), up, m[3], "halo b") + "</g>")
         else:
             raise SchemaError(f"ligne non comprise dans « {title} » : {content}")

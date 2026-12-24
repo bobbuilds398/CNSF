@@ -79,7 +79,7 @@
     "id": "atk-04",
     "category": "securite",
     "theme": "Attaques sur le chemin",
-    "question": "Deux machines échangent des données sans chiffrement. Quelle position donne à un attaquant le plus de moyens contre leur connexion ?",
+    "question": "Deux machines échangent des données sans chiffrement. Où doit se trouver un attaquant pour lire et modifier le plus facilement leurs échanges ?",
     "explanation": "Un Wi-Fi ouvert place facilement un attaquant dans cette position.",
     "source": "RFC 3552, section 3",
     "level": "base",
@@ -94,7 +94,7 @@
     ],
     "options_explanations": [
       "Juste : il peut lire les numéros de séquence et répondre au bon moment.",
-      "Faux : c'est une base d'hameçonnage, pas un accès au trafic.",
+      "Faux : ce site peut tromper un visiteur distrait, mais il ne voit pas passer le trafic du vrai serveur.",
       "Faux : une adresse proche ne montre pas le trafic.",
       "Faux : il doit deviner ce qu'il ne voit pas."
     ]
@@ -151,7 +151,7 @@
     "id": "atk-07",
     "category": "securite",
     "theme": "Attaques sur TCP",
-    "question": "Une connexion HTTPS traverse un réseau hostile. Contre quoi TLS ne protège-t-il pas ?",
+    "question": "Une connexion HTTPS, transportée par TCP, traverse un réseau hostile. Contre quoi TLS ne protège-t-il pas ?",
     "explanation": "L'en-tête TCP n'est pas protégé. Un attaquant peut donc interrompre l'échange, sans pouvoir le lire ni le modifier.",
     "source": "RFC 3552, section 4.5.2 ; RFC 5961, section 1",
     "level": "avance",
@@ -167,7 +167,7 @@
     "options_explanations": [
       "Faux : les données sont chiffrées.",
       "Faux : le navigateur affiche un avertissement.",
-      "Juste : TLS protège les données, pas les segments TCP.",
+      "Juste : TLS protège les données transportées, pas l'en-tête TCP, où se trouve le drapeau RST.",
       "Faux : une donnée altérée est détectée et rejetée."
     ]
   },
@@ -175,7 +175,7 @@
     "id": "atk-08",
     "category": "securite",
     "theme": "Attaques sur TCP",
-    "question": "Un attaquant sur le chemin injecte une fausse réponse HTTP avant celle du serveur. Que devient la vraie réponse ?",
+    "question": "Un attaquant sur le chemin injecte une fausse réponse HTTP, de même longueur que la vraie, avant celle du serveur. Que devient la vraie réponse ?",
     "explanation": "Pour TCP, seuls les numéros comptent. Seules des données authentifiées, par exemple avec TLS, révèlent la fraude.",
     "source": "RFC 9293, section 3.10.7.4 ; L. Joncheray, A Simple Active Attack Against TCP, USENIX Security, 1995",
     "level": "avance",
@@ -315,7 +315,7 @@
       "Faux : un commutateur n'a pas besoin de lire l'adresse IP.",
       "Juste : ce numéro occupe 12 bits.",
       "Faux : l'étiquette évite justement cela.",
-      "Faux : cette adresse n'est pas modifiée."
+      "Faux : une adresse MAC désigne une carte réseau. Elle ne contient aucun numéro de VLAN."
     ]
   },
   {
@@ -350,13 +350,13 @@
     "category": "securite",
     "theme": "Failles",
     "question": "Une entreprise installe le même logiciel sur toutes ses machines : c'est une monoculture. Quel est le risque pour la sécurité ?",
-    "explanation": "Heartbleed l'a montré : une seule erreur dans OpenSSL a touché une grande partie des serveurs web.",
+    "explanation": "Heartbleed l'a montré : une seule erreur dans OpenSSL a rendu vulnérables beaucoup de serveurs web en même temps.",
     "source": "D. Geer et al., CyberInsecurity: The Cost of Monopoly, 2003",
     "level": "avance",
     "options": [
       "Une seule faille touche un très grand nombre de systèmes",
       "Une mise à jour devient impossible sans arrêter Internet",
-      "Un protocole commun empêche les machines de communiquer",
+      "Toutes les machines s'arrêtent dès que l'une d'elles s'arrête",
       "Un seul fournisseur peut augmenter ses prix sans limite"
     ],
     "answers": [
@@ -365,7 +365,7 @@
     "options_explanations": [
       "Juste : tous utilisent le même code.",
       "Faux : les mises à jour se font machine par machine.",
-      "Faux : il le permet au contraire.",
+      "Faux : elles ont le même logiciel, mais fonctionnent chacune de leur côté.",
       "Faux : c'est un risque commercial, pas une faille."
     ]
   },
@@ -399,7 +399,7 @@
     "theme": "Anatomie d'une attaque",
     "question": "Quelle habitude protège le mieux sur un Wi-Fi public ?",
     "explanation": "Il faut aussi que les requêtes DNS passent dans le VPN. Si le Wi-Fi impose d'abord une page de connexion, n'y saisis aucun mot de passe et n'ouvre rien d'autre avant le VPN.",
-    "source": "RFC 3552, section 3 ; ANSSI, Recommandations sur le nomadisme numérique, version 2.0, 2023, sections 3.3.6 et 3.4.3",
+    "source": "RFC 3552, section 3 ; ANSSI, Recommandations sur le nomadisme numérique, version 2.0, 2023, sections 3.4.3 et 3.4.4",
     "level": "base",
     "options": [
       "Choisir le réseau qui porte exactement le nom de l'hôtel",
@@ -606,7 +606,7 @@
       "S'il change d'adresse IP, le tunnel devient lisible",
       "S'il est compromis, l'attaquant entre par le tunnel",
       "S'il est éteint, le réseau interne devient inaccessible",
-      "S'il est loin, le chiffrement s'affaiblit avec la distance"
+      "S'il utilise un Wi-Fi public, ses voisins lisent le tunnel"
     ],
     "answers": [
       1
@@ -615,7 +615,7 @@
       "Faux : le chiffrement ne dépend pas de l'adresse.",
       "Juste : le VPN protège le transport, pas la machine.",
       "Faux : les autres machines ne dépendent pas de lui.",
-      "Faux : la distance ne change rien au chiffrement."
+      "Faux : le tunnel est chiffré, même sur un Wi-Fi public."
     ]
   }
 ]

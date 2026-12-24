@@ -12,6 +12,7 @@ Tu ouvres une page web hébergée à l'autre bout du pays. Une dizaine de routeu
 - **En-tête** : les champs placés devant les données, lus par les routeurs.
 - **TTL** : le nombre de sauts que le paquet a encore le droit de faire.
 - **Somme de contrôle** (*checksum*) : un nombre calculé sur l'en-tête, qui permet de voir s'il a été abîmé.
+- **ICMP** : le protocole des messages de service du réseau. Un routeur s'en sert par exemple pour dire qu'il a jeté un paquet.
 
 ## Circuit ou datagramme
 
@@ -30,7 +31,7 @@ Les datagrammes se partagent aussi mieux un lien. Dans ce dessin, Ana a six morc
 ```temps
 titre: Le même lien, avec des circuits ou des datagrammes
 axe: 0..12 ms
-Circuits : 0-1 A | 1-2 _ | 2-3 A | 3-4 _ | 4-5 A | 5-6 _ | 6-7 A | 7-8 _ | 8-9 A | 9-10 _ | 10-11 A | 11-12 _ :: Un créneau sur deux est réservé à Bob. Il reste vide, mais Ana ne peut pas le prendre. Elle finit après 11 ms.
+Circuits : 0-1 A | 1-2 _ | 2-3 A | 3-4 _ | 4-5 A | 5-6 _ | 6-7 A | 7-8 _ | 8-9 A | 9-10 _ | 10-11 A | 11-12 _ :: Ici, chaque circuit réserve une part du temps : un créneau sur deux pour Ana, un sur deux pour Bob. Ceux de Bob restent vides, mais Ana ne peut pas les prendre. Elle finit après 11 ms.
 Paquets : 0-1 A | 1-2 A | 2-3 A | 3-4 A | 4-5 A | 5-6 A | 6-12 libre~ :: Rien n'est réservé. Ana utilise tout le lien et finit en 6 ms. Si Bob se réveille, ils se le partageront.
 ```
 
@@ -98,7 +99,7 @@ Une adresse IPv6 fait **128 bits**, contre 32 en IPv4. On l'écrit en huit group
 
 ```champs
 titre: Abréger une adresse IPv6
-Écriture complète : 2001 | 0db8 | 0000 | 0000 | 0000 | 0000 | 0000 | 0001 :: Huit groupes de 16 bits font bien 128 bits.
+Écriture complète : 2001 | 0db8 | 0000 | 0000 | 0000 | 0000 | 0000 | 0001 :: Un chiffre hexadécimal vaut 4 bits, donc un groupe de quatre chiffres en vaut 16. Huit groupes de 16 bits font bien 128 bits.
 Sans les zéros de tête : 2001 | db8 | 0~ | 0~ | 0~ | 0~ | 0~ | 1 :: Au début de chaque groupe, les zéros sont inutiles.
 Forme courte : 2001 {1} | db8 {1} | ::! {5} | 1 {1} :: Une suite de groupes nuls devient `::`, **une seule fois** par adresse. On écrit `2001:db8::1`.
 ```
@@ -108,7 +109,7 @@ L'en-tête IPv6 est plus simple pour les routeurs :
 - Il a une taille fixe de **40 octets**.
 - Il n'a pas de somme de contrôle : rien à recalculer à chaque saut.
 - Le TTL s'appelle *Hop Limit* (limite de sauts), un nom plus clair.
-- Un routeur ne fragmente jamais. Un paquet trop grand est jeté. Le routeur prévient l'émetteur, qui envoie alors des paquets plus petits.
+- Un routeur ne découpe jamais un paquet : on dit qu'il ne le **fragmente** pas. Un paquet trop grand est jeté. Le routeur prévient l'émetteur, qui envoie alors des paquets plus petits.
 
 ## À retenir
 

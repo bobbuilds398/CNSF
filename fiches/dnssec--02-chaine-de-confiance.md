@@ -14,6 +14,8 @@ Nadia ouvre le site de son association, `www.exemple.fr`. Son résolveur demande
 - **DS** : l'empreinte d'une clé de la zone fille, publiée chez le **parent**.
 - **Résolveur validant** : un résolveur qui vérifie les signatures.
 
+Pour t'y retrouver, retiens trois rôles. Le RRSIG est une signature. Le DNSKEY est une clé publique. Le DS est l'empreinte d'une clé, gardée chez le parent.
+
 ## Ce que DNSSEC ajoute à une réponse
 
 La zone signe ses données avec une clé privée. La réponse reste lisible, et une signature l'accompagne.
@@ -30,18 +32,22 @@ Avec DNSSEC : www A 192.0.2.17 {2} | RRSIG! {1} :: La signature porte sur le RRs
 | L'intégrité des données | La disponibilité, face à un déni de service |
 | La preuve qu'un nom n'existe pas | L'honnêteté du site derrière l'adresse |
 
-Pour cacher les noms demandés, il existe d'autres outils : DNS sur TLS et DNS sur HTTPS. Quant au déni de service, les réponses signées sont plus grosses et peuvent même aggraver certaines attaques.
+Pour cacher les noms demandés, il existe d'autres outils : DNS sur TLS et DNS sur HTTPS. Quant au déni de service, qui consiste à inonder une machine de demandes pour la bloquer, les réponses signées sont plus grosses et peuvent même aggraver certaines attaques.
 
 ## Deux clés par zone
 
 La plupart des zones séparent les rôles entre une KSK, qui signe les clés, et une ZSK, qui signe les données.
 
+La zone publie ses deux clés publiques, chacune dans un enregistrement DNSKEY. Ces deux enregistrements ont le même nom et le même type : ils forment donc un RRset, qu'on appelle ici **l'ensemble DNSKEY**. La KSK signe cet ensemble d'un seul coup. Elle garantit ainsi la ZSK, qui s'y trouve.
+
 | | KSK | ZSK |
 | --- | --- | --- |
 | Signe | L'ensemble DNSKEY | Les autres données de la zone |
-| Drapeaux | 257 | 256 |
+| Nombre affiché dans le champ *Flags* du DNSKEY | 257 | 256 |
 | Connue du parent | Oui, par le DS | Non |
 | À changer | Rarement | Facilement |
+
+Ce nombre permet de reconnaître la clé quand on lit la zone.
 
 :::pourquoi
 Changer la KSK oblige à prévenir le parent, car le DS doit changer aussi. Changer la ZSK reste une affaire **interne** : la KSK signe la nouvelle, et le parent n'en sait rien. Cette séparation est une **convention**, pas une obligation. Une clé unique peut jouer les deux rôles.
@@ -50,6 +56,8 @@ Changer la KSK oblige à prévenir le parent, car le DS doit changer aussi. Chan
 ## De la racine à la réponse
 
 Une clé trouvée dans une zone ne prouve rien toute seule : un attaquant pourrait publier la sienne. Il faut que quelqu'un la garantisse. C'est le rôle du parent, étage après étage.
+
+Sur le schéma, une flèche pleine veut dire « signe ». Une flèche en pointillé veut dire « contient l'empreinte de » : elle relie le parent à sa zone fille.
 
 ```reseau
 titre: La chaîne de confiance de www.exemple.fr

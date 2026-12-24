@@ -12,6 +12,7 @@ Nadia travaille dans un café et active son VPN. Tout son trafic doit passer par
 - **Route par défaut** : la ligne `0.0.0.0/0`. Elle correspond à toutes les adresses.
 - **Prochain saut** (*next hop*) : le routeur voisin à qui remettre le paquet.
 - **Tunnel** : un chemin où chaque paquet voyage enfermé dans un autre paquet.
+- **VPN** : un logiciel qui fait passer le trafic par un serveur de confiance, dans un tunnel chiffré. Les autres clients du café ne peuvent pas le lire.
 
 ## La table de Nadia
 
@@ -43,7 +44,7 @@ titre: Qui couvre quoi, sur l'ensemble des adresses
 titre: Choisir une ligne pour un paquet
 Garder les lignes qui correspondent :: Ce sont celles dont le préfixe contient la destination.
 Choisir le préfixe le plus long :: /24 l'emporte sur /1, et /1 sur /0.
-Départager les ex æquo :: À longueur égale, on prend le coût le plus faible.
+Départager les ex æquo :: À longueur égale, on prend le coût le plus faible. Le coût est un nombre associé à la route : plus il est petit, plus elle est intéressante.
 Si rien ne correspond, jeter :: Sans route, le paquet ne peut aller nulle part.
 ```
 
@@ -77,7 +78,7 @@ v - w
 ```
 
 :::pourquoi
-Sans la ligne 5, le paquet du tunnel, destiné à `203.0.113.9`, suivrait la ligne 3. Il rentrerait dans le tunnel, serait enfermé de nouveau, et ainsi de suite sans fin. Rien ne sortirait jamais de l'ordinateur.
+Sans la ligne 5, le paquet du tunnel, destiné à `203.0.113.9`, suivrait la ligne 3. Il rentrerait dans le tunnel, serait enfermé de nouveau, et ainsi de suite sans fin. Rien n'atteindrait jamais la box. Seul le réseau local, avec l'imprimante, resterait joignable.
 :::
 
 Pourquoi deux /1 au lieu de modifier la route par défaut ? Ensemble, ils couvrent toutes les adresses et passent **devant** la ligne 1, sans l'effacer. Quand le VPN s'arrête, on retire ses lignes et l'ancienne route par défaut sert de nouveau.
@@ -94,7 +95,7 @@ Un routeur possède quatre routes : `10.0.0.0/8` vers A, `10.1.0.0/16` vers B, `
 :::
 
 :::piege
-« La machine lit la table de haut en bas et prend la première ligne qui convient. » C'est vrai pour beaucoup de pare-feu, pas pour une table de routage. Ici, `0.0.0.0/0` est en tête et correspond toujours : si l'ordre comptait, les autres lignes ne serviraient jamais.
+« La machine lit la table de haut en bas et prend la première ligne qui convient. » C'est vrai pour beaucoup de **pare-feu**, ces filtres qui autorisent ou bloquent les paquets selon des règles. Ce n'est pas vrai pour une table de routage. Ici, `0.0.0.0/0` est en tête et correspond toujours : si l'ordre comptait, les autres lignes ne serviraient jamais.
 :::
 
 ## Et ensuite ?

@@ -16,7 +16,7 @@ Léa, à Lyon, envoie une photo de 3 Mo à Sami, à Lille. Son ordinateur la dé
 ## Le voyage de deux paquets
 
 ```reseau
-titre: De Léa à Sami, à travers quatre routeurs
+titre: De Léa à Sami, dans un réseau de quatre routeurs
 hauteur: 74
 * lea pc 0 1 Léa
 * a routeur 1 1 A
@@ -43,12 +43,13 @@ Un routeur n'a donc que trois gestes possibles.
 titre: Le sort d'un paquet reçu par un routeur
 # Délivrer
 - La destination est l'une de ses adresses
+- Exemple : un administrateur se connecte à lui
 - Il garde le paquet
 # Relayer
 - La destination est ailleurs
 - Il l'envoie par la bonne sortie
 # Jeter
-- Aucune route, file pleine ou en-tête abîmé
+- Aucune route, file pleine, en-tête abîmé ou TTL épuisé
 - Le paquet disparaît
 ```
 
@@ -60,7 +61,7 @@ Quand un routeur jette un paquet, il ne le renvoie pas plus tard, et il ne prév
 titre: Une perte, réparée par les extrémités
 acteurs: Léa | Routeur | Sami
 Léa > Routeur : paquet n° 7 :: Léa envoie un morceau de la photo et garde une copie.
-Routeur x> Sami : jeté :: Sa file est pleine : le routeur jette le paquet. Il ne garde pas de copie et, ici, ne prévient personne.
+Routeur = file pleine : jeté :: Le routeur n'a plus de place : il jette le paquet, qui ne repart donc pas. Il ne garde pas de copie et, ici, ne prévient personne.
 Léa = aucun accusé reçu :: TCP attend un accusé de réception de Sami. Comme rien n'arrive, il conclut à une perte.
 Léa > Routeur : n° 7, encore :: Léa renvoie sa copie. Pour le routeur, c'est un paquet comme un autre.
 Routeur > Sami : paquet n° 7 :: Cette fois, la file a de la place.

@@ -27,9 +27,11 @@ Résolveur > .fr : www.exemple.fr ? :: Le résolveur repose **la même question*
 .fr > Résolveur : vois exemple.fr :: Même principe : `.fr` a délégué `exemple.fr`, donc il renvoie vers les serveurs de cette zone.
 Résolveur > exemple.fr : www.exemple.fr ? :: Troisième fois la même question, cette fois au serveur qui fait autorité.
 exemple.fr > Résolveur : 192.0.2.17, TTL 3600 :: Voici la vraie réponse, avec sa durée de vie : 3600 secondes, soit une heure.
-Résolveur = garde tout en cache :: Le résolveur retient l'adresse, mais aussi les renvois vers `.fr` et `exemple.fr`. C'est ce qui rend les recherches suivantes rapides.
+Résolveur = le résolveur / garde tout :: Le résolveur retient l'adresse dans son cache, mais aussi les renvois vers `.fr` et `exemple.fr`. C'est ce qui rend les recherches suivantes rapides.
 Résolveur > Toi : 192.0.2.17 :: Ton ordinateur reçoit sa réponse. Il n'a vu aucune des étapes intermédiaires.
 ```
+
+Ce schéma montre la méthode d'origine. Pour protéger la vie privée, beaucoup de résolveurs récents ne donnent à chaque serveur que la partie du nom dont il a besoin : seulement `.fr` à la racine, par exemple.
 
 :::analogie
 Tu cherches une personne dans une grande entreprise. L'accueil ne la connaît pas, mais t'envoie au bon bâtiment. Le bâtiment t'envoie au bon étage, et l'étage au bon bureau. Un assistant ferait ce trajet pour toi et noterait le numéro du bureau pour la prochaine fois : c'est le résolveur.
@@ -67,7 +69,7 @@ Résolveur = en cache, encore 3000 s :: La réponse a 600 secondes. Son TTL éta
 Résolveur > Voisin : 192.0.2.17, TTL 3000 :: Aucun serveur extérieur n'a été interrogé. Le TTL affiché est celui qui **reste**.
 ```
 
-Le TTL est la durée maximale **normale** de conservation. Un cache peut oublier plus tôt. Une seule exception va dans l'autre sens : si les serveurs de la zone ne répondent plus, un résolveur peut servir un temps une donnée expirée (RFC 8767).
+Le TTL est la durée maximale **normale** de conservation. Un cache peut oublier plus tôt. Une seule exception va dans l'autre sens : si les serveurs de la zone ne répondent plus, un résolveur peut servir un temps une donnée expirée. Cette règle est écrite dans la RFC 8767, un des documents numérotés qui décrivent les protocoles d'Internet.
 
 ## Changer une adresse sans couper le service
 

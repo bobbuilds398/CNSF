@@ -42,7 +42,7 @@
     ],
     "options_explanations": [
       "Faux : une application ignore la technologie de liaison.",
-      "Faux : Ethernet partagé utilise CSMA/CD et le Wi-Fi CSMA/CA.",
+      "Faux : leurs règles pour partager le canal sont différentes. De toute façon, le navigateur ne les voit pas.",
       "Faux : elle ne manipule pas de trames et ignore le type de lien.",
       "Juste : l'indépendance des couches repose sur la stabilité du service."
     ]
@@ -173,7 +173,7 @@
     "category": "couches",
     "theme": "Démultiplexage",
     "question": "Un paquet IPv4 arrive à destination. Comment la couche réseau sait-elle s'il faut le remettre à TCP ou à UDP ?",
-    "explanation": "Chaque en-tête contient un identifiant qui désigne l'utilisateur du dessus. C'est le démultiplexage.",
+    "explanation": "Chaque en-tête contient un identifiant qui désigne le protocole ou le programme à qui remettre la suite. C'est le démultiplexage.",
     "source": "RFC 791, section 3.1 ; registre IANA « Protocol Numbers »",
     "level": "base",
     "options": [
@@ -236,7 +236,7 @@
     "options_explanations": [
       "Faux : le port dépend de l'application visée, pas de la livraison sur le lien.",
       "Juste : la trame Ethernet a besoin d'une destination de niveau liaison.",
-      "Faux : aucun routeur n'intervient entre deux voisines.",
+      "Faux : aucun routeur n'intervient entre deux voisines. RIP est un protocole que les routeurs utilisent entre eux.",
       "Faux : le nom ne sert à rien une fois l'adresse IP connue."
     ]
   },
@@ -293,7 +293,7 @@
     "category": "couches",
     "theme": "Architecture d'Internet",
     "question": "Quel est le principal bénéfice d'une attribution hiérarchique des adresses IP ?",
-    "explanation": "C'est l'agrégation : plus on est loin, plus l'annonce est générale. CIDR permet de choisir librement la longueur du préfixe.",
+    "explanation": "C'est l'agrégation : plus on est loin, plus l'annonce est générale. Une seule route suffit alors pour des centaines de machines.",
     "source": "RFC 4632, sections 3 et 4.1",
     "level": "avance",
     "options": [
@@ -380,7 +380,7 @@
       2
     ],
     "options_explanations": [
-      "Faux : c'est l'inverse, elles ne connaissent que leur premier routeur.",
+      "Faux : elles ne connaissent en général que leur premier routeur. Chaque routeur, lui, choisit seulement le prochain saut.",
       "Juste : une retransmission arrive souvent trop tard pour la voix.",
       "Juste : les routeurs n'ont pas à le connaître.",
       "Faux : ils le peuvent, c'est le principe du service au mieux."
@@ -536,7 +536,7 @@
     "category": "couches",
     "theme": "Normalisation",
     "question": "À l'IETF, comment l'approbation d'un standard est-elle décidée ?",
-    "explanation": "L'IETF travaille par consensus. Une position « Discuss » bloque le document tant que le point soulevé n'est pas résolu.",
+    "explanation": "L'IETF travaille par consensus. Avant la décision de l'IESG, un dernier appel permet à toute la communauté de réagir. Une position « Discuss » bloque le document tant que le point soulevé n'est pas résolu.",
     "source": "RFC 2026, section 6.1.2 ; RFC 7282 ; IESG, Ballot Procedures for Documents, 2025",
     "level": "avance",
     "options": [
@@ -707,7 +707,7 @@
     "category": "couches",
     "theme": "Observer le trafic",
     "question": "Un ordinateur branché sur un commutateur lance Wireshark. Pourquoi ne voit-il pas les échanges de ses voisins entre eux ?",
-    "explanation": "Pour observer ce trafic légitimement, l'administrateur configure un port de recopie sur le commutateur.",
+    "explanation": "Pour observer ce trafic légitimement, l'administrateur configure sur le commutateur une prise qui reçoit une copie des trames. On l'appelle port de recopie.",
     "source": "Wireshark User's Guide, partie 4 ; IEEE 802.1D-2004, article 7.7",
     "level": "avance",
     "options": [
@@ -720,7 +720,7 @@
       0
     ],
     "options_explanations": [
-      "Juste : sauf inondation passagère, seules les diffusions et ses propres trames lui parviennent.",
+      "Juste : l'ordinateur ne reçoit que ses propres trames et celles adressées à tous ou à un groupe. Seule exception, passagère : si le commutateur ne sait pas encore où est le destinataire, il envoie la trame partout.",
       "Faux : Ethernet ne chiffre rien par défaut.",
       "Faux : il affiche tout ce que la carte reçoit.",
       "Faux : ces trames n'arrivent même pas jusqu'à elle."

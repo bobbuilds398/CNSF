@@ -37,7 +37,7 @@ r > d : 100 au plus
 :::exemple
 La file du routeur contient 250 ko.
 
-- Surplus : 120 − 100 = 20 Mbit/s, soit 20 / 8 = 2,5 Mo par seconde.
+- Surplus : 120 − 100 = 20 Mbit/s, soit 20 / 8 = 2,5 Mo par seconde, car un octet vaut 8 bits.
 - La file est pleine en 250 ko / 2,5 Mo/s = **0,1 s**.
 - Un paquet arrivé en fin de file attend 250 ko × 8 / 100 Mbit/s = **20 ms**.
 - Ensuite, 20 Mbit/s sur 120 sont jetés : **un paquet sur six**.
@@ -53,7 +53,7 @@ x: 0..200 temps, en ms
 y: 0..600 ko en attente
 serie 250 ko : 0,0 100,250 200,250
 serie 2 500 ko : 0,0 100,250 200,500
-repere 170,250 pertes :: Les deux files se remplissent au même rythme. La petite est pleine après 100 ms : à partir de là, des paquets sont jetés.
+repere 100,250 pertes :: Les deux files se remplissent au même rythme. La petite est pleine après 100 ms : à partir de là, des paquets sont jetés.
 repere 200,500 attente de 40 ms :: La grande file ne perd encore rien, mais 500 ko à écouler prennent déjà 40 ms. Pleine, elle ferait attendre 200 ms.
 ```
 
@@ -90,13 +90,15 @@ Le routeur est le premier à savoir qu'il déborde, mais il prévient rarement :
 - Les chemins changent.
 - Des messages d'alerte ajouteraient du trafic à un réseau déjà plein.
 
-Une extension, ECN, permet pourtant à un routeur de **marquer** un paquet au lieu de le jeter. Sans elle, l'émetteur interprète deux indices.
+Une extension, ECN, permet pourtant à un routeur de **marquer** un paquet au lieu de le jeter. Le récepteur voit la marque et la signale à l'émetteur dans son ACK. L'émetteur ralentit alors sans avoir rien perdu.
+
+Sans cette extension, l'émetteur interprète deux indices.
 
 ```duel
 titre: Deux indices, deux réactions
 # Délai de retransmission expiré
-- Aucune confirmation ne revient
-- Presque rien ne passe
+- Trop peu de confirmations reviennent, ou aucune
+- Il faut supposer le pire
 - Freiner fort
 # Trois ACK dupliqués
 - Des confirmations reviennent encore

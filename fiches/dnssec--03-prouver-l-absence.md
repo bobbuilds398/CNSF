@@ -12,12 +12,12 @@ La zone `exemple.fr` contient quatre noms : `exemple.fr`, `alpha`, `delta` et `w
 - **NXDOMAIN** : la réponse « ce nom n'existe pas ».
 - **NODATA** : la réponse « ce nom existe, mais pas avec ce type de donnée ».
 - **RRSIG** : la signature d'un ensemble d'enregistrements.
-- **Joker** (`*`) : un enregistrement qui répond pour tous les noms absents.
+- **Joker** (`*`) : un enregistrement qui répond pour les noms absents d'un domaine. Par exemple, `*.exemple.fr` répondrait pour `bravo.exemple.fr`.
 - **DS** : l'empreinte de la clé d'une zone fille, publiée par le parent.
 
 ## NSEC : signer les trous
 
-On range les noms dans un ordre fixe. Chaque nom reçoit un enregistrement NSEC qui désigne le **nom suivant** et donne la liste des types que ce nom possède. Le dernier revient au premier : la boucle est fermée.
+On range les noms dans un ordre fixe, proche de l'ordre alphabétique. Le nom de la zone, `exemple.fr`, vient en premier. Chaque nom reçoit un enregistrement NSEC. Il désigne le **nom suivant**. Il donne aussi la liste des types que possède le nom de départ, celui qui porte le NSEC. Le dernier revient au premier : la boucle est fermée.
 
 ```reseau
 titre: Les NSEC de la zone forment une boucle
@@ -75,7 +75,7 @@ titre: Le même trou, montré de deux façons
 - Il faut deviner les noms
 ```
 
-Ici, `4653…` est l'empreinte de `delta` et `auak…` celle de `alpha`. L'ordre des empreintes n'a plus aucun rapport avec l'ordre des noms.
+Ici, `4653…` est l'empreinte de `delta` et `auak…` celle de `alpha`. Dans cet ordre, les chiffres passent avant les lettres, et on compare caractère par caractère. `4653` et `4cmg` commencent tous deux par 4, puis 6 passe avant c. Enfin, `4cmg` passe avant `auak`, car 4 passe avant a. L'ordre des empreintes n'a plus aucun rapport avec l'ordre des noms.
 
 :::piege
 « NSEC3 rend l'énumération impossible. » Il la rend seulement plus difficile. Un attaquant récolte les empreintes, puis calcule chez lui celles d'une longue liste de noms probables, comme `mail` ou `vpn`. Chaque empreinte identique révèle un nom.
@@ -121,7 +121,7 @@ titre: Deux zones sans validation réussie
 
 - NSEC signe les **intervalles** entre les noms, et la clé peut rester hors ligne.
 - Une réponse NXDOMAIN prouve l'absence du nom **et** celle d'un joker.
-- NSEC3 cache les noms derrière des empreintes, mais un dictionnaire peut les retrouver.
+- NSEC3 cache les noms derrière des empreintes, mais on peut les retrouver en essayant une longue liste de noms probables.
 - Sans preuve signée de l'absence de DS, un attaquant ferait passer une zone signée pour une zone qui ne l'est pas.
 
 ## Questions types

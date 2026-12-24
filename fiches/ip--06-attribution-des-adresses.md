@@ -8,6 +8,7 @@ Une entreprise de Lyon ouvre un service en ligne et a besoin de 16 adresses IPv4
 
 ## Les mots à connaître
 
+- **Adresse publique** : une adresse unique au monde, que l'on peut joindre depuis tout Internet.
 - **IANA** : la fonction qui répartit les adresses au niveau mondial. Elle est assurée par l'ICANN.
 - **RIR** : un registre régional, responsable d'une grande partie du monde.
 - **LIR** : une organisation membre d'un registre régional, souvent un opérateur, qui reçoit des blocs et les distribue.
@@ -35,14 +36,14 @@ l > y
 c > m
 étape i > r : grands blocs :: L'IANA est au sommet. Elle confie de grands blocs aux **cinq** registres régionaux. En IPv4, c'étaient des /8, et elle n'en a plus à distribuer.
 étape r > l : 203.0.113.0/24 :: Le RIPE NCC couvre l'Europe, le Moyen-Orient et une partie de l'Asie centrale. Il attribue des blocs à ses membres, les LIR.
-étape l > c : 203.0.113.32/28 :: L'opérateur découpe son bloc et confie 16 adresses à l'entreprise.
+étape l > c : 203.0.113.32/28 :: L'opérateur découpe son bloc et confie 16 adresses à l'entreprise. Si elles forment un seul sous-réseau, 14 peuvent servir à des machines, routeur compris.
 étape c > m :: L'entreprise choisit elle-même quelle machine reçoit quelle adresse.
 ```
 
 Chaque niveau note ce qu'il délègue. Une adresse publique n'est donc jamais donnée deux fois.
 
 :::piege
-« Mon bureau d'enregistrement de noms de domaine peut me fournir un bloc d'adresses. » Non. Les **noms** et les **adresses** suivent deux chaînes séparées. L'ICANN est au sommet des deux, mais les registres régionaux ne s'occupent que des numéros. Les États ne font pas non plus partie de la chaîne.
+« Mon bureau d'enregistrement, l'entreprise chez qui j'ai acheté mon nom de domaine, peut me fournir un bloc d'adresses. » Non. Les **noms** et les **adresses** suivent deux chaînes séparées. L'ICANN est au sommet des deux, mais les registres régionaux ne s'occupent que des numéros. Les États ne font pas non plus partie de la chaîne.
 :::
 
 ## Pourquoi une hiérarchie ?
@@ -90,6 +91,8 @@ titre: À qui sont liées les adresses ?
 
 Le premier choix suffit à la plupart des entreprises. Le second évite de renuméroter tous ses serveurs en changeant d'opérateur, ou permet d'être relié à deux opérateurs à la fois. Le coût est partagé par tous : aucun opérateur ne peut résumer ce bloc avec les siens.
 
+En IPv4, un bloc indépendant doit compter en pratique au moins 256 adresses, soit un /24 : la plupart des opérateurs refusent les annonces plus petites. Avec 16 adresses, l'entreprise de Lyon prend donc celles de son opérateur.
+
 :::analogie
 Une adresse liée à l'opérateur ressemble à un bureau dans un immeuble loué : si tu déménages, ton adresse change. Une adresse indépendante ressemble à une boîte postale à ton nom, que tu gardes partout, mais que la poste doit suivre à part.
 :::
@@ -97,6 +100,8 @@ Une adresse liée à l'opérateur ressemble à un bureau dans un immeuble loué 
 ## La pénurie d'IPv4
 
 Une adresse IPv4 fait 32 bits. Il en existe donc 2^32, soit environ 4,3 milliards : moins d'une par être humain.
+
+La frise cite une RFC, un document numéroté qui décrit une règle ou un protocole d'Internet. Malgré son nom, « demande de commentaires », elle sert souvent de norme.
 
 ```chrono
 titre: L'épuisement des adresses IPv4

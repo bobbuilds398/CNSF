@@ -9,11 +9,12 @@ Un opérateur relie le siège d'une entreprise, à Paris, à son usine de Marsei
 
 ## Les mots à connaître
 
-- **Circuit virtuel** : un chemin préparé d'avance, qui occupe une ligne dans la table de chaque routeur traversé. Un numéro, le VCID, désigne cette ligne.
-- **Étiquette** (*label*) : le numéro que MPLS place devant l'en-tête IP. Elle joue le même rôle que le VCID.
+- **Circuit virtuel** : un chemin préparé d'avance, qui occupe une ligne dans la table de chaque routeur traversé. Un numéro désigne cette ligne.
+- **Étiquette** (*label*) : le numéro que MPLS place devant l'en-tête IP. Elle désigne la ligne à lire dans la table.
 - **LER** : le routeur en bordure du réseau MPLS. Il classe les paquets et pose l'étiquette.
 - **LSR** : le routeur à l'intérieur. Il relaie en lisant seulement l'étiquette.
 - **FEC** : un ensemble de paquets traités de la même façon, par exemple « les appels vocaux vers Marseille ».
+- **LSP** : le chemin suivi par une FEC à travers le réseau MPLS. Il ne va que dans un sens : il en faut un second pour le retour.
 
 ## L'idée de départ : le circuit
 
@@ -73,7 +74,7 @@ b - c
 c - s
 s - m
 étape p > e : IP :: Un paquet de voix arrive, sans étiquette. Le LER d'entrée, E, l'examine **une seule fois**. Il reconnaît la FEC « voix » et lui associe l'étiquette 25.
-étape e > h : 25 :: Le paquet part sur le chemin rapide, avec l'étiquette 25 devant l'en-tête IP.
+étape e > h : 25 :: Le paquet part sur le chemin rapide, avec l'étiquette 25 devant l'en-tête IP. Ce chemin, de E à S par H, est le LSP de la voix.
 étape h > s : 38 :: Le LSR H lit 25, sans regarder l'adresse IP. Sa table dit : sortie vers S, nouvelle étiquette 38. Il **échange** l'étiquette et relaie.
 étape s > m : IP :: Le LER de sortie, S, retire l'étiquette. L'usine reçoit un paquet IP normal et ignore tout de MPLS. En pratique, l'avant-dernier routeur, ici H, retire souvent l'étiquette à sa place, pour lui éviter une lecture.
 étape e > b : 26 :: La sauvegarde a la même destination, mais une autre FEC. E lui donne l'étiquette 26 et l'envoie vers B.
@@ -91,7 +92,7 @@ Entre H et S : 38! {1} | En-tête IP {3} | Voix {3}
 
 ## Une étiquette ne vaut qu'entre deux voisins
 
-Voici un autre LSR, qui tient compte du port d'entrée. Deux voisins lui envoient des paquets avec le même numéro.
+Voici un autre LSR, qui tient compte du port d'entrée. Attention, ici un port est une **prise** du routeur, où l'on branche un câble. Il n'a rien à voir avec les ports de TCP et d'UDP. Deux voisins lui envoient des paquets avec le même numéro.
 
 | Entrée | Étiquette | Sortie | Nouvelle étiquette |
 | --- | --- | --- | --- |
@@ -123,7 +124,7 @@ C'est comme un vestiaire. Le ticket n° 25 désigne ton manteau dans **ce** vest
 :::
 
 :::piege
-« MPLS remplace le routage. » Non : c'est une technique d'**acheminement**. Pour choisir les chemins et remplir les tables d'étiquettes, il faut connaître le réseau, donc utiliser un protocole de routage. MPLS ne chiffre rien non plus.
+« MPLS remplace le routage. » Non : c'est une technique d'**acheminement**. Pour choisir les chemins et remplir les tables d'étiquettes, il faut connaître le réseau, donc utiliser un protocole de routage, par lequel les routeurs s'échangent des informations sur les chemins. MPLS ne chiffre rien non plus.
 :::
 
 ## À retenir
@@ -144,5 +145,5 @@ C'est comme un vestiaire. Le ticket n° 25 désigne ton manteau dans **ce** vest
 ? Un opérateur veut séparer la voix et les sauvegardes, qui vont au même endroit. Comment MPLS l'y aide-t-il ?
 ! Il définit deux FEC, une par type de trafic. Le LER d'entrée classe chaque paquet et pose une étiquette différente selon la FEC. Chaque étiquette suit son propre chemin, alors que la destination IP est la même.
 
-? Une fibre est coupée sur le trajet d'un circuit. Que se passe-t-il, et pourquoi est-ce plus gênant qu'avec des datagrammes ?
+? Une fibre est coupée sur le trajet d'un circuit. Que se passe-t-il, et pourquoi est-ce plus gênant qu'avec des datagrammes, ces paquets qui voyagent chacun de leur côté, sans circuit ?
 ! Tous les circuits qui passaient par cette fibre sont rompus, car leur chemin est inscrit dans les tables. Il faut les établir de nouveau ailleurs, ou basculer sur un chemin préparé d'avance. Avec des datagrammes, rien n'est attaché à un échange : dès que les tables de routage sont à jour, les paquets suivants passent ailleurs.

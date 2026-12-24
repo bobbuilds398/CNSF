@@ -14,7 +14,7 @@ Une équipe invente une nouvelle liaison radio. Une autre invente une nouvelle m
 
 ## Le sablier
 
-Dessine les protocoles par couche : le haut est large, le bas aussi, et le milieu est étroit.
+Dessine les protocoles par couche : le haut est large, le bas aussi, et le milieu est étroit. Sur le dessin, SMTP est le protocole qui transporte le courrier électronique.
 
 ```reseau
 titre: Tout passe par IP
@@ -27,7 +27,7 @@ hauteur: 66
 * i boite! 1 2 IP
 * e boite 0 3 Ethernet
 * w boite 1 3 Wi-Fi
-* f boite 2 3 Fibre
+* f boite 2 3 4G / 5G
 h - t
 s - t
 d - u
@@ -38,7 +38,7 @@ i - w
 i - f
 étape h > t > i > w :: Une page web passe par TCP, puis par IP, puis par le Wi-Fi. HTTP ignore quelle liaison sera utilisée.
 étape d > u > i > f :: Une question DNS passe souvent par UDP, puis par le même IP. Le chemin est différent en haut et en bas, mais identique au centre.
-étape i :: IP est la **partie étroite**. Une nouvelle application ou une nouvelle liaison n'a qu'un seul protocole à connaître : lui.
+étape i :: IP est la **partie étroite**, la couche de convergence. Une nouvelle application ou une nouvelle liaison n'a qu'un seul protocole à connaître : lui.
 ```
 
 :::exemple
@@ -82,13 +82,13 @@ Ce principe apporte trois autres avantages :
 
 ## Pourquoi la voix préfère perdre un paquet
 
-Un son est envoyé toutes les 20 ms et met 40 ms à arriver. Le son 3 se perd.
+Cinq sons partent, un toutes les 20 ms (millisecondes, ou millièmes de seconde) : à 0, 20, 40, 60 et 80 ms. Chacun met 40 ms à arriver. Le son 3, parti à 40 ms, devrait donc arriver à 80 ms, mais il se perd.
 
 ```temps
 titre: Ce que l'oreille reçoit, selon le réseau
 axe: 0..240 ms
 Au mieux : 40-60 1 | 60-80 2 | 80-100 3 x | 100-120 4 | 120-140 5 :: Le son 3 manque : un trou de 20 ms, à peine audible. La conversation continue à l'heure.
-Fiable : 40-60 1 | 60-80 2 | 80-180 attente~ | 180-200 3 | 200-220 4 | 220-240 5 :: À 100 ms, le récepteur voit arriver le 4 sans le 3. Sa demande met 40 ms, la copie met 40 ms. Le 3 arrive à 180 ms, et tout ce qui suit a pris 100 ms de retard.
+Fiable : 40-60 1 | 60-80 2 | 80-180 attente~ | 180-200 3 | 200-220 4 | 220-240 5 :: Le 4 arrive à 60 + 40 = 100 ms : c'est là que le récepteur remarque le trou. Sa demande met 40 ms, la copie met 40 ms, donc le 3 arrive à 180 ms. Le retard est de 180 − 80 = 100 ms, et tout ce qui suit attend aussi.
 ```
 
 On peut construire du fiable au-dessus du non fiable : c'est ce que fait TCP. L'inverse est impossible, car une application ne peut pas retirer un délai que le réseau a déjà ajouté.
@@ -104,13 +104,14 @@ titre: Quelques repères
 
 Les protocoles ont été utilisés pendant leur mise au point. Certains choix provisoires sont donc restés, faute de pouvoir tout arrêter pour les remplacer.
 
-Les standards viennent de l'IETF, où l'on participe à titre individuel. On n'y vote pas.
+Un **standard** est un document public qui fixe les règles d'un protocole, pour que toutes les machines se comprennent. Ceux d'Internet sont écrits à l'IETF, une organisation ouverte d'ingénieurs. Chacun y participe à titre individuel, et on n'y vote pas. Les textes publiés s'appellent des RFC : chacun porte un numéro, qui sert à le citer.
 
 ```flux
 titre: Comment un standard est approuvé
 Discussion dans un groupe de travail :: Toute personne intéressée peut y participer.
 Consensus approximatif :: Tout le monde n'est pas forcément d'accord, mais les objections sérieuses ont été examinées.
-Évaluation par l'IESG :: Chaque membre donne une position, par exemple Yes, No Objection ou Discuss. Un Discuss bloque le texte jusqu'à la résolution du point soulevé.
+Dernier appel (*Last Call*) :: Le texte est soumis à tout l'IETF pendant au moins deux semaines. Chacun peut encore faire une remarque.
+Évaluation par l'IESG :: C'est le petit groupe qui dirige le travail technique. Chaque membre donne une position, par exemple Yes, No Objection ou Discuss. Un Discuss bloque le texte jusqu'à la résolution du point soulevé.
 ```
 
 ## À retenir
@@ -132,4 +133,4 @@ Consensus approximatif :: Tout le monde n'est pas forcément d'accord, mais les 
 ! Un routeur lit l'en-tête IP pour choisir la sortie, et n'a pas besoin de connaître le transport. Il suffit donc que les deux extrémités comprennent le nouveau protocole. En pratique, les boîtiers qui lisent le transport, comme un NAT, peuvent quand même gêner : ils s'écartent de ce principe.
 
 ? À l'IETF, un texte plaît à la majorité d'un groupe de travail. Cela suffit-il pour qu'il devienne un standard ?
-! Non. L'IETF ne vote pas : il faut un consensus approximatif, donc que les objections sérieuses aient été examinées, même si elles sont minoritaires. Le texte est ensuite évalué par l'IESG. Si l'un de ses membres prend la position Discuss, le texte attend que son point soit résolu.
+! Non. L'IETF ne vote pas : il faut un consensus approximatif, donc que les objections sérieuses aient été examinées, même si elles sont minoritaires. Le texte passe ensuite par un dernier appel, ouvert à tous, puis il est évalué par l'IESG. Si l'un de ses membres prend la position Discuss, le texte attend que son point soit résolu.

@@ -3,8 +3,16 @@
 **Une pile de communication découpe un problème complexe en couches. Chaque couche rend un service bien défini à celle du dessus et utilise le service de celle du dessous.**
 
 :::situation
-Léa lit une page web sur son ordinateur, branché par un câble. Elle débranche le câble et passe en Wi-Fi. Le signal, les règles de partage et la carte réseau changent. Pourtant, personne n'a modifié son navigateur, ni le serveur situé à 800 km. Comment est-ce possible ?
+Léa lit une page web sur son ordinateur, branché par un câble. Cette technologie de câble s'appelle Ethernet. Elle débranche le câble et passe en Wi-Fi. Le signal, les règles de partage et la carte réseau changent. Pourtant, personne n'a modifié son navigateur, ni le serveur situé à 800 km. Comment est-ce possible ?
 :::
+
+## Cinq objets à reconnaître
+
+- **Serveur** : une machine qui attend des demandes et y répond, par exemple en envoyant une page web.
+- **Paquet** : un petit morceau de données qui voyage seul sur le réseau. Un long message est découpé en plusieurs paquets.
+- **Adresse IP** : le numéro qui désigne une machine sur le réseau, par exemple `192.0.2.10`. Elle sert à savoir où livrer un paquet.
+- **Routeur** : une machine qui reçoit un paquet sur un lien et le renvoie sur un autre, pour le rapprocher de son but. La box de la maison en contient un.
+- **Octet** : l'unité de taille des données. Il vaut 8 bits, et un **bit** vaut 0 ou 1.
 
 ## Les mots à connaître
 
@@ -38,20 +46,27 @@ hauteur: 62
 * b3 boite 2 2.1 Transport
 * b2 boite 2 3.1 Réseau
 * b1 boite 2 4.1 Liaison
+a4 > a3
+a3 > a2
+a2 > a1
+r1 - r2
+b1 > b2
+b2 > b3
+b3 > b4
 a4 ~ b4 : HTTP
 a3 ~ b3 : TCP
 a2 ~ r2 : IP
 r2 ~ b2 : IP
 a1 ~ r1 : Wi-Fi
 r1 ~ b1 : Ethernet
-étape a4 > a3 > a2 > a1 :: Le message **descend** la pile de Léa. Chaque couche le confie à celle du dessous avec `send`.
+étape a4 > a3 > a2 > a1 :: Lis la colonne de Léa de haut en bas : c'est le vrai trajet du message. Il **descend** la pile, et chaque couche le confie à celle du dessous avec `send`.
 étape a1 > r1 :: Seule la couche liaison franchit vraiment l'espace entre deux machines. Ici, elle utilise le Wi-Fi.
 étape r1 > r2 :: Le routeur remonte jusqu'à la couche réseau, pour lire l'adresse IP de destination. Il n'a pas besoin d'aller plus haut.
 étape r2 > r1 > b1 :: Il choisit la sortie, puis redescend. Le second lien est en Ethernet : ni Léa ni le serveur n'ont besoin de le savoir.
 étape b1 > b2 > b3 > b4 :: Le message **remonte** la pile du serveur, jusqu'à l'application.
 ```
 
-Les pointillés sont les protocoles. Chaque couche a l'impression de parler directement à son égale, alors que le message passe en réalité par les couches du dessous.
+Les traits verticaux montrent le vrai trajet. Les pointillés horizontaux sont les protocoles : ils montrent seulement qui dialogue avec qui. Leurs noms, comme HTTP ou TCP, sont expliqués dans le tableau plus bas. Chaque couche a l'impression de parler directement à son égale, alors que le message passe en réalité par les couches du dessous.
 
 :::analogie
 Deux personnes se parlent, puis passent par un interprète en langue des signes. Les sons deviennent des gestes : le **moyen de transmission** change. Les idées, elles, restent les mêmes. On a remplacé une couche sans toucher à celle du dessus.
@@ -63,8 +78,8 @@ Deux personnes se parlent, puis passent par un interprète en langue des signes.
 | --- | --- | --- |
 | Application | Le dialogue utile entre programmes | HTTP, DNS |
 | Transport | De bout en bout, entre deux programmes | TCP, UDP |
-| Réseau | De machine en machine, jusqu'au but | IP |
-| Liaison | Entre deux machines directement reliées | Ethernet, Wi-Fi |
+| Réseau | Choisir le chemin d'un bout à l'autre, en passant par des routeurs | IP |
+| Liaison | Franchir une seule étape de ce chemin, entre deux machines directement reliées | Ethernet, Wi-Fi |
 
 Un autre modèle, OSI, compte 7 couches. Il sert surtout de vocabulaire commun.
 
@@ -107,7 +122,7 @@ Désordre : 1 | 3! | 2! | 4 :: Le paquet 2 a suivi un chemin plus lent. Il arriv
 Copie en double : 1 | 2 | 2! | 3 | 4 :: Le paquet 2 est arrivé deux fois. Un paquet peut aussi arriver abîmé.
 ```
 
-La fiabilité se construit au-dessus, **de bout en bout**, c'est-à-dire dans les deux machines qui communiquent. TCP numérote les octets, confirme leur réception (acquitte), renvoie ce qui manque et remet dans l'ordre. UDP n'ajoute presque rien : des numéros de port et une somme de contrôle, un petit calcul qui détecte les erreurs.
+La fiabilité se construit au-dessus, **de bout en bout**, c'est-à-dire dans les deux machines qui communiquent. TCP numérote les octets, confirme leur réception (acquitte), renvoie ce qui manque et remet dans l'ordre. UDP n'ajoute presque rien : des numéros de port, qui disent à quel programme remettre le message, et une somme de contrôle, un petit calcul qui détecte les erreurs.
 
 :::piege
 « Au mieux » ne veut pas dire « de mauvaise qualité ». La plupart des paquets arrivent très bien. Cela veut dire que **personne ne le garantit**, donc que celui qui en a besoin doit vérifier.
@@ -115,7 +130,7 @@ La fiabilité se construit au-dessus, **de bout en bout**, c'est-à-dire dans le
 
 ## Hôtes et routeurs
 
-- Les **hôtes** sont les machines de la périphérie : ordinateurs, téléphones, serveurs. Ils exécutent les applications et ne connaissent en général que leur routeur de sortie.
+- Les **hôtes** sont les machines de la périphérie : ordinateurs, téléphones, serveurs. Ils exécutent les applications et ne connaissent en général que leur routeur de sortie, celui par lequel ils quittent leur réseau, comme la box à la maison.
 - Les **routeurs** forment le cœur. Ils découvrent les routes et les maintiennent, même quand un lien tombe en panne.
 
 Pour que les routeurs lointains s'en sortent, l'adressage IP est **hiérarchique** : les machines d'un même site partagent le début de leur adresse, appelé préfixe.

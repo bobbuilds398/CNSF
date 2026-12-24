@@ -8,6 +8,7 @@ Dans les années 1980, vingt ordinateurs partagent un même câble à 10 Mbit/s.
 
 ## Les mots à connaître
 
+- **IEEE** : une organisation qui publie des normes. Celles des réseaux locaux commencent par 802 : 802.3 pour Ethernet, 802.11 pour le Wi-Fi.
 - **Temps bit** : la durée d'un bit sur le câble. À 10 Mbit/s, elle vaut 0,1 µs.
 - **Brouillage** (*jam*) : un court signal envoyé après une collision, pour que toutes les stations la remarquent.
 - **Bourrage** (*padding*) : des octets sans signification, ajoutés pour atteindre la taille minimale.
@@ -30,16 +31,16 @@ Ethernet **n'acquitte pas** ses trames. L'émetteur n'a qu'un moyen de savoir qu
 ```temps
 titre: Le pire cas : une collision au bout du réseau
 axe: 0..60 µs
-Marc : 0-51.2 Trame de 64 octets! :: Marc émet 64 octets, soit 512 bits. À 10 Mbit/s, cela dure **51,2 µs**.
-Sofia : 25-30 _ :: Le signal de Marc met 25 µs pour arriver. Juste avant, Sofia croit le câble libre et démarre. Collision ! Elle s'arrête presque aussitôt.
-Retour : 50-55 _ :: Le signal de Sofia met encore 25 µs pour revenir. Marc l'entend à 50 µs. Il émet toujours : il **remarque** la collision et recommencera.
+Marc émet : 0-51.2 Trame de 64 octets! :: Marc émet 64 octets, soit 512 bits. À 10 Mbit/s, cela dure **51,2 µs**.
+Sofia émet : 25-30 {1} x :: Le signal de Marc met 25 µs pour arriver. Juste avant, Sofia croit le câble libre et démarre. Collision ! Elle s'arrête presque aussitôt.
+Marc entend : 50-55 {1} x :: Le signal de Sofia met encore 25 µs pour revenir. Marc l'entend à 50 µs : la case rouge est l'écho du choc. Il émet toujours : il **remarque** la collision et recommencera.
 Trop court : 0-30 Trame courte x :: Avec une trame de 30 µs, Marc aurait fini avant le retour du signal. Il croirait que tout s'est bien passé, et la trame serait **perdue sans que personne le sache**.
 ```
 
 La règle est donc : la durée d'une trame doit couvrir au moins **un aller-retour** de propagation. Les 51,2 µs couvrent l'aller-retour maximal prévu à 10 Mbit/s.
 
 :::pourquoi
-À 100 Mbit/s, 512 bits ne durent plus que 5,12 µs. Pour garder la même distance maximale, il faudrait une trame minimale 10 fois plus longue, soit 640 octets. L'autre solution est de réduire la distance.
+À 100 Mbit/s, 512 bits ne durent plus que 5,12 µs. Pour garder la même distance maximale, il faudrait une trame minimale 10 fois plus longue, soit 640 octets. L'autre solution est de réduire la distance. C'est ce qu'on a fait : la trame minimale est restée à 64 octets, et la distance permise a diminué.
 :::
 
 ## L'algorithme, étape par étape
@@ -79,13 +80,15 @@ Après la 10e collision, elle peut atteindre 1023 × 51,2 µs, soit environ **52
 
 ## Le codage Manchester
 
-Une longue suite de 0 identiques ferait perdre le rythme au récepteur. L'Ethernet à 10 Mbit/s impose donc un changement de niveau **au milieu de chaque bit** : l'horloge voyage avec les données. En échange, le signal peut changer deux fois par bit, ce qui double la bande passante nécessaire.
+Sur le câble, un bit est un **niveau** électrique, haut ou bas, qui dure un temps fixe. Si cent bits identiques se suivaient au même niveau, rien ne changerait sur le câble. Le récepteur devrait les compter avec sa seule horloge, jamais parfaitement réglée. Il pourrait en trouver 99 ou 101.
+
+L'Ethernet à 10 Mbit/s impose donc un changement de niveau **au milieu de chaque bit**. À chaque changement, le récepteur se recale : le rythme voyage avec les données. En échange, le signal peut changer deux fois par bit. Il occupe donc une plage de fréquences, ou **bande passante**, deux fois plus large.
 
 ```champs
 titre: Les bits 1, 0, 1, 1 en codage Manchester
 Bits à envoyer : 1~ | 0~ | 1~ | 1~ :: Chaque bit est coupé en deux moitiés, de niveaux différents.
 Convention IEEE 802.3 : bas | haut! | haut! | bas | bas | haut! | bas | haut! :: Un 1 monte, **du bas vers le haut**. Un 0 descend.
-Convention de G. E. Thomas : haut! | bas | bas | haut! | haut! | bas | haut! | bas :: C'est exactement l'inverse. Avant de lire un signal, il faut donc savoir quelle convention est utilisée.
+Convention de G. E. Thomas : haut! | bas | bas | haut! | haut! | bas | haut! | bas :: C'est exactement l'inverse. Cette convention, qui porte le nom de son auteur, se rencontre dans certains livres. Avant de lire un signal, il faut donc savoir quelle convention est utilisée.
 ```
 
 ## Aujourd'hui : plus de collision

@@ -9,8 +9,9 @@ Karim publie une mise à jour de son logiciel. Lina la télécharge depuis un se
 ## Les mots à connaître
 
 - **Empreinte** : une courte suite de bits calculée à partir d'un message. On dit aussi « haché » (*hash*).
-- **Clé privée** : un secret que son propriétaire ne donne à personne.
-- **Clé publique** : l'autre moitié de la paire. Tout le monde peut la connaître.
+- **Paire de clés** : deux grands nombres, créés ensemble et liés par un calcul. Ce que l'un signe, seul l'autre permet de le vérifier.
+- **Clé privée** : le nombre de la paire que son propriétaire garde secret. Il sert à signer.
+- **Clé publique** : l'autre nombre de la paire. Tout le monde peut la connaître. Elle sert à vérifier, et on ne sait pas en déduire la clé privée.
 - **Autorité de certification** : une organisation qui atteste qu'une clé publique appartient à un nom.
 
 ## L'empreinte, ou hachage
@@ -93,7 +94,7 @@ Une grande clé résiste plus longtemps aux attaques. Mais elle alourdit chaque 
 :::exemple
 Avec certains algorithmes courants, une signature a la **même taille que la clé**. Prends une réponse qui contient 3 signatures :
 
-- clé de 1024 bits : 3 × 128 = **384 octets** de signatures ;
+- clé de 1024 bits, soit 1024 / 8 = 128 octets par signature : 3 × 128 = **384 octets** de signatures ;
 - clé de 2048 bits : 3 × 256 = **768 octets** ;
 - clé de 4096 bits : 3 × 512 = **1536 octets**. Les signatures dépassent à elles seules les 1500 octets que transporte une trame Ethernet classique.
 
@@ -102,7 +103,7 @@ D'autres algorithmes, fondés sur les courbes elliptiques, donnent des signature
 
 On prévoit aussi de **renouveler** les clés, surtout une petite clé très utilisée.
 
-Enfin, le chiffrement à clé publique est lent. On ne l'emploie donc que pour démarrer la conversation. La suite utilise une clé **symétrique**, c'est-à-dire la même clé des deux côtés, bien plus rapide.
+Enfin, les calculs avec une paire de clés sont lents. On ne les emploie donc qu'au début de la conversation, pour vérifier l'identité du serveur et convenir d'un secret commun. La suite est chiffrée avec une clé **symétrique**, c'est-à-dire la même clé des deux côtés, bien plus rapide.
 
 ```flux
 titre: Le début d'une connexion protégée

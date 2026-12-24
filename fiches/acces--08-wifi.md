@@ -26,7 +26,7 @@ titre: Envoyer une trame en Wi-Fi
 Écouter pendant un DIFS :: Si le canal reste libre tout ce temps, émettre.
 Sinon, tirer un décompte :: Un nombre au hasard dans la fenêtre CW. Il ne diminue que lorsque le canal est **libre**, et se **fige** quand il est occupé.
 À zéro, émettre la trame entière :: Impossible de s'arrêter en route : on n'entend pas la collision.
-Attendre l'ACK :: Le récepteur répond après un SIFS.
+Attendre l'ACK :: Le récepteur répond après un SIFS. Une trame de diffusion n'est pas acquittée : toutes les stations répondraient en même temps.
 Pas d'ACK ? Recommencer :: La trame est considérée comme perdue. La fenêtre s'agrandit avant le nouvel essai.
 ```
 
@@ -36,7 +36,7 @@ Anna et Bruno, qui s'entendent, attendent la fin d'une trame. Anna a tiré 3, Br
 titre: Deux stations décomptent en même temps
 axe: 0..30 tranches de temps
 Anna : 0-3 DIFS_ | 3-6 3 2 1~ | 6-13 Trame! :: Après un DIFS de silence, Anna décompte ses 3 tranches. Elle arrive à zéro la première et émet.
-Borne : 14-17 ACK! :: La borne attend seulement un SIFS, de 13 à 14, puis envoie son ACK. Plus court qu'un DIFS, ce silence lui donne la **priorité** sur toute nouvelle trame.
+Borne : 13-14 _ | 14-17 ACK! :: La borne attend seulement un SIFS, le petit espace de 13 à 14, puis envoie son ACK. Plus court qu'un DIFS, ce silence lui donne la **priorité** sur toute nouvelle trame.
 Bruno : 0-3 DIFS_ | 3-6 5 4 3~ | 6-17 figé à 2_ | 17-20 DIFS_ | 20-22 2 1~ | 22-29 Trame! :: Bruno décompte aussi, mais le canal devient occupé alors qu'il lui reste 2. Il **se fige**, puis reprend à 2 après un nouveau DIFS. Son attente n'est pas perdue : il finira par passer.
 ```
 
@@ -72,8 +72,10 @@ zone 0.6 0.05 3.4 1.3
 * d pc 3 0.4 Dina
 étape k > a : trame :: Karim envoie une trame à Anna, à gauche. Le premier cadre montre sa portée : elle s'arrête avant Dina.
 étape b :: Bruno entend Karim, trouve le canal occupé et attend.
-étape b > d : trame :: Pourtant, sa trame pour Dina n'aurait gêné aucune des deux réceptions : Dina n'entend pas Karim, et Anna n'entend pas Bruno, dont la portée est le second cadre. Le canal est sous-utilisé.
+étape b > d : trame :: Pourtant, sa trame n'aurait gêné la réception d'aucune des deux trames : Dina n'entend pas Karim, et Anna n'entend pas Bruno, dont la portée est le second cadre. Le canal est sous-utilisé.
 ```
+
+C'est une vue simplifiée, qui ne compte que les trames de données. Les ACK reviennent vers Karim et Bruno, qui s'entendent : ils pourraient encore se heurter à l'autre trame.
 
 ## RTS/CTS : demander la parole
 

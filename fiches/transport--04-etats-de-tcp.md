@@ -8,6 +8,7 @@ Sur un serveur, le site ne répond plus. L'administratrice liste les connexions 
 
 ## Les mots à connaître
 
+- **État** : l'étape où en est la connexion, vue d'un côté. Chaque machine note son nom en mémoire. Par exemple, ESTABLISHED veut dire que la connexion est ouverte.
 - **Segment** : l'unité envoyée par TCP. Son en-tête porte des **drapeaux**, des bits qui disent à quoi il sert.
 - **SYN** : le drapeau qui ouvre, en annonçant un numéro de départ.
 - **ACK** : le drapeau qui confirme. Le numéro joint est celui du **prochain** octet attendu.
@@ -16,7 +17,9 @@ Sur un serveur, le site ne répond plus. L'administratrice liste les connexions 
 
 ## L'ouverture en trois segments
 
-Chaque côté choisit un numéro de départ et doit être sûr que l'autre l'a reçu. Un serveur prêt attend dans l'état LISTEN.
+Chaque côté choisit un numéro de départ et doit être sûr que l'autre l'a reçu. Ce numéro change à chaque connexion, pour qu'un vieux segment ne soit pas pris pour un nouveau. Il est aussi difficile à deviner, pour gêner un attaquant. Les valeurs 1000 et 5000 sont simplifiées pour l'exemple.
+
+Un serveur prêt attend dans l'état LISTEN.
 
 ```echange
 titre: Le client ouvre une connexion
@@ -27,7 +30,7 @@ Client = connexion établie :: Le client sait que ses segments passent dans les 
 Client > Serveur : ACK 5001 :: Le client confirme le numéro du serveur. À la réception, le serveur passe lui aussi dans l'état ESTABLISHED.
 ```
 
-**Pourquoi 1001 et non 1000 ?** Le SYN compte pour un numéro. ACK 1001 veut dire : « j'ai reçu 1000, j'attends 1001 ».
+**Pourquoi 1001 et non 1000 ?** Le SYN compte pour un numéro, comme s'il était un octet. L'autre côté peut ainsi le confirmer. ACK 1001 veut dire : « j'ai reçu 1000, j'attends 1001 ».
 
 Une fois la connexion ouverte, les deux côtés sont égaux. Ils peuvent même envoyer leur SYN en même temps : TCP a prévu cette ouverture simultanée.
 
@@ -46,7 +49,7 @@ Serveur > Client : octets 5001 à 7000 :: Le serveur continue d'envoyer. Le clie
 Client > Serveur : ACK 7001 :: Le client confirme ces 2000 octets.
 Serveur > Client : FIN, n° 7001 :: Le programme du serveur a fermé. Le serveur passe dans l'état LAST-ACK.
 Client > Serveur : ACK 7002 :: Le client confirme et passe en TIME-WAIT. À la réception, le serveur efface tout.
-Client = attend 2 × MSL :: Le client garde encore la connexion en mémoire, puis l'efface.
+Client = attend 2 × MSL :: Le client garde encore la connexion en mémoire pendant une durée fixée, puis l'efface. Cette durée, 2 × MSL, est expliquée plus bas.
 ```
 
 Voici les mêmes états vus comme deux chemins. À gauche, le côté qui ferme en premier. À droite, l'autre.
@@ -68,16 +71,16 @@ tw > c
 e > cw
 cw > la
 la > c
-étape e > f1 :: Le programme local ferme : TCP envoie un FIN.
-étape f1 > f2 :: L'ACK de ce FIN est arrivé.
-étape f2 > tw :: Le FIN de l'autre côté est arrivé, et on y répond par un ACK.
-étape tw > c :: L'attente de 2 × MSL est finie.
-étape e > cw :: De l'autre côté : un FIN est arrivé, et TCP y répond par un ACK.
-étape cw > la :: Le programme ferme enfin : TCP envoie son propre FIN.
-étape la > c :: Le dernier ACK est arrivé.
+étape e > f1 :: Le programme local ferme. TCP envoie un FIN et passe en **FIN-WAIT-1**.
+étape f1 > f2 :: L'ACK de ce FIN arrive : **FIN-WAIT-2**.
+étape f2 > tw :: Le FIN de l'autre côté arrive. On y répond par un ACK : **TIME-WAIT**.
+étape tw > c :: L'attente de 2 × MSL est finie : **CLOSED**.
+étape e > cw :: De l'autre côté, un FIN arrive. TCP y répond par un ACK : **CLOSE-WAIT**.
+étape cw > la :: Le programme ferme enfin. TCP envoie son propre FIN : **LAST-ACK**.
+étape la > c :: Le dernier ACK arrive : **CLOSED**.
 ```
 
-Ce schéma montre le chemin le plus courant. Si l'ACK et le FIN de l'autre côté arrivent dans un même segment, on passe directement de FIN-WAIT-1 à TIME-WAIT. Et si les deux côtés ferment en même temps, chacun suit le chemin de gauche, avec un état intermédiaire de plus, où il attend l'ACK de son FIN.
+Ce schéma montre le chemin le plus courant. Si l'ACK et le FIN de l'autre côté arrivent dans un même segment, on passe directement de FIN-WAIT-1 à TIME-WAIT. Et si les deux côtés ferment en même temps, chacun part de FIN-WAIT-1, passe par l'état CLOSING **à la place** de FIN-WAIT-2, puis arrive dans TIME-WAIT. Dans CLOSING, il a déjà reçu le FIN de l'autre et attend encore l'ACK du sien.
 
 ## Pourquoi attendre dans TIME-WAIT
 
@@ -106,10 +109,10 @@ titre: Deux attentes très différentes
 - S'il s'accumule : défaut du programme
 ```
 
-Les 900 connexions en CLOSE-WAIT sont donc le vrai problème. Le programme oublie de les fermer, et aucun délai ne le fera à sa place.
+Les 900 connexions en CLOSE-WAIT sont donc le vrai problème. Le programme oublie de les fermer, et aucun délai ne le fera à sa place. Les délais de TCP servent quand l'autre machine ne répond plus. Ici, elle a répondu : TCP attend seulement un ordre du programme local.
 
 :::piege
-« FIN veut dire que je n'écoute plus. » Non : FIN dit seulement « je n'envoie plus ». C'est RST qui interrompt les deux sens d'un coup. On le reçoit par exemple d'une machine qui a redémarré et ne connaît plus la connexion.
+« FIN veut dire que je n'écoute plus. » Non : FIN dit seulement « je n'envoie plus ». C'est RST qui interrompt les deux sens d'un coup. On le reçoit surtout quand aucun programme n'écoute sur le port demandé, ou quand l'autre machine a redémarré et ne connaît plus la connexion.
 :::
 
 ## À retenir

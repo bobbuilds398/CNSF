@@ -12,7 +12,7 @@ Sami commence à envoyer un fichier. Son ordinateur ne connaît pas l'état du r
 - **Fenêtre de congestion** (`cwnd`) : le nombre de segments que l'émetteur peut avoir en route sans avoir reçu leur ACK.
 - **Seuil** (`ssthresh`) : la limite sous laquelle la fenêtre grandit vite, et à partir de laquelle elle grandit lentement.
 - **ACK dupliqué** : un ACK qui répète le même numéro, envoyé quand un segment arrive après un trou.
-- **RTT** : un aller-retour. On compte ici l'évolution RTT par RTT.
+- **RTT** : la durée d'un aller-retour. Elle sert ici d'unité de temps, comme un tour de jeu. « Au RTT 9 » veut dire « au tour numéro 9 », et le premier tour porte le numéro 0.
 
 Tahoe (1988) et Reno sont deux versions du contrôle de congestion de TCP.
 
@@ -44,7 +44,7 @@ y: 0..22 fenêtre, en segments
 serie Reno : 1 2 4 8 16 17 18 19 20 10 11 12 13 14 15 16 17
 serie Tahoe : 8,20 9,1 10,2 11,4 12,8 13,10 14,11 15,12 16,13
 seuil 10 
-repere 0,1 1 :: Les deux commencent à 1 et doublent : 1, 2, 4, 8, 16.
+repere 0,1 1 :: Les deux commencent à 1 et doublent : 1, 2, 4, 8, 16. Jusqu'à la perte, leurs courbes se confondent.
 repere 4,16 16 :: Le seuil de 16 est atteint. La croissance devient lente : 17, 18, 19, 20.
 repere 8,20 perte à 20 :: Trois ACK dupliqués. Dans les deux versions, le nouveau seuil est 20 / 2 = **10** (ligne pointillée).
 repere 12,13 13 :: Reno a repris directement à 10 au RTT 9, puis il gagne 1 par RTT : 11, 12, 13.
@@ -71,10 +71,10 @@ Regarde ce que voit l'émetteur quand le segment 2 se perd. Chaque ACK donne le 
 titre: Une perte repérée sans attendre le minuteur
 pente: 10
 acteurs: Émetteur | Récepteur
-Émetteur > Récepteur : segment 1 :: Les segments 1 à 5 partent à la suite. Le premier arrive.
+Émetteur > Récepteur : segment 1 :: Les segments 1 à 5 partent à la suite, sans attendre les ACK. Le dessin les espace seulement pour rester lisible. Le premier arrive.
 Récepteur > Émetteur : ACK 2 :: « J'attends le 2. » C'est l'ACK normal.
 Émetteur x> Récepteur : segment 2 :: Un routeur plein le jette.
-Émetteur > Récepteur : segment 3 :: Il arrive **hors séquence** : le 2 manque.
+Émetteur > Récepteur : segment 3 :: Il arrive **hors séquence**, c'est-à-dire après un trou : le 2 manque.
 Récepteur > Émetteur : ACK 2, dupliqué n° 1 :: « J'attends toujours le 2. »
 Émetteur > Récepteur : segment 4 :: Il arrive aussi, donc le réseau transporte encore des données.
 Récepteur > Émetteur : ACK 2, dupliqué n° 2 :: Deux copies pourraient venir d'un simple désordre. L'émetteur patiente.
@@ -88,7 +88,7 @@ Des segments continuent d'arriver : le réseau n'est pas bloqué. Reno en tire l
 
 ## Délai expiré : les deux repartent de 1
 
-Si le délai de retransmission expire, plus rien ne revient. La situation est grave, et Tahoe comme Reno réagissent de la même façon.
+Si le délai de retransmission expire, l'émetteur n'a pas reçu assez d'ACK pour repérer la perte autrement. Souvent, plus rien ne revient. Il doit supposer le pire, et Tahoe comme Reno réagissent de la même façon.
 
 ```courbe
 titre: Le délai expire à la fenêtre 16
@@ -110,6 +110,8 @@ repere 8,8 8 :: Le seuil est atteint. On passe à + 1 par RTT : 9, 10, 11, 12.
 « Tahoe ne connaît pas les ACK dupliqués. » Certaines présentations simplifiées ne parlent que du délai expiré. La version de 1988 utilisait déjà la retransmission rapide. Sa différence avec Reno vient **après** : elle repart de 1.
 :::
 
+Les systèmes actuels utilisent surtout CUBIC. Il garde le démarrage lent et la retransmission rapide, mais remonte autrement après une perte. Reno reste la référence pour comprendre.
+
 ## À retenir
 
 - Sous le seuil, la fenêtre double. À partir du seuil, elle gagne 1 par RTT.
@@ -129,4 +131,4 @@ repere 8,8 8 :: Le seuil est atteint. On passe à + 1 par RTT : 9, 10, 11, 12.
 ! Le seuil devient 16 / 2 = 8 et la fenêtre repart de 1. Elle double tant qu'elle est sous le seuil : 1, 2, 4, 8. Puis elle gagne 1 par RTT : 9, 10. Les six valeurs sont donc 1, 2, 4, 8, 9 et 10.
 
 ? Pourquoi trois ACK dupliqués sont-ils moins inquiétants qu'un délai expiré ?
-! Chaque ACK dupliqué est envoyé à l'arrivée d'un segment hors séquence. Il prouve donc que des données traversent encore le réseau. Quand le délai expire, l'émetteur n'a plus aucune nouvelle : il doit supposer que presque rien ne passe et freiner beaucoup plus.
+! Chaque ACK dupliqué est envoyé à l'arrivée d'un segment hors séquence. Il prouve donc que des données traversent encore le réseau. Quand le délai expire, l'émetteur a trop peu de nouvelles, ou aucune : il doit supposer que presque rien ne passe et freiner beaucoup plus.

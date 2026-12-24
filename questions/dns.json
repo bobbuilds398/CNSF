@@ -6,7 +6,7 @@
     "question": "Quelle différence y a-t-il entre un domaine et une zone ?",
     "explanation": "Le domaine .fr comprend tout ce qui se termine par .fr. La zone .fr ne contient que ce que son registre publie, dont les délégations.",
     "source": "RFC 9499, section 7",
-    "level": "avance",
+    "level": "base",
     "options": [
       "Le domaine est tout le sous-arbre, la zone exclut les parties déléguées",
       "Le domaine est géré par l'ICANN, la zone par un hébergeur",
@@ -30,7 +30,7 @@
     "question": "Dans le fichier de la zone exemple.fr., on écrit « www.exemple.fr » sans point final. Quel nom obtient-on ?",
     "explanation": "Un nom sans point final est relatif à l'origine de la zone. On écrit donc « www », ou le nom complet avec son point.",
     "source": "RFC 1035, section 5.1",
-    "level": "avance",
+    "level": "base",
     "options": [
       "www.exemple.fr.exemple.fr.",
       "www.exemple.fr.",
@@ -54,7 +54,7 @@
     "question": "Dans le DNS, la zone .fr confie la gestion de exemple.fr à d'autres serveurs de noms : c'est une délégation. Dans quel cas la zone .fr doit-elle aussi donner l'adresse IP de ces serveurs, dans un « glue record » (enregistrement de rattachement) ?",
     "explanation": "Pour joindre ns1.exemple.fr, il faut demander son adresse à la zone exemple.fr, donc à ns1.exemple.fr. Le « glue record », placé dans la zone .fr, donne cette adresse et rompt le cercle.",
     "source": "RFC 9499, section 7 ; RFC 1034, section 4.2.1",
-    "level": "avance",
+    "level": "base",
     "options": [
       "Le serveur de noms est géré par une autre organisation",
       "Le serveur de noms porte un nom situé dans la zone déléguée",
@@ -78,7 +78,7 @@
     "question": "Dans le DNS, un CNAME fait d'un nom l'alias d'un autre nom. Pourquoi ne peut-on pas en placer un sur exemple.fr lui-même, le sommet de la zone ?",
     "explanation": "Certains hébergeurs proposent un pseudo-type d'alias qui publie en réalité des enregistrements A et AAAA calculés.",
     "source": "RFC 1034, section 3.6.2 ; RFC 1912, section 2.4",
-    "level": "avance",
+    "level": "base",
     "options": [
       "Un CNAME ne peut désigner que des noms de la même zone",
       "Un CNAME n'est jamais conservé par les caches",
@@ -260,7 +260,7 @@
       "Faux : ce code signale un échec du serveur.",
       "Faux : ce code signifie que le nom n'existe pour aucun type.",
       "Faux : le serveur ne remplace pas un type par un autre.",
-      "Juste : le nom existe, mais pas avec ce type. On parle de NODATA."
+      "Juste : le nom existe, mais pas avec ce type. On appelle ce cas NODATA, mais ce n'est pas un code : le serveur répond NOERROR, sans aucune ligne de réponse."
     ]
   },
   {
@@ -291,14 +291,14 @@
     "id": "dns-13",
     "category": "dns",
     "theme": "DNS inverse",
-    "question": "Vous louez un serveur chez un hébergeur et vous possédez le domaine exemple.fr. Un enregistrement PTR associe un nom à l'adresse IP du serveur. Qui peut le créer ?",
+    "question": "Tu loues un serveur chez un hébergeur et tu possèdes le domaine exemple.fr. Un enregistrement PTR associe un nom à l'adresse IP du serveur. Qui peut le créer ?",
     "explanation": "Beaucoup d'hébergeurs proposent ce réglage dans leur interface. Il est important pour un serveur de courrier.",
     "source": "RFC 1035, section 3.5 ; RFC 2317",
     "level": "avance",
     "options": [
       "Le bureau d'enregistrement où exemple.fr a été acheté",
       "Le registre de .fr, sur demande du titulaire du nom",
-      "Vous-même, en ajoutant une ligne dans la zone exemple.fr",
+      "Toi-même, en ajoutant une ligne dans la zone exemple.fr",
       "Le détenteur du bloc d'adresses, en général l'hébergeur"
     ],
     "answers": [
@@ -502,7 +502,7 @@
     "options_explanations": [
       "Juste : dig interroge lui-même chaque niveau.",
       "Faux : cette option réduit l'affichage à la réponse.",
-      "Faux : elle pose la question à un résolveur précis.",
+      "Faux : elle pose la question à un seul résolveur, ici celui de Google, à l'adresse 8.8.8.8.",
       "Faux : cette option attend une adresse, pour une recherche inverse."
     ]
   },

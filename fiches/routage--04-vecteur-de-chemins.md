@@ -51,6 +51,8 @@ Le lien entre X et Z tombe. X cherche une autre route parmi ce que ses voisins a
 Les deux listes contiennent X. Il les rejette toutes les deux, et conclut aussitôt : Z est **inaccessible**. Avec un vecteur de distances, sans parade, il aurait seulement lu « Z à 2 » chez Y et chez W. Il aurait choisi 1 + 2 = 3, et le comptage à l'infini aurait commencé.
 :::
 
+Tout n'est pas réglé pour autant. Quand X retire sa route, Y peut essayer un instant le chemin [W, X, Z], qui ne marche plus non plus. Il ne contient pas Y, donc Y ne voit rien d'anormal. Chaque AS essaie ainsi ses chemins de secours avant de renoncer : BGP peut mettre plusieurs minutes à se stabiliser après une panne.
+
 Il y a un prix à payer : chaque annonce, et chaque ligne gardée en mémoire, contient un chemin entier au lieu d'un seul nombre.
 
 ## BGP relie les opérateurs
@@ -84,6 +86,8 @@ Deux opérateurs reliés entre eux ont le plus souvent l'un de ces deux accords.
 L'appairage est souvent gratuit parce que chacun y gagne : le trafic échangé en direct n'a plus à passer par un fournisseur payant.
 
 Pour la même destination, un opérateur préfère donc en général la route d'un **client**, qui rapporte, puis celle d'un **partenaire**, qui ne coûte souvent rien, puis celle d'un **fournisseur**, qu'il faut payer.
+
+Imagine que tu diriges un opérateur. Tu achètes du transit à un fournisseur, et tu en vends à un client.
 
 ```reseau
 titre: Quelle route choisir vers D ?
@@ -124,7 +128,7 @@ a = b : appairage
 c > a
 d > a
 e > b
-c ~ d : appairage
+c = d : appairage
 étape c > a > b > e :: Pour joindre E, C utilise le **transit** qu'il achète à A. A passe par son appairage avec B, dont E est client.
 étape c > d :: Pour joindre D, C utilise leur appairage direct. Il évite de payer A.
 ```
@@ -141,7 +145,7 @@ Les flèches vont du client vers son fournisseur. Tu vois que l'appairage existe
 ## Questions types
 
 ? Dans un protocole à vecteur de distances, une panne peut lancer un comptage à l'infini. Pourquoi BGP n'est-il pas sujet à ce problème sous sa forme classique ?
-! Le comptage naît quand un routeur accepte une route qui repasse par lui sans le savoir. Avec BGP, chaque annonce contient la liste des AS traversés. Un AS qui trouve son propre numéro dans la liste sait que la route repasse par lui, et la rejette. L'information périmée ne peut donc pas lui revenir.
+! Le comptage naît quand un routeur accepte une route qui repasse par lui sans le savoir. Avec BGP, chaque annonce contient la liste des AS traversés. Un AS qui trouve son propre numéro dans la liste sait que la route repasse par lui, et la rejette. Une route qui passe par lui ne peut donc pas le tromper, et la distance n'augmente pas sans fin.
 
 ? Un opérateur reçoit deux routes vers la même destination : l'une traverse deux AS, l'autre trois. BGP choisit-il toujours la première ?
 ! Non. BGP applique d'abord la politique de l'opérateur, par exemple « préférer les routes de mes clients ». Si la route à trois AS vient d'un client et l'autre d'un fournisseur payant, il peut choisir la plus longue. Le nombre d'AS ne sert qu'à départager des routes que la politique juge équivalentes.
@@ -150,4 +154,4 @@ Les flèches vont du client vers son fournisseur. Tu vois que l'appairage existe
 ! Non. L'appairage donne accès au réseau du partenaire et à ses clients, pas au reste. Le partenaire n'a aucun intérêt à transporter gratuitement du trafic vers des tiers. Pour joindre tout Internet, il faut acheter du transit, ou s'appairer avec assez d'opérateurs pour tout couvrir, comme le font les opérateurs de rang 1.
 
 ? Quel est le prix à payer pour annoncer le chemin complet plutôt qu'une distance ?
-! Les annonces sont plus grosses, et chaque ligne gardée en mémoire aussi, car il faut stocker une liste au lieu d'un nombre. En échange, les boucles se voient immédiatement, et chaque opérateur peut choisir selon les AS traversés.
+! Les annonces sont plus grosses, et chaque ligne gardée en mémoire aussi, car il faut stocker une liste au lieu d'un nombre. En échange, un AS repère aussitôt une route qui repasse par lui, et chaque opérateur peut choisir selon les AS traversés.

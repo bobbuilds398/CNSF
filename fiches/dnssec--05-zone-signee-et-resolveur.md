@@ -32,7 +32,7 @@ La zone signe tout ce dont elle est responsable. Elle ne signe pas les NS qui d�
 titre: Les cinq étapes, dans l'ordre
 Créer la KSK et la ZSK :: Les clés privées restent secrètes.
 Publier les DNSKEY et signer la zone :: Chaque ensemble d'enregistrements reçoit son RRSIG.
-Vérifier la zone :: On contrôle les signatures tant qu'une erreur ne gêne encore personne.
+Vérifier la zone, puis attendre :: On contrôle les signatures sur **tous** les serveurs de la zone, tant qu'une erreur ne gêne encore personne. On attend ensuite au moins le plus long TTL de l'ancienne zone, pour que les copies sans signature quittent les caches.
 Transmettre le DS au parent :: Souvent par le bureau d'enregistrement.
 Surveiller :: Les RRSIG ont une date de fin. Il faut signer de nouveau avant.
 ```
@@ -48,7 +48,7 @@ Voici ce que voit un résolveur validant selon l'état du DS :
 | Faux | Invalide | Injoignable : SERVFAIL |
 
 :::pourquoi
-Le DS se publie en **dernier** parce qu'il engage la zone. Dès qu'il existe, les résolveurs exigent une chaîne valide. La zone doit donc déjà être correctement signée.
+Le DS se publie en **dernier** parce qu'il engage la zone. Dès qu'il existe, les résolveurs exigent une chaîne valide. La zone doit donc déjà être correctement signée, sur tous ses serveurs et dans tous les caches.
 :::
 
 :::exemple
@@ -65,7 +65,7 @@ Inès change l'adresse de `www`. L'ancienne signature ne correspond plus à la n
 titre: Modifier une zone signée à la main
 acteurs: Inès | Serveur / primaire | Serveur / secondaire
 Inès = change l'adresse :: La donnée change, donc son ancien RRSIG devient faux.
-Inès = augmente le n° de série :: Ce numéro se trouve dans le SOA. Il indique la version de la zone.
+Inès = augmente le n° de série :: Ce numéro est le champ Serial du SOA. Il indique la version de la zone.
 Inès = signe de nouveau :: Elle signe **après** avoir changé le numéro, car le SOA est signé lui aussi.
 Inès > Serveur primaire : zone signée :: La clé privée ne fait pas partie de l'envoi. Elle reste chez Inès.
 Serveur secondaire > Serveur primaire : quel numéro ? :: Le secondaire compare le numéro du primaire avec le sien.
@@ -113,15 +113,17 @@ La validation s'arrête au résolveur. Le dernier trajet, jusqu'à ton ordinateu
 titre: Où s'arrête la protection
 hauteur: 100
 * z serveur 0 0 Zone signée
-* r serveur 1 0 Résolveur
+* r serveur 0.8 0 Résolveur
+* w boite~ 1.42 0 Wi-Fi
 * o pc 2 0 Ordinateur
-* x attaquant 2 1 Attaquant
+* x attaquant 1.42 1 Attaquant
 z > r
-r > o
-x !> o
+r > w
+w > o
+x !> w
 étape z > r : vérifié :: Toute modification serait détectée grâce aux signatures.
-étape r > o : non vérifié :: Ton ordinateur croit la réponse et le drapeau `ad`, sans pouvoir les contrôler.
-étape ! x > o :: Un attaquant placé sur ce trajet, par exemple sur un Wi-Fi public, peut envoyer une fausse réponse.
+étape r > w > o :: Ce trajet n'est **pas vérifié**. Ton ordinateur croit la réponse et le drapeau `ad`, sans pouvoir les contrôler.
+étape ! x > w :: Un attaquant placé sur ce trajet, par exemple sur un Wi-Fi public, peut envoyer une fausse réponse à la place du résolveur. Il n'a pas besoin de pirater l'ordinateur.
 ```
 
 Il existe deux solutions : valider les signatures **sur la machine** elle-même, ou **chiffrer** le trajet jusqu'à un résolveur de confiance. Ce chiffrement apporte aussi le secret sur ce trajet. DNSSEC, lui, ne cache rien : les noms demandés restent lisibles.
@@ -129,7 +131,7 @@ Il existe deux solutions : valider les signatures **sur la machine** elle-même,
 ## À retenir
 
 - Une zone signée sans DS est vue comme une zone non signée.
-- On signe, on vérifie, et **seulement ensuite** on publie le DS.
+- On signe, on vérifie tous les serveurs, on attend l'expiration des anciennes copies, et **seulement ensuite** on publie le DS.
 - Après chaque modification, on augmente le numéro de série, puis on signe de nouveau.
 - Le drapeau `ad` signale une réponse validée. SERVFAIL signale une chaîne cassée.
 - Le trajet entre le résolveur et l'ordinateur reste à protéger.
@@ -137,7 +139,7 @@ Il existe deux solutions : valider les signatures **sur la machine** elle-même,
 ## Questions types
 
 ? Tu actives DNSSEC sur une zone. Pourquoi publier le DS en dernier ?
-! Dès que le DS existe chez le parent, les résolveurs validants exigent une chaîne valide. Si la zone n'est pas encore bien signée, ils répondent SERVFAIL et le site devient injoignable. Avant cela, une erreur de signature ne gêne personne, car la zone est vue comme non signée.
+! Dès que le DS existe chez le parent, les résolveurs validants exigent une chaîne valide. Si la zone n'est pas encore bien signée, ils répondent SERVFAIL et le site devient injoignable. Avant cela, une erreur de signature ne gêne personne, car la zone est vue comme non signée. On attend aussi que les anciennes copies sans signature aient quitté les caches, sinon elles seraient rejetées à leur tour.
 
 ? Un domaine n'utilise pas DNSSEC. Un résolveur validant renvoie-t-il une erreur ?
 ! Non, si le parent prouve qu'il n'y a pas de DS. Le résolveur sait alors que l'absence de signature est normale. Il accepte la réponse, sans protection et sans le drapeau ad.

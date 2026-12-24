@@ -9,19 +9,20 @@ Sur ta machine (`192.0.2.10`), deux navigateurs et un logiciel de messagerie son
 ## Les mots à connaître
 
 - **EtherType** : le champ de la trame qui indique le protocole transporté.
-- **Protocole** : le champ de l'en-tête IPv4 qui indique la couche transport à servir.
+- **Champ Protocole** : une case de l'en-tête IPv4, qui contient un numéro. Il indique quel protocole de transport doit recevoir la suite. Le mot protocole seul désigne toujours des règles de dialogue.
 - **Port** : un numéro qui désigne un programme à l'intérieur d'une machine.
+- **Connexion** : un dialogue ouvert par TCP entre deux programmes. Les deux machines retiennent où il en est, du début à la fin.
 
 ## Le trajet dans la machine
 
-Le nombre écrit sous un nom est l'identifiant qui mène à cette case.
+Le nombre écrit sous un nom est l'identifiant qui mène à cette case. La messagerie a aussi un port, mais il n'est pas écrit, car elle ne sert pas dans cet exemple.
 
 ```reseau
 titre: Une page web remonte la pile
 hauteur: 78
 * c boite 1 0 Carte réseau
 * e boite 1 1 Ethernet
-* a boite~ 0 2 ARP
+* a boite~ 0 2 ARP / 0x0806
 * i boite 1 2 IPv4 / 0x0800
 * v boite~ 2 2 IPv6 / 0x86DD
 * t boite 0.6 3 TCP / 6
@@ -50,7 +51,7 @@ Les identifiants sont lus de l'extérieur vers l'intérieur : EtherType, puis Pr
 | --- | --- | --- |
 | Trame | Adresse MAC | EtherType |
 | Paquet IPv4 | Adresse IP | Protocole |
-| TCP ou UDP | Port, avec l'adresse | Le programme lié à ce port |
+| TCP ou UDP | Un programme utilise-t-il ce port ? | Au programme lié à ce port |
 
 :::exemple
 Les deux navigateurs lisent le même site, `203.0.113.80`, sur le port 443. Le système donne à chaque connexion un port local différent :
@@ -58,7 +59,7 @@ Les deux navigateurs lisent le même site, `203.0.113.80`, sur le port 443. Le s
 - navigateur 1 : `192.0.2.10`, port **50001** ;
 - navigateur 2 : `192.0.2.10`, port **50002**.
 
-Les deux réponses ont la même adresse MAC, la même adresse IP, le même champ Protocole et le même port d'origine. Une seule valeur diffère : le port de destination. C'est donc lui qui les sépare.
+Les deux réponses ont la même adresse MAC, la même adresse IP, le même champ Protocole et le même port source, 443, celui du serveur. Une seule valeur diffère : le port de destination. C'est donc lui qui les sépare.
 :::
 
 Pour être précis, TCP reconnaît une connexion à **quatre** valeurs : les deux adresses IP et les deux ports. C'est ainsi qu'un serveur distingue des milliers de clients qui écrivent tous à son port 443.
@@ -73,7 +74,7 @@ Le bloc de données change de nom selon la couche qui le regarde. Bien nommer é
 
 ```champs
 titre: Un même envoi, trois noms
-Liaison, une trame : En-tête Ethernet! {1.5} | IP~ {.6} | TCP~ {.7} | Données~ {1.2} | CRC! {.7} :: La **trame** est l'unité de la couche liaison, pour Ethernet comme pour le Wi-Fi.
+Liaison, une trame : En-tête Ethernet! {1.5} | IP~ {.6} | TCP~ {.7} | Données~ {1.2} | CRC! {.7} :: La **trame** est l'unité de la couche liaison, pour Ethernet comme pour le Wi-Fi. Elle se termine par le CRC, le code qui détecte les erreurs.
 Réseau, un datagramme IP : En-tête IP! {1.2} | TCP~ {.7} | Données~ {1.2} :: On dit aussi **paquet**. Chacun voyage indépendamment des autres.
 Transport, un segment TCP : En-tête TCP! {1.4} | Données {1.2} :: TCP transporte un flux d'octets et le coupe en **segments**. UDP envoie des messages entiers, appelés **datagrammes**.
 ```
@@ -84,7 +85,7 @@ Un équipement ne traite que les couches utiles à sa fonction. Moins il en trai
 
 ```champs
 titre: Jusqu'où chaque équipement lit
-Commutateur : Liaison! | Réseau~ | Transport~ | Application~ :: Il choisit la prise de sortie grâce à l'adresse MAC. Il ignore les adresses IP.
+Commutateur : Liaison! | Réseau~ | Transport~ | Application~ :: Le **commutateur** est le boîtier qui relie par câble les machines d'un même réseau local. Il choisit la prise de sortie grâce à l'adresse MAC. Il ignore les adresses IP.
 Routeur : Liaison! | Réseau! | Transport~ | Application~ :: Il reçoit une trame, lit l'adresse IP de destination, puis émet une nouvelle trame.
 Ordinateur, serveur, proxy web : Liaison! | Réseau! | Transport! | Application! :: Ils ont besoin de comprendre le contenu. Un **proxy web** lit la demande HTTP d'un client, puis en émet une autre à sa place.
 ```
@@ -102,7 +103,15 @@ Dans le calcul : Pseudo-en-tête : / adresses IP…! {1.4} | En-tête TCP {1} | 
 Ce choix permet de repérer un segment livré à la mauvaise adresse. Son prix est un **couplage** : les deux couches sont liées, et on ne peut plus changer l'une sans l'autre.
 :::
 
-Prenons un NAT qui remplace l'adresse source `192.168.1.10` par `203.0.113.5`. Pour la somme, une adresse compte comme deux nombres de 16 bits. L'ancienne apporte 49320 + 266 = 49586. La nouvelle apporte 51968 + 28933 = 80901, ramené à 15366 car le calcul repart après 65535. Le total n'est plus le même. Si le NAT ne corrigeait pas la somme dans l'en-tête TCP, le serveur croirait le segment abîmé et le jetterait.
+:::exemple
+Un NAT remplace l'adresse source `192.168.1.10` par `203.0.113.5`. Pour la somme, on groupe les quatre nombres de l'adresse deux par deux. Dans chaque groupe, on multiplie le premier par 256, puis on ajoute le second.
+
+- Ancienne adresse : 192 × 256 + 168 = 49320, puis 1 × 256 + 10 = 266. Total : **49586**.
+- Nouvelle adresse : 203 × 256 + 0 = 51968, puis 113 × 256 + 5 = 28933. Total : 80901.
+- La case prévue ne dépasse pas 65535. Quand le total est plus grand, on retire 65535 : 80901 − 65535 = **15366**.
+:::
+
+49586 et 15366 sont différents : la somme de contrôle n'est plus la même. Si le NAT ne corrigeait pas la somme dans l'en-tête TCP, le serveur croirait le segment abîmé et le jetterait.
 
 ## À retenir
 

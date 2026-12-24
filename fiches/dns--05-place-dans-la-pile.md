@@ -90,13 +90,13 @@ Réseau : IP! {1.4} | UDP~ {2} | Question DNS {4} :: IP ajoute l'adresse du serv
 
 UDP envoie un message sans rien préparer. TCP ouvre d'abord une connexion, ce qui coûte un aller-retour de plus. Si un aller-retour dure 20 ms, une question simple prend 20 ms avec UDP, et 40 ms avec TCP. Avec UDP, le serveur n'a en plus aucune connexion à garder en mémoire pour chaque client.
 
-UDP est donc le choix habituel. Mais une réponse trop longue ne tient pas toujours dans un message UDP.
+UDP est donc le choix habituel. Mais la taille d'un message y est limitée. À l'origine, un message DNS en UDP ne dépassait pas 512 octets. Avec l'extension EDNS, le client annonce la taille qu'il accepte, souvent 1232 octets. Si la réponse dépasse cette limite, le serveur la **tronque**, c'est-à-dire qu'il la coupe.
 
 ```echange
 titre: Une réponse trop longue fait passer à TCP
 acteurs: Résolveur | Serveur
 Résolveur > Serveur : question, en UDP :: On commence normalement par UDP, sur le port 53.
-Serveur > Résolveur : réponse tronquée, TC :: La réponse est trop longue. Le serveur la coupe et lève le drapeau TC, qui veut dire « il en manque ».
+Serveur > Résolveur : réponse tronquée, TC :: La réponse est trop longue. Le serveur la coupe et lève le drapeau TC. Un **drapeau** est un bit du message, qu'on met à 1 pour signaler quelque chose. Ici, il veut dire « il en manque ».
 --- le résolveur recommence en TCP
 Résolveur > Serveur : SYN :: Le résolveur ouvre une connexion TCP, toujours vers le port 53.
 Serveur > Résolveur : SYN, ACK :: Le serveur accepte. Cet aller-retour est le prix de TCP.
@@ -106,7 +106,7 @@ Serveur > Résolveur : réponse complète :: TCP découpe et remet dans l'ordre 
 
 L'autre cas courant est le **transfert de zone** : un serveur secondaire copie la zone entière du serveur primaire. La copie peut être volumineuse et doit être complète, donc elle passe par TCP. Pour ces raisons, tout serveur DNS **doit** accepter TCP.
 
-Une zone signée avec DNSSEC ou un nom inexistant n'imposent pas TCP. Pour une question ordinaire, une seule chose compte : la réponse a-t-elle été tronquée ?
+On croit parfois que certaines questions exigent TCP, par exemple sur un nom qui n'existe pas, ou sur une zone protégée par DNSSEC, dont les réponses signées sont plus longues. Ce n'est pas le cas. Pour une question ordinaire posée en UDP, c'est la troncature qui fait passer à TCP. Un client peut aussi choisir TCP dès le départ, par exemple pour chiffrer ses questions avec TLS.
 
 ## À retenir
 

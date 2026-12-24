@@ -19,9 +19,9 @@ Lina, à Nantes, appelle Marc, à Nice, avec une application vocale. Pour rédui
 ```echange
 titre: Un appel que personne n'attend
 acteurs: Lina | Box de Marc | Marc
-Lina > Box de Marc : paquet vers le port 52000 :: Supposons que Lina connaisse l'adresse de la box. Elle lui envoie directement un paquet.
+Lina > Box de Marc : vers le port 52000 :: Supposons que Lina connaisse l'adresse de la box. Elle lui envoie directement un paquet.
 Box de Marc = aucune ligne pour 52000 :: Marc n'a rien envoyé depuis ce port. La box ne sait pas à quelle machine interne remettre le paquet.
-Box de Marc x> Marc : rejeté :: Elle le jette. Elle ne l'envoie pas à tout le monde et ne demande à personne.
+Box de Marc = rejeté ici :: Elle jette le paquet, et Marc ne voit rien. Elle ne l'envoie pas à tout le monde et ne demande à personne.
 ```
 
 Il existe trois solutions.
@@ -36,6 +36,8 @@ La **redirection de port** convient à un serveur domestique. Par exemple, la bo
 
 ## Le perçage, étape par étape
 
+Avoir une ligne ne suffit pas toujours. Beaucoup de box vérifient aussi l'**expéditeur** : elles n'acceptent, sur ce port, que les paquets d'une machine à qui l'on a déjà écrit. Lina et Marc doivent donc s'écrire tous les deux.
+
 Le serveur du dessin regroupe deux rôles : STUN, et le service d'appel qui met Lina et Marc en relation.
 
 ```echange
@@ -47,8 +49,8 @@ Marc > Serveur : comment me vois-tu ? :: Marc fait de même, et sa box crée aus
 Serveur > Marc : 203.0.113.20:52000 :: Marc connaît maintenant son adresse et son port publics.
 Serveur ~> Lina : adresse de Marc :: Le service d'appel transmet à Lina l'adresse publique de Marc.
 Serveur ~> Marc : adresse de Lina :: Il transmet aussi à Marc celle de Lina.
-Lina !> Box M : premier paquet :: La box de Marc peut le rejeter, car Marc n'a encore rien envoyé à Lina. Mais en **sortant**, il a préparé la box de Lina à recevoir une réponse de Marc.
-Marc > Lina : premier paquet :: La box de Lina attend du trafic de Marc : elle laisse passer. En sortant, ce paquet ouvre aussi la box de Marc.
+Lina !> Box M : premier paquet :: La box de Marc a bien une ligne pour le port 52000, mais Marc n'a encore écrit qu'au serveur. Elle peut donc rejeter ce paquet de Lina. Il n'est pas inutile : en **sortant**, il a préparé la box de Lina à accepter une réponse de Marc.
+Marc > Lina : premier paquet :: Lina a déjà écrit à Marc, donc sa box laisse passer. En sortant, ce paquet ouvre aussi la box de Marc.
 Lina > Marc : la voix passe :: Les deux côtés sont ouverts. Le son circule directement, sans serveur.
 ```
 
@@ -64,7 +66,7 @@ Tout dépend du port public choisi par le NAT. La RFC 4787 distingue trois compo
 titre: Quel port public pour chaque destination ?
 Destination : serveur / STUN~ | Marc / port 52000~ | Marc / port 52001~ :: Le téléphone contacte d'abord le serveur STUN, puis deux ports différents chez Marc.
 Indépendante de la destination : 40001! | 40001! | 40001! :: Le port public est **toujours le même**. Celui découvert avec STUN reste valable pour Marc : le perçage fonctionne. C'est ce que la RFC exige.
-Dépendante de l'adresse : 40001! | 40002 | 40002 :: Le NAT utilise un port public par **adresse** de destination. Marc arrive donc sur 40001, alors que Lina lui parle depuis 40002.
+Dépendante de l'adresse : 40001! | 40002 | 40002 :: Le NAT utilise un port public par **adresse** de destination. Le serveur STUN a vu 40001, et c'est ce port qui est donné à Marc. Mais pour écrire à Marc, la box de Lina utilise 40002. Marc envoie donc ses paquets au mauvais port, et la box peut les rejeter.
 Dépendante de l'adresse et du port : 40001! | 40002 | 40003 :: Le NAT utilise un port public par **couple** adresse et port. Le port vu par STUN ne sert que pour le serveur STUN.
 ```
 
@@ -93,7 +95,7 @@ b - m
 :::exemple
 Le chemin direct entre Lina et Marc prend 15 ms. Le relais est à 40 ms de Lina et à 45 ms de Marc : le son met 40 + 45 = **85 ms**.
 
-La voix utilise 100 kbit/s dans chaque sens. En une heure, cela fait 100 000 × 3 600 ÷ 8 = 45 Mo par sens. Le relais reçoit donc **90 Mo** et en renvoie autant, pour un seul appel. Voilà pourquoi on l'évite quand on peut.
+La voix utilise 100 kbit/s dans chaque sens. En une heure, cela fait 100 000 × 3 600 ÷ 8 = 45 millions d'octets, soit 45 Mo par sens. Le relais reçoit donc **90 Mo** et en renvoie autant, pour un seul appel. Voilà pourquoi on l'évite quand on peut.
 :::
 
 ```flux

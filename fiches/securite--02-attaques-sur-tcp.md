@@ -13,6 +13,7 @@ Karim lit un site en HTTP dans un café. Sa connexion se coupe trois fois en dix
 - **Segment** : un morceau de ce flux, précédé d'un en-tête TCP.
 - **RST** : un drapeau de l'en-tête qui ferme la connexion immédiatement.
 - **Fenêtre** : l'intervalle de numéros que le destinataire accepte à cet instant.
+- **HTTPS** : HTTP transporté dans TLS, qui chiffre les données et vérifie l'identité du site.
 
 ## Tout dépend de la position
 
@@ -48,11 +49,13 @@ Serveur > Karim : données, à partir de 5001 :: Le serveur ne sait rien et cont
 Karim > Serveur : RST :: Cette fois le RST est sincère : pour Karim, la connexion n'existe plus.
 ```
 
+Comment l'attaquant peut-il écrire l'adresse du serveur ? L'adresse source est un simple champ, rempli par l'émetteur. Un programme peut y mettre ce qu'il veut, comme on écrit un faux expéditeur au dos d'une enveloppe. Ni IP ni TCP ne le vérifient.
+
 C'est un **déni de service ciblé** : l'attaquant ne vole et ne modifie aucune donnée, mais il empêche une personne précise de travailler.
 
 ## Une vérification contre ceux qui devinent
 
-La RFC 5961 a durci la règle. Le numéro du RST est comparé à l'octet attendu et à la fenêtre.
+La RFC 5961, un document public qui précise le comportement de TCP, a durci la règle. Le numéro du RST est comparé à l'octet attendu et à la fenêtre.
 
 | Numéro du RST | Réaction |
 | --- | --- |
@@ -82,7 +85,7 @@ Karim > Serveur : demande de la page :: La demande traverse le Wi-Fi. L'attaquan
 Attaquant !> Karim : 5001 à 5600 :: Le numéro de départ est le bon. L'ordinateur de Karim accepte ces 600 octets, qui sont faux.
 Karim = attend l'octet 5601 :: Les octets 5001 à 5600 sont rangés et remis au navigateur. Pour TCP, ce passage est terminé.
 Serveur > Karim : 5001 à 5600, trop tard :: La vraie réponse arrive trop tard, avec les mêmes numéros.
-Karim = écartés, déjà reçus :: TCP croit voir une retransmission, situation très banale. Il jette la vraie page sans rien signaler.
+Karim = écartés, déjà reçus :: TCP croit voir une retransmission, situation très banale. Il jette la vraie page sans rien signaler. Ici, les deux réponses ont la même longueur. Si la vraie était plus longue, seule la partie après l'octet 5600 serait acceptée.
 ```
 
 Voici la même situation, vue du côté de la mémoire de réception.
@@ -95,7 +98,7 @@ Après la fausse réponse : 4001 à 5000 reçu {2} | 5001 à 5600 faux x {2} :: 
 
 ## Ce que TLS change
 
-TLS chiffre et authentifie les données transportées par TCP. L'en-tête TCP, lui, reste à l'extérieur.
+TLS chiffre les données transportées par TCP. Il les **authentifie** aussi : il ajoute un code calculé avec une clé secrète, qui révèle toute modification. L'en-tête TCP, lui, reste à l'extérieur.
 
 ```champs
 titre: Ce qui est protégé dans un segment HTTPS
@@ -107,6 +110,8 @@ En-tête TCP / numéros, RST / en clair x {3} | Données / chiffrées et / authe
 | Lire le contenu | Bloqué : les données sont chiffrées. |
 | Injecter de fausses données | Détecté : l'attaquant n'a pas la clé, la donnée est rejetée. |
 | Couper la connexion | **Toujours possible.** |
+
+Une partie des sites utilise la version 3 de HTTP, qui passe par UDP et non par TCP. Un faux RST n'y sert à rien, mais un attaquant sur le chemin peut toujours jeter les paquets.
 
 :::piege
 « Avec HTTPS, personne ne peut toucher à ma connexion. » Personne ne peut la lire ni la modifier en silence, mais on peut encore la **couper**. Une coupure répétée est donc un signal à prendre au sérieux, pas une raison de revenir à HTTP.
@@ -126,7 +131,7 @@ Un VPN de niveau IP va plus loin : il chiffre le paquet entier, en-tête TCP com
 ? Karim consulte sa banque en HTTPS. Pourquoi un attaquant sur le même Wi-Fi peut-il quand même couper sa connexion ?
 ! TLS protège les données transportées par TCP, mais l'en-tête TCP circule sans protection. L'attaquant y lit les adresses, les ports et les numéros de séquence, puis envoie un RST au bon numéro. TCP le traite avant même que TLS intervienne, et ferme la connexion.
 
-? Un attaquant injecte une fausse réponse HTTP avant celle du serveur. Pourquoi le client ne remarque-t-il pas la vraie réponse quand elle arrive ?
+? Un attaquant injecte une fausse réponse HTTP, de même longueur que la vraie, avant celle du serveur. Pourquoi le client ne remarque-t-il pas la vraie réponse quand elle arrive ?
 ! La vraie réponse porte des numéros de séquence déjà reçus. Pour TCP, c'est une retransmission ordinaire, donc il l'écarte. Seules des données authentifiées, par exemple avec TLS, auraient révélé que la première réponse était fausse.
 
 ? Que change la RFC 5961, et contre quel attaquant est-elle vraiment utile ?

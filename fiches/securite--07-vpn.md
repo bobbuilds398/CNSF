@@ -33,11 +33,11 @@ La destination d'origine n'est pas remplacée, elle est **transportée**. Sinon,
 ```echange
 titre: Inès ouvre un fichier interne
 acteurs: Inès | Client / VPN | Serveur / VPN | 10.0.0.20
-Inès > Client VPN : paquet :: Le système envoie le paquet vers une interface logicielle. De l'autre côté se trouve non pas un câble, mais le client VPN.
+Inès > Client VPN : paquet :: À la connexion, le VPN a donné à Inès une adresse interne, par exemple 10.0.0.99. Ce paquet la porte comme adresse source. Le système envoie le paquet vers une interface logicielle. De l'autre côté se trouve non pas un câble, mais le client VPN.
 Client VPN = chiffre et emballe :: Il place le tout dans un nouveau paquet, adressé au serveur VPN.
 Client VPN > Serveur VPN : par Internet :: Les routeurs transportent ce paquet comme n'importe quel autre. Aucun chemin n'est réservé.
 Serveur VPN = vérifie, déchiffre :: Il contrôle que le paquet vient bien d'Inès, puis retrouve le paquet d'origine.
-Serveur VPN > 10.0.0.20 : paquet :: Il remet le paquet d'origine sur le réseau interne. Le serveur de fichiers répond à l'adresse interne que le VPN a donnée à Inès. La réponse repasse donc par le serveur VPN, puis par le tunnel.
+Serveur VPN > 10.0.0.20 : paquet :: Il remet le paquet d'origine sur le réseau interne. Le serveur de fichiers répond à 10.0.0.99, l'adresse interne d'Inès. La réponse repasse donc par le serveur VPN, puis par le tunnel.
 ```
 
 L'interface logicielle existe en deux versions.
@@ -56,9 +56,9 @@ La cryptographie à clé publique permet de vérifier une identité et de conven
 ```echange
 titre: Du premier contact aux données
 acteurs: Client | Serveur / VPN
-Client > Serveur VPN : début de l'échange de clés :: Chacun envoie une valeur publique. Ensemble, elles permettent de calculer un secret commun, sans jamais l'envoyer.
-Serveur VPN > Client : sa valeur publique :: Les deux machines ont maintenant le même secret. Un espion ne peut pas le calculer.
-Client > Serveur VPN : preuve d'identité :: Par exemple une signature, liée aux valeurs qui viennent d'être échangées. Sans cette étape, on pourrait parler en secret… à un inconnu.
+Client > Serveur VPN : début de l'échange de clés :: Chaque machine tire un nombre secret, qu'elle garde. Elle en déduit une valeur publique et l'envoie.
+Serveur VPN > Client : sa valeur publique :: Chacune combine son nombre secret avec la valeur reçue, et les deux trouvent **le même résultat** : c'est le secret commun. L'espion voit les deux valeurs publiques, mais il lui manque un nombre secret. Tu peux admettre cette propriété mathématique.
+Client > Serveur VPN : preuve d'identité :: Par exemple une signature des valeurs échangées : un code que seule la clé privée peut produire, et que tout le monde peut vérifier avec la clé publique. Sans cette étape, on pourrait parler en secret… à un inconnu.
 Serveur VPN > Client : preuve d'identité :: Le client vérifie lui aussi le serveur.
 Client > Serveur VPN : données chiffrées :: On passe aux clés **symétriques**, bien plus rapides.
 Serveur VPN = renouvelle les clés :: Le client fait de même, à intervalles réguliers. Une clé découverte ne révèle alors qu'une petite partie du trafic.
@@ -97,8 +97,10 @@ t > w
 w > s
 étape a > t : route /0 :: Le paquet d'Inès entre dans le tunnel, où il est chiffré et emballé.
 étape t > w > s : route /32 :: Le paquet emballé vise le serveur VPN. La route /32 le fait sortir par le Wi-Fi.
-étape ! t : sans /32, une boucle :: Le paquet emballé suivrait la route /0 et reviendrait dans le tunnel. Il serait emballé encore, sans jamais sortir.
+étape ! t : sans /32, une boucle :: Sans la route /32, le paquet emballé suivrait la route /0 et reviendrait dans le tunnel. Il serait emballé encore, sans jamais sortir.
 ```
+
+La même règle peut servir à un attaquant. Si un faux serveur DHCP ajoute une route plus précise que /0, le paquet suit cette route et évite le tunnel. Un bon client VPN bloque donc ce qui ne passe pas par lui.
 
 ## Quelle solution choisir ?
 
@@ -124,7 +126,7 @@ titre: Les limites de la protection
 ```
 
 :::piege
-« J'ai un VPN, donc je suis en sécurité et anonyme. » Le VPN protège le **trajet**, pas la machine. Si l'ordinateur d'Inès est compromis, l'attaquant entre avec son tunnel. De plus, le fournisseur du VPN voit ce qui en sort : la confiance est déplacée, pas supprimée. HTTPS reste donc utile.
+« J'ai un VPN, donc je suis en sécurité et anonyme. » Le VPN protège le **trajet**, pas la machine. Si l'ordinateur d'Inès est compromis, c'est-à-dire contrôlé par un attaquant, celui-ci entre par le tunnel. De plus, le fournisseur du VPN voit ce qui en sort : la confiance est déplacée, pas supprimée. HTTPS reste donc utile.
 :::
 
 L'entreprise doit donc surveiller ces machines et limiter ce qu'elles peuvent atteindre. Inès a besoin du serveur de fichiers, pas de tout le réseau.

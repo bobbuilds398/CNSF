@@ -29,6 +29,8 @@ On ajoute le domaine spécial : 17! {2} | 2 {2} | 0 {2} | 192 {2} | in-addr~ {4}
 Sans l'inversion, toutes les machines d'un même réseau seraient dispersées dans l'arbre. Avec elle, elles se retrouvent **sous la même branche**. On peut alors déléguer cette branche, comme n'importe quelle zone, à celui qui possède les adresses.
 :::
 
+On note 192.0.2.0/24 le bloc de toutes les adresses qui commencent par 192.0.2. Le nombre 24 dit que les 24 premiers bits, donc les 3 premiers nombres, sont communs. Un bloc plus petit, comme un /26, ne contient qu'une partie de ces adresses.
+
 ```arbre
 titre: Le bloc 192.0.2.0/24 forme une seule branche
 arpa
@@ -45,7 +47,7 @@ arpa
 En IPv6, le principe est le même, mais on découpe par **chiffre hexadécimal** (4 bits) au lieu de l'octet. Le domaine spécial est `ip6.arpa.`
 
 :::exemple
-Prenons 2001:db8::1. On écrit d'abord les 32 chiffres, sans abréviation :
+Prenons 2001:db8::1. Une adresse IPv6 compte 32 chiffres hexadécimaux, de 0 à 9 et de a à f, rangés par groupes de 4. On peut omettre les zéros au début d'un groupe, et « :: » remplace une suite de groupes à zéro. On écrit d'abord les 32 chiffres, sans abréviation :
 
 `2001:0db8:0000:0000:0000:0000:0000:0001`
 
@@ -81,7 +83,7 @@ Un attaquant veut envoyer les clients d'une banque vers sa machine. Il lui suffi
 ```echange
 titre: Une course contre la vraie réponse
 acteurs: Attaquant | Résolveur | exemple.fr
-Résolveur > exemple.fr : www ? n° 4711 :: Le résolveur pose une question. Il y met un identifiant de 16 bits, ici 4711, pour reconnaître la réponse.
+Résolveur > exemple.fr : www ? n° 4711 :: Le résolveur pose une question. Souvent, l'attaquant l'a provoquée lui-même, en demandant ce nom au résolveur : il sait donc quand elle part. Le résolveur y met un identifiant de 16 bits, ici 4711, pour reconnaître la réponse.
 Attaquant !> Résolveur : faux, n° 1200 :: L'attaquant se fait passer pour `exemple.fr`. Il ne voit pas la question, il devine. L'identifiant est faux : la réponse est **rejetée**.
 Attaquant !> Résolveur : faux, n° 4711 :: Il en essaie beaucoup. Celle-ci tombe juste et elle est **acceptée**.
 Résolveur = garde la fausse adresse :: Le cache est empoisonné, jusqu'à la fin du TTL choisi par l'attaquant.
@@ -90,7 +92,7 @@ exemple.fr > Résolveur : vrai, n° 4711 :: Elle arrive trop tard. Le résolveur
 
 Pour être acceptée, une réponse doit correspondre à la question, à l'identifiant, aux adresses et aux ports. D'où trois protections :
 
-- **Rendre l'identifiant et le port source imprévisibles** (RFC 5452). L'attaquant doit deviner les deux à la fois.
+- **Rendre l'identifiant et le port source imprévisibles** (RFC 5452). Le port source est le numéro que le résolveur choisit de son côté pour recevoir la réponse. Le serveur, lui, garde toujours le port 53. L'attaquant doit deviner les deux à la fois.
 - **Ignorer les données hors du domaine interrogé.** Un serveur de `exemple.fr` n'a pas à donner l'adresse d'une banque en `.com`.
 - **Signer les données**, avec DNSSEC. C'est la protection de fond : si la zone est signée et que le résolveur vérifie, une fausse réponse est rejetée même quand l'attaquant a tout deviné, car sa signature n'est pas valable.
 
@@ -99,6 +101,8 @@ L'attaquant a le temps d'envoyer 1000 fausses réponses, toutes différentes, av
 
 Avec l'identifiant seul, il existe 2^16 = 65 536 possibilités. Sa chance de réussir est de 1000 sur 65 536, soit environ **1,5 %** à chaque course.
 
+S'il échoue, il recommence aussitôt : il fait chercher à chaque fois un nom différent, comme `a1.exemple.fr` puis `a2.exemple.fr`, qui n'est pas encore en cache. Il glisse dans sa fausse réponse un faux renvoi vers son propre serveur de noms, ce qui détourne tout `exemple.fr`. Avec 1,5 % à chaque essai, il finit vite par gagner.
+
 Si le port source est aussi tiré au hasard parmi 60 000, il existe 65 536 × 60 000 = 3 932 160 000 possibilités. Sa chance tombe à environ **1 sur 3,9 millions**.
 :::
 
@@ -106,7 +110,7 @@ Tout change si l'attaquant est sur le **même Wi-Fi ouvert** que la victime. Il 
 
 ## Le résolveur ouvert
 
-Un résolveur est dit **ouvert** s'il accepte de chercher pour tout Internet. Il s'expose au déni de service. Il devient surtout une arme contre d'autres.
+Un résolveur est dit **ouvert** s'il accepte de chercher pour tout Internet. Il s'expose au **déni de service** : quelqu'un l'inonde de demandes pour qu'il ne puisse plus répondre aux autres. Il devient surtout une arme contre d'autres.
 
 ```reseau
 titre: L'amplification

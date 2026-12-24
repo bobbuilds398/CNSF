@@ -22,8 +22,8 @@ Tous les enregistrements ont la même forme. Prenons celui-ci :
 ```champs
 titre: Une ligne de zone, champ par champ
 Nom : exemple.fr.! {5} | 3600~ {3} | IN~ {2} | MX~ {2} | 10 mx1…~ {5} :: De quel nom parle-t-on ? Ici, du sommet de la zone. Dans un fichier de zone, `@` est un raccourci pour ce nom, appelé l'origine.
-TTL : exemple.fr.~ {5} | 3600! {3} | IN~ {2} | MX~ {2} | 10 mx1…~ {5} :: Combien de secondes peut-on garder cette donnée en mémoire ? Ici, 3600 secondes, soit une heure.
-Classe : exemple.fr.~ {5} | 3600~ {3} | IN! {2} | MX~ {2} | 10 mx1…~ {5} :: `IN` veut dire Internet. En pratique, c'est presque toujours cette valeur.
+TTL : exemple.fr.~ {5} | 3600! {3} | IN~ {2} | MX~ {2} | 10 mx1…~ {5} :: Ce champ s'appelle le TTL. Combien de secondes peut-on garder cette donnée en mémoire ? Ici, 3600 secondes, soit une heure.
+Classe : exemple.fr.~ {5} | 3600~ {3} | IN! {2} | MX~ {2} | 10 mx1…~ {5} :: Ce champ s'appelle la classe. `IN` veut dire Internet. En pratique, c'est presque toujours cette valeur.
 Type : exemple.fr.~ {5} | 3600~ {3} | IN~ {2} | MX! {2} | 10 mx1…~ {5} :: Quelle sorte de donnée ? Ici, un serveur de courrier.
 Valeur : exemple.fr.~ {5} | 3600~ {3} | IN~ {2} | MX~ {2} | 10 mx1…! {5} :: La donnée elle-même. Pour un MX, c'est une préférence (10), puis le nom complet du serveur, `mx1.exemple.fr.`
 ```
@@ -36,7 +36,7 @@ Valeur : exemple.fr.~ {5} | 3600~ {3} | IN~ {2} | MX~ {2} | 10 mx1…! {5} :: La
 | AAAA | Une adresse IPv6, sur 128 bits, soit quatre fois plus |
 | CNAME | Un alias : le vrai nom à interroger à la place |
 | MX | Un serveur de courrier, avec une préférence |
-| NS | Un serveur de noms qui fait autorité pour la zone |
+| NS | Un serveur de noms qui fait autorité pour la zone, c'est-à-dire qui détient ses vraies données |
 | SOA | La fiche d'identité de la zone |
 | PTR | Le nom associé à une adresse, pour le DNS inverse |
 | TXT | Du texte libre, utilisé par SPF par exemple |
@@ -55,7 +55,7 @@ example.com > Résolveur : 198.51.100.7 :: Si le prestataire change cette adress
 ```
 
 :::piege
-« Je mets un CNAME sur `exemple.fr` lui-même. » C'est interdit. Un nom qui porte un CNAME ne doit porter **aucune autre donnée** (sauf celles de DNSSEC), car l'alias dit « pour tout, va voir là-bas ». Or le sommet d'une zone porte obligatoirement un SOA et des NS. Certains hébergeurs contournent la règle : ils proposent un faux alias, et publient en réalité des adresses A et AAAA calculées.
+« Je mets un CNAME sur `exemple.fr` lui-même. » C'est interdit. Un nom qui porte un CNAME ne doit porter **aucune autre donnée** (sauf celles de DNSSEC, un ajout qui signe les réponses et qui a ses propres fiches), car l'alias dit « pour tout, va voir là-bas ». Or le sommet d'une zone porte obligatoirement un SOA et des NS. Certains hébergeurs contournent la règle : ils proposent un faux alias, et publient en réalité des adresses A et AAAA calculées.
 :::
 
 ## MX : où livrer le courrier
@@ -100,6 +100,8 @@ Primaire > Secondaire : 42 :: 42 est plus récent que 41 : il faut une nouvelle 
 Primaire > Secondaire : copie de la zone :: Le secondaire demande et reçoit la zone. Les deux serveurs répondent enfin la même chose.
 ```
 
+En pratique, le primaire prévient souvent les secondaires dès qu'il charge une nouvelle version, par un message **NOTIFY**. Le délai Refresh sert alors de filet de sécurité. Dans les deux cas, le secondaire compare le Serial.
+
 ## SPF : qui a le droit d'envoyer
 
 N'importe qui peut écrire `karim@exemple.fr` comme expéditeur. SPF permet au domaine de publier, dans un enregistrement TXT, la liste des serveurs autorisés à envoyer son courrier. La fin de la liste dit quoi penser des autres.
@@ -112,6 +114,16 @@ N'importe qui peut écrire `karim@exemple.fr` comme expéditeur. SPF permet au d
 | `+all` | Il est autorisé, comme tout le monde |
 
 Avec `~all`, le destinataire accepte souvent le message, mais s'en méfie.
+
+Attention : SPF contrôle l'adresse donnée pendant l'échange entre serveurs, appelée **expéditeur d'enveloppe**. Il ne contrôle pas la ligne « De : » que lit le destinataire. Un autre mécanisme, DMARC, vérifie que les deux domaines correspondent.
+
+Pour lire la liste, il faut parfois interroger encore le DNS :
+
+- `ip4` donne directement une adresse : il n'y a rien à chercher ;
+- `mx` veut dire « mes serveurs de courrier » : il faut demander leurs noms, puis leurs adresses ;
+- `include` veut dire « applique aussi la liste publiée par cet autre domaine » : il faut aller la lire.
+
+Ces recherches prennent du temps, d'où une limite.
 
 :::exemple
 L'évaluation est limitée à **10 termes** qui déclenchent des requêtes DNS, comme `include`, `a` ou `mx`. Les termes `ip4`, `ip6` et `all` ne comptent pas. Karim publie :

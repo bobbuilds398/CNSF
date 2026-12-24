@@ -71,6 +71,8 @@ seuil 16 seuil
 repere 3,8 perte :: Explication facultative.
 ```
 
+`pas: 8` (facultatif) fixe l'écart entre deux graduations horizontales. Un `repere` posé sur un point d'une courbe en prend la couleur : écrire les `serie` avant.
+
 ## arbre
 
 ```arbre

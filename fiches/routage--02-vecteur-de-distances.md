@@ -49,7 +49,7 @@ y - z : 1
 x - z : 7
 ```
 
-Chacun connaît déjà ses liens directs. Regarde comment x et z découvrent le détour.
+Un premier échange a déjà eu lieu : chacun a découvert ses voisins directs. Regarde comment x et z découvrent ensuite le détour.
 
 ```echange
 titre: x et z apprennent le détour par y
@@ -66,25 +66,6 @@ y = z reste à 1 :: Par x, y trouverait 2 + 3 = 5. Son lien direct coûte 1 : il
 L'ordre d'arrivée des annonces peut changer le nombre d'étapes, mais pas les distances finales.
 
 ## Cinq routeurs, tour par tour
-
-:::exemple
-Dans le réseau dessiné ci-dessous, imagine que tous les routeurs s'échangent leurs vecteurs en même temps, à chaque tour. Voici la table de A. « 4 (D) » veut dire : distance 4, prochain saut D.
-
-| Tour | B | C | E |
-| --- | --- | --- | --- |
-| 0 | ∞ | ∞ | ∞ |
-| 1 | 5 (B) | 2 (C) | ∞ |
-| 2 | **4 (D)** | 2 (C) | **5 (D)** |
-| 3 | 4 (D) | 2 (C) | 5 (D) |
-
-D n'est pas dans le tableau : A le joint en direct, à 1, dès le tour 1.
-
-**Au tour 2, pour B** : le lien direct coûte 5. D annonce B à 3, donc 1 + 3 = 4. A choisit D.
-
-**Au tour 2, pour E** : B annonce E à 2, donc 5 + 2 = 7. D l'annonce à 4, donc 1 + 4 = 5. A choisit D.
-
-**Au tour 3**, A ne change plus, mais C profite de la baisse : il joint B par A pour 2 + 4 = 6, au lieu de 7. Au tour 4, plus personne ne change.
-:::
 
 ```reseau
 titre: Le réseau de l'exemple
@@ -103,11 +84,32 @@ b - e : 2
 d - e : 4
 ```
 
+:::exemple
+Dans le réseau dessiné ci-dessus, imagine que tous les routeurs s'échangent leurs vecteurs en même temps, à chaque tour. Voici la table de A. « 4 (D) » veut dire : distance 4, prochain saut D.
+
+| Tour | B | C | E |
+| --- | --- | --- | --- |
+| 0 | ∞ | ∞ | ∞ |
+| 1 | 5 (B) | 2 (C) | ∞ |
+| 2 | **4 (D)** | 2 (C) | **5 (D)** |
+| 3 | 4 (D) | 2 (C) | 5 (D) |
+
+D n'est pas dans le tableau : A le joint en direct, à 1, dès le tour 1.
+
+**Au tour 2, pour B** : le lien direct coûte 5. Le voisin D dit qu'il est à 3 de B, donc 1 + 3 = 4. A choisit D.
+
+**Au tour 2, pour E** : le voisin B dit qu'il est à 2 de E, donc 5 + 2 = 7. Le voisin D dit qu'il en est à 4, donc 1 + 4 = 5. A choisit D.
+
+**Au tour 3**, A ne change plus, mais C profite de la baisse : il joint B par A pour 2 + 4 = 6, au lieu de 7. Au tour 4, plus personne ne change.
+:::
+
 ## Bonnes et mauvaises nouvelles
 
 **Une bonne nouvelle se propage vite.** Si une distance baisse, les voisins l'apprennent au premier échange, leurs voisins au deuxième, et ainsi de suite. Elle gagne un saut à chaque échange.
 
 **Une mauvaise nouvelle se propage lentement.** Si une distance augmente, un routeur peut se rabattre sur l'ancienne annonce d'un voisin, devenue fausse. Les distances montent alors petit à petit : c'est le **comptage à l'infini**.
+
+Que garde un routeur en mémoire ? Dans l'algorithme théorique, il garde sa table et le dernier vecteur reçu de chaque voisin. RIP s'en passe : il ne garde que la meilleure route, et attend l'annonce suivante.
 
 :::pourquoi
 Un routeur croit ses voisins **sur parole**. Quand y annonce « je suis à 3 de d », il ne dit pas par où il passe. Le chemin annoncé repasse peut-être par toi, et tu n'as aucun moyen de le voir.
@@ -131,7 +133,7 @@ Au bout de 180 secondes, soit six annonces manquées, la route est déclarée ex
 
 ## À retenir
 
-- Un routeur connaît, pour chaque destination, une **distance** et un **prochain saut**. Rien de plus.
+- Pour chaque destination, la table contient une **distance** et un **prochain saut**, jamais le chemin.
 - Le calcul est toujours : coût du lien + distance annoncée, puis le minimum.
 - Les baisses se propagent vite, les hausses peuvent lancer un comptage à l'infini.
 - Dans RIP, 16 signifie « inaccessible », et les annonces partent toutes les 30 secondes.

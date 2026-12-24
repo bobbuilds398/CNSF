@@ -6,6 +6,12 @@
 Nous sommes à Hawaï, au début des années 1970. Des terminaux dispersés sur plusieurs îles veulent utiliser l'ordinateur de l'université. Tirer un câble sous la mer coûte trop cher. L'équipe de Norman Abramson choisit donc la radio, avec un canal à 9600 bit/s **partagé par tous**. Personne n'écoute avant d'émettre. Quelle part du canal servira vraiment ?
 :::
 
+## Les mots à connaître
+
+- **Terminal** : un écran et un clavier reliés à un ordinateur distant.
+- **Acquittement** : la réponse qui confirme qu'une trame est bien arrivée.
+- **Discrétiser** : découper le temps en tranches, et n'émettre qu'au début d'une tranche.
+
 ## Une règle presque trop simple
 
 ```flux
@@ -16,7 +22,7 @@ Sinon, attendre un délai aléatoire :: Un délai fixe serait une erreur : les d
 Émettre de nouveau :: Et recommencer jusqu'au succès.
 ```
 
-L'idée clé n'est pas la radio, mais la **diffusion** : tous partagent un seul canal, et tous s'y entendent ou s'y gênent. Ethernet en descend.
+L'idée clé n'est pas la radio, mais la **diffusion** : tous partagent un seul canal, donc deux émissions en même temps se gênent. Ethernet, inventé ensuite, reprend cette idée sur un câble.
 
 ```chrono
 titre: ALOHA en deux dates
@@ -56,7 +62,23 @@ Deux grandeurs suffisent.
 
 Une trame réussit si personne d'autre ne démarre pendant sa période de vulnérabilité. Donc `S = G × P(aucun autre départ)`.
 
-On suppose que les départs suivent une loi de Poisson, qui décrit des événements indépendants arrivant au hasard. La probabilité de n'en voir aucun est alors `e^(−m)`, où `m` est le nombre moyen attendu. Ici, `m` vaut `2G` pour deux durées de trame, et `G` pour une seule.
+Reste à trouver cette probabilité. Notons `m` le nombre moyen de départs attendus pendant la période de vulnérabilité.
+
+:::exemple
+Supposons qu'on attende un seul départ en moyenne : m = 1. Coupons la période en 100 petits instants. Chacun a 1 chance sur 100 de contenir un départ, donc 99 chances sur 100 d'être calme.
+
+Pour réussir, il faut que les 100 instants soient **tous** calmes : 0,99 × 0,99 × …, cent fois, soit 0,99^100 ≈ **0,37**.
+:::
+
+Avec des instants de plus en plus courts, ce résultat se rapproche d'une valeur exacte, qui s'écrit `e^(−m)`. La lettre `e` désigne un nombre fixe, environ 2,718, `e^(−1)` veut dire 1 divisé par `e`, et `e^(−2)` veut dire 1 divisé deux fois par `e`. Ta calculatrice a une touche pour cela.
+
+| Départs attendus, m | 0 | 1 | 2 |
+| --- | --- | --- | --- |
+| Chance de n'en voir aucun, `e^(−m)` | 1 | 0,37 | 0,14 |
+
+C'est logique : plus on attend de départs, moins on a de chances d'être seul. Cette règle, nommée loi de Poisson, suppose que les départs arrivent au hasard, sans lien entre eux.
+
+Il ne reste qu'à remplacer `m`. Il part en moyenne `G` trames par durée de trame. Donc `m` vaut `2G` si le danger dure deux durées de trame, et `G` s'il en dure une seule.
 
 | | ALOHA pur | ALOHA discrétisé |
 | --- | --- | --- |
@@ -65,6 +87,8 @@ On suppose que les départs suivent une loi de Poisson, qui décrit des événem
 | Débit S | `G·e^(−2G)` | `G·e^(−G)` |
 | Maximum | 1/(2e) ≈ 18,4 % | 1/e ≈ 36,8 % |
 | Atteint pour | G = 0,5 | G = 1 |
+
+Vérifions pour G = 1 en ALOHA discrétisé : S = 1 × `e^(−1)`, soit environ 0,37.
 
 ```courbe
 titre: Le débit utile monte, puis s'effondre
@@ -87,7 +111,9 @@ Sur le canal hawaïen à 9600 bit/s, ALOHA pur transporte au mieux 0,184 × 9600
 
 ## Avec N stations toujours actives
 
-Supposons que N stations émettent chacune avec une probabilité `p` à chaque tranche. Une tranche réussit si une station émet (`p`) et si les N − 1 autres se taisent. Comme N stations peuvent être l'heureuse élue, `U = N·p·(1−p)^(N−1)`. Le maximum est atteint pour **p = 1/N**.
+Supposons que N stations émettent chacune avec une probabilité `p` à chaque tranche. Appelons U l'**utilisation**, la part des tranches réussies. C'est la même idée que S.
+
+Une station donnée réussit si elle émet (`p`) et si chacune des N − 1 autres se tait (`1 − p` pour chacune), soit `p·(1−p)^(N−1)`. Chacune des N stations peut réussir, donc on multiplie par N : `U = N·p·(1−p)^(N−1)`. Le maximum est atteint pour **p = 1/N**.
 
 | 10 stations | Utilisation | Ce qui se passe |
 | --- | --- | --- |
@@ -95,12 +121,16 @@ Supposons que N stations émettent chacune avec une probabilité `p` à chaque t
 | p = 0,1 | 38,7 % | Le meilleur réglage |
 | p = 0,5 | 1,0 % | Trop pressées : surtout des collisions |
 
+Le résultat de 38,7 % dépasse un peu les 36,8 % vus plus haut. Ce n'est pas une erreur : 36,8 % vaut pour un très grand nombre de stations. Avec peu de stations, on fait un peu mieux.
+
 Avec beaucoup de stations, même le meilleur réglage laisse près des deux tiers des tranches sans succès.
 
 ```champs
 titre: Les tranches d'ALOHA discrétisé, au point optimal
-Réussies 37 %! {37} | Vides 37 %_ {37} | Collisions x {26}
+Réussies / 37 %! {37} | Vides / 37 %_ {37} | Collisions / 26 % x {26}
 ```
+
+Au point optimal, G = 1. Une tranche est vide avec la probabilité `e^(−1)`, soit 37 %, et réussie avec 1 × `e^(−1)`, soit aussi 37 %. Le reste, 26 %, est en collision.
 
 On ne peut pas supprimer les tranches vides sans créer plus de collisions : c'est un équilibre.
 
@@ -114,8 +144,8 @@ On ne peut pas supprimer les tranches vides sans créer plus de collisions : c'e
 
 ## Questions types
 
-? Démontre que le débit maximal d'ALOHA pur vaut 1/(2e).
-! On part de S = G·e^(−2G). Sa dérivée vaut e^(−2G)·(1 − 2G). L'exponentielle n'est jamais nulle, donc la dérivée s'annule quand 1 − 2G = 0, soit G = 1/2. Avant cette valeur elle est positive, après elle est négative : c'est bien un maximum. On remplace : S = ½·e^(−1) = 1/(2e), soit environ 0,184.
+? Le débit d'ALOHA pur vaut S = G·e^(−2G). Montre que son maximum est proche de 18,4 %, et qu'il est atteint pour G = 0,5.
+! Essayons trois charges. Pour G = 0,25, S = 0,25 × e^(−0,5), soit environ 0,152. Pour G = 0,5, S = 0,5 × e^(−1), soit environ 0,184. Pour G = 1, S = 1 × e^(−2), soit environ 0,135. Le débit monte puis redescend, avec un sommet autour de 0,5. Si tu connais les dérivées, tu peux le démontrer : celle de S vaut e^(−2G)·(1 − 2G). Elle est positive avant G = 1/2, nulle à cet endroit, négative après. Le maximum exact est donc 1/(2e).
 
 ? En ALOHA pur, toutes les trames ont la même durée. Pourquoi la période de vulnérabilité dure-t-elle deux trames et pas une ?
 ! Prenons une trame émise à l'instant t. Une trame partie juste avant, après t − 1, n'est pas encore finie et gêne son début. Une trame partie avant t + 1 gêne sa fin. Les départs dangereux vont donc de t − 1 à t + 1, soit deux durées de trame.

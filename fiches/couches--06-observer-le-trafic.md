@@ -1,6 +1,6 @@
 # Observer le trafic avec Wireshark
 
-**Wireshark copie les trames que la carte réseau envoie et reçoit, puis les affiche couche par couche.**
+**Wireshark est un logiciel gratuit. Il copie les trames que la carte réseau envoie et reçoit, puis les affiche couche par couche.**
 
 :::situation
 Un site met du temps à s'ouvrir. Est-ce la recherche du nom, le réseau, ou le serveur qui est lent ? Tout se passe en 92 millisecondes, dans des messages invisibles. Tu lances une capture sur **ta** machine : 400 paquets s'affichent en quelques secondes. Il faut maintenant trouver les sept qui t'intéressent, puis les faire parler.
@@ -12,6 +12,7 @@ Un site met du temps à s'ouvrir. Est-ce la recherche du nom, le réseau, ou le 
 - **Filtre** : une condition qui ne garde qu'une partie des trames.
 - **Commutateur** : l'appareil qui relie les machines d'un réseau local par câble.
 - **Diffusion** : une trame adressée à toutes les machines du réseau local.
+- **Multidiffusion** : une trame adressée à un groupe de machines.
 
 ## Les deux filtres
 
@@ -39,6 +40,8 @@ Le filtre d'affichage décide de la montrer :: Il s'écrit par exemple `dns`. Ce
 
 Wireshark montre ce que la carte reçoit, pas ce qui circule ailleurs. Tout dépend donc de l'endroit où tu es branché.
 
+Normalement, la carte jette les trames adressées aux autres machines. Pendant une capture, Wireshark lui demande de garder tout ce qu'elle reçoit : c'est le mode **promiscuous** (sans tri). Ce mode ne fait pas venir les trames que le commutateur n'envoie pas vers ta prise.
+
 ```reseau
 titre: Toi, Alice et Bob sur un même commutateur
 hauteur: 88
@@ -56,9 +59,9 @@ s - t
 
 Il existe une exception passagère. Quand le commutateur ne sait pas encore où se trouve le destinataire, il envoie la trame partout.
 
-Pour observer ce trafic légitimement, l'administrateur configure un **port de recopie** : le commutateur envoie sur une prise une copie des trames choisies.
+Pour observer ce trafic légitimement, l'administrateur configure un **port de recopie**. Attention, le mot port désigne ici une **prise** du commutateur, pas un numéro de programme. Le commutateur envoie sur cette prise une copie des trames choisies.
 
-En Wi-Fi, la radio porte dans toute la pièce. Sur un réseau **ouvert**, sans mot de passe ni chiffrement, les trames des autres peuvent être captées et lues. C'est une bonne raison d'utiliser TLS, qui protège le contenu même dans ce cas.
+En Wi-Fi, la radio porte dans toute la pièce. Pour capter les trames des autres, la carte doit en général passer dans un mode d'écoute spécial, appelé mode **moniteur**. Sur un réseau **ouvert**, sans mot de passe ni chiffrement, les trames des autres peuvent être captées et lues. C'est une bonne raison d'utiliser TLS, qui protège le contenu même dans ce cas.
 
 ## Ce que le chiffrement cache
 
@@ -88,7 +91,7 @@ Serveur > Toi : 92 ms : 200 OK :: La page arrive. La commande « Suivre le flux 
 Où est passé le temps ?
 
 - Recherche du nom : 18 − 0 = **18 ms**.
-- Ouverture TCP : 43 − 19 = **24 ms**. C'est la durée d'un aller-retour (RTT) jusqu'au serveur.
+- Ouverture TCP : 43 − 19 = **24 ms**. Entre ces deux instants, ta demande est allée au serveur et sa réponse est revenue : c'est un aller-retour (RTT). Le troisième message part aussitôt, sans attendre.
 - Demande et réponse : 92 − 44 = **48 ms**. L'aller-retour en prend 24. Le serveur a donc travaillé environ 48 − 24 = **24 ms**.
 
 Si le serveur était surchargé, c'est surtout ce dernier nombre qui grandirait. Si le chemin vers le serveur était lent, l'ouverture TCP serait longue elle aussi.
@@ -105,13 +108,13 @@ Page : 44-56 aller! | 56-80 serveur~ | 80-92 !
 Dans la dernière ligne, la demande fait l'aller, le serveur travaille, puis la page fait le retour (la petite case de droite).
 
 :::pourquoi
-L'identifiant DNS sert aussi à la sécurité. Un attaquant qui ne voit pas ta requête doit le deviner pour te faire accepter une fausse réponse. Il a 65536 valeurs possibles, car il tient sur 16 bits. C'est un petit obstacle, utile mais insuffisant.
+L'identifiant DNS sert aussi à la sécurité. Un attaquant qui ne voit pas ta requête doit le deviner pour te faire accepter une fausse réponse. L'identifiant tient sur 16 bits. Chaque bit vaut 0 ou 1, ce qui donne 2 multiplié 16 fois par lui-même, soit 65 536 valeurs possibles. C'est un petit obstacle, utile mais insuffisant.
 :::
 
 ## À retenir
 
 - Le filtre de capture choisit ce qui est enregistré. Le filtre d'affichage choisit ce qui est montré.
-- Sur un commutateur, tu vois tes trames et les diffusions, pas les échanges entre voisins.
+- Sur un commutateur, tu vois tes trames, les diffusions et souvent les multidiffusions, pas les échanges entre voisins.
 - TLS cache le contenu, mais pas les adresses, les ports, les tailles ni, en général, le nom du site.
 - Ne capture que sur un réseau où tu as **l'autorisation** de le faire : les échanges des autres sont privés.
 
@@ -121,7 +124,7 @@ L'identifiant DNS sert aussi à la sécurité. Un attaquant qui ne voit pas ta r
 ! Avec le filtre d'affichage `ip.addr == 192.0.2.1`. Il garde les paquets dont cette adresse est la source ou la destination. Les autres sont seulement masqués : ils reviennent dès qu'on efface le filtre. Un filtre de capture, lui, les aurait éliminés pour toujours.
 
 ? Ton ordinateur est branché sur un commutateur. Pourquoi Wireshark ne montre-t-il pas les échanges entre deux voisins ?
-! Le commutateur apprend sur quelle prise se trouve chaque adresse MAC, et n'envoie une trame que vers la prise concernée. Celles des voisins n'arrivent donc même pas à ta carte réseau, et Wireshark ne peut pas montrer ce qu'elle n'a pas reçu. Seules les diffusions et tes propres trames sont visibles. Un administrateur peut configurer un port de recopie pour en voir plus.
+! Le commutateur apprend sur quelle prise se trouve chaque adresse MAC, et n'envoie une trame que vers la prise concernée. Celles des voisins n'arrivent donc même pas à ta carte réseau, et Wireshark ne peut pas montrer ce qu'elle n'a pas reçu. Tu vois seulement tes propres trames, les diffusions et souvent les multidiffusions. Un administrateur peut configurer un port de recopie pour en voir plus.
 
 ? Pourquoi une réponse DNS porte-t-elle le même identifiant que la requête ?
 ! Une machine peut poser plusieurs questions à la fois, et les réponses peuvent revenir dans le désordre. L'identifiant permet d'associer chaque réponse à sa question. Il gêne aussi un attaquant qui ne voit pas la requête : une fausse réponse avec le mauvais identifiant est ignorée.

@@ -36,7 +36,7 @@ La suite est mécanique. Chacun croit l'autre, et ajoute 1.
 titre: Le comptage commence
 acteurs: x | y | z
 y = x perdu en direct :: y perd sa route de distance 1. Il cherche une autre solution parmi ses voisins.
-z > y : je suis à 2 de x :: C'est l'annonce que y a déjà reçue de z avant la panne. Elle est périmée.
+z > y : annonce d'avant : / à 2 de x :: C'est la dernière annonce de z, faite **avant** la panne. Elle est périmée. Avec RIP, y ne l'a pas gardée, mais z la répète à l'annonce suivante.
 y = x à 1 + 2 = 3, par z :: y croit avoir trouvé un détour.
 y > z : je suis à 3 de x :: Sa table a changé, donc il prévient z.
 z = x à 1 + 3 = 4, par y :: z passe par y : il doit suivre la hausse. Son lien direct, à 65, reste bien plus cher.

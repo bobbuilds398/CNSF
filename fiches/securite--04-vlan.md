@@ -48,10 +48,12 @@ Avec trois VLAN de 30 machines, elle n'est plus reçue que par 30 − 1 = **29**
 
 Deux VLAN sont deux réseaux locaux distincts. Pour aller de l'un à l'autre, il faut donc un **routeur**, comme entre deux bâtiments. C'est un avantage : ce passage obligé peut filtrer.
 
+Comment le bureau sait-il que l'imprimante est ailleurs ? En pratique, chaque VLAN reçoit son propre préfixe IP, par exemple 10.0.10.0/24 pour le 10 et 10.0.30.0/24 pour le 30. Le bureau compare les préfixes, comme d'habitude. Ils sont différents, donc il passe par le routeur, sans rien savoir des VLAN.
+
 ```reseau
 titre: Le chemin entre deux VLAN du même commutateur
 hauteur: 105
-* r routeur 1 0.3
+* r routeur 1 0.3 Routeur
 * s commutateur 1 1.3 Commutateur
 * p pc 0 1.3 Bureau
 * i serveur 2 1.3 Imprimante
@@ -61,7 +63,7 @@ r = s
 étape p > s : VLAN 10 :: Le bureau écrit à l'imprimante, qui est dans un autre réseau. Il confie donc le paquet à son routeur.
 étape s > r : VLAN 10 :: Le commutateur transmet la trame au routeur.
 étape r : autorisé ? :: Le routeur consulte ses règles. Il peut autoriser l'impression et refuser tout le reste.
-étape r > s : VLAN 30 :: Le paquet revient, cette fois dans le VLAN de l'imprimante.
+étape r > s : VLAN 30 :: Le paquet revient, cette fois dans le VLAN de l'imprimante. Le même câble transporte donc les deux VLAN : c'est un *trunk*, expliqué juste après.
 étape s > i : VLAN 30 :: L'imprimante le reçoit, alors que tout le monde est branché sur le même commutateur.
 ```
 
@@ -71,13 +73,13 @@ Ce routeur peut être intégré au commutateur. Le principe ne change pas.
 
 L'hôtel a plusieurs étages. On pourrait tirer un câble par VLAN entre deux commutateurs, mais ce serait vite ingérable. On utilise un seul lien, le *trunk*. Un problème apparaît alors : quand une trame arrive par ce lien commun, à quel VLAN appartient-elle ?
 
-La norme 802.1Q répond avec une **étiquette** (*tag*) de 4 octets, glissée dans la trame.
+La norme 802.1Q de l'IEEE répond avec une **étiquette** (*tag*) de 4 octets, glissée dans la trame.
 
 ```champs
 titre: L'étiquette 802.1Q, de la trame jusqu'à ses bits
 Trame ordinaire : Dest. {6} | Source {6} | Type {4} | Données {7} | CRC {4} :: Voici la trame envoyée par une machine, avec les adresses MAC de destination et de source. Rien n'y indique un VLAN.
 Trame sur le trunk : Dest. {6} | Source {6} | Tag! {4} | Type {4} | Données {7} | CRC {4} :: Le premier commutateur ajoute l'étiquette après les adresses, qui ne changent pas. Il recalcule aussi le CRC, qui détecte les erreurs.
-Détail du tag, 32 bits : 0x8100 / 16 bits {5} | Priorité / 3 + 1 bits {4} | N° de VLAN / 12 bits! {5} :: La valeur 0x8100 annonce une étiquette. Trois bits donnent la priorité de la trame. Un quatrième dit si on peut la jeter d'abord quand le lien est saturé. Les 12 derniers donnent le numéro du VLAN.
+Détail du tag, 32 bits : 0x8100 / 16 bits {5} | Priorité / 3 + 1 bits {4} | N° de VLAN / 12 bits! {5} :: La valeur 0x8100 annonce une étiquette (0x indique un nombre écrit en hexadécimal). Trois bits donnent la priorité de la trame. Un quatrième dit si on peut la jeter d'abord quand le lien est saturé. Les 12 derniers donnent le numéro du VLAN.
 ```
 
 Avec 12 bits, on écrit 2¹² = 4096 numéros. Le 0 signifie « pas de VLAN indiqué, seulement une priorité ». Le 4095 est réservé. Il reste **4094** VLAN utilisables.

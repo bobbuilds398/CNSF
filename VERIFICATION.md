@@ -15,6 +15,21 @@ Tous les calculs ont été refaits.
 
 Les 56 fiches ont ensuite été réécrites, avec plus de contexte, d'explications et de schémas. Quatre nouvelles relectures automatiques les ont contrôlées, comme élève et comme enseignant, avec les 253 questions. Elles ont corrigé une quarantaine de points, dont une analogie inversée sur ARP. Les nombres des exemples sont inventés pour l'illustration.
 
+### Relecture complète par deux personnages
+
+Toute l'application (56 fiches, leurs schémas, 253 questions) a ensuite été relue par deux personnages joués par une IA, chacun sans voir l'avis de l'autre :
+
+| Personnage | Ce qu'il cherche | Remarques |
+| --- | --- | --- |
+| Experte : 25 ans de réseau, enseigne en master | faits, calculs, schémas, réponses, notions absentes | 78, aucune grave, aucune mauvaise réponse |
+| Débutant : 19 ans, n'a jamais étudié le réseau, ne peut utiliser que ce que l'application lui dit | mots inexpliqués, étapes sautées, contradictions, énoncés ambigus | 236, dont 5 graves |
+
+Presque toutes ont été appliquées. Les deux personnages ont ensuite contrôlé les corrections. L'experte a relu tout ce qui avait changé. Le débutant a relu les 16 fiches les moins claires : elles valaient de 2 à 3 sur 5, elles valent maintenant de 3,5 à 4,5.
+
+Restent les plus difficiles pour un débutant : la traversée de NAT, les probabilités d'ALOHA et la chaîne de confiance de DNSSEC.
+
+Ajouts non confirmés à la source : libération anticipée du jeton à 16 Mbit/s, préambule et silence entre trames d'Ethernet, estimation de 2014 sur Heartbleed.
+
 ## Comparé au texte des documents, par extraits
 
 - **RFC** : 768, 791, 826, 894, 896, 1034, 1035, 1122, 1662, 1812, 1912, 1918, 1930, 1958, 2026, 2131, 2181, 2308, 2317, 2453, 2637, 2663, 2764, 2993, 3022, 3031, 3168, 3222, 3225, 3550, 3552, 3596, 3710, 3833, 4033, 4034, 4035, 4274, 4291, 4632, 4787, 4861, 4903, 5011, 5155, 5227, 5452, 5681, 5961, 6056, 6298, 6520, 6598, 6781, 6888, 7020, 7208, 7282, 7513, 7766, 8200, 8201, 8445, 8489, 8656, 8767, 9110, 9112, 9276, 9293, 9364, 9499.

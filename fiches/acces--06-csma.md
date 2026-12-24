@@ -3,7 +3,7 @@
 **Avec CSMA, une station écoute le canal et n'émet que s'il semble libre. Les collisions diminuent, mais ne disparaissent pas.**
 
 :::situation
-Dans un long bâtiment, un seul câble de 1 km relie tous les ordinateurs. Alice est à un bout, Chloé à l'autre. Un signal met environ 5 µs pour parcourir le câble. Alice écoute, n'entend rien, et émet. Trois microsecondes plus tard, Chloé écoute à son tour. Elle n'entend rien non plus, et émet. Pourtant, le canal n'était pas libre.
+Dans un long bâtiment, un seul câble de 1 km relie tous les ordinateurs. Alice est à un bout, Chloé à l'autre. Un signal met environ 5 µs (microsecondes, ou millionièmes de seconde) pour parcourir le câble. Alice écoute, n'entend rien, et émet. Trois microsecondes plus tard, Chloé écoute à son tour. Elle n'entend rien non plus, et émet. Pourtant, le canal n'était pas libre.
 :::
 
 ## Les mots à connaître
@@ -29,12 +29,12 @@ Alice entend : 8-20 signal de Chloé~ :: Le signal de Chloé part à 3 µs et ar
 La seconde cause est le **départ simultané** : plusieurs stations attendent la fin d'une trame, voient le canal se libérer au même moment, et partent ensemble.
 
 :::pourquoi
-Plus le délai de propagation est grand par rapport à la durée d'une trame, moins l'écoute est utile. Sur le câble de 1 km, une trame de 1500 octets à 10 Mbit/s dure 1200 µs, contre 5 µs de propagation : l'écoute est très fiable. Avec un délai plus long que la trame, on entendrait surtout le passé.
+Plus le délai de propagation est grand par rapport à la durée d'une trame, moins l'écoute est utile. Sur le câble de 1 km, une trame de 1500 octets, soit 12 000 bits, dure 12 000 ÷ 10 000 000 = 0,0012 seconde à 10 Mbit/s, donc 1200 µs. La propagation n'en prend que 5 : l'écoute est très fiable. Avec un délai plus long que la trame, on entendrait surtout le passé.
 :::
 
 ## Trois façons de réagir
 
-Que faire quand le canal est occupé ? Trois variantes existent.
+Que faire quand le canal est occupé ? Trois variantes existent. Dans « 1-persistant », le 1 est une probabilité : quand le canal se libère, la station émet avec la probabilité 1, donc à coup sûr.
 
 ```temps
 titre: 1-persistant : tout le monde part à la libération
@@ -42,7 +42,7 @@ axe: 0..9 temps
 zone 3-5 collision
 Alice : 0-3 Trame! :: Alice occupe le canal jusqu'à l'instant 3.
 Bilal : 1-3 écoute_ | 3-5 Trame x :: Bilal est prêt à l'instant 1. Il écoute sans arrêt et part dès que le canal se libère.
-Chloé : 2-3 _ | 3-5 Trame x :: Chloé est prête à l'instant 2 et fait la même chose. Les deux partent à 3 : la collision est **certaine**.
+Chloé : 2-3 _ | 3-5 Trame x :: Chloé est prête à l'instant 2 et écoute aussi (case en pointillés). Les deux partent à 3 : la collision est **certaine**.
 ```
 
 ```temps
@@ -53,7 +53,7 @@ Bilal : 1-4 délai tiré_ | 4-6 Trame! :: Bilal trouve le canal occupé à 1. Il
 Chloé : 2-7 délai tiré_ | 7-9 Trame! :: Chloé a tiré un délai plus long et revient à 7. Pas de collision, mais le canal est resté vide de 3 à 4, puis de 6 à 7.
 ```
 
-La troisième variante, **p-persistante**, s'utilise sur un canal découpé en tranches. Quand le canal est libre, la station émet avec la probabilité `p`, sinon elle attend la tranche suivante et recommence.
+La troisième variante, **p-persistante**, s'utilise sur un canal découpé en tranches. Quand le canal est libre, la station tire au sort. Avec la probabilité `p`, elle émet. Si le tirage dit non, elle attend la tranche suivante et recommence.
 
 | Variante | Canal libre | Canal occupé |
 | --- | --- | --- |
@@ -67,18 +67,18 @@ Le 1-persistant réagit vite quand il y a peu de trafic. Le non persistant utili
 Trois stations attendent la fin de la même trame. Que se passe-t-il dans la tranche suivante ?
 
 - **1-persistant** : les trois émettent. Collision dans 100 % des cas.
-- **p-persistant avec p = 1/3** : une seule émet avec une probabilité 3 × 1/3 × (2/3)² = 4/9, soit **44 %** de succès. Aucune n'émet dans (2/3)³ ≈ 30 % des cas. Il reste environ **26 %** de collisions.
+- **p-persistant avec p = 1/3** : une station donnée émet (1/3) et les deux autres se taisent (2/3 × 2/3). Chacune des trois peut être la seule à émettre, donc on multiplie par 3 : 3 × 1/3 × (2/3)² = 4/9, soit **44 %** de succès. Aucune n'émet dans (2/3)³ ≈ 30 % des cas. Il reste environ **26 %** de collisions.
 :::
 
 ## CSMA/CD : écouter aussi pendant l'émission
 
-Une collision est inévitable de temps en temps. Autant s'en rendre compte vite. Avec CSMA/CD, la station compare ce qu'elle entend à ce qu'elle émet. Si les deux diffèrent, elle **s'arrête tout de suite**, puis envoie un court signal de brouillage pour que toutes les stations remarquent la collision.
+Une collision est inévitable de temps en temps. Autant s'en rendre compte vite. Avec CSMA/CD, la station compare ce qu'elle entend à ce qu'elle émet. Si les deux diffèrent, elle **s'arrête tout de suite**, puis envoie un court signal de brouillage (*jam*) pour que toutes les stations remarquent la collision.
 
 ```temps
 titre: La même collision, vue par Alice
 axe: 0..20 µs
 Sans arrêt : 0-20 Trame perdue, jusqu'au bout x :: Sans détection, Alice continue sa trame abîmée. Le dessin s'arrête à 20 µs, mais une trame de 1500 octets durerait 1200 µs à 10 Mbit/s.
-Avec arrêt : 0-8 Trame x | 8-11.2 _ :: Le signal de Chloé arrive à 8 µs. Alice s'arrête et envoie 32 bits de brouillage, soit 3,2 µs (case en pointillés). Elle se tait après **11 µs** environ, au lieu de 1200. Le canal redevient libre quelques microsecondes plus tard, quand les derniers signaux ont fini de se propager.
+Avec arrêt : 0-8 Trame x | 8-11.2 jam x :: Le signal de Chloé arrive à 8 µs. Alice s'arrête et envoie 32 bits de brouillage, soit 3,2 µs (case « jam »). Elle se tait après **11 µs** environ, au lieu de 1200. Le canal redevient libre quelques microsecondes plus tard, quand les derniers signaux ont fini de se propager.
 ```
 
 Il faut pour cela émettre et écouter en même temps. C'est facile sur un câble, difficile en radio : le signal que l'on émet couvre tous les autres.

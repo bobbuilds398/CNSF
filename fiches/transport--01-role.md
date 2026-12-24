@@ -8,7 +8,7 @@ Léa a deux onglets ouverts sur le même site, et elle passe un appel vocal. Tou
 
 ## Les mots à connaître
 
-- **Port** : un numéro de 16 bits, donc de 0 à 65535, qui désigne un programme sur une machine.
+- **Port** : un numéro de 16 bits, donc de 0 à 65535, qui dit à une machine à quel programme remettre les données. Un même programme peut utiliser plusieurs ports, par exemple un par connexion.
 - **Socket** : une extrémité de l'échange. Elle réunit une adresse, un port et un protocole.
 - **TCP** : le protocole de transport qui livre tout, dans l'ordre.
 - **UDP** : le protocole de transport le plus simple. Il envoie chaque message sans rien garantir.
@@ -35,6 +35,8 @@ r - s
 étape r :: Le routeur lit l'adresse IP de destination et transmet. Il ne sait pas que deux connexions différentes passent par lui.
 étape s > r > pc > a :: Le serveur répond vers le port 50001. L'ordinateur de Léa remet donc ces données à l'onglet 1.
 ```
+
+On suppose ici que chaque onglet ouvre sa propre connexion TCP. C'est une simplification : un navigateur récent fait souvent passer plusieurs onglets du même site dans une seule connexion, et HTTP sépare alors les échanges.
 
 :::analogie
 L'adresse IP est l'adresse d'un immeuble, et le port est le numéro de l'appartement. Le facteur amène la lettre à l'immeuble, puis le gardien la glisse dans la bonne boîte. L'image s'arrête là : un port n'est pas attribué pour toujours, le navigateur en prend un nouveau pour chaque connexion.
@@ -83,12 +85,14 @@ Pendant un appel, un son perdu n'est utile que s'il revient avant le moment de l
 ## Ce que l'on trouve dans presque tous les en-têtes
 
 ```champs
-titre: Le minimum commun, ici l'en-tête UDP
+titre: L'en-tête UDP
 Ligne 1 : Port source! | Port destination!
 Ligne 2 : Longueur | Somme de contrôle!
 ```
 
-La **somme de contrôle** est un nombre calculé sur le contenu. Le récepteur refait le calcul : un résultat différent révèle une corruption. Le reste (numéros de séquence, drapeaux, fenêtre) dépend du protocole.
+En couleur, les champs que TCP possède aussi. En blanc, la longueur, propre à UDP.
+
+La **somme de contrôle** est un nombre calculé sur le contenu. Le récepteur refait le calcul : un résultat différent révèle une corruption. Le reste dépend du protocole. TCP ajoute par exemple des numéros, pour remettre les données dans l'ordre.
 
 ## Les trois phases d'une connexion
 
@@ -103,10 +107,12 @@ Cette mémoire réservée s'appelle l'**état de la connexion**. UDP n'a que la 
 
 Dans chaque phase, l'autre machine peut disparaître, à cause d'une panne ou d'un câble débranché. Il faut donc toujours un **délai maximal** : on attend, on réessaie, puis on abandonne. Sinon, la mémoire ne serait jamais libérée.
 
+TCP abandonne seul quand ses données restent sans ACK. Mais si la connexion est silencieuse, il ne remarque rien. C'est alors au programme de fixer un délai, ou d'activer des messages de contrôle (*keep-alive*).
+
 ## À retenir
 
 - Le réseau relie des machines, le transport relie des **programmes**.
-- Le port désigne le programme. Quatre valeurs identifient une connexion TCP.
+- Le port mène au bon programme. Quatre valeurs identifient une connexion TCP.
 - TCP est fiable et ordonné, UDP ne l'est pas, et c'est parfois préférable.
 - L'état d'une connexion est de la mémoire : il faut un délai maximal pour pouvoir la libérer.
 
@@ -115,11 +121,11 @@ Dans chaque phase, l'autre machine peut disparaître, à cause d'une panne ou d'
 ? Un collègue affirme que la couche transport garantit une livraison fiable et ordonnée. A-t-il raison ?
 ! Non, pas en général. Le rôle commun de la couche est de relier deux programmes de bout en bout. TCP ajoute la fiabilité et l'ordre grâce à des numéros et des ACK. UDP n'ajoute rien de tout cela, et il fait pourtant partie de la même couche.
 
-? Deux onglets du même navigateur ouvrent le même site. Comment TCP distingue-t-il leurs données ?
+? Deux onglets ouvrent chacun leur connexion TCP vers le même site. Comment TCP distingue-t-il leurs données ?
 ! Par le port source du navigateur, qui est différent pour chaque connexion. L'adresse du client, l'adresse du serveur et le port du serveur sont identiques. Il suffit qu'une seule des quatre valeurs change pour que la connexion soit différente.
 
 ? Pourquoi un appel vocal utilise-t-il souvent UDP plutôt que TCP ?
 ! Parce qu'un son retransmis arriverait après le moment où il devait être joué. TCP retiendrait aussi les sons suivants en attendant celui qui manque, pour respecter l'ordre. Avec UDP, l'application joue ce qui arrive et ignore une petite perte.
 
 ? Un serveur attend la réponse d'un client qui vient de perdre son réseau. Que doit prévoir le protocole, et pourquoi ?
-! Un délai au bout duquel il réessaie, puis abandonne. Le client ne peut pas prévenir de sa disparition. Sans délai, le serveur garderait pour toujours la mémoire de cette connexion, et finirait par en manquer.
+! Un délai au bout duquel il réessaie, puis abandonne. Le client ne peut pas prévenir de sa disparition. Sans délai, le serveur garderait pour toujours la mémoire de cette connexion, et finirait par en manquer. Avec TCP, si le serveur n'a rien à envoyer, c'est au programme de fixer ce délai.

@@ -77,13 +77,14 @@ d x- e
 étape b > d :: Avant la panne, B avait annoncé « E à 2 », par son lien direct. D perd son propre lien vers E et croit à ce détour : 3 + 2 = **5**.
 étape d > a :: D annonce 5 à A, qui passait déjà par D. A calcule 1 + 5 = **6**.
 étape a > c :: A annonce 6 à C, qui passait déjà par A. C calcule 2 + 6 = **8**.
-étape c > d :: C annonce 8 à D. Entre-temps, B est monté à 11, ce qui ferait 3 + 11 = 14. D préfère donc C : 4 + 8 = **12**. La fausse route a fait le tour A–C–D, et la distance de D est passée de 5 à 12.
+étape c > d :: C annonce 8 à D. Entre-temps, B a lui aussi perdu son lien vers E. Il passe maintenant par A, à 5 + 6 = 11. Par B, D trouverait donc 3 + 11 = 14. Il préfère C : 4 + 8 = **12**. La fausse route a fait le tour A–C–D, et la distance de D est passée de 5 à 12.
 ```
 
 Pour mesurer l'effet, on peut simuler des échanges où tous les routeurs parlent en même temps, à chaque tour. On fait varier la valeur choisie comme « infini », celle qui veut dire « inaccessible ».
 
 ```courbe
 titre: Combien de tours pour oublier un routeur en panne ?
+pas: 8
 x: 16..64 valeur choisie comme infini
 y: 0..30 tours d'échange
 serie Panne de E : 16,7 24,10 32,13 40,16 48,20 56,24 64,27
@@ -125,13 +126,15 @@ d ~ e
 
 Les liens grisés ont disparu avec D. Il reste C–A–B–E, sans cycle. Voici le résultat pour chaque panne.
 
-| Panne de | Cycles qui restent | Comptage |
+| Panne de | Plus petits cycles qui restent | Comptage |
 | --- | --- | --- |
 | A | B–D–E | possible |
 | B | A–C–D | possible |
 | C | A–B–D et B–D–E | possible |
 | D | aucun | **impossible** |
 | E | A–B–D et A–C–D | possible |
+
+On peut en trouver de plus grands en les combinant. Un seul cycle suffit pour conclure.
 
 :::piege
 « Avec l'état de liens, il n'y a jamais de boucle. » Il peut y en avoir, tant que tous les routeurs n'ont pas la même carte. Elles sont **brèves** et disparaissent d'elles-mêmes.
@@ -156,7 +159,7 @@ Les liens grisés ont disparu avec D. Il reste C–A–B–E, sans cycle. Voici 
 ! L'algorithme de Dijkstra. Chaque routeur l'applique à la carte complète du réseau, en partant de lui-même. Il obtient le chemin le moins cher vers chaque destination, et il n'en garde que le prochain saut dans sa table.
 
 ? Un réseau compte cinq routeurs et sept liens : A–B, A–C, A–D, B–D, C–D, B–E et D–E. Il utilise un vecteur de distances avec retour empoisonné. La panne de E peut-elle provoquer un comptage à l'infini ?
-! Oui. On efface E et ses deux liens. A, B, C et D restent reliés par deux cycles, A–B–D et A–C–D. Une ancienne route vers E peut donc y circuler : chacun l'annonce à un voisin autre que celui qui l'a fournie, et la distance augmente à chaque passage.
+! Oui. On efface E et ses deux liens. A, B, C et D restent reliés par des cycles, par exemple A–B–D et A–C–D. Une ancienne route vers E peut donc y circuler : chacun l'annonce à un voisin autre que celui qui l'a fournie, et la distance augmente à chaque passage.
 
 ? Dans ce même réseau, pourquoi la panne de D ne présente-t-elle pas ce risque ?
 ! Sans D, il reste les liens A–B, A–C et B–E, qui forment la ligne C–A–B–E. Il n'y a aucun cycle. Une fausse route ne pourrait revenir en arrière qu'entre deux voisins, et c'est justement ce que le retour empoisonné empêche. Les routeurs apprennent donc vite que D a disparu.

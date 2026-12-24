@@ -198,7 +198,7 @@
     "category": "acronymes",
     "theme": "Accès au médium",
     "question": "Que signifie FDDI ?",
-    "explanation": "Il fonctionnait à 100 Mbit/s et servait surtout de dorsale.",
+    "explanation": "Il fonctionnait à 100 Mbit/s. Il servait surtout de dorsale, c'est-à-dire de liaison centrale entre plusieurs réseaux locaux.",
     "source": "ISO 9314-2:1989",
     "level": "base",
     "options": [
@@ -403,10 +403,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : c'est le rôle d'ICE.",
+      "Faux : c'est le rôle d'ICE, une méthode qui essaie plusieurs chemins et garde le meilleur.",
       "Faux : c'est le NAT lui-même qui traduit.",
       "Juste : ce sont ceux que le NAT a choisis.",
-      "Faux : c'est le rôle de TURN."
+      "Faux : c'est le rôle de TURN, un serveur de secours quand aucun chemin direct ne marche."
     ]
   },
   {
@@ -441,7 +441,7 @@
     "category": "acronymes",
     "theme": "Routage",
     "question": "Que signifie RIP ?",
-    "explanation": "C'est un protocole à vecteur de distances, limité à 15 sauts.",
+    "explanation": "Chaque routeur annonce à ses voisins les réseaux qu'il connaît et leur distance, comptée en sauts. On appelle cela un vecteur de distances. Au-delà de 15 sauts, RIP considère que le réseau est injoignable.",
     "source": "RFC 2453",
     "level": "base",
     "options": [
@@ -577,7 +577,7 @@
     "id": "acr-22",
     "category": "acronymes",
     "theme": "DNS",
-    "question": "Quel type d'enregistrement associe une adresse IP à un nom ?",
+    "question": "Quel type d'enregistrement permet de trouver un nom à partir d'une adresse IP ?",
     "explanation": "C'est le sens inverse des enregistrements A et AAAA.",
     "source": "RFC 1035, section 3.2.2 ; RFC 3596",
     "level": "base",

@@ -8,7 +8,7 @@ Une boutique vend des lampes en ligne. Son serveur web doit être ouvert au mond
 
 ## Les mots à connaître
 
-- **Pare-feu** (*firewall*) : un équipement, souvent un routeur, qui peut jeter un paquet pour une raison de **politique**, et non à cause d'une erreur.
+- **Pare-feu** (*firewall*) : un équipement, souvent un routeur, qui applique des règles choisies par l'administrateur. Il peut jeter un paquet correct, simplement parce qu'elles l'interdisent. L'ensemble de ces règles s'appelle la **politique** de sécurité.
 - **DMZ** : une zone intermédiaire, ni tout à fait dehors, ni tout à fait dedans.
 - **Compromis** : se dit d'une machine dont un attaquant a pris le contrôle.
 - **Proxy** : un serveur qui fait les demandes à la place des autres machines.
@@ -25,7 +25,7 @@ Pare-feu = note la connexion :: Il retient les deux adresses et les deux ports d
 Pare-feu > Internet : SYN transmis :: Le paquet continue sa route.
 Internet > Pare-feu : SYN et ACK :: Une réponse arrive de 203.0.113.9.
 Pare-feu > Poste interne : attendu, transmis :: Elle correspond à une connexion notée. Elle passe, sans règle spéciale.
-Internet !> Pare-feu : ACK :: Un inconnu, 198.51.100.7, envoie un paquet qui ressemble à une réponse.
+Internet !> Pare-feu : ACK d'un inconnu :: Un inconnu, 198.51.100.7, envoie un paquet qui ressemble à une réponse.
 Pare-feu = aucune trace, jeté :: Personne n'a rien demandé à cette adresse. Le paquet est refusé.
 ```
 
@@ -88,7 +88,7 @@ titre: Les commandes entrent sans ouvrir de porte
 acteurs: Machine / interne | Site (DMZ) | Client
 Machine interne > Site (DMZ) : catalogue :: L'intérieur **pousse** les pages et les prix. La connexion part du bon côté.
 Client > Site (DMZ) : commande :: Le client achète une lampe. Il ne parle qu'au site.
-Site (DMZ) = chiffre et enregistre :: Le site utilise une **clé publique**. Elle permet de chiffrer, mais pas de relire.
+Site (DMZ) = chiffre et enregistre :: Le site utilise une **clé publique**, que tout le monde peut connaître. Elle permet de chiffrer, mais pas de relire.
 Machine interne > Site (DMZ) : des commandes ? :: À intervalles réguliers, l'intérieur vient voir.
 Site (DMZ) > Machine interne : les voici :: Les commandes partent chiffrées. C'est une réponse à une demande interne, donc le pare-feu l'admet. La clé privée, qui permet de lire, n'existe qu'à l'intérieur.
 Machine interne > Site (DMZ) : efface-les :: Les commandes ne restent pas sur la machine exposée.

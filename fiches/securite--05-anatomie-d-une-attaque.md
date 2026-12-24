@@ -12,6 +12,7 @@ Il est 23 heures. Nadia, en déplacement, doit envoyer un rapport avant minuit d
 - **Certificat** : la carte d'identité d'un site, vérifiée par le navigateur.
 - **VPN** : un tunnel chiffré entre l'ordinateur et un serveur de confiance.
 - **Faille** : une erreur dans un logiciel, qu'un attaquant peut exploiter.
+- **Clé publique et clé privée** : deux clés liées. Tout le monde peut chiffrer avec la première. Seul le propriétaire garde la seconde, qui permet de lire et de prouver son identité. Qui la vole peut se faire passer pour lui.
 
 ## Le scénario de l'hôtel
 
@@ -35,15 +36,19 @@ x ~ i
 étape ! n > x > i  :: Sans VPN, le trafic passe par lui. Il peut présenter de fausses pages et relayer le vrai site.
 ```
 
-| Étape | Moyen employé |
+Voici le même scénario, résumé en cinq actions.
+
+| Action | Moyen employé |
 | --- | --- |
-| 1. Se placer sur le chemin | Même Wi-Fi ouvert, ou faux point d'accès au même nom |
-| 2. Repérer une cible | Observer les serveurs contactés |
-| 3. Perturber | Couper ses connexions, bloquer son VPN |
-| 4. Détourner | Fausse configuration ou fausse réponse DNS |
-| 5. Rester discret | Relayer le vrai site, en copiant ce qui passe |
+| Se placer sur le chemin | Même Wi-Fi ouvert, ou faux point d'accès au même nom |
+| Repérer une cible | Observer les serveurs contactés |
+| Perturber | Couper ses connexions, bloquer son VPN |
+| Détourner | Fausse configuration ou fausse réponse DNS |
+| Rester discret | Relayer le vrai site, en copiant ce qui passe |
 
 Le site relayé est identique à l'original, puisque **c'est** l'original, vu à travers l'attaquant. L'apparence de la page ne prouve donc rien. En HTTPS, l'attaquant n'a pas de certificat valable pour ce site : le navigateur affiche un **avertissement**. Tout repose alors sur la réaction de Nadia.
+
+Il existe un cas **sans avertissement**. Si Nadia arrive sur le site en HTTP, l'attaquant peut l'y maintenir, et parler lui-même en HTTPS avec le vrai site. Avant de saisir un mot de passe, il faut donc vérifier que l'adresse commence bien par `https`. Beaucoup de sites demandent au navigateur de refuser HTTP et tout certificat douteux : c'est HSTS.
 
 :::pourquoi
 Pourquoi couper le VPN plutôt que le casser ? Le chiffrement est solide, et une coupure ne révèle pas la clé. Pousser une personne pressée à s'en passer est bien plus facile. L'attaquant vise le maillon le plus faible.
@@ -97,10 +102,10 @@ Chaque étape a besoin de la précédente. Le défenseur n'a donc pas à gagner 
 
 ```flux
 titre: Une protection pour chaque moment
-VPN vérifié avant tout :: L'attaquant voit passer du trafic chiffré, sans pouvoir le lire. Si le VPN échoue, on s'arrête, car la panne peut être une attaque.
+VPN vérifié avant tout :: L'attaquant voit passer du trafic chiffré, sans pouvoir le lire. Si le VPN échoue, on s'arrête, car la panne peut être une attaque. Si le Wi-Fi impose une page de connexion, on la passe d'abord, sans y saisir de mot de passe important.
 Avertissements respectés :: Un certificat refusé signale peut-être un relais. On ne continue pas, même si la page paraît normale.
 Mises à jour rapides :: Une faille connue est corrigée avant de servir. C'est essentiel dans une monoculture.
-Authentification à plusieurs facteurs :: Un mot de passe volé ne suffit plus pour se connecter. Attention : un relais peut parfois transmettre un code tapé à la main.
+Authentification à plusieurs facteurs :: Le site demande deux preuves, par exemple un mot de passe et un code reçu sur le téléphone. Un mot de passe volé ne suffit donc plus. Attention : un relais peut parfois transmettre un code tapé à la main.
 ```
 
 Nadia a une solution simple : utiliser le partage de connexion de son téléphone, ou prévenir que le rapport arrivera demain. Une bonne organisation accepte cette réponse.
@@ -125,4 +130,4 @@ Nadia a une solution simple : utiliser le partage de connexion de son téléphon
 ! Le serveur ne comparait pas la longueur annoncée par le client à la taille du message reçu. Il renvoyait donc le mot, puis le contenu voisin de sa mémoire, jusqu'à 64 ko par demande. Des clés privées pouvaient ainsi fuiter, sans que le chiffrement lui-même soit cassé.
 
 ? Que montrent Heartbleed et la monoculture sur le choix des logiciels ?
-! Heartbleed montre que pouvoir lire un code ne veut pas dire que quelqu'un l'a relu avec soin. La monoculture explique l'ampleur : une grande partie des serveurs web utilisait OpenSSL, donc une seule erreur les a touchés ensemble. Il faut des relectures, des mises à jour rapides et, si possible, une certaine diversité.
+! Heartbleed montre que pouvoir lire un code ne veut pas dire que quelqu'un l'a relu avec soin. La monoculture explique l'ampleur : beaucoup de serveurs web utilisaient OpenSSL. Selon une étude de 2014, entre un quart et la moitié environ des grands sites en HTTPS étaient vulnérables au départ, à cause d'une seule erreur. Il faut des relectures, des mises à jour rapides et, si possible, une certaine diversité.

@@ -38,6 +38,8 @@ p - t : 10
 
 Paris n'a pas besoin de noter le chemin entier. Il retient une seule chose : « pour Nice, donne le paquet à **Lyon** ». Lyon a sa propre table et fera la suite.
 
+Et si le lien entre Paris et Lyon est coupé cette nuit ? Les routeurs s'en aperçoivent, échangent de nouveaux messages et refont le calcul. Paris choisit alors Nantes, pour un coût de 9. Personne n'a eu besoin d'intervenir.
+
 ## Construire la table, puis s'en servir
 
 Un routeur a deux fonctions, souvent confondues.

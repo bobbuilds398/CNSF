@@ -24,7 +24,9 @@ Une adresse IPv4 fait 32 bits, ce qui donne environ 4,3 milliards de possibilit�
 | 192.168.0.0/16 | 192.168.0.0 à 192.168.255.255 | Privé |
 | 100.64.0.0/10 | 100.64.0.0 à 100.127.255.255 | Partagé, chez un opérateur |
 
-Les trois premiers viennent de la RFC 1918, le dernier de la RFC 6598. Ta box et celle de ton voisin peuvent toutes deux utiliser `192.168.1.10` : ces adresses ne se croisent jamais.
+Pour le /12, le premier nombre fixe 8 bits et le deuxième en fixe 4. Il reste 4 bits libres dans ce deuxième nombre, soit 16 valeurs : de 16 à 31.
+
+Les trois premiers blocs viennent de la RFC 1918, le dernier de la RFC 6598. Ta box et celle de ton voisin peuvent toutes deux utiliser `192.168.1.10` : ces adresses ne se croisent jamais.
 
 ## Le voyage d'une requête à travers la box
 
@@ -92,10 +94,10 @@ Pourquoi un bloc à part, et non `10.0.0.0/8` ? Parce qu'un abonné utilise peut
 
 - L'adresse vue par le serveur n'identifie plus une machine précise.
 - La box garde un **état** par échange. Si elle redémarre, la table est perdue et les connexions en place peuvent tomber.
-- Certains protocoles écrivent une adresse IP dans leurs **données**. Le NAT ne traduit que les en-têtes : le correspondant reçoit une adresse privée, inutilisable.
+- Certains protocoles écrivent une adresse IP dans leurs **données**. Le NAT de base ne traduit que les en-têtes : le correspondant reçoit une adresse privée, inutilisable. Certaines box savent corriger les données de quelques protocoles, mais pas si elles sont chiffrées.
 
 :::piege
-« Le NAT est un pare-feu. » Il bloque les paquets entrants inattendus, mais seulement parce qu'il ne trouve **aucune correspondance** dans sa table. Ce n'est pas une politique de sécurité : il ne juge pas ce qui sort, ni ce qui revient par une correspondance ouverte.
+« Le NAT est un pare-feu. » Un pare-feu est un filtre qui décide, selon des règles choisies, quels paquets ont le droit de passer. Le NAT bloque bien les paquets entrants inattendus, mais seulement parce qu'il ne trouve **aucune correspondance** dans sa table. Il n'applique aucune règle de sécurité : il ne juge pas ce qui sort, ni ce qui revient par une correspondance ouverte.
 :::
 
 ## Avec IPv6, plus de pénurie
@@ -103,7 +105,7 @@ Pourquoi un bloc à part, et non `10.0.0.0/8` ? Parce qu'un abonné utilise peut
 :::exemple
 Un particulier reçoit souvent un préfixe IPv6 en **/56**. Chaque sous-réseau est un /64, dont les 64 derniers bits désignent une machine.
 
-Il reste 64 − 56 = 8 bits pour numéroter les sous-réseaux, soit 2^8 = **256 sous-réseaux**. On n'en retire aucun. Chaque appareil peut avoir sa propre adresse publique, sans NAT.
+Il reste 64 − 56 = 8 bits pour numéroter les sous-réseaux, soit 2^8 = **256 sous-réseaux**. On n'en retire aucun. Chaque appareil peut avoir sa propre adresse publique, sans NAT. Un pare-feu dans la box reste nécessaire : c'est lui qui bloque les connexions entrantes non voulues.
 :::
 
 ```champs
@@ -131,4 +133,4 @@ Fixé par l'opérateur {5} | Sous-réseau! {3.6} | Machine {5}
 ! Elle remplace l'adresse et le port de destination, qui la désignent elle, par ceux de la machine interne trouvée dans sa table. La source est l'adresse du serveur : la machine interne doit la voir telle quelle pour reconnaître la réponse qu'elle attend.
 
 ? Une application écrit son adresse IP dans ses messages. Pourquoi peut-elle échouer derrière un NAT ?
-! Le NAT ne traduit que les en-têtes. L'adresse écrite dans les données reste donc privée, par exemple 192.168.1.10. Le correspondant essaie de l'utiliser, mais elle n'est pas routée sur Internet.
+! Le NAT de base ne traduit que les en-têtes. L'adresse écrite dans les données reste donc privée, par exemple 192.168.1.10. Le correspondant essaie de l'utiliser, mais elle n'est pas routée sur Internet. Certaines box corrigent aussi les données de protocoles connus, mais ce n'est jamais garanti.

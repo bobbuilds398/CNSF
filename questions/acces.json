@@ -89,7 +89,7 @@
       0
     ],
     "options_explanations": [
-      "Juste : 1/e, atteint pour G = 1.",
+      "Juste : c'est 1/e, avec e ≈ 2,718. On l'atteint quand une trame part en moyenne dans chaque tranche (G = 1).",
       "Faux : ce serait 2/e, un doublement appliqué à la mauvaise variante.",
       "Faux : aucune des deux variantes n'atteint cette valeur dans ce modèle.",
       "Faux : c'est 1/(2e), le maximum d'ALOHA pur."
@@ -106,7 +106,7 @@
     "options": [
       "Il augmente autant que la charge, car plus de trames sont émises",
       "Il augmente, jusqu'à un maximum de 37 % environ",
-      "Il baisse, car les collisions augmentent plus vite que les succès",
+      "Il baisse, car les trames ajoutées en détruisent plus qu'elles n'en font réussir",
       "Il reste stable, car le canal est déjà saturé"
     ],
     "answers": [
@@ -195,15 +195,15 @@
     "id": "acc-09",
     "category": "acces",
     "theme": "Stabilisation",
-    "question": "Sur un canal partagé, une station vient de réussir et garde une forte probabilité d'émission. Les autres, après des collisions, ont beaucoup réduit la leur. Comment s'appelle le phénomène qui en résulte ?",
-    "explanation": "Une borne haute sur la probabilité d'émission réduit cet effet. Une borne basse évite la famine des autres stations.",
+    "question": "Sur un canal partagé, une station vient de réussir et garde une forte probabilité d'émission. Les autres, après des collisions, ont beaucoup réduit la leur. Comment s'appelle cette domination de la première station ?",
+    "explanation": "Une borne haute sur la probabilité d'émission réduit cet effet. Une borne basse évite la famine des autres stations. En radio, la même expression désigne aussi un récepteur qui lit le signal le plus fort malgré une collision.",
     "source": "K. K. Ramakrishnan et H. Yang, The Ethernet Capture Effect: Analysis and Solution, IEEE Conference on Local Computer Networks, 1994",
     "level": "avance",
     "options": [
       "L'effet de capture",
       "Le problème de la station cachée",
-      "Le comptage à l'infini",
-      "La gigue de propagation"
+      "La famine",
+      "Le problème de la station exposée"
     ],
     "answers": [
       0
@@ -211,8 +211,8 @@
     "options_explanations": [
       "Juste : une station monopolise le canal pendant un moment.",
       "Faux : il vient de la portée radio, pas du recul.",
-      "Faux : il concerne le routage à vecteur de distances.",
-      "Faux : c'est une variation du délai, sans lien avec l'accès au canal."
+      "Faux : c'est ce que subissent les stations perdantes, pas la domination de l'autre.",
+      "Faux : il vient de la portée radio, une station se tait alors qu'elle ne gênerait personne."
     ]
   },
   {
@@ -340,7 +340,7 @@
     "id": "acc-15",
     "category": "acces",
     "theme": "Wi-Fi",
-    "question": "En Wi-Fi, une station tire un décompte aléatoire avant d'émettre. Que devient ce décompte si le canal redevient occupé ?",
+    "question": "En Wi-Fi, une station a trouvé le canal occupé et a tiré un décompte au hasard. Que devient ce décompte si le canal est de nouveau occupé avant la fin ?",
     "explanation": "Seules les tranches libres sont décomptées. Une station qui attend depuis longtemps finit donc par passer.",
     "source": "IEEE 802.11-2020, article 10.3.4",
     "level": "avance",
@@ -354,7 +354,7 @@
       2
     ],
     "options_explanations": [
-      "Faux : un nouveau tirage n'a lieu qu'après une tentative d'émission.",
+      "Faux : elle garde son nombre. Elle n'en tire un nouveau que pour une autre tentative ou une autre trame.",
       "Faux : elle provoquerait une collision certaine.",
       "Juste : la station conserve ainsi l'avantage de l'attente déjà faite.",
       "Faux : plusieurs stations arriveraient à zéro pendant la trame et partiraient ensemble."
@@ -454,7 +454,7 @@
       "Juste : elle vaut 1500 octets sur Ethernet ordinaire.",
       "Faux : cette limite dépend du support physique.",
       "Faux : la MTU ne concerne que la taille des données.",
-      "Faux : ce minimum existe sur Ethernet, mais il porte un autre nom."
+      "Faux : la taille minimale d'une trame est une autre règle. Sur Ethernet, elle vaut 64 octets."
     ]
   },
   {
@@ -519,7 +519,7 @@
     "options": [
       "L'adresse désigne une interface sur un lien, pas une règle d'accès au canal",
       "L'adresse désigne un réseau, puis une machine dans ce réseau",
-      "L'adresse désigne un fabricant et change à chaque connexion",
+      "L'adresse désigne un fabricant et non une machine",
       "L'adresse désigne un ordinateur entier, pas une seule de ses cartes"
     ],
     "answers": [
@@ -528,7 +528,7 @@
     "options_explanations": [
       "Juste : « adresse de couche liaison » est plus exact.",
       "Faux : c'est la structure d'une adresse IP.",
-      "Faux : son début peut indiquer le fabricant, mais elle reste en général stable.",
+      "Faux : son début peut indiquer le fabricant, mais l'adresse entière désigne une interface.",
       "Faux : chaque interface a au contraire la sienne."
     ]
   },
@@ -537,7 +537,7 @@
     "category": "acces",
     "theme": "Trames et erreurs",
     "question": "Que fait une carte Ethernet quand le code de contrôle d'une trame reçue est faux ?",
-    "explanation": "Ce contrôle se trouve à la fin de la trame. Il est calculé pendant l'envoi.",
+    "explanation": "Le code est à la fin de la trame. Le récepteur refait le calcul, puis compare. Si le résultat diffère, il sait qu'il y a une erreur, mais pas où.",
     "source": "IEEE 802.3-2022, articles 3.2.9 et 4.2.4 ; P. Koopman, 32-Bit Cyclic Redundancy Codes for Internet Applications, DSN, 2002",
     "level": "base",
     "no_expand": [
@@ -612,7 +612,7 @@
     "category": "acces",
     "theme": "Trames et erreurs",
     "question": "Sur un lien, un octet spécial marque le début et la fin de chaque trame. Que faire si cet octet apparaît dans les données ?",
-    "explanation": "Le récepteur retrouve ainsi les limites de chaque trame, quel que soit son contenu.",
+    "explanation": "Le récepteur retrouve ainsi les limites de chaque trame, quel que soit son contenu. Dans la RFC 1662, l'octet protégé est en plus modifié, puis rétabli à l'arrivée.",
     "source": "RFC 1662, section 4.2 ; A. Tanenbaum et D. Wetherall, Computer Networks, 5e éd., section 3.1",
     "level": "avance",
     "options": [

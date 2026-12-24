@@ -11,7 +11,7 @@ Léa administre le réseau de l'entreprise qui possède `exemple.fr`. À 15 h, e
 - **Nom de domaine** : une suite d'étiquettes séparées par des points, comme `docs.exemple.fr`.
 - **TLD** : un domaine placé juste sous la racine, comme `.fr` ou `.com`.
 - **Serveur de noms** : une machine qui répond aux questions sur une partie des noms.
-- **Zone** : la partie des noms qu'une même organisation gère ensemble.
+- **Zone** : la partie des noms gérée ensemble, dans un même fichier. Une entreprise peut avoir plusieurs zones, par exemple une pour chaque équipe.
 
 ## D'un fichier unique à un arbre partagé
 
@@ -82,7 +82,7 @@ Le **domaine** `exemple.fr` contient les six noms du dessin. La **zone** `exempl
 
 ## La délégation
 
-Confier une branche à d'autres serveurs s'appelle une **délégation**. Concrètement, la zone parente publie des enregistrements NS, qui donnent le nom des serveurs de la zone fille. C'est ainsi que `.fr` renvoie vers les serveurs de Léa. Elle peut ensuite modifier sa zone sans rien demander à `.fr`.
+Confier une branche à d'autres serveurs s'appelle une **délégation**. Concrètement, la zone parente publie des **enregistrements**, c'est-à-dire des lignes de son fichier. Ceux de type NS donnent le nom des serveurs de la zone fille. C'est ainsi que `.fr` renvoie vers les serveurs de Léa. Elle peut ensuite modifier sa zone sans rien demander à `.fr`.
 
 Un problème apparaît si le serveur de `exemple.fr` s'appelle `ns1.exemple.fr` : son nom se trouve dans la zone qu'il sert.
 
@@ -98,7 +98,7 @@ Résolveur > .fr : www.exemple.fr ? :: Reprenons, avec une délégation correcte
 .fr > Résolveur : vois ns1.exemple.fr, à 192.0.2.53 :: Cette fois, `.fr` donne aussi l'**adresse**. Le résolveur peut contacter `ns1` tout de suite.
 ```
 
-Cette adresse publiée par le parent s'appelle un ***glue record*** (enregistrement de rattachement). Elle est indispensable quand le nom du serveur se trouve **dans la zone déléguée**. Si le serveur s'appelle `ns1.example.com`, le résolveur trouve son adresse en passant par `.com`, sans tourner en rond.
+Cette adresse publiée par le parent s'appelle un ***glue record*** (enregistrement de rattachement). Elle est indispensable quand le nom du serveur se trouve **dans la zone déléguée**. Si le serveur porte un nom d'un autre domaine, comme `ns1.example.com` (avec un a, un domaine différent), le résolveur trouve son adresse en passant par `.com`, sans tourner en rond.
 
 Voici les deux lignes que `.fr` publie pour Léa :
 
@@ -107,7 +107,7 @@ exemple.fr.      NS  ns1.exemple.fr.
 ns1.exemple.fr.  A   192.0.2.53
 ```
 
-La première est la délégation. La seconde est le *glue record*. Pour simplifier, Léa n'a ici qu'un serveur de noms. En pratique, il en faut au moins deux, pour que la zone survive à une panne.
+La première est la délégation. La seconde est le *glue record* : la lettre A y annonce une adresse IPv4. La fiche suivante présente les autres types. Pour simplifier, Léa n'a ici qu'un serveur de noms. En pratique, il en faut au moins deux, pour que la zone survive à une panne.
 
 :::exemple
 Léa crée 500 noms sous `exemple.fr`. Son propre fichier gagne 500 lignes. Celui de `.fr` n'en gagne aucune : il garde ses **2 lignes** pour elle.
@@ -120,7 +120,7 @@ Imaginons 1000 entreprises comme la sienne. Le domaine `.fr` contient alors 1000
 ```flux
 titre: De la racine jusqu'à Léa
 ICANN :: Elle coordonne la racine et les TLD, avec les fonctions de l'IANA.
-Registre :: Il tient la zone d'un TLD. Pour `.com`, c'est l'entreprise Verisign.
+Registre :: Il tient la zone d'un TLD. Pour `.fr`, c'est l'association Afnic. Pour `.com`, c'est l'entreprise Verisign.
 Bureau d'enregistrement :: C'est l'intermédiaire qui vend les noms et transmet la demande au registre.
 Titulaire du nom :: Léa a réservé `exemple.fr`. Elle gère sa zone, ou la confie à un hébergeur.
 ```

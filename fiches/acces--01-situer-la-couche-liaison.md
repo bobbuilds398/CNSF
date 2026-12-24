@@ -9,9 +9,10 @@ Léa travaille dans un petit bureau. Son ordinateur est branché sur un commutat
 ## Les mots à connaître
 
 - **Interface** : le point de raccordement d'une machine au réseau, par exemple sa carte Ethernet ou sa carte Wi-Fi. Un ordinateur peut en avoir plusieurs.
-- **Trame** : le paquet de données tel qu'il circule sur un lien, avec un en-tête devant et un code de contrôle derrière.
+- **Trame** : l'unité qui circule sur un lien. Elle contient un paquet, avec un en-tête devant et un code de contrôle derrière.
 - **Médium** : ce qui porte le signal, comme un câble ou l'air.
 - **Commutateur** (*switch*) : un boîtier qui relie des machines d'un même lien et transmet leurs trames.
+- **Port** : ici, une prise du commutateur. Rien à voir avec le port de TCP, qui désigne un programme.
 
 ## Un lien n'est pas un câble
 
@@ -48,7 +49,7 @@ Une trame Ethernet montre presque tout le travail de la couche liaison. Chaque r
 titre: À quoi sert chaque champ d'une trame Ethernet
 Mettre en trame : Vers {1} | De {1} | Type {1} | Paquet IP! {2} | Contrôle {1.5} :: Le paquet devient le contenu d'une **trame**. Le récepteur sait où elle commence et où elle finit.
 Désigner les interfaces : Vers! {1} | De! {1} | Type {1} | Paquet IP {2} | Contrôle {1.5} :: Deux **adresses** : l'interface de destination, puis l'interface source. Elles ne valent que sur ce lien.
-Dire à qui remettre le contenu : Vers {1} | De {1} | Type! {1} | Paquet IP {2} | Contrôle {1.5} :: Le champ **EtherType** indique le protocole transporté : IPv4, IPv6 ou un autre. Sans lui, la machine ne saurait pas quel programme doit lire le contenu.
+Dire à qui remettre le contenu : Vers {1} | De {1} | Type! {1} | Paquet IP {2} | Contrôle {1.5} :: Le champ **EtherType** indique le protocole transporté : IPv4, IPv6 ou un autre. Sans lui, la machine ne saurait pas à quel protocole de la couche réseau remettre le contenu.
 Détecter les erreurs : Vers {1} | De {1} | Type {1} | Paquet IP {2} | Contrôle! {1.5} :: Le récepteur refait le calcul du **code de contrôle**. Si le résultat diffère, un bit au moins a été abîmé, et la trame est jetée.
 ```
 
@@ -70,7 +71,7 @@ Commuta- teur = apprend : C est au port 3 :: Même méthode : l'adresse source d
 Commuta- teur > A port 1 : un seul port :: A est déjà dans la table. B ne reçoit rien cette fois.
 ```
 
-Une trame de **diffusion**, destinée à tout le monde, part toujours sur tous les ports sauf celui d'arrivée.
+Une trame de **diffusion**, destinée à tout le monde, part sur tous les ports du même réseau local, sauf celui d'arrivée.
 
 :::exemple
 Un paquet part avec un TTL de 64. Il traverse 4 commutateurs et 2 routeurs, puis arrive.
@@ -91,7 +92,7 @@ titre: Deux adresses, deux rôles
 # Adresse MAC
 - Désigne une interface sur son lien
 - Non hiérarchique : ne dit pas où est la machine
-- Reste en général stable
+- Reste en général stable sur un réseau donné, même si un téléphone en change souvent d'un Wi-Fi à l'autre
 # Adresse IP
 - Désigne un réseau, puis une interface
 - Hiérarchique : permet de trouver le chemin
@@ -112,7 +113,7 @@ titre: Deux adresses, deux rôles
 ## Questions types
 
 ? Deux ordinateurs sont branchés sur deux commutateurs différents, eux-mêmes reliés par un câble. Sont-ils sur le même lien pour IP ?
-! Oui, sauf si des VLAN les séparent. Un commutateur transmet les trames sans modifier le paquet ni son TTL. Les deux ordinateurs se joignent donc sans routeur, et c'est la définition d'un lien.
+! Oui, dans un réseau ordinaire. Un commutateur transmet les trames sans modifier le paquet ni son TTL. Les deux ordinateurs se joignent donc sans routeur, et c'est la définition d'un lien. Une exception existe : on peut régler un commutateur pour qu'il sépare ses prises en plusieurs réseaux, les VLAN. Une fiche de sécurité leur est consacrée.
 
 ? Un commutateur reçoit une trame pour une adresse qu'il ne connaît pas. Que fait-il, et comment finira-t-il par la connaître ?
 ! Il envoie la trame sur tous les ports, sauf celui d'arrivée. Si la destination est présente, elle la reçoit. Dès qu'elle émet à son tour, par exemple pour répondre, le commutateur lit son adresse source et retient son port. Les trames suivantes ne partiront que par ce port.

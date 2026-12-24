@@ -31,7 +31,7 @@ repere 50,0.029 50 :: Avec 50 stations : le même réglage donne moins de 3 % d'
 La station part d'une idée simple. Une **collision** suggère que les stations actives sont plus nombreuses que prévu : elle devient plus prudente. Un **succès** suggère le contraire : elle devient plus audacieuse.
 
 - Après une collision : `p` devient `p/2`. Après k échecs, la probabilité est de l'ordre de `2^(−k)`.
-- Après un succès : `p` devient `min(2p, pmax)`, ou remonte directement à `pmax`.
+- Après un succès : `p` double, sans jamais dépasser une limite fixée d'avance, notée `pmax`. On écrit `min(2p, pmax)`, le plus petit des deux nombres. Certains protocoles remontent directement à `pmax`.
 
 Pour savoir si elle a échoué, la station remarque l'absence d'acquittement (sans fil), ou écoute sa propre émission (sur un câble).
 
@@ -46,7 +46,7 @@ Diviser donne vite le bon ordre de grandeur, même quand on part très loin du b
 
 ## En pratique : une fenêtre de contention
 
-Ethernet et le Wi-Fi ne tirent pas au sort à chaque tranche. Ils tirent **une seule fois** un nombre entre 0 et CW − 1, puis attendent ce nombre de tranches. Doubler CW revient à peu près à diviser `p` par deux.
+Ethernet et le Wi-Fi ne tirent pas au sort à chaque tranche. Ils tirent **une seule fois** un nombre entre 0 et CW − 1, puis attendent ce nombre de tranches. Doubler CW revient à peu près à diviser `p` par deux. En effet, avec une fenêtre de 8, on attend en moyenne 3,5 tranches. Avec une fenêtre de 16, on en attend 7,5 : on émet environ deux fois moins souvent.
 
 ```champs
 titre: La fenêtre s'élargit à chaque échec (valeurs simplifiées)
@@ -61,11 +61,11 @@ Succès, CW = 4 : 0 à 3! {4} | _ {28} :: La fenêtre revient d'un coup à sa va
 titre: Deux façons de tirer au sort
 # À chaque tranche
 - Avec une probabilité p
-- Loi géométrique
-- Attente sans limite : avec p = 1/8, encore 34 % de chances de n'avoir rien tenté après 8 tranches
+- On recommence jusqu'à réussir : c'est une loi géométrique
+- Attente sans limite : avec p = 1/8, la chance de n'avoir rien tenté après 8 tranches est (7/8)^8, soit 34 %
 # Une fois, dans CW
 - Un nombre entre 0 et CW − 1
-- Loi uniforme
+- Tous les nombres ont la même chance : c'est une loi uniforme
 - Attente bornée : avec CW = 8, la station tente sa chance en 8 tranches au plus
 ```
 
@@ -82,13 +82,15 @@ Zoé : 0-1 choc x | 1-2 oui! | 2-3 oui! | 3-4 oui! | 4-5 oui! | 5-6 choc x | 6-7
 Max : 0-1 choc x | 1-5 recul_ | 5-6 choc x | 6-8 recul_ :: Max a reculé, puis retente à la tranche 5. Il tombe sur Zoé, nouvelle collision : il recule **encore plus**. L'écart se creuse.
 ```
 
-- L'**effet de capture** : la station qui vient de réussir garde le canal pour elle pendant un moment. On le limite avec une borne **haute** `pmax`, nettement inférieure à 1.
+- L'**effet de capture** : la station qui vient de réussir garde le canal pour elle pendant un moment. On le limite avec une borne **haute** `pmax`, nettement inférieure à 1. En radio, la même expression a un autre sens : le récepteur arrive à lire le signal le plus fort malgré la collision.
 - La **famine** : une station malchanceuse recule tellement qu'elle n'émet presque plus. On l'évite avec une borne **basse** `pmin`.
 
 Un petit calcul montre l'ampleur du problème. Si Zoé émet avec p = 1/2 et Max avec p = 1/32, Zoé réussit dans 1/2 × 31/32 ≈ 48 % des tranches, et Max dans 1/32 × 1/2 ≈ 1,6 %. Zoé passe **31 fois plus souvent**.
 
 :::piege
-« Je mesure un débit supérieur à la limite théorique de 37 %, mon protocole est excellent. » Méfie-toi. Cette limite suppose beaucoup de stations qui se comportent toutes de la même façon. La dépasser peut trahir un effet de capture : une station parle seule, donc sans collision. L'équité peut sembler correcte sur une heure, si chacune domine à son tour, et être très mauvaise sur une seconde.
+« Je mesure un débit supérieur à la limite théorique de 37 %, mon protocole est excellent. » Méfie-toi. Cette limite vaut pour ALOHA discrétisé, avec beaucoup de stations qui se comportent toutes de la même façon et n'écoutent pas le canal. Avec un tel protocole, la dépasser peut trahir un effet de capture : une station parle presque seule, donc sans collision. Un protocole qui écoute avant d'émettre, comme CSMA, peut en revanche la dépasser normalement.
+
+L'équité peut sembler correcte sur une heure, si chacune domine à son tour, et être très mauvaise sur une seconde.
 :::
 
 ## À retenir
@@ -102,7 +104,7 @@ Un petit calcul montre l'ampleur du problème. Si Zoé émet avec p = 1/2 et Max
 ## Questions types
 
 ? Après une collision, une station divise sa probabilité d'émission par deux. Pourquoi ne pas la réduire seulement un peu ?
-! Le nombre de stations actives peut être bien plus grand que prévu, par exemple 100 au lieu de 5. Une petite baisse demanderait de très nombreuses collisions avant d'atteindre une valeur raisonnable. Une division répétée change d'ordre de grandeur en quelques étapes : leur nombre augmente comme le logarithme de N, et non comme N.
+! Le nombre de stations actives peut être bien plus grand que prévu, par exemple 100 au lieu de 5. Une petite baisse demanderait de très nombreuses collisions avant d'atteindre une valeur raisonnable. Une division répétée va beaucoup plus vite : en partant de 1, il suffit de 7 étapes pour passer sous 1/100, et de 10 pour passer sous 1/1000.
 
 ? Deux stations se partagent un canal. L'une vient de réussir, l'autre sort de trois collisions. Que risque-t-il d'arriver ?
 ! C'est l'effet de capture. La première garde une probabilité d'émission élevée, alors que la seconde a divisé la sienne plusieurs fois. La première réussit donc presque toujours et reste audacieuse, tandis que l'autre recule encore à chaque collision. Une borne haute sur la probabilité limite cet effet.

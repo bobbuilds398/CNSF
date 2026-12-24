@@ -1,6 +1,6 @@
 # Interroger le DNS avec dig
 
-**dig pose une question DNS et montre la réponse complète, drapeaux compris.**
+**dig est un petit programme qui s'utilise dans un terminal, la fenêtre où l'on tape des commandes. Il pose une question DNS et montre la réponse complète, drapeaux compris.**
 
 :::situation
 À 9 h, Nadia a changé l'adresse de `www.exemple.fr`. À 9 h 30, elle voit le nouveau site. Son collègue Paul, chez lui, voit encore l'ancien. Un navigateur ne dit pas pourquoi. Il faut un outil qui montre **qui** a répondu, **quoi**, et pour **combien de temps** encore.
@@ -15,7 +15,7 @@
 
 ## Lire une réponse
 
-Nadia tape `dig www.exemple.fr`. Voici l'essentiel de ce qui s'affiche :
+Dans son terminal, Nadia tape `dig www.exemple.fr`. Voici l'essentiel de ce qui s'affiche :
 
 ```
 status: NOERROR
@@ -110,10 +110,10 @@ c > p
 ```
 
 - **NXDOMAIN** : cherche une faute de frappe, ou un nom oublié dans la zone.
-- **NOERROR sans réponse**, donné par un résolveur : le nom existe, mais pas avec le type demandé. C'est le cas si tu demandes une adresse IPv6 à un site qui n'a que de l'IPv4.
-- **SERVFAIL** : le résolveur a échoué. Recommence avec `+cd`, qui lui demande de ne pas valider. Si la réponse arrive, c'est la validation DNSSEC qui échoue.
+- **NOERROR sans réponse**, donné par un résolveur : c'est la réponse NODATA, déjà vue avec le cache. Le nom existe, mais pas avec le type demandé. dig n'affiche jamais le mot NODATA : il affiche `NOERROR` et `ANSWER: 0`. C'est le cas si tu demandes une adresse IPv6 à un site qui n'a que de l'IPv4.
+- **SERVFAIL** : le résolveur a échoué. Recommence avec `+cd`, qui lui demande de ne pas valider. Si la réponse arrive, c'est la validation DNSSEC qui échoue. Si l'échec continue, la cause est ailleurs : par exemple, les serveurs de la zone sont arrêtés. Utilise alors `dig +trace`.
 
-Attention si tu interroges directement un serveur racine ou de premier niveau : NOERROR avec zéro réponse y est normal. C'est un renvoi, et les serveurs à contacter sont dans la partie `AUTHORITY`.
+Attention si tu interroges directement un serveur racine ou de premier niveau : NOERROR avec zéro réponse y est normal. C'est un renvoi, et les serveurs à contacter sont dans la partie `AUTHORITY`, que dig affiche à part de la partie `ANSWER`.
 
 :::exemple
 Retour à Nadia. L'ancienne adresse avait un TTL de 3600 secondes.

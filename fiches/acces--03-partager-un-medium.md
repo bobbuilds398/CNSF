@@ -1,6 +1,6 @@
 # Partager un médium
 
-**Quand plusieurs stations émettent sur un même canal, il faut des règles d'accès : c'est le rôle de la sous-couche MAC. On peut donner à chacune sa part, ou laisser chacune tenter sa chance.**
+**Quand plusieurs stations émettent sur un même canal, il faut des règles d'accès : c'est le rôle de la partie de la couche liaison nommée MAC. On peut donner à chacune sa part, ou laisser chacune tenter sa chance.**
 
 :::situation
 Quatre capteurs partagent un canal radio à 10 Mbit/s. Si deux capteurs parlent en même temps, leurs signaux se mélangent et le récepteur ne comprend rien : c'est une **collision**. Aucun chef ne les voit tous. Comment décider qui parle, sans gaspiller le canal ni oublier quelqu'un ?
@@ -29,7 +29,7 @@ titre: Répartir ou tenter sa chance
 - Bon pour un trafic en rafales
 ```
 
-Dans la première famille, TDMA partage le **temps** : chacun parle à son tour. FDMA partage les **fréquences** : tous parlent ensemble, chacun sur sa bande, comme des stations de radio. Le jeton donne la parole à celui qui le détient.
+Dans la première famille, TDMA partage le **temps** : chacun parle à son tour. FDMA partage les **fréquences** : tous parlent ensemble, chacun sur sa bande, comme des stations de radio. Le jeton donne la parole à celui qui le détient. ALOHA, CSMA et le jeton sont expliqués dans les fiches suivantes.
 
 ## TDMA : chacun sa tranche
 
@@ -56,14 +56,14 @@ Annonce, 8 bits : 0 | 1! | 0 | 1! | 0 | 0 | 0 | 1! :: Les stations 1, 3 et 7 éc
 Données : Trame de 1! | Trame de 3! | Trame de 7! :: Elles émettent dans l'ordre annoncé, sans se heurter. Puis une nouvelle annonce commence.
 ```
 
-Il n'y a **pas de collision**, mais les N bits sont payés à chaque fois. Avec 100 stations et des trames de 100 bits, une station seule envoie 100 bits utiles pour 200 bits de canal : la moitié est perdue. Si les 100 stations émettent, l'annonce ne coûte plus que 100 bits sur 10 100, soit environ 1 %.
+Il n'y a **pas de collision**, mais les N bits sont payés à chaque fois. Avec 100 stations et des trames de 100 bits, une station seule envoie 100 bits utiles pour 200 bits de canal : la moitié est perdue. Si les 100 stations émettent, il y a 100 × 100 = 10 000 bits utiles pour les mêmes 100 bits d'annonce. L'annonce ne coûte plus que 100 bits sur 10 100, soit environ 1 %.
 
 ## Mesurer : utilisation et équité
 
 Deux nombres jugent un partage.
 
 - L'**utilisation** est le débit utile total divisé par le débit maximal du canal. Elle dit si le canal est bien rempli.
-- L'**équité** de Jain, `F = (Σx)² / (N · Σx²)`, dit si les parts sont proches. Le signe Σ veut dire « somme », et `x` est le débit de chaque station. F vaut 1 si tous ont le même débit, et 1/N si une seule station prend tout.
+- L'**équité** de Jain, `F = (Σx)² / (N · Σx²)`, dit si les parts sont proches. Le signe Σ veut dire « somme », `x` est le débit de chaque station et N leur nombre. En haut, on additionne les débits, puis on met le total au carré. En bas, on met chaque débit au carré, puis on additionne. F vaut 1 si tous ont le même débit, et 1/N si une seule station prend tout.
 
 :::exemple
 Les quatre capteurs obtiennent 1, 2, 2 et 3 Mbit/s sur le canal à 10 Mbit/s.

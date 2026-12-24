@@ -365,8 +365,8 @@
     "id": "sec-16",
     "category": "dnssec",
     "theme": "Validation",
-    "question": "Un ordinateur ne valide pas lui-même les signatures DNSSEC. Il fait confiance au résolveur, qui les valide pour lui. Quel segment reste sans protection ?",
-    "explanation": "L'ordinateur doit pouvoir faire confiance à ce dernier segment, ou valider lui-même.",
+    "question": "Un ordinateur ne valide pas lui-même les signatures DNSSEC. Il fait confiance au résolveur, qui les valide pour lui. Quelle partie du trajet reste sans protection ?",
+    "explanation": "L'ordinateur doit pouvoir faire confiance à cette dernière partie du trajet, ou valider lui-même.",
     "source": "RFC 4035, sections 3.2.1 et 4.9 ; RFC 3225",
     "level": "avance",
     "options": [
@@ -406,7 +406,7 @@
       1
     ],
     "options_explanations": [
-      "Faux : ce serait un code d'authentification, pas une signature.",
+      "Faux : avec une clé partagée, chacun des deux aurait pu produire le message. On ne saurait donc pas prouver lequel l'a fait. Une signature utilise une clé que le signataire est seul à posséder.",
       "Juste : la vérification échoue si l'un ou l'autre ne correspond pas.",
       "Faux : la clé privée sert à signer et ne quitte pas son propriétaire.",
       "Faux : le destinataire n'intervient pas dans la signature."
@@ -418,11 +418,10 @@
     "theme": "Cryptographie",
     "question": "Quelles propriétés attend-on d'une fonction de hachage cryptographique ?",
     "explanation": "On signe l'empreinte, plus courte que le message. C'est sûr, car on ne sait pas fabriquer deux messages de même empreinte.",
-    "source": "NIST FIPS 180-4 ; NIST SP 800-107 rev. 1, section 4",
+    "source": "NIST FIPS 180-4 ; RFC 4949, entrée « cryptographic hash »",
     "level": "base",
     "no_expand": [
       "SHA",
-      "SP",
       "FIPS"
     ],
     "options": [
@@ -437,7 +436,7 @@
     ],
     "options_explanations": [
       "Faux : un seul bit changé donne une empreinte très différente.",
-      "Faux : l'empreinte a une taille fixe, 256 bits pour SHA-256.",
+      "Faux : l'empreinte a une taille fixe. Elle fait par exemple 256 bits avec SHA-256, une fonction de hachage très utilisée.",
       "Juste : la fonction est à sens unique.",
       "Juste : sans cela, aucune vérification ne serait possible."
     ]
@@ -462,7 +461,7 @@
     "options_explanations": [
       "Faux : un certificat de site web porte en général sur un nom.",
       "Faux : il n'atteste rien sur le contenu.",
-      "Faux : il ne contient que la clé publique et ne dit rien du transport de la clé privée.",
+      "Faux : il contient la clé publique, jamais la clé privée, et ne dit rien du transport de celle-ci.",
       "Juste : le tiers signe cette association avec sa propre clé privée."
     ]
   },

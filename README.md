@@ -9,7 +9,7 @@ Site de révision en français, pensé pour le téléphone : 57 fiches (dont la 
 | Catégorie | Sujets | Bases | Avancé |
 | --- | --- | --- | --- |
 | Communication et couches | pile, sablier, multiplexage, HTTP, observation du trafic, citer ses sources | 24 | 6 |
-| DNS | espace de noms, résolution, cache, faiblesses, usurpation, dig | 9 | 13 |
+| DNS | espace de noms, résolution, cache, faiblesses, usurpation, dig | 13 | 9 |
 | DNSSEC | cryptographie asymétrique, chaîne de confiance, zone signée, résolveur validant | 10 | 13 |
 | Couche transport | bit alterné, fenêtre glissante, états de TCP, congestion, Tahoe, Reno, Vegas | 15 | 18 |
 | Couche réseau | circuits virtuels, datagrammes, plus long préfixe, adresses, NAT | 12 | 13 |

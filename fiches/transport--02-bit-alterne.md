@@ -64,17 +64,19 @@ Il faut donc mesurer le RTT. Mais un message retransmis fausse la mesure :
 titre: Un ACK ambigu après une retransmission
 acteurs: Émetteur | Récepteur
 Émetteur > Récepteur : message, à 0 ms :: L'original part.
-Émetteur = 100 ms : minuteur expiré :: Le délai était trop court, mais l'émetteur l'ignore.
+Émetteur = 100 ms : minuteur expiré :: Aucun ACK n'est arrivé après 100 ms. Le message est-il perdu, ou l'ACK est-il seulement en retard ? L'émetteur ne peut pas le savoir.
 Émetteur > Récepteur : copie, à 100 ms :: La copie part, avec le même numéro.
 Récepteur > Émetteur : ACK, arrivé à 110 ms :: Répond-il à l'original ou à la copie ? Le RTT vaut 110 ms dans le premier cas, 10 ms dans le second. Rien ne permet de trancher.
 ```
 
-TCP ignore donc les mesures faites sur un segment retransmis : c'est la **règle de Karn**. Une autre solution lève le doute. L'émetteur écrit l'heure d'envoi dans son message, et le récepteur renvoie cette date telle quelle. L'émetteur compare avec sa propre horloge : **une seule horloge** suffit, les deux machines n'ont pas besoin d'être à la même heure.
+TCP écarte donc les mesures faites sur un segment retransmis : c'est la **règle de Karn**. Une autre solution lève le doute. L'émetteur écrit l'heure d'envoi dans son message, et le récepteur renvoie cette date telle quelle. L'émetteur compare avec sa propre horloge : **une seule horloge** suffit, les deux machines n'ont pas besoin d'être à la même heure.
+
+Quand le minuteur expire, TCP **double** aussi le délai avant l'essai suivant : 1 s, 2 s, 4 s, 8 s. Si le réseau est saturé, les copies s'espacent au lieu de l'encombrer davantage.
 
 ## La limite : on attend presque tout le temps
 
 :::exemple
-Envoyer un message prend 1 ms, et le RTT est de 19 ms. L'ACK est si court qu'on néglige sa durée.
+Déposer tous les bits d'un message sur le lien prend 1 ms. Ensuite, ils voyagent jusqu'au récepteur, puis l'ACK revient : cet aller-retour, le RTT, dure 19 ms. L'ACK est si court qu'on néglige sa durée d'envoi.
 
 - Un cycle complet dure 1 + 19 = **20 ms**.
 - Le lien ne travaille que pendant 1 ms.
