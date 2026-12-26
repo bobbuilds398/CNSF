@@ -12,7 +12,7 @@ Un programme de messagerie envoie « Bonjour » puis « Ça va ? » en deux fois
 - **Segment** : le morceau de flux que TCP met dans un paquet, avec un en-tête.
 - **Numéro de séquence** : le rang, dans le flux, du premier octet du segment.
 - **ACK** : la confirmation. Elle donne le **prochain octet attendu**.
-- **Drapeau** : un bit de l'en-tête, comme SYN, ACK, FIN ou RST.
+- **Flag** (drapeau) : un bit de l'en-tête, comme SYN, ACK, FIN ou RST.
 
 ## Un flux, pas des messages
 
@@ -29,15 +29,15 @@ Une lecture rend ce qui est disponible à cet instant. L'application doit donc m
 
 ## L'en-tête
 
-Il n'existe **qu'un seul format** de segment. Les drapeaux disent s'il ouvre, confirme, ferme ou interrompt.
+Il n'existe **qu'un seul format** de segment. Les flags disent s'il ouvre, confirme, ferme ou interrompt.
 
 ```champs
 titre: L'en-tête TCP, par lignes de 32 bits
 Ligne 1 : Port source | Port destination :: Les deux ports désignent les programmes, un de chaque côté.
 Ligne 2 : Numéro de séquence! :: Le rang du premier octet transporté par ce segment.
-Ligne 3 : Numéro d'acquittement! :: Le prochain octet attendu. Il n'est valable que si le drapeau ACK vaut 1.
-Ligne 4 : Data / Offset {4} | Rés. {4}~ | Drapeaux {8}! | Fenêtre {16} :: Data Offset donne la longueur de l'en-tête. « Rés. » marque 4 bits réservés pour de futurs usages : on les laisse en principe à 0. La fenêtre donne l'espace libre chez **celui qui envoie** ce segment.
-Ligne 5 : Somme de contrôle | Pointeur urgent~ :: La somme de contrôle détecte une corruption. Le pointeur urgent signale des données pressées. Il ne compte que si un drapeau l'indique, et il est très peu utilisé.
+Ligne 3 : Numéro d'acquittement! :: Le prochain octet attendu. Il n'est valable que si le flag ACK vaut 1.
+Ligne 4 : Data / Offset {4} | Rés. {4}~ | Flags {8}! | Fenêtre {16} :: Data Offset donne la longueur de l'en-tête. « Rés. » marque 4 bits réservés pour de futurs usages : on les laisse en principe à 0. La fenêtre donne l'espace libre chez **celui qui envoie** ce segment.
+Ligne 5 : Checksum | Pointeur urgent~ :: Le checksum (somme de contrôle) détecte une corruption. Le pointeur urgent signale des données pressées. Il ne compte que si un flag l'indique, et il est très peu utilisé.
 Ligne 6 et suivantes : Options, de 0 à 40 octets~ :: Leur longueur varie. C'est pour cela qu'il faut Data Offset.
 ```
 
@@ -56,7 +56,7 @@ Serveur > Client : ACK 1501 :: Tout est arrivé jusqu'à 1500, le serveur attend
 Client x> Serveur : n° 1501, 500 octets :: Les octets 1501 à 2000 se perdent.
 Client > Serveur : n° 2001, 500 octets :: Les octets 2001 à 2500 arrivent. Il y a un trou avant eux.
 Serveur > Client : ACK 1501 :: Le serveur attend toujours 1501. L'ACK ne peut pas dépasser le trou.
-Client = le délai expire :: Un seul ACK dupliqué ne suffit pas pour conclure. C'est donc le minuteur qui déclenche le renvoi.
+Client = timeout :: Un seul duplicate ACK, c'est-à-dire un ACK répété, ne suffit pas pour conclure. C'est donc le timeout (délai expiré) qui déclenche le renvoi.
 Client > Serveur : n° 1501, 500 octets :: Le même numéro, car ce sont les mêmes octets.
 Serveur > Client : ACK 2501 :: Le serveur avait gardé les octets 2001 à 2500. Le trou comblé, il confirme tout jusqu'à 2500.
 ```
@@ -77,8 +77,8 @@ Après SYN = 1000, un client envoie 500 octets, puis un FIN.
 | Besoin | Réponse de TCP |
 | --- | --- |
 | Fiabilité et ordre | Numéros, ACK, retransmission |
-| Récepteur lent | Fenêtre annoncée |
-| Réseau chargé | Fenêtre de congestion |
+| Récepteur lent | Flow control (contrôle de flux), par la fenêtre annoncée |
+| Réseau chargé | Congestion window (fenêtre de congestion) |
 | Se mettre d'accord au départ | SYN, puis SYN+ACK, puis ACK |
 | Fin propre | FIN dans chaque sens (« je n'ai plus rien à envoyer »), puis TIME-WAIT |
 

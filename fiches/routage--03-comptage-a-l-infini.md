@@ -1,15 +1,15 @@
 <!-- avancé -->
-# Comptage à l'infini
+# Count to infinity (comptage à l'infini)
 
-**Après une panne, deux routeurs peuvent se renvoyer une route périmée et augmenter sa distance pas à pas, longtemps, voire sans fin.**
+**Après une panne, deux routeurs peuvent se renvoyer une route périmée et augmenter sa distance pas à pas, longtemps, voire sans fin. C'est le count to infinity (comptage à l'infini).**
 
 :::situation
-Trois routeurs utilisent un vecteur de distances. Le lien x–y coûte 1, le lien y–z coûte 1, et un vieux lien de secours x–z coûte 65. Un coup de pelleteuse coupe x–y. Le lien de secours fonctionne, et il suffirait de l'utiliser. Pourtant, il faut 65 changements de table avant que tout soit correct, et pendant ce temps les paquets pour x n'arrivent pas.
+Trois routeurs utilisent un protocole distance vector (vecteur de distances). Le lien x–y coûte 1, le lien y–z coûte 1, et un vieux lien de secours x–z coûte 65. Un coup de pelleteuse coupe x–y. Le lien de secours fonctionne, et il suffirait de l'utiliser. Pourtant, il faut 65 changements de table avant que tout soit correct, et pendant ce temps les paquets pour x n'arrivent pas.
 :::
 
 ## Les mots à connaître
 
-- **Vecteur de distances** (*distance vector*) : la liste des distances qu'un routeur annonce à ses voisins, sans dire par où il passe.
+- **Distance vector** (vecteur de distances) : la liste des distances qu'un routeur annonce à ses voisins, sans dire par où il passe.
 - **Route périmée** : une route qui a été vraie, mais qui utilise un lien tombé depuis.
 - **Boucle de routage** : des routeurs qui se renvoient un paquet en rond.
 
@@ -81,15 +81,15 @@ Pendant tout ce temps, y envoie à z les paquets pour x, et z les renvoie à y. 
 
 | Parade | Règle | Limite |
 | --- | --- | --- |
-| Horizon partagé (*split horizon*) | Ne pas annoncer une route au voisin qui l'a fournie | Boucles à deux seulement |
-| Retour empoisonné (*poison reverse*) | L'annoncer à ce voisin, avec un coût infini | Idem, et messages plus gros |
-| Mises à jour déclenchées (*triggered updates*) | Annoncer un changement sans attendre | Réduit le risque sans l'annuler |
+| Split horizon (horizon partagé) | Ne pas annoncer une route au voisin qui l'a fournie | Boucles à deux seulement |
+| Poison reverse (retour empoisonné) | L'annoncer à ce voisin, avec un coût infini | Idem, et messages plus gros |
+| Triggered updates (mises à jour déclenchées) | Annoncer un changement sans attendre | Réduit le risque sans l'annuler |
 | Infini petit, comme 16 dans RIP | Arrêter le comptage tôt | 15 sauts au plus |
 
-Avec l'horizon partagé, un routeur envoie donc un vecteur **différent à chaque voisin**. Reprenons la même panne avec le retour empoisonné.
+Avec le split horizon, un routeur envoie donc un distance vector **différent à chaque voisin**. Reprenons la même panne avec le poison reverse.
 
 ```echange
-titre: La même panne, avec le retour empoisonné
+titre: La même panne, avec le poison reverse
 acteurs: x | y | z
 z > y : x à l'infini :: Avant la panne, z joint x par y. Il dit donc à y : « ne compte pas sur moi ».
 y = x perdu, aucun détour :: Le lien tombe. y ne trouve aucune autre route, et ne se fait pas piéger.
@@ -124,26 +124,26 @@ x - z
 Chacun annonce la route à un voisin **autre** que celui qui l'a fournie. La règle est respectée, et pourtant l'information tourne. La distance augmente de **3 par tour** : x passe à 3, 6, 9, 12, puis 15. Ensuite, y calcule 16 : dans RIP, c'est l'infini, et la route disparaît enfin.
 
 :::piege
-« L'horizon partagé supprime le comptage à l'infini. » Il supprime seulement les boucles à **deux** routeurs. Dès que la boucle en compte trois, il faut une autre protection, comme un infini fixé d'avance.
+« Le split horizon supprime le count to infinity. » Il supprime seulement les boucles à **deux** routeurs. Dès que la boucle en compte trois, il faut une autre protection, comme un infini fixé d'avance.
 :::
 
 ## À retenir
 
 - La cause : un voisin annonce une route **sans dire qu'elle passe par toi**.
 - S'il reste un autre chemin, le comptage finit par s'arrêter, mais trop **tard**. Sinon, seul un infini fixé d'avance l'arrête.
-- L'horizon partagé et le retour empoisonné ne règlent que les boucles à deux.
-- Un protocole à état de liens évite ce comptage, car chaque routeur possède la carte.
+- Le split horizon et le poison reverse ne règlent que les boucles à deux.
+- Un protocole **link state** (état de liens) évite ce comptage, car chaque routeur possède la carte.
 
 ## Questions types
 
 ? Trois routeurs sont en ligne : x–y coûte 1 et y–z coûte 1. Le lien x–y tombe, et aucune parade n'est active. Quelle annonce trompe y, et que se passe-t-il ensuite ?
 ! L'annonce de z : « je connais x, à une distance de 2 ». Cette route passe par y lui-même, mais l'annonce ne le dit pas. y calcule 1 + 2 = 3 et prévient z, qui passe à 4. y passe alors à 5, et ainsi de suite. Comme aucun autre chemin n'existe, seul un infini fixé d'avance arrête le comptage.
 
-? Pourquoi l'horizon partagé ne règle-t-il pas une boucle à trois routeurs ?
+? Pourquoi le split horizon ne règle-t-il pas une boucle à trois routeurs ?
 ! La règle interdit seulement de rendre une route au voisin qui l'a fournie. Dans un triangle, x reçoit la route de z et l'annonce à y, qui l'annonce à z. Personne ne la rend à celui qui la lui a donnée. La règle ne bloque donc rien, et l'information périmée fait le tour.
 
-? Quelle différence y a-t-il entre l'horizon partagé et le retour empoisonné ?
-! Avec l'horizon partagé, le routeur se tait : il n'annonce pas la route au voisin qui l'a fournie. Avec le retour empoisonné, il annonce explicitement un coût infini. Le voisin sait alors tout de suite que cette route est inutilisable pour lui, ce qui coupe aussitôt une boucle à deux. En échange, les messages sont plus gros.
+? Quelle différence y a-t-il entre le split horizon et le poison reverse ?
+! Avec le split horizon, le routeur se tait : il n'annonce pas la route au voisin qui l'a fournie. Avec le poison reverse, il annonce explicitement un coût infini. Le voisin sait alors tout de suite que cette route est inutilisable pour lui, ce qui coupe aussitôt une boucle à deux. En échange, les messages sont plus gros.
 
 ? Pourquoi l'infini vaut-il 16 dans RIP, et pas 1000 ?
 ! C'est un compromis. Plus l'infini est petit, plus le comptage s'arrête vite après une panne. Mais il doit rester plus grand que tous les chemins réels, sinon des destinations valables deviennent inaccessibles. Avec 16, le comptage est court, et le réseau est limité à 15 sauts.

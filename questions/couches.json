@@ -52,14 +52,14 @@
     "category": "couches",
     "theme": "Modèle TCP/IP",
     "question": "Quel service la couche réseau d'Internet rend-elle à la couche transport ?",
-    "explanation": "IP est un service « au mieux » : des paquets peuvent se perdre, se dupliquer ou se doubler. Les extrémités corrigent si l'application en a besoin.",
+    "explanation": "IP est un service best effort : des paquets peuvent se perdre, se dupliquer ou se doubler. Les extrémités corrigent si l'application en a besoin.",
     "source": "RFC 1122, section 1.1.3",
     "level": "base",
     "options": [
-      "Un acheminement ordonné, avec retransmission des paquets perdus",
+      "Un envoi ordonné, avec retransmission des paquets perdus",
       "Un circuit réservé entre les deux machines pendant l'échange",
       "Une liaison directe entre deux machines reliées par le même câble",
-      "Un acheminement de proche en proche, sans garantie de livraison ni d'ordre"
+      "Un envoi de proche en proche, sans garantie de livraison ni d'ordre"
     ],
     "answers": [
       3
@@ -68,7 +68,7 @@
       "Faux : c'est ce que TCP construit au-dessus.",
       "Faux : IP traite chaque paquet séparément, sans réservation.",
       "Faux : c'est le rôle de la couche liaison.",
-      "Juste : c'est le service « au mieux »."
+      "Juste : c'est le service best effort (au mieux)."
     ]
   },
   {
@@ -76,7 +76,7 @@
     "category": "couches",
     "theme": "Modèle TCP/IP",
     "question": "Quelles fonctions TCP assure-t-il, contrairement à UDP ?",
-    "explanation": "TCP fournit un flux fiable et ordonné. UDP se limite au multiplexage par ports et à une somme de contrôle.",
+    "explanation": "TCP fournit un flux fiable et ordonné. UDP se limite au multiplexage par ports et à un checksum (somme de contrôle).",
     "source": "RFC 9293, section 2.2",
     "level": "base",
     "options": [
@@ -115,7 +115,7 @@
     ],
     "options_explanations": [
       "Faux : il a besoin de la couche liaison pour recevoir et émettre, et peut ignorer le transport.",
-      "Faux : c'est le cas d'un commutateur, qui ne lit pas les adresses IP.",
+      "Faux : c'est le cas d'un switch (commutateur), qui ne lit pas les adresses IP.",
       "Faux : seules les extrémités ont besoin de toute la pile pour cet échange.",
       "Juste : il reçoit une trame, lit la destination IP, puis émet une nouvelle trame."
     ]
@@ -180,7 +180,7 @@
       "Elle lit le champ Protocole de l'en-tête IPv4",
       "Elle lit le numéro de port de destination",
       "Elle lit l'EtherType de la trame reçue",
-      "Elle essaie TCP, puis UDP si la somme de contrôle est fausse"
+      "Elle essaie TCP, puis UDP si le checksum (somme de contrôle) est faux"
     ],
     "answers": [
       0
@@ -245,12 +245,12 @@
     "category": "couches",
     "theme": "Résolution d'adresses",
     "question": "Une machine envoie un paquet à une destination située hors de son réseau local. Quelle adresse MAC de destination met-elle dans la trame ?",
-    "explanation": "La question est toujours celle du prochain saut. Si la destination n'est pas voisine, ce saut est le routeur, alors que l'adresse IP reste celle de la destination finale.",
+    "explanation": "La question est toujours celle du next hop. Si la destination n'est pas voisine, le next hop est le routeur, alors que l'adresse IP reste celle de la destination finale.",
     "source": "RFC 1122, section 3.3.1.1",
     "level": "base",
     "options": [
       "Celle de son routeur de sortie",
-      "L'adresse de diffusion du réseau local",
+      "L'adresse de broadcast (diffusion) du réseau local",
       "Celle de la machine finale",
       "Celle du serveur DNS configuré"
     ],
@@ -258,7 +258,7 @@
       0
     ],
     "options_explanations": [
-      "Juste : c'est le prochain saut.",
+      "Juste : c'est le next hop (prochain saut).",
       "Faux : toutes les machines recevraient le paquet sans devoir le relayer.",
       "Faux : elle n'est pas joignable directement et son adresse MAC reste inconnue.",
       "Faux : il ne sert qu'à résoudre les noms."
@@ -268,7 +268,7 @@
     "id": "cou-12",
     "category": "couches",
     "theme": "Architecture d'Internet",
-    "question": "Selon le principe de bout en bout, où placer le contrôle final de la bonne réception des données ?",
+    "question": "Selon le principe end-to-end (de bout en bout), où placer le contrôle final de la bonne réception des données ?",
     "explanation": "Des contrôles à chaque saut améliorent les performances, mais ne remplacent pas la vérification aux extrémités.",
     "source": "RFC 1958, section 2.3",
     "level": "avance",
@@ -276,7 +276,7 @@
       "Dans le premier routeur du chemin",
       "Dans les machines situées aux extrémités",
       "Dans chaque routeur du chemin",
-      "Dans les commutateurs du réseau local"
+      "Dans les switches (commutateurs) du réseau local"
     ],
     "answers": [
       1
@@ -341,7 +341,7 @@
     "id": "cou-15",
     "category": "couches",
     "theme": "Architecture d'Internet",
-    "question": "On compare souvent l'architecture d'Internet à un sablier. Que désigne sa partie la plus étroite ?",
+    "question": "On compare souvent l'architecture d'Internet à un sablier (hourglass). Que désigne sa partie la plus étroite ?",
     "explanation": "Beaucoup de technologies de liaison en bas, beaucoup d'applications en haut, et un seul protocole au milieu. On peut donc innover en haut et en bas sans toucher au centre.",
     "source": "S. Deering, Watching the Waist of the Protocol Hourglass, IETF 51, 2001",
     "level": "base",
@@ -380,10 +380,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : elles ne connaissent en général que leur premier routeur. Chaque routeur, lui, choisit seulement le prochain saut.",
+      "Faux : elles ne connaissent en général que leur premier routeur. Chaque routeur, lui, choisit seulement le next hop (prochain saut).",
       "Juste : une retransmission arrive souvent trop tard pour la voix.",
       "Juste : les routeurs n'ont pas à le connaître.",
-      "Faux : ils le peuvent, c'est le principe du service au mieux."
+      "Faux : ils le peuvent, c'est le principe du service best effort (au mieux)."
     ]
   },
   {
@@ -422,7 +422,7 @@
       "Un proxy HTTP",
       "Un serveur de messagerie",
       "Un routeur, quand il relaie un paquet",
-      "Un commutateur Ethernet"
+      "Un switch (commutateur) Ethernet"
     ],
     "answers": [
       0,
@@ -439,12 +439,12 @@
     "id": "cou-19",
     "category": "couches",
     "theme": "Principe des couches",
-    "question": "TCP calcule sa somme de contrôle en y incluant les adresses IP. Pourquoi est-ce une entorse au modèle en couches ?",
+    "question": "TCP calcule son checksum (somme de contrôle) en y incluant les adresses IP. Pourquoi est-ce une entorse au modèle en couches ?",
     "explanation": "Ce calcul utilise un pseudo-en-tête. C'est une des raisons pour lesquelles un NAT doit aussi corriger l'en-tête TCP ou UDP.",
     "source": "RFC 9293, section 3.1 ; RFC 768",
     "level": "avance",
     "options": [
-      "Le réseau vérifie lui-même la somme de contrôle à chaque saut",
+      "Le réseau vérifie lui-même le checksum à chaque saut",
       "Le transport modifie l'en-tête réseau avant l'envoi du paquet",
       "Le transport dépend d'informations qui appartiennent à l'en-tête réseau",
       "Le réseau doit lire l'en-tête du transport pour choisir la route"
@@ -453,7 +453,7 @@
       2
     ],
     "options_explanations": [
-      "Faux : les routeurs ne vérifient pas celle de TCP.",
+      "Faux : les routeurs ne vérifient pas celui de TCP.",
       "Faux : TCP lit ces adresses, il ne les modifie pas.",
       "Juste : changer d'adresses oblige alors à recalculer un champ de TCP.",
       "Faux : la route dépend de l'adresse de destination."
@@ -536,13 +536,13 @@
     "category": "couches",
     "theme": "Normalisation",
     "question": "À l'IETF, comment l'approbation d'un standard est-elle décidée ?",
-    "explanation": "L'IETF travaille par consensus. Avant la décision de l'IESG, un dernier appel permet à toute la communauté de réagir. Une position « Discuss » bloque le document tant que le point soulevé n'est pas résolu.",
+    "explanation": "L'IETF travaille par rough consensus (consensus approximatif) : les objections sérieuses doivent avoir été examinées. Avant la décision de l'IESG, un Last Call (dernier appel) permet à toute la communauté de réagir. Une position « Discuss » bloque le document tant que le point soulevé n'est pas résolu.",
     "source": "RFC 2026, section 6.1.2 ; RFC 7282 ; IESG, Ballot Procedures for Documents, 2025",
     "level": "avance",
     "options": [
       "Vote pondéré des entreprises membres, selon leur cotisation annuelle",
       "Décision de l'ICANN, après une consultation des opérateurs",
-      "Consensus approximatif du groupe de travail, puis évaluation par l'IESG",
+      "Rough consensus du groupe de travail, puis évaluation par l'IESG",
       "Vote à la majorité des participants, puis validation par les États"
     ],
     "answers": [
@@ -589,7 +589,7 @@
     "level": "base",
     "options": [
       "Comme un en-tête à remplacer, dont elle garde les champs utiles",
-      "Comme une charge utile opaque, à laquelle elle ajoute son en-tête",
+      "Comme un payload (charge utile) opaque, auquel elle ajoute son en-tête",
       "Comme un message à chiffrer, avant de le passer plus bas",
       "Comme un message à analyser, dont elle adapte le contenu"
     ],
@@ -706,12 +706,12 @@
     "id": "cou-30",
     "category": "couches",
     "theme": "Observer le trafic",
-    "question": "Un ordinateur branché sur un commutateur lance Wireshark. Pourquoi ne voit-il pas les échanges de ses voisins entre eux ?",
-    "explanation": "Pour observer ce trafic légitimement, l'administrateur configure sur le commutateur une prise qui reçoit une copie des trames. On l'appelle port de recopie.",
+    "question": "Un ordinateur branché sur un switch (commutateur) lance Wireshark. Pourquoi ne voit-il pas les échanges de ses voisins entre eux ?",
+    "explanation": "Pour observer ce trafic légitimement, l'administrateur configure sur le switch une prise qui reçoit une copie des trames. C'est le port mirroring (recopie de port).",
     "source": "Wireshark User's Guide, partie 4 ; IEEE 802.1D-2004, article 7.7",
     "level": "avance",
     "options": [
-      "Le commutateur n'envoie ces trames que vers les prises concernées",
+      "Le switch n'envoie ces trames que vers les prises concernées",
       "Les échanges entre voisins sont toujours chiffrés sur un réseau filaire",
       "Wireshark cache par défaut les paquets des autres machines",
       "La carte réseau efface les trames des autres après lecture"
@@ -720,7 +720,7 @@
       0
     ],
     "options_explanations": [
-      "Juste : l'ordinateur ne reçoit que ses propres trames et celles adressées à tous ou à un groupe. Seule exception, passagère : si le commutateur ne sait pas encore où est le destinataire, il envoie la trame partout.",
+      "Juste : l'ordinateur ne reçoit que ses propres trames et celles adressées à tous ou à un groupe. Seule exception, passagère : si le switch ne sait pas encore où est le destinataire, il envoie la trame partout.",
       "Faux : Ethernet ne chiffre rien par défaut.",
       "Faux : il affiche tout ce que la carte reçoit.",
       "Faux : ces trames n'arrivent même pas jusqu'à elle."

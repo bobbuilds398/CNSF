@@ -26,7 +26,7 @@ Après, les données d'origine : SOA | NS | A de www :: Rien n'a changé ici. Un
 Après, les ajouts : DNSKEY! | RRSIG! | NSEC! :: Les clés publiques, une signature par ensemble d'enregistrements, et les preuves qu'un nom n'existe pas.
 ```
 
-La zone signe tout ce dont elle est responsable. Elle ne signe pas les NS qui délèguent une sous-zone, ni les *glue records* (enregistrements de rattachement) qui les accompagnent.
+La zone signe tout ce dont elle est responsable. Elle ne signe pas les NS qui délèguent une sous-zone, ni les **glue records** (enregistrements de rattachement) qui les accompagnent.
 
 ```flux
 titre: Les cinq étapes, dans l'ordre
@@ -93,16 +93,16 @@ ds > sig : oui
 sig > ok : oui
 sig > ko : non
 étape q > ds :: Le résolveur cherche d'abord si la zone est censée être signée.
-étape ds > ins :: Le parent **prouve** qu'il n'y a pas de DS. La zone n'est pas signée. La réponse est acceptée, sans garantie et sans le drapeau `ad`.
+étape ds > ins :: Le parent **prouve** qu'il n'y a pas de DS. La zone n'est pas signée. La réponse est acceptée, sans garantie et sans le flag (drapeau) `ad`.
 étape ds > sig :: Un DS existe. La zone doit donc fournir des clés et des signatures correctes.
-étape sig > ok :: Tout correspond. Le résolveur active le drapeau `ad`, qui veut dire « j'ai validé ».
+étape sig > ok :: Tout correspond. Le résolveur active le flag `ad`, qui veut dire « j'ai validé ».
 étape ! sig > ko :: Une signature est fausse, expirée ou absente. Le résolveur bloque la réponse et renvoie SERVFAIL.
 ```
 
 Un seul résolveur validant protège **tous ses clients**, même un vieux téléphone qui ne sait rien de DNSSEC.
 
 :::piege
-« La réponse contient un RRSIG, donc elle est validée. » Non : la signature est là, mais rien ne dit que quelqu'un l'a **vérifiée**. L'indice à chercher avec `dig +dnssec` est le drapeau `ad`.
+« La réponse contient un RRSIG, donc elle est validée. » Non : la signature est là, mais rien ne dit que quelqu'un l'a **vérifiée**. L'indice à chercher avec `dig +dnssec` est le flag `ad`.
 :::
 
 ## Ce qui reste exposé
@@ -122,7 +122,7 @@ r > w
 w > o
 x !> w
 étape z > r : vérifié :: Toute modification serait détectée grâce aux signatures.
-étape r > w > o :: Ce trajet n'est **pas vérifié**. Ton ordinateur croit la réponse et le drapeau `ad`, sans pouvoir les contrôler.
+étape r > w > o :: Ce trajet n'est **pas vérifié**. Ton ordinateur croit la réponse et le flag `ad`, sans pouvoir les contrôler.
 étape ! x > w :: Un attaquant placé sur ce trajet, par exemple sur un Wi-Fi public, peut envoyer une fausse réponse à la place du résolveur. Il n'a pas besoin de pirater l'ordinateur.
 ```
 
@@ -133,7 +133,7 @@ Il existe deux solutions : valider les signatures **sur la machine** elle-même,
 - Une zone signée sans DS est vue comme une zone non signée.
 - On signe, on vérifie tous les serveurs, on attend l'expiration des anciennes copies, et **seulement ensuite** on publie le DS.
 - Après chaque modification, on augmente le numéro de série, puis on signe de nouveau.
-- Le drapeau `ad` signale une réponse validée. SERVFAIL signale une chaîne cassée.
+- Le flag `ad` signale une réponse validée. SERVFAIL signale une chaîne cassée.
 - Le trajet entre le résolveur et l'ordinateur reste à protéger.
 
 ## Questions types
@@ -142,7 +142,7 @@ Il existe deux solutions : valider les signatures **sur la machine** elle-même,
 ! Dès que le DS existe chez le parent, les résolveurs validants exigent une chaîne valide. Si la zone n'est pas encore bien signée, ils répondent SERVFAIL et le site devient injoignable. Avant cela, une erreur de signature ne gêne personne, car la zone est vue comme non signée. On attend aussi que les anciennes copies sans signature aient quitté les caches, sinon elles seraient rejetées à leur tour.
 
 ? Un domaine n'utilise pas DNSSEC. Un résolveur validant renvoie-t-il une erreur ?
-! Non, si le parent prouve qu'il n'y a pas de DS. Le résolveur sait alors que l'absence de signature est normale. Il accepte la réponse, sans protection et sans le drapeau ad.
+! Non, si le parent prouve qu'il n'y a pas de DS. Le résolveur sait alors que l'absence de signature est normale. Il accepte la réponse, sans protection et sans le flag ad.
 
 ? Une zone est signée à la main. On modifie une adresse et on oublie de signer de nouveau. Que se passe-t-il ?
 ! L'ancien RRSIG ne correspond plus à la nouvelle adresse. Si le DS est publié, les résolveurs validants détectent l'écart et répondent SERVFAIL. Il fallait augmenter le numéro de série du SOA, puis signer de nouveau avant de publier.

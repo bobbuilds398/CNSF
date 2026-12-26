@@ -47,7 +47,7 @@ L'interface logicielle existe en deux versions.
 | TUN | Des paquets IP | Réseau |
 | TAP | Des trames Ethernet | Liaison |
 
-Aucune des deux ne chiffre : c'est le programme VPN qui s'en charge. TUN suffit dans la plupart des cas. TAP sert quand il faut prolonger le réseau local lui-même, avec ses diffusions.
+Aucune des deux ne chiffre : c'est le programme VPN qui s'en charge. TUN suffit dans la plupart des cas. TAP sert quand il faut prolonger le réseau local lui-même, avec ses broadcasts (diffusions).
 
 ## Deux sortes de clés
 
@@ -68,7 +68,7 @@ L'ordre exact des messages dépend du protocole, mais l'idée est toujours la m�
 
 ## La table de routage, et son piège
 
-La table de routage dit par quelle interface envoyer chaque paquet. Quand plusieurs lignes conviennent, la plus précise gagne : c'est celle qui a le **plus long préfixe**.
+La table de routage dit par quelle interface envoyer chaque paquet. Quand plusieurs lignes conviennent, la plus précise gagne, c'est-à-dire celle dont le préfixe compte le plus de bits. Cette règle s'appelle le **longest prefix match** (plus long préfixe).
 
 :::exemple
 Le VPN d'Inès capte tout le trafic. Sa table contient :

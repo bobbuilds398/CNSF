@@ -10,9 +10,9 @@ Lundi, 9 heures. Lina branche son ordinateur portable sur une prise de la salle 
 
 - **DHCP** : le protocole qui donne automatiquement ses réglages à une machine qui arrive.
 - **Bail** (*lease*) : la durée pendant laquelle la machine peut utiliser l'adresse reçue.
-- **Routeur de sortie** : la machine à qui l'on confie tout ce qui quitte le réseau local.
-- **Diffusion** (*broadcast*) : un message envoyé à toutes les machines du réseau local.
-- **Port** : ici, une prise du commutateur, et non un port de TCP.
+- **Routeur de sortie** (default gateway) : la machine à qui l'on confie tout ce qui quitte le réseau local.
+- **Broadcast** (diffusion) : un message envoyé à toutes les machines du réseau local.
+- **Port** : ici, une prise du switch (commutateur), et non un port de TCP.
 - **HTTPS** : HTTP transporté dans TLS, qui chiffre les échanges. Le navigateur vérifie aussi le **certificat** du site, sa carte d'identité.
 
 ## L'arrivée normale, en quatre messages
@@ -22,9 +22,9 @@ Au départ, l'ordinateur de Lina ne connaît personne. Il n'a même pas d'adress
 ```echange
 titre: Une machine obtient ses réglages avec DHCP
 acteurs: Ordinateur | Serveur / DHCP
-Ordinateur > Serveur DHCP : Discover, en diffusion :: « Y a-t-il un serveur ici ? » Le client ne sait pas à qui parler, donc il s'adresse à toutes les machines.
+Ordinateur > Serveur DHCP : Discover, en broadcast :: « Y a-t-il un serveur ici ? » Le client ne sait pas à qui parler, donc il s'adresse à toutes les machines.
 Serveur DHCP > Ordinateur : Offer : 192.168.1.42 :: Le serveur propose une adresse, un routeur de sortie, un résolveur DNS et une durée de bail.
-Ordinateur > Serveur DHCP : Request : je prends celle-ci :: Le client choisit une offre. Il répond aussi en diffusion : les autres serveurs apprennent ainsi que leur offre n'est pas retenue.
+Ordinateur > Serveur DHCP : Request : je prends celle-ci :: Le client choisit une offre. Il répond aussi en broadcast : les autres serveurs apprennent ainsi que leur offre n'est pas retenue.
 Serveur DHCP > Ordinateur : Acknowledge, bail de 8 h :: Le serveur confirme. L'ordinateur peut utiliser ces réglages pendant la durée du bail.
 ```
 
@@ -32,15 +32,15 @@ Remarque ce qui manque : à aucun moment le serveur ne **prouve** son identité.
 
 ## Le faux serveur gagne la course
 
-Un attaquant installe son propre serveur sur le même réseau local. Il reçoit la diffusion comme tout le monde. Il lui suffit de répondre le premier, car le client garde souvent la première offre reçue.
+Un attaquant installe son propre serveur sur le même réseau local. Il reçoit le broadcast comme tout le monde. Il lui suffit de répondre le premier, car le client garde souvent la première offre reçue.
 
 ```echange
 titre: Deux serveurs répondent, un seul est honnête
 acteurs: Lina | Faux serveur | Vrai serveur
-Lina > Vrai serveur : Discover, en diffusion :: La question part vers toutes les machines. Le faux serveur la reçoit donc aussi.
+Lina > Vrai serveur : Discover, en broadcast :: La question part vers toutes les machines. Le faux serveur la reçoit donc aussi.
 Faux serveur !> Lina : Offer piégée :: Elle est bien formée, mais désigne le routeur ou le résolveur DNS de l'attaquant.
 Vrai serveur > Lina : Offer correcte :: Elle arrive un peu plus tard. Rien ne dit à l'ordinateur que c'est la bonne.
-Lina > Vrai serveur : Request, en diffusion :: L'ordinateur choisit l'offre arrivée en tête, celle du faux serveur. Ce message part vers toutes les machines : le vrai serveur comprend que son offre n'est pas retenue.
+Lina > Vrai serveur : Request, en broadcast :: L'ordinateur choisit l'offre arrivée en tête, celle du faux serveur. Ce message part vers toutes les machines : le vrai serveur comprend que son offre n'est pas retenue.
 Faux serveur !> Lina : Acknowledge :: La connexion fonctionne, donc Lina ne remarque rien.
 ```
 
@@ -48,7 +48,7 @@ Faux serveur !> Lina : Acknowledge :: La connexion fonctionne, donc Lina ne rema
 Tu arrives dans une gare inconnue et tu demandes ton chemin à voix haute. Un inconnu te répond aussitôt, avec assurance. Tu le suis, car tu n'as aucun moyen de savoir qu'il n'est pas un employé de la gare.
 :::
 
-## Trois façons de détourner une victime
+## Trois façons de piéger une victime
 
 | Attaque | Effet |
 | --- | --- |
@@ -63,40 +63,40 @@ Tu arrives dans une gare inconnue et tu demandes ton chemin à voix haute. Un in
 :::exemple
 Lina reçoit un bail piégé de 8 heures à 9 h. L'équipe informatique débranche le faux serveur à 10 h. Le problème est-il réglé ?
 
-Non. Par défaut, un client demande le renouvellement à la **moitié** du bail, donc à 9 h + 4 h = **13 h**. Il s'adresse alors au serveur qui a donné le bail, c'est-à-dire au faux, qui ne répond plus. Aux sept huitièmes du bail, donc à 9 h + 7 h = **16 h**, il s'adresse en diffusion à tous les serveurs, et le vrai peut enfin intervenir. Sans réponse, les mauvais réglages restent jusqu'à la fin du bail, à 9 h + 8 h = **17 h** au plus tard.
+Non. Par défaut, un client demande le renouvellement à la **moitié** du bail, donc à 9 h + 4 h = **13 h**. Il s'adresse alors au serveur qui a donné le bail, c'est-à-dire au faux, qui ne répond plus. Aux sept huitièmes du bail, donc à 9 h + 7 h = **16 h**, il s'adresse en broadcast à tous les serveurs, et le vrai peut enfin intervenir. Sans réponse, les mauvais réglages restent jusqu'à la fin du bail, à 9 h + 8 h = **17 h** au plus tard.
 
 Il faut donc aussi reconnecter chaque machine touchée, pour qu'elle demande un nouveau bail.
 :::
 
 ## Se défendre sur son propre réseau
 
-La machine ne peut pas reconnaître le vrai serveur. Le **commutateur**, lui, sait par quelle prise chaque message arrive. La surveillance nommée *DHCP snooping* utilise cette information.
+La machine ne peut pas reconnaître le vrai serveur. Le **switch**, lui, sait par quelle prise chaque message arrive. Le **DHCP snooping** (surveillance DHCP) utilise cette information.
 
 ```reseau
-titre: Le commutateur n'accepte les offres que d'un seul port
+titre: Le switch n'accepte les offres que d'un seul port
 hauteur: 100
 * v serveur 0 0 Vrai serveur
-* s commutateur 1 0.5 Commutateur
+* s commutateur 1 0.5 Switch
 * l pc 2 0.5 Lina
 * f attaquant 0 1 Faux serveur
 v - s
 f - s
 s - l
 étape v > s > l  :: L'administrateur a désigné le port du vrai serveur. Les offres qui en viennent sont transmises.
-étape ! f > s  :: La prise du faux serveur n'est pas désignée. Une machine ordinaire n'a aucune raison d'envoyer une offre : le commutateur la jette.
+étape ! f > s  :: La prise du faux serveur n'est pas désignée. Une machine ordinaire n'a aucune raison d'envoyer une offre : le switch la jette.
 ```
 
-En IPv6, une machine apprend son routeur par un autre message, l'annonce de routeur (*Router Advertisement*). Un attaquant peut aussi l'imiter. Le commutateur doit donc filtrer ces annonces de la même façon : cette protection se nomme `RA Guard`.
+En IPv6, une machine apprend son routeur par un autre message, le **Router Advertisement** (annonce de routeur). Un attaquant peut aussi l'imiter. Le switch doit donc filtrer ces messages de la même façon : cette protection se nomme `RA Guard`.
 
 On complète avec des prises protégées, qui exigent une authentification, et un Wi-Fi invité séparé du réseau de travail.
 
 :::piege
-« Il suffit de bloquer toutes les diffusions. » Ce serait couper le réseau : DHCP en a besoin, tout comme ARP et la découverte d'imprimantes. On ne bloque pas la question, on filtre les **réponses** selon leur port d'arrivée.
+« Il suffit de bloquer tous les broadcasts. » Ce serait couper le réseau : DHCP en a besoin, tout comme ARP et la découverte d'imprimantes. On ne bloque pas la question, on filtre les **réponses** selon leur port d'arrivée.
 :::
 
 ## Se défendre sur un réseau inconnu
 
-À l'hôtel ou dans un train, tu ne contrôles pas le commutateur. Tu dois donc te méfier de tous les réglages reçus.
+À l'hôtel ou dans un train, tu ne contrôles pas le switch. Tu dois donc te méfier de tous les réglages reçus.
 
 ```flux
 titre: Les bons réflexes loin de chez soi
@@ -112,15 +112,15 @@ Refuser les profils inconnus :: Aucun Wi-Fi public n'a besoin de modifier tes r�
 - DHCP suit quatre messages : Discover (chercher), Offer (proposer), Request (demander), Acknowledge (confirmer).
 - Le client ne peut pas vérifier qui lui répond, et garde souvent la première offre.
 - Un faux serveur impose un routeur ou un résolveur, mais pas une autorité de certification.
-- Sur ton réseau, le commutateur filtre les offres DHCP et, en IPv6, les annonces de routeur. Ailleurs, active le VPN avant tout, DNS compris.
+- Sur ton réseau, le switch filtre les offres DHCP et, en IPv6, les Router Advertisements. Ailleurs, active le VPN avant tout, DNS compris.
 
 ## Questions types
 
 ? Un faux serveur DHCP est branché sur le réseau d'une entreprise. Pourquoi les ordinateurs ne le reconnaissent-ils pas ?
 ! DHCP n'authentifie pas les serveurs dans son usage courant. L'ordinateur qui arrive ne connaît encore rien du réseau, donc il n'a aucun point de comparaison. Toute offre bien formée lui semble correcte, et il garde souvent la première arrivée.
 
-? Un administrateur propose d'interdire toute diffusion pour empêcher les faux serveurs DHCP. Pourquoi est-ce une mauvaise idée, et que faire à la place ?
-! Une machine sans adresse ne peut poser sa question qu'en diffusion. Tout bloquer casserait DHCP, mais aussi ARP et la découverte d'imprimantes. Il vaut mieux filtrer les offres sur le commutateur : elles ne sont acceptées que du port où se trouve le vrai serveur.
+? Un administrateur propose d'interdire tout broadcast pour empêcher les faux serveurs DHCP. Pourquoi est-ce une mauvaise idée, et que faire à la place ?
+! Une machine sans adresse ne peut poser sa question qu'en broadcast. Tout bloquer casserait DHCP, mais aussi ARP et la découverte d'imprimantes. Il vaut mieux filtrer les offres sur le switch : elles ne sont acceptées que du port où se trouve le vrai serveur.
 
 ? Un attaquant peut imposer soit son routeur, soit son résolveur DNS. Que gagne-t-il dans chaque cas ?
 ! Avec le routeur, il voit passer tout le trafic qui sort du réseau local. Avec le résolveur, il choisit l'adresse rendue pour chaque nom, et peut donc envoyer la victime vers une autre machine. Dans les deux cas, un site en HTTPS garde sa protection : sans certificat valable, l'attaquant déclenche un avertissement.

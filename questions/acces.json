@@ -27,32 +27,32 @@
     "id": "acc-02",
     "category": "acces",
     "theme": "Partage du médium",
-    "question": "Avec TDMA, chaque station d'un canal partagé émet dans sa propre tranche de temps. Dans quelle situation cette méthode est-elle le plus efficace ?",
-    "explanation": "TDMA attribue une tranche fixe à chacun. C'est idéal si chacun la remplit, et un gâchis dans le cas contraire.",
+    "question": "Avec TDMA, chaque station d'un canal partagé émet dans son propre slot (tranche de temps). Dans quelle situation cette méthode est-elle le plus efficace ?",
+    "explanation": "TDMA attribue un slot fixe à chacun. C'est idéal si chacun le remplit, et un gâchis dans le cas contraire.",
     "source": "A. Tanenbaum et D. Wetherall, Computer Networks, 5e éd., section 4.1",
     "level": "base",
     "options": [
       "Toutes les stations ont toujours des données, en quantités proches",
       "Une station émet beaucoup et les autres presque jamais",
       "Le nombre de stations change sans arrêt et sans prévenir",
-      "Les stations émettent rarement, par courtes rafales"
+      "Les stations émettent rarement, par courts bursts (rafales)"
     ],
     "answers": [
       0
     ],
     "options_explanations": [
-      "Juste : aucune tranche n'est perdue et il n'y a pas de collision.",
-      "Faux : elle reste limitée à sa tranche.",
+      "Juste : aucun slot n'est perdu et il n'y a pas de collision.",
+      "Faux : elle reste limitée à son slot.",
       "Faux : il faudrait recalculer la répartition en permanence.",
-      "Faux : la plupart des tranches resteraient vides."
+      "Faux : la plupart des slots resteraient vides."
     ]
   },
   {
     "id": "acc-03",
     "category": "acces",
     "theme": "ALOHA",
-    "question": "Avec ALOHA pur, une station émet dès qu'elle a une trame, sans écouter le canal. Pourquoi la période pendant laquelle une autre trame peut provoquer une collision dure-t-elle deux durées de trame ?",
-    "explanation": "Avec une trame émise à t, les débuts dangereux vont de t − 1 à t + 1. En discrétisant, il ne reste que la même tranche.",
+    "question": "Avec pure ALOHA (ALOHA pur), une station émet dès qu'elle a une trame, sans écouter le canal. Pourquoi la période pendant laquelle une autre trame peut provoquer une collision dure-t-elle deux durées de trame ?",
+    "explanation": "Avec une trame émise à t, les débuts dangereux vont de t − 1 à t + 1. Avec slotted ALOHA (ALOHA discrétisé), le danger se limite au même slot.",
     "source": "N. Abramson, The ALOHA System, Fall Joint Computer Conference, 1970",
     "level": "avance",
     "options": [
@@ -75,8 +75,8 @@
     "id": "acc-04",
     "category": "acces",
     "theme": "ALOHA",
-    "question": "Avec ALOHA discrétisé, les stations n'émettent qu'au début d'une tranche de temps. Quel est le débit maximal théorique, avec un grand nombre de stations ?",
-    "explanation": "S = G·e^(−G) est maximal pour G = 1 et vaut 1/e ≈ 0,368, soit le double d'ALOHA pur.",
+    "question": "Avec slotted ALOHA (ALOHA discrétisé), les stations n'émettent qu'au début d'un slot (tranche de temps). Quel est le débit maximal théorique, avec un grand nombre de stations ?",
+    "explanation": "S = G·e^(−G) est maximal pour G = 1 et vaut 1/e ≈ 0,368, soit le double de pure ALOHA.",
     "source": "L. Roberts, ALOHA Packet System With and Without Slots and Capture, 1975",
     "level": "base",
     "options": [
@@ -89,18 +89,18 @@
       0
     ],
     "options_explanations": [
-      "Juste : c'est 1/e, avec e ≈ 2,718. On l'atteint quand une trame part en moyenne dans chaque tranche (G = 1).",
+      "Juste : c'est 1/e, avec e ≈ 2,718. On l'atteint quand une trame part en moyenne dans chaque slot (G = 1).",
       "Faux : ce serait 2/e, un doublement appliqué à la mauvaise variante.",
       "Faux : aucune des deux variantes n'atteint cette valeur dans ce modèle.",
-      "Faux : c'est 1/(2e), le maximum d'ALOHA pur."
+      "Faux : c'est 1/(2e), le maximum de pure ALOHA (ALOHA pur)."
     ]
   },
   {
     "id": "acc-05",
     "category": "acces",
     "theme": "ALOHA",
-    "question": "Dans un réseau ALOHA pur, G est le nombre moyen de trames émises par durée de trame. Le réseau fonctionne à G = 1, et la charge augmente encore. Que fait le débit utile ?",
-    "explanation": "S = G·e^(−2G) décroît au-delà de G = 0,5. C'est pourquoi un réseau à contention a besoin d'un mécanisme de recul.",
+    "question": "Dans un réseau pure ALOHA (ALOHA pur), G est le nombre moyen de trames émises par durée de trame. Le réseau fonctionne à G = 1, et la charge augmente encore. Que fait le débit utile ?",
+    "explanation": "S = G·e^(−2G) décroît au-delà de G = 0,5. C'est pourquoi un réseau à contention a besoin d'un mécanisme de backoff (recul).",
     "source": "N. Abramson, The Throughput of Packet Broadcasting Channels, IEEE Trans. on Communications, 1977",
     "level": "avance",
     "options": [
@@ -114,7 +114,7 @@
     ],
     "options_explanations": [
       "Faux : les trames ajoutées en détruisent d'autres.",
-      "Faux : ce maximum est celui d'ALOHA discrétisé.",
+      "Faux : ce maximum est celui de slotted ALOHA (ALOHA discrétisé).",
       "Juste : le maximum est atteint à G = 0,5.",
       "Faux : la courbe redescend au lieu de former un plateau."
     ]
@@ -123,7 +123,7 @@
     "id": "acc-06",
     "category": "acces",
     "theme": "ALOHA",
-    "question": "N stations toujours actives utilisent ALOHA discrétisé. Quelle probabilité d'émission par tranche maximise l'utilisation ?",
+    "question": "N stations toujours actives utilisent slotted ALOHA (ALOHA discrétisé). Quelle probabilité d'émission par slot (tranche de temps) maximise l'utilisation ?",
     "explanation": "U = N·p·(1−p)^(N−1). La dérivée s'annule pour p = 1/N.",
     "source": "L. Roberts, ALOHA Packet System With and Without Slots and Capture, 1975",
     "level": "avance",
@@ -137,18 +137,18 @@
       3
     ],
     "options_explanations": [
-      "Faux : avec beaucoup de stations, presque toutes les tranches seraient en collision.",
-      "Faux : les stations seraient trop prudentes et laisseraient trop de tranches vides.",
+      "Faux : avec beaucoup de stations, presque tous les slots seraient en collision.",
+      "Faux : les stations seraient trop prudentes et laisseraient trop de slots vides.",
       "Faux : c'est la limite de l'utilisation, pas la probabilité à choisir.",
-      "Juste : en moyenne, une seule station émet par tranche."
+      "Juste : en moyenne, une seule station émet par slot."
     ]
   },
   {
     "id": "acc-07",
     "category": "acces",
     "theme": "ALOHA",
-    "question": "ALOHA discrétisé fonctionne à son point optimal, avec beaucoup de stations. Quelle part des tranches reste vide ?",
-    "explanation": "À G = 1 : 37 % de succès, 37 % de tranches vides et 26 % de collisions. Réduire les tranches vides augmenterait les collisions.",
+    "question": "Slotted ALOHA (ALOHA discrétisé) fonctionne à son point optimal, avec beaucoup de stations. Quelle part des slots (tranches de temps) reste vide ?",
+    "explanation": "À G = 1 : 37 % de succès, 37 % de slots vides et 26 % de collisions. Réduire les slots vides augmenterait les collisions.",
     "source": "L. Roberts, ALOHA Packet System With and Without Slots and Capture, 1975",
     "level": "avance",
     "options": [
@@ -161,18 +161,18 @@
       3
     ],
     "options_explanations": [
-      "Faux : c'est la part totale des tranches sans succès.",
-      "Faux : c'est le débit maximal d'ALOHA pur.",
-      "Faux : c'est la part des tranches en collision.",
-      "Juste : e^(−1), autant que de tranches réussies."
+      "Faux : c'est la part totale des slots sans succès.",
+      "Faux : c'est le débit maximal de pure ALOHA (ALOHA pur).",
+      "Faux : c'est la part des slots en collision.",
+      "Juste : e^(−1), autant que de slots réussis."
     ]
   },
   {
     "id": "acc-08",
     "category": "acces",
     "theme": "Stabilisation",
-    "question": "Sur un canal partagé, une station dont la trame a subi une collision applique le recul exponentiel binaire. Que règle ce mécanisme ?",
-    "explanation": "Après chaque collision, la fenêtre de tirage double, ce qui divise environ par deux la probabilité d'émettre dans une tranche donnée.",
+    "question": "Sur un canal partagé, une station dont la trame a subi une collision applique le binary exponential backoff (recul exponentiel binaire). Que règle ce mécanisme ?",
+    "explanation": "Après chaque collision, la fenêtre de tirage double, ce qui divise environ par deux la probabilité d'émettre dans un slot (tranche de temps) donné.",
     "source": "IEEE 802.3-2022, article 4.2.3.2.5",
     "level": "base",
     "options": [
@@ -200,19 +200,19 @@
     "source": "K. K. Ramakrishnan et H. Yang, The Ethernet Capture Effect: Analysis and Solution, IEEE Conference on Local Computer Networks, 1994",
     "level": "avance",
     "options": [
-      "L'effet de capture",
-      "Le problème de la station cachée",
+      "Le capture effect",
+      "Le problème de la hidden station",
       "La famine",
-      "Le problème de la station exposée"
+      "Le problème de l'exposed station"
     ],
     "answers": [
       0
     ],
     "options_explanations": [
-      "Juste : une station monopolise le canal pendant un moment.",
-      "Faux : il vient de la portée radio, pas du recul.",
+      "Juste : cet effet (effet de capture) apparaît quand une station monopolise le canal pendant un moment.",
+      "Faux : cette station (cachée) pose un problème de portée radio, pas de backoff (recul).",
       "Faux : c'est ce que subissent les stations perdantes, pas la domination de l'autre.",
-      "Faux : il vient de la portée radio, une station se tait alors qu'elle ne gênerait personne."
+      "Faux : cette station (exposée) pose un problème de portée radio : elle se tait alors qu'elle ne gênerait personne."
     ]
   },
   {
@@ -226,7 +226,7 @@
     "options": [
       "Elle émet quand même, mais avec une trame plus courte",
       "Elle écoute sans arrêt et émet dès que le canal se libère",
-      "Elle attend la tranche suivante et émet avec une probabilité p",
+      "Elle attend le slot suivant et émet avec une probabilité p",
       "Elle attend un délai aléatoire, puis écoute de nouveau"
     ],
     "answers": [
@@ -235,7 +235,7 @@
     "options_explanations": [
       "Faux : aucune variante de CSMA ne fait cela.",
       "Faux : c'est la variante 1-persistante.",
-      "Faux : c'est la variante p-persistante.",
+      "Faux : c'est la variante p-persistante, avec des slots (tranches de temps).",
       "Juste : elle évite ainsi de partir en même temps que les autres."
     ]
   },
@@ -298,15 +298,15 @@
     "level": "avance",
     "options": [
       "Pour que l'en-tête reste plus court que les données transportées",
-      "Pour que la somme de contrôle détecte toutes les erreurs de transmission",
-      "Pour que les commutateurs aient le temps de lire l'adresse de destination",
+      "Pour que le checksum (somme de contrôle) détecte toutes les erreurs de transmission",
+      "Pour que les switches (commutateurs) aient le temps de lire l'adresse de destination",
       "Pour que l'émetteur émette encore quand une collision lointaine lui revient"
     ],
     "answers": [
       3
     ],
     "options_explanations": [
-      "Faux : le bourrage ne sert pas à améliorer ce rapport.",
+      "Faux : le padding (bourrage) ne sert pas à améliorer ce rapport.",
       "Faux : la détection ne dépend pas de ce minimum.",
       "Faux : l'adresse se trouve dans les premiers octets.",
       "Juste : la durée de la trame doit couvrir l'aller-retour."
@@ -317,7 +317,7 @@
     "category": "acces",
     "theme": "Wi-Fi",
     "question": "Les stations A et C sont hors de portée l'une de l'autre, mais la station B les entend toutes deux. A et C émettent vers B en même temps. Quel mécanisme vise ce problème ?",
-    "explanation": "C'est le problème de la station cachée. La réponse du récepteur prévient les stations que l'émetteur ne peut pas atteindre.",
+    "explanation": "C'est le problème de la hidden station (station cachée). La réponse du récepteur prévient les stations que l'émetteur ne peut pas atteindre.",
     "source": "IEEE 802.11-2020, article 10.3",
     "level": "base",
     "options": [
@@ -341,7 +341,7 @@
     "category": "acces",
     "theme": "Wi-Fi",
     "question": "En Wi-Fi, une station a trouvé le canal occupé et a tiré un décompte au hasard. Que devient ce décompte si le canal est de nouveau occupé avant la fin ?",
-    "explanation": "Seules les tranches libres sont décomptées. Une station qui attend depuis longtemps finit donc par passer.",
+    "explanation": "Seuls les slots (tranches de temps) libres sont décomptés. Une station qui attend depuis longtemps finit donc par passer.",
     "source": "IEEE 802.11-2020, article 10.3.4",
     "level": "avance",
     "options": [
@@ -371,7 +371,7 @@
     "options": [
       "Pour laisser à l'émetteur le temps de détecter une collision",
       "Pour doubler la fenêtre de contention de ses voisines",
-      "Pour que les stations cachées aient le temps d'émettre",
+      "Pour que les hidden stations (stations cachées) aient le temps d'émettre",
       "Pour passer avant les stations qui attendent un DIFS"
     ],
     "answers": [
@@ -387,8 +387,8 @@
   {
     "id": "acc-17",
     "category": "acces",
-    "theme": "Anneau à jeton",
-    "question": "Sur un anneau à jeton, seule la station qui détient le jeton peut émettre. Dans quel cas cette méthode a-t-elle un net avantage sur Ethernet partagé ?",
+    "theme": "Token Ring",
+    "question": "Sur un réseau Token Ring (anneau à jeton), seule la station qui détient le jeton peut émettre. Dans quel cas cette méthode a-t-elle un net avantage sur Ethernet partagé ?",
     "explanation": "Le jeton supprime les collisions et borne l'attente. En échange, il faut surveiller le jeton et l'attendre même quand le canal est libre.",
     "source": "IEEE 802.5-1998",
     "level": "avance",
@@ -460,8 +460,8 @@
   {
     "id": "acc-20",
     "category": "acces",
-    "theme": "Commutation",
-    "question": "Un commutateur reçoit une trame pour une adresse MAC absente de sa table. Que fait-il ?",
+    "theme": "Switch",
+    "question": "Un switch (commutateur) reçoit une trame pour une adresse MAC absente de sa table. Que fait-il ?",
     "explanation": "Il apprend les adresses en lisant l'adresse source des trames reçues. La réponse de la destination lui apprendra donc son port.",
     "source": "IEEE 802.1D-2004, articles 7.7 et 7.8",
     "level": "base",
@@ -476,8 +476,8 @@
     ],
     "options_explanations": [
       "Faux : il ne sait pas ce qu'est un routeur.",
-      "Faux : un commutateur ne renvoie pas d'erreur à l'émetteur.",
-      "Juste : c'est l'inondation, la destination la recevra si elle est là.",
+      "Faux : un switch ne renvoie pas d'erreur à l'émetteur.",
+      "Juste : c'est le flooding (inondation), la destination la recevra si elle est là.",
       "Faux : il n'attend pas pour relayer."
     ]
   },
@@ -486,7 +486,7 @@
     "category": "acces",
     "theme": "Couche liaison",
     "question": "Du point de vue d'IP, qu'est-ce qu'un lien ?",
-    "explanation": "Plusieurs commutateurs reliés entre eux forment donc un seul lien pour IP.",
+    "explanation": "Plusieurs switches (commutateurs) reliés entre eux forment donc un seul lien pour IP.",
     "source": "RFC 4903, section 2 ; RFC 4861, section 2.1",
     "level": "avance",
     "options": [
@@ -625,7 +625,7 @@
       0
     ],
     "options_explanations": [
-      "Juste : c'est le remplissage d'octets (byte stuffing).",
+      "Juste : c'est le byte stuffing (remplissage d'octets).",
       "Faux : le récepteur ne pourrait pas le retrouver.",
       "Faux : toutes les données doivent pouvoir être envoyées.",
       "Faux : l'octet resterait à transmettre."
@@ -642,7 +642,7 @@
     "options": [
       "Dans le routeur suivant",
       "Dans la machine de destination",
-      "Dans le commutateur de la destination",
+      "Dans le switch de la destination",
       "Dans le dernier routeur du chemin"
     ],
     "answers": [
@@ -651,7 +651,7 @@
     "options_explanations": [
       "Faux : il ne voit pas forcément tous les fragments.",
       "Juste : les fragments peuvent prendre des chemins différents.",
-      "Faux : un commutateur ne traite pas les paquets IP.",
+      "Faux : un switch (commutateur) ne traite pas les paquets IP.",
       "Faux : rien n'oblige tous les fragments à passer par lui."
     ]
   },
@@ -660,11 +660,11 @@
     "category": "acces",
     "theme": "MTU et fragmentation",
     "question": "Un paquet IPv6 est trop grand pour le lien suivant. Que fait le routeur ?",
-    "explanation": "C'est la base de la découverte de la MTU du chemin. Bloquer ces messages provoque des pannes difficiles à comprendre.",
+    "explanation": "C'est la base de la path MTU discovery (découverte de la MTU du chemin). Bloquer ces messages provoque des pannes difficiles à comprendre.",
     "source": "RFC 8200, sections 4.5 et 5 ; RFC 8201",
     "level": "avance",
     "options": [
-      "Il le jette sans prévenir, selon le service au mieux",
+      "Il le jette sans prévenir, selon le principe best effort (au mieux)",
       "Il le fragmente et envoie les morceaux à la suite",
       "Il le compresse pour le faire entrer dans la trame",
       "Il le jette et prévient la source avec un message ICMPv6"
@@ -688,18 +688,18 @@
     "source": "A. Tanenbaum et D. Wetherall, Computer Networks, 5e éd., sections 4.1 et 4.2",
     "level": "base",
     "options": [
-      "L'anneau à jeton",
+      "Token Ring",
       "CSMA/CD",
-      "ALOHA discrétisé",
+      "Slotted ALOHA",
       "CSMA persistant"
     ],
     "answers": [
       0
     ],
     "options_explanations": [
-      "Juste : seule la station qui détient le jeton émet.",
+      "Juste : dans ce réseau (anneau à jeton), seule la station qui détient le jeton émet.",
       "Faux : il détecte les collisions, il ne les empêche pas.",
-      "Faux : deux stations peuvent choisir la même tranche.",
+      "Faux : deux stations peuvent choisir le même slot (tranche de temps).",
       "Faux : deux stations peuvent démarrer ensemble quand le canal se libère."
     ]
   }

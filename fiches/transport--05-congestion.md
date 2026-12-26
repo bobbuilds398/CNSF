@@ -1,6 +1,6 @@
 # La congestion
 
-**Le contrôle de flux protège le récepteur. Le contrôle de congestion protège les routeurs du chemin.**
+**Le flow control (contrôle de flux) protège le récepteur. Le congestion control (contrôle de congestion) protège les routeurs du chemin.**
 
 :::situation
 Trois ordinateurs envoient chacun 40 Mbit/s à travers le même routeur. Le lien de sortie ne peut émettre que 100 Mbit/s. Les récepteurs ont toute la place voulue, et aucun câble n'est en panne. Pourtant, des paquets disparaissent. Où, et que doivent faire les émetteurs ?
@@ -10,8 +10,9 @@ Trois ordinateurs envoient chacun 40 Mbit/s à travers le même routeur. Le lien
 
 - **File d'attente** : la mémoire où un routeur range les paquets qui attendent leur tour.
 - **Congestion** : il arrive durablement plus de paquets que le lien de sortie ne peut en émettre.
-- **Fenêtre de congestion** : la quantité que l'émetteur s'autorise à avoir en route, pour ménager le réseau.
-- **ACK dupliqué** : un ACK qui répète le même numéro, car un segment est arrivé après un trou.
+- **Congestion window** (fenêtre de congestion) : la quantité que l'émetteur s'autorise à avoir en route, pour ménager le réseau.
+- **Duplicate ACK** : un ACK en double. Il répète le même numéro, car un segment est arrivé après un trou.
+- **Timeout** (délai expiré) : le délai de retransmission se termine sans que l'ACK attendu soit arrivé.
 
 ## Comment elle apparaît
 
@@ -59,7 +60,7 @@ repere 200,500 attente de 40 ms :: La grande file ne perd encore rien, mais 500 
 
 Avec une file immense, rien n'est perdu, mais les paquets arrivent si tard que les émetteurs les croient perdus. Ils envoient alors des copies inutiles.
 
-## L'effondrement
+## Le congestion collapse (effondrement)
 
 Si personne ne ralentit, la congestion s'aggrave toute seule.
 
@@ -80,7 +81,7 @@ t > f
 étape t > f :: Les files restent pleines, et tout recommence. Le réseau est saturé, mais presque rien d'utile n'arrive.
 ```
 
-Ce phénomène s'est produit en octobre 1986 : entre deux sites proches de Berkeley, le débit est passé de 32 kbit/s à 40 bit/s, soit **800 fois moins**. Le remède est de ralentir dès que des pertes apparaissent.
+Ce phénomène, le **congestion collapse**, s'est produit en octobre 1986 : entre deux sites proches de Berkeley, le débit est passé de 32 kbit/s à 40 bit/s, soit **800 fois moins**. Le remède est de ralentir dès que des pertes apparaissent.
 
 ## Pourquoi l'émetteur doit deviner
 
@@ -96,11 +97,11 @@ Sans cette extension, l'émetteur interprète deux indices.
 
 ```duel
 titre: Deux indices, deux réactions
-# Délai de retransmission expiré
+# Timeout
 - Trop peu de confirmations reviennent, ou aucune
 - Il faut supposer le pire
 - Freiner fort
-# Trois ACK dupliqués
+# Trois duplicate ACK
 - Des confirmations reviennent encore
 - Un segment manque, les suivants arrivent
 - Freiner modérément
@@ -108,38 +109,38 @@ titre: Deux indices, deux réactions
 
 ## Combien envoyer
 
-L'émetteur respecte **deux limites à la fois**. La fenêtre du récepteur est annoncée dans chaque segment. La fenêtre de congestion est une **estimation** faite par l'émetteur lui-même.
+L'émetteur respecte **deux limites à la fois**. La fenêtre du récepteur est annoncée dans chaque segment. La congestion window est une **estimation** faite par l'émetteur lui-même.
 
-`en route ≤ min(fenêtre du récepteur, fenêtre de congestion)`
+`en route ≤ min(fenêtre du récepteur, congestion window)`
 
 ```champs
-titre: Fenêtre du récepteur 20, fenêtre de congestion 8, déjà 5 en route
+titre: Fenêtre du récepteur 20, congestion window 8, déjà 5 en route
 Permis par le récepteur : 20 segments {20} :: Le récepteur a de la place pour 20 segments.
 Permis par le réseau : 8 {8}! | {12}_ :: L'émetteur estime que le réseau en supporte 8. C'est la plus petite limite, donc c'est elle qui compte.
 Encore possible : 5 {5}~ | 3 {3}! | {12}_ :: Cinq segments sont déjà en route. Il reste 8 − 5 = 3 segments à envoyer.
 ```
 
 :::piege
-« Contrôle de flux et contrôle de congestion, c'est pareil. » Les deux ralentissent l'émetteur, mais pour des raisons différentes. Le premier regarde la mémoire du récepteur, le second l'état du réseau. Un récepteur vide ne dit rien d'un routeur plein.
+« Flow control et congestion control, c'est pareil. » Les deux ralentissent l'émetteur, mais pour des raisons différentes. Le premier regarde la mémoire du récepteur, le second l'état du réseau. Un récepteur vide ne dit rien d'un routeur plein.
 :::
 
 ## À retenir
 
 - La congestion naît quand il arrive durablement plus de paquets qu'il n'en sort.
 - Une file plus grande retarde les pertes, mais ajoute du délai.
-- Retransmettre sans ralentir mène à l'effondrement.
+- Retransmettre sans ralentir mène au congestion collapse.
 - L'émetteur devine l'état du réseau, et respecte la plus petite des deux fenêtres.
 
 ## Questions types
 
-? La fenêtre du récepteur est de 20 segments, celle de congestion de 8, et 5 segments sont déjà en route. Combien peut-on encore en envoyer ?
+? La fenêtre du récepteur est de 20 segments, la congestion window de 8, et 5 segments sont déjà en route. Combien peut-on encore en envoyer ?
 ! La plus petite des deux fenêtres fixe la limite : 8 segments en route au maximum. Il y en a déjà 5, donc on peut encore en envoyer 8 − 5 = 3. Les 20 places du récepteur ne changent rien, car c'est le réseau qui est le plus limité.
 
 ? Un routeur est surchargé en permanence. Pourquoi agrandir sa file ne règle-t-il pas le problème ?
 ! La file absorbe une pointe, mais elle ne fait pas sortir les paquets plus vite. Si le surplus dure, une grande file se remplit aussi, seulement plus tard. Entre-temps, l'attente augmente, et des émetteurs retransmettent des paquets qui n'étaient pas perdus.
 
 ? Tous les émetteurs retransmettent les pertes sans jamais ralentir. Que se passe-t-il ?
-! Les copies s'ajoutent au trafic normal et gardent les files pleines. Cela cause de nouvelles pertes, donc de nouvelles copies. Le réseau travaille au maximum, mais surtout pour transporter des copies : c'est un effondrement de congestion.
+! Les copies s'ajoutent au trafic normal et gardent les files pleines. Cela cause de nouvelles pertes, donc de nouvelles copies. Le réseau travaille au maximum, mais surtout pour transporter des copies : c'est un congestion collapse.
 
 ? Pourquoi les routeurs n'indiquent-ils pas à chaque émetteur le bon débit ?
 ! Ils devraient connaître et suivre toutes les connexions qui les traversent, alors que leur mémoire est limitée et que les chemins changent. Leurs messages chargeraient aussi un réseau déjà plein. L'extension ECN est un compromis : elle marque des paquets existants, sans en créer.

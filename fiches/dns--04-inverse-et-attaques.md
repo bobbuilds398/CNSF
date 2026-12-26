@@ -12,7 +12,7 @@ Le serveur de courrier de Léa reçoit une connexion depuis 192.0.2.17. La machi
 - **PTR** : l'enregistrement qui associe un nom à une adresse. C'est le sens inverse d'un enregistrement A.
 - **MTA** : un serveur qui transporte le courrier, comme celui de Léa.
 - **Résolveur** : le serveur qui cherche les réponses DNS pour ses clients et les garde en cache.
-- **Usurper une adresse** : envoyer un paquet en inscrivant l'adresse d'un autre comme source.
+- **Spoofing** (usurpation d'adresse) : envoyer un paquet en inscrivant l'adresse d'un autre comme source.
 
 ## Transformer une adresse en nom
 
@@ -76,9 +76,9 @@ MTA de Léa = même adresse :: Les deux détenteurs sont d'accord. Un menteur ne
 
 Les MTA s'en servent contre le courrier indésirable. C'est un indice, pas une preuve d'honnêteté : un expéditeur de publicité peut très bien configurer correctement ses propres noms.
 
-## L'empoisonnement de cache
+## Le cache poisoning (empoisonnement de cache)
 
-Un attaquant veut envoyer les clients d'une banque vers sa machine. Il lui suffit de tromper **un** résolveur : celui-ci gardera la fausse réponse en cache et la servira à tous ses clients.
+Un attaquant veut envoyer les clients d'une banque vers sa machine. Il lui suffit de tromper **un** résolveur : celui-ci gardera la fausse réponse en cache et la servira à tous ses clients. C'est le **cache poisoning**.
 
 ```echange
 titre: Une course contre la vraie réponse
@@ -86,7 +86,7 @@ acteurs: Attaquant | Résolveur | exemple.fr
 Résolveur > exemple.fr : www ? n° 4711 :: Le résolveur pose une question. Souvent, l'attaquant l'a provoquée lui-même, en demandant ce nom au résolveur : il sait donc quand elle part. Le résolveur y met un identifiant de 16 bits, ici 4711, pour reconnaître la réponse.
 Attaquant !> Résolveur : faux, n° 1200 :: L'attaquant se fait passer pour `exemple.fr`. Il ne voit pas la question, il devine. L'identifiant est faux : la réponse est **rejetée**.
 Attaquant !> Résolveur : faux, n° 4711 :: Il en essaie beaucoup. Celle-ci tombe juste et elle est **acceptée**.
-Résolveur = garde la fausse adresse :: Le cache est empoisonné, jusqu'à la fin du TTL choisi par l'attaquant.
+Résolveur = garde la fausse adresse :: Le cache poisoning a réussi, jusqu'à la fin du TTL choisi par l'attaquant.
 exemple.fr > Résolveur : vrai, n° 4711 :: Elle arrive trop tard. Le résolveur n'attend plus rien, il l'ignore.
 ```
 
@@ -101,16 +101,16 @@ L'attaquant a le temps d'envoyer 1000 fausses réponses, toutes différentes, av
 
 Avec l'identifiant seul, il existe 2^16 = 65 536 possibilités. Sa chance de réussir est de 1000 sur 65 536, soit environ **1,5 %** à chaque course.
 
-S'il échoue, il recommence aussitôt : il fait chercher à chaque fois un nom différent, comme `a1.exemple.fr` puis `a2.exemple.fr`, qui n'est pas encore en cache. Il glisse dans sa fausse réponse un faux renvoi vers son propre serveur de noms, ce qui détourne tout `exemple.fr`. Avec 1,5 % à chaque essai, il finit vite par gagner.
+S'il échoue, il recommence aussitôt : il fait chercher à chaque fois un nom différent, comme `a1.exemple.fr` puis `a2.exemple.fr`, qui n'est pas encore en cache. Il glisse dans sa fausse réponse un faux renvoi vers son propre serveur de noms, ce qui lui donne le contrôle de tout `exemple.fr`. Avec 1,5 % à chaque essai, il finit vite par gagner.
 
 Si le port source est aussi tiré au hasard parmi 60 000, il existe 65 536 × 60 000 = 3 932 160 000 possibilités. Sa chance tombe à environ **1 sur 3,9 millions**.
 :::
 
 Tout change si l'attaquant est sur le **même Wi-Fi ouvert** que la victime. Il voit passer la question, avec son identifiant et son port. Il n'a rien à deviner. Il lui suffit de répondre avant le vrai résolveur, et le client garde la première réponse qui correspond.
 
-## Le résolveur ouvert
+## L'open resolver (résolveur ouvert)
 
-Un résolveur est dit **ouvert** s'il accepte de chercher pour tout Internet. Il s'expose au **déni de service** : quelqu'un l'inonde de demandes pour qu'il ne puisse plus répondre aux autres. Il devient surtout une arme contre d'autres.
+Un résolveur est un **open resolver** s'il accepte de chercher pour tout Internet. Il s'expose au **déni de service** : quelqu'un l'inonde de demandes pour qu'il ne puisse plus répondre aux autres. Il devient surtout une arme contre d'autres.
 
 ```reseau
 titre: L'amplification
@@ -119,7 +119,7 @@ titre: L'amplification
 * v pc 2 0 Victime
 a - r
 r - v
-étape ! a > r : petite question :: L'attaquant envoie une petite question, par exemple 60 octets. Il y inscrit l'adresse de la **victime** comme source.
+étape ! a > r : petite question :: L'attaquant envoie une petite question, par exemple 60 octets. Il y inscrit l'adresse de la **victime** comme source : c'est du spoofing.
 étape ! r > v : grosse réponse :: Le résolveur répond à l'adresse inscrite, donc à la victime. Si la réponse fait 3000 octets, l'attaque est multipliée par 3000 / 60 = **50**.
 étape ! v : débordée :: La victime reçoit des données qu'elle n'a jamais demandées. Avec beaucoup de questions, sa connexion sature.
 ```
@@ -131,8 +131,8 @@ La parade est simple : un résolveur ne fait de récursion que pour **ses propre
 - Le nom inverse se construit en retournant l'adresse, puis en ajoutant `in-addr.arpa.` ou `ip6.arpa.`
 - Un PTR se demande à son fournisseur d'accès ou d'hébergement, pas à son bureau d'enregistrement.
 - La double vérification compare l'adresse de départ à celle que donne le nom. C'est un indice, pas une preuve.
-- Contre l'empoisonnement : identifiant et port imprévisibles, données hors sujet ignorées, et DNSSEC.
-- Un résolveur ouvert à tous est dangereux pour les autres.
+- Contre le cache poisoning : identifiant et port imprévisibles, données hors sujet ignorées, et DNSSEC.
+- Un open resolver est dangereux pour les autres.
 
 ## Questions types
 

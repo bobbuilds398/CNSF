@@ -9,15 +9,15 @@ Sur un serveur, le site ne répond plus. L'administratrice liste les connexions 
 ## Les mots à connaître
 
 - **État** : l'étape où en est la connexion, vue d'un côté. Chaque machine note son nom en mémoire. Par exemple, ESTABLISHED veut dire que la connexion est ouverte.
-- **Segment** : l'unité envoyée par TCP. Son en-tête porte des **drapeaux**, des bits qui disent à quoi il sert.
-- **SYN** : le drapeau qui ouvre, en annonçant un numéro de départ.
-- **ACK** : le drapeau qui confirme. Le numéro joint est celui du **prochain** octet attendu.
+- **Segment** : l'unité envoyée par TCP. Son en-tête porte des **flags** (drapeaux), des bits qui disent à quoi il sert.
+- **SYN** : le flag qui ouvre, en annonçant un numéro de départ.
+- **ACK** : le flag qui confirme. Le numéro joint est celui du **prochain** octet attendu.
 - **FIN** : « je n'ai plus rien à envoyer ».
 - **RST** : « cette connexion n'existe pas ici, efface tout ».
 
 ## L'ouverture en trois segments
 
-Chaque côté choisit un numéro de départ et doit être sûr que l'autre l'a reçu. Ce numéro change à chaque connexion, pour qu'un vieux segment ne soit pas pris pour un nouveau. Il est aussi difficile à deviner, pour gêner un attaquant. Les valeurs 1000 et 5000 sont simplifiées pour l'exemple.
+Chaque côté choisit un numéro de départ et doit être sûr que l'autre l'a reçu. Cet échange s'appelle le **three-way handshake** (ouverture en trois temps). Le numéro de départ change à chaque connexion, pour qu'un vieux segment ne soit pas pris pour un nouveau. Il est aussi difficile à deviner, pour gêner un attaquant. Les valeurs 1000 et 5000 sont simplifiées pour l'exemple.
 
 Un serveur prêt attend dans l'état LISTEN.
 

@@ -9,7 +9,7 @@
     "level": "base",
     "options": [
       "Répartir l'accès au lien entre les machines d'un même réseau",
-      "Offrir aux applications une communication de bout en bout",
+      "Offrir aux applications une communication end-to-end (de bout en bout)",
       "Offrir à toutes les applications une livraison fiable et ordonnée",
       "Acheminer les paquets de routeur en routeur jusqu'à la destination"
     ],
@@ -122,8 +122,8 @@
   {
     "id": "tra-06",
     "category": "transport",
-    "theme": "Bit alterné",
-    "question": "Dans le protocole du bit alterné, l'émetteur envoie un message, attend son ACK, puis passe au suivant. Chaque message porte le numéro 0 ou 1. À quoi sert ce numéro ?",
+    "theme": "Alternating bit",
+    "question": "Dans le protocole alternating bit (bit alterné), l'émetteur envoie un message, attend son ACK, puis passe au suivant. Chaque message porte le numéro 0 ou 1. À quoi sert ce numéro ?",
     "explanation": "Un seul message est en attente à la fois. Deux valeurs suffisent donc, si le lien ne change pas l'ordre des messages.",
     "source": "K. Bartlett, R. Scantlebury et P. Wilkinson, A Note on Reliable Full-Duplex Transmission over Half-Duplex Links, CACM, 1969 ; L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
     "level": "base",
@@ -137,7 +137,7 @@
       1
     ],
     "options_explanations": [
-      "Faux : c'est le rôle de la somme de contrôle.",
+      "Faux : c'est le rôle du checksum (somme de contrôle).",
       "Juste : une retransmission garde le même numéro.",
       "Faux : le type du message est indiqué autrement.",
       "Faux : ce compteur reste chez l'émetteur."
@@ -146,8 +146,8 @@
   {
     "id": "tra-07",
     "category": "transport",
-    "theme": "Bit alterné",
-    "question": "Dans le protocole du bit alterné, un récepteur a déjà livré le message 0 et attend le 1. Il reçoit de nouveau le message 0. Que fait-il ?",
+    "theme": "Alternating bit",
+    "question": "Dans le protocole alternating bit (bit alterné), un récepteur a déjà livré le message 0 et attend le 1. Il reçoit de nouveau le message 0. Que fait-il ?",
     "explanation": "Il faut éviter le doublon pour l'application, tout en débloquant l'émetteur.",
     "source": "K. Bartlett, R. Scantlebury et P. Wilkinson, A Note on Reliable Full-Duplex Transmission over Half-Duplex Links, CACM, 1969 ; L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
     "level": "avance",
@@ -218,7 +218,7 @@
   {
     "id": "tra-10",
     "category": "transport",
-    "theme": "Fenêtre glissante",
+    "theme": "Sliding window",
     "question": "Un émetteur attend l'ACK de chaque message avant d'envoyer le suivant. L'envoi d'un message dure 1 ms et le RTT est de 19 ms. Quelle part du temps le lien est-il utilisé ?",
     "explanation": "On suppose un ACK très court. Plus le RTT est grand devant le temps d'envoi, plus l'attente coûte cher.",
     "source": "L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
@@ -242,8 +242,8 @@
   {
     "id": "tra-11",
     "category": "transport",
-    "theme": "Fenêtre glissante",
-    "question": "Avec une fenêtre glissante, un émetteur envoie plusieurs messages sans attendre chaque ACK. Que signifie une fenêtre d'émission de 15 messages ?",
+    "theme": "Sliding window",
+    "question": "Avec une sliding window (fenêtre glissante), un émetteur envoie plusieurs messages sans attendre chaque ACK. Que signifie une fenêtre d'émission de 15 messages ?",
     "explanation": "Quand un ACK arrive, la fenêtre glisse et de nouveaux messages peuvent partir.",
     "source": "L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
     "level": "base",
@@ -266,7 +266,7 @@
   {
     "id": "tra-12",
     "category": "transport",
-    "theme": "Fenêtre glissante",
+    "theme": "Sliding window",
     "question": "Un récepteur confirme les messages avec des ACK cumulatifs, qui portent le numéro du prochain message attendu. Que signifie « ACK 6 » ?",
     "explanation": "Un ACK perdu n'est donc pas grave : le suivant couvre aussi les messages précédents.",
     "source": "RFC 9293, section 3.4 ; L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
@@ -290,9 +290,9 @@
   {
     "id": "tra-13",
     "category": "transport",
-    "theme": "Fenêtre glissante",
-    "question": "Un émetteur utilise une fenêtre glissante avec la méthode Go-Back-N. Il envoie les messages 1 à 6, et seul le 3 est perdu. Que retransmet-il ?",
-    "explanation": "Go-Back-N simplifie le récepteur, au prix de retransmissions inutiles. La retransmission sélective demande une mémoire au récepteur.",
+    "theme": "Sliding window",
+    "question": "Un émetteur utilise une sliding window (fenêtre glissante) avec la méthode Go-Back-N. Il envoie les messages 1 à 6, et seul le 3 est perdu. Que retransmet-il ?",
+    "explanation": "Go-Back-N simplifie le récepteur, au prix de retransmissions inutiles. Le selective repeat demande une mémoire au récepteur.",
     "source": "L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
     "level": "avance",
     "options": [
@@ -308,14 +308,14 @@
       "Faux : il faut commencer par celui qui manque.",
       "Juste : le récepteur a jeté tout ce qui suivait le message manquant.",
       "Faux : 1 et 2 sont déjà acquittés.",
-      "Faux : ce serait la retransmission sélective."
+      "Faux : ce serait le selective repeat (retransmission sélective)."
     ]
   },
   {
     "id": "tra-14",
     "category": "transport",
-    "theme": "Contrôle de flux",
-    "question": "À quoi sert le contrôle de flux ?",
+    "theme": "Flow control",
+    "question": "À quoi sert le flow control (contrôle de flux) ?",
     "explanation": "Une fenêtre annoncée à 0 met l'émetteur en pause.",
     "source": "RFC 9293, sections 3.1 et 3.8.6",
     "level": "base",
@@ -332,13 +332,13 @@
       "Faux : il n'agit pas sur les erreurs de transmission.",
       "Faux : TCP ne garantit aucun débit.",
       "Juste : le récepteur annonce sa place libre dans chaque segment qu'il envoie.",
-      "Faux : c'est le contrôle de congestion."
+      "Faux : c'est le congestion control (contrôle de congestion)."
     ]
   },
   {
     "id": "tra-15",
     "category": "transport",
-    "theme": "Contrôle de flux",
+    "theme": "Flow control",
     "question": "Un émetteur TCP utilise un lien de 100 Mbit/s, avec un RTT de 40 ms. Quelle fenêtre lui faut-il au minimum pour occuper le lien en permanence ?",
     "explanation": "C'est le produit du débit par le délai. Il mesure la quantité de données en route.",
     "source": "RFC 7323, section 1.1",
@@ -363,7 +363,7 @@
     "id": "tra-16",
     "category": "transport",
     "theme": "Ouverture TCP",
-    "question": "Dans quel ordre les segments d'ouverture d'une connexion TCP sont-ils échangés ? Le signe + réunit deux drapeaux dans un même segment.",
+    "question": "Dans quel ordre les segments d'ouverture d'une connexion TCP sont-ils échangés ? Le signe + réunit deux flags (drapeaux) dans un même segment.",
     "explanation": "Trois segments suffisent, car le serveur réunit son SYN et son ACK dans un seul segment.",
     "source": "RFC 9293, section 3.5",
     "level": "base",
@@ -508,7 +508,7 @@
     "id": "tra-22",
     "category": "transport",
     "theme": "Congestion",
-    "question": "Quelle est la différence entre contrôle de flux et contrôle de congestion ?",
+    "question": "Quelle est la différence entre flow control (contrôle de flux) et congestion control (contrôle de congestion) ?",
     "explanation": "L'émetteur respecte la plus petite des deux limites.",
     "source": "RFC 9293, section 3.8.6 ; RFC 5681, sections 2 et 3.1",
     "level": "base",
@@ -532,8 +532,8 @@
     "id": "tra-23",
     "category": "transport",
     "theme": "Congestion",
-    "question": "Un émetteur TCP a déjà envoyé 5 segments, pas encore acquittés. La fenêtre annoncée par le récepteur est de 20 segments, la fenêtre de congestion de 8. Combien de segments peut-il encore envoyer ?",
-    "explanation": "Fenêtre utilisable = min(fenêtre du récepteur, fenêtre de congestion) − données en route.",
+    "question": "Un émetteur TCP a déjà envoyé 5 segments, pas encore acquittés. La fenêtre annoncée par le récepteur est de 20 segments, la congestion window (fenêtre de congestion) de 8. Combien de segments peut-il encore envoyer ?",
+    "explanation": "Fenêtre utilisable = min(fenêtre du récepteur, congestion window) − données en route.",
     "source": "RFC 5681, sections 2 et 3.1",
     "level": "base",
     "options": [
@@ -548,7 +548,7 @@
     "options_explanations": [
       "Faux : les 5 segments déjà en route occupent une partie de la fenêtre.",
       "Juste : la limite est la plus petite des deux fenêtres, 8, moins les 5 déjà en route.",
-      "Faux : ce calcul oublie la fenêtre de congestion.",
+      "Faux : ce calcul oublie la congestion window.",
       "Faux : les deux fenêtres ne s'additionnent pas."
     ]
   },
@@ -556,7 +556,7 @@
     "id": "tra-24",
     "category": "transport",
     "theme": "Congestion",
-    "question": "Tous les émetteurs retransmettent les paquets perdus sans jamais ralentir. Par quel mécanisme cela provoque-t-il un effondrement de congestion ?",
+    "question": "Tous les émetteurs retransmettent les paquets perdus sans jamais ralentir. Par quel mécanisme cela provoque-t-il un congestion collapse (effondrement de congestion) ?",
     "explanation": "Ce phénomène a été observé sur Internet en octobre 1986. Le remède est de ralentir quand des pertes apparaissent.",
     "source": "V. Jacobson et M. Karels, Congestion Avoidance and Control, novembre 1988, version révisée de l'article de SIGCOMM 1988",
     "level": "avance",
@@ -604,8 +604,8 @@
     "id": "tra-26",
     "category": "transport",
     "theme": "Tahoe et Reno",
-    "question": "Au début d'une connexion, TCP est en démarrage lent (slow start). Comment évolue sa fenêtre de congestion tant qu'aucun segment ne se perd ?",
-    "explanation": "Le démarrage est « lent » car il part de très bas, mais la croissance est exponentielle.",
+    "question": "Au début d'une connexion, TCP est en slow start (démarrage lent). Comment évolue sa congestion window (fenêtre de congestion) tant qu'aucun segment ne se perd ?",
+    "explanation": "Le slow start est « lent » car il part de très bas, mais la croissance est exponentielle.",
     "source": "RFC 5681, section 3.1",
     "level": "avance",
     "options": [
@@ -621,14 +621,14 @@
       "Faux : elle grandit au contraire pour sonder le réseau.",
       "Faux : sans perte, elle grandit pendant cette phase.",
       "Juste : elle augmente d'un segment pour chaque segment acquitté.",
-      "Faux : c'est la phase suivante, l'évitement de congestion."
+      "Faux : c'est la phase suivante, la congestion avoidance (évitement de congestion)."
     ]
   },
   {
     "id": "tra-27",
     "category": "transport",
     "theme": "Tahoe et Reno",
-    "question": "Une connexion TCP Reno a une fenêtre de congestion de 16 segments, tous en route. Le délai de retransmission expire. Que deviennent le seuil et la fenêtre ?",
+    "question": "Une connexion TCP Reno a une congestion window (fenêtre de congestion) de 16 segments, tous en route. Le délai de retransmission se termine sans ACK : c'est un timeout (délai expiré). Que deviennent le seuil et la fenêtre ?",
     "explanation": "La fenêtre remonte vite jusqu'à 8, puis lentement au-delà.",
     "source": "RFC 5681, section 3.1",
     "level": "avance",
@@ -642,8 +642,8 @@
       1
     ],
     "options_explanations": [
-      "Faux : ce serait le cas après trois ACK dupliqués.",
-      "Juste : le seuil prend la moitié, et le démarrage lent recommence.",
+      "Faux : ce serait le cas après trois duplicate ACK, des ACK répétés.",
+      "Juste : le seuil prend la moitié, et le slow start (démarrage lent) recommence.",
       "Faux : le seuil doit passer sous la valeur qui a posé problème.",
       "Faux : les deux valeurs sont inversées, et 1 est trop bas pour le seuil."
     ]
@@ -652,7 +652,7 @@
     "id": "tra-28",
     "category": "transport",
     "theme": "Tahoe et Reno",
-    "question": "Un émetteur TCP détecte une perte de deux façons : trois ACK dupliqués, ou l'expiration du délai de retransmission. Pourquoi les ACK dupliqués sont-ils moins inquiétants ?",
+    "question": "Un émetteur TCP détecte une perte de deux façons : trois duplicate ACK, c'est-à-dire des ACK répétés, ou un timeout (délai expiré). Pourquoi les duplicate ACK sont-ils moins inquiétants ?",
     "explanation": "Reno renvoie aussitôt le segment manquant et réduit sa fenêtre de moitié, au lieu de repartir de 1.",
     "source": "RFC 5681, section 3.2",
     "level": "avance",
@@ -676,8 +676,8 @@
     "id": "tra-29",
     "category": "transport",
     "theme": "Tahoe et Reno",
-    "question": "Lors d'un envoi TCP, un seul segment est perdu et les suivants arrivent. L'émetteur reçoit donc trois ACK dupliqués. Comment réagissent Tahoe et Reno ?",
-    "explanation": "Reno ajoute la récupération rapide. Après l'expiration du délai, les deux se comportent de la même façon.",
+    "question": "Lors d'un envoi TCP, un seul segment est perdu et les suivants arrivent. L'émetteur reçoit donc trois duplicate ACK, c'est-à-dire des ACK répétés. Comment réagissent Tahoe et Reno ?",
+    "explanation": "Reno ajoute le fast recovery (récupération rapide). Après un timeout, les deux se comportent de la même façon.",
     "source": "K. Fall et S. Floyd, Simulation-based Comparisons of Tahoe, Reno, and SACK TCP, 1996",
     "level": "avance",
     "no_expand": [
@@ -695,7 +695,7 @@
     "options_explanations": [
       "Faux : Tahoe réagit aussi, et plus fort.",
       "Faux : c'est l'inverse.",
-      "Faux : c'est vrai après l'expiration du délai, pas ici.",
+      "Faux : c'est vrai après un timeout (délai expiré), pas ici.",
       "Juste : Reno traite une perte isolée avec plus de souplesse."
     ]
   },
@@ -703,8 +703,8 @@
     "id": "tra-30",
     "category": "transport",
     "theme": "Vegas",
-    "question": "TCP Vegas ajuste sa fenêtre de congestion sans attendre une perte de paquet. Quel signal surveille-t-il ?",
-    "explanation": "Vegas agit avant les pertes, pendant la phase d'évitement de congestion.",
+    "question": "TCP Vegas ajuste sa congestion window (fenêtre de congestion) sans attendre une perte de paquet. Quel signal surveille-t-il ?",
+    "explanation": "Vegas agit avant les pertes, pendant la phase de congestion avoidance (évitement de congestion).",
     "source": "L. Brakmo et L. Peterson, TCP Vegas: End to End Congestion Avoidance on a Global Internet, IEEE JSAC, 1995",
     "level": "avance",
     "no_expand": [
@@ -723,7 +723,7 @@
       "Faux : Vegas n'a besoin d'aucune aide des routeurs.",
       "Juste : elle révèle que les files des routeurs se remplissent.",
       "Faux : Tahoe et Reno attendent les pertes, Vegas cherche à les éviter.",
-      "Faux : elle sert au contrôle de flux, dans toutes les versions de TCP."
+      "Faux : elle sert au flow control (contrôle de flux), dans toutes les versions de TCP."
     ]
   },
   {
@@ -738,7 +738,7 @@
       "JSAC"
     ],
     "options": [
-      "Il ramène sa fenêtre à 1 et relance le démarrage lent",
+      "Il ramène sa fenêtre à 1 et relance le slow start (démarrage lent)",
       "Il garde sa fenêtre et attend la première perte pour agir",
       "Il augmente sa fenêtre, car le lien semble sous-utilisé",
       "Il réduit sa fenêtre, car des segments attendent dans les files"
@@ -797,7 +797,7 @@
       1
     ],
     "options_explanations": [
-      "Juste : contrôle de flux et de congestion restent utiles.",
+      "Juste : flow control (contrôle de flux) et congestion control (contrôle de congestion) restent utiles.",
       "Juste : les pertes ne viennent pas seulement des liens.",
       "Faux : il fonctionne aussi très bien sans perte.",
       "Faux : des paquets peuvent encore prendre des chemins différents."

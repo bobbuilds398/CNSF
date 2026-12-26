@@ -8,7 +8,7 @@ Il est 23 heures. Nadia, en déplacement, doit envoyer un rapport avant minuit d
 
 ## Les mots à connaître
 
-- **Sur le chemin** : position d'un attaquant qui voit passer les paquets de sa victime.
+- **Sur le chemin** (on-path) : position d'un attaquant qui voit passer les paquets de sa victime.
 - **Certificat** : la carte d'identité d'un site, vérifiée par le navigateur.
 - **VPN** : un tunnel chiffré entre l'ordinateur et un serveur de confiance.
 - **Faille** : une erreur dans un logiciel, qu'un attaquant peut exploiter.
@@ -16,7 +16,7 @@ Il est 23 heures. Nadia, en déplacement, doit envoyer un rapport avant minuit d
 
 ## Le scénario de l'hôtel
 
-L'attaquant commence par diffuser un Wi-Fi qui porte le même nom que celui de l'hôtel. N'importe qui peut choisir ce nom.
+L'attaquant commence par créer un Wi-Fi qui porte le même nom que celui de l'hôtel. N'importe qui peut choisir ce nom.
 
 ```reseau
 titre: Comment l'attaquant s'installe entre Nadia et Internet
@@ -43,7 +43,7 @@ Voici le même scénario, résumé en cinq actions.
 | Se placer sur le chemin | Même Wi-Fi ouvert, ou faux point d'accès au même nom |
 | Repérer une cible | Observer les serveurs contactés |
 | Perturber | Couper ses connexions, bloquer son VPN |
-| Détourner | Fausse configuration ou fausse réponse DNS |
+| Rediriger | Fausse configuration ou fausse réponse DNS |
 | Rester discret | Relayer le vrai site, en copiant ce qui passe |
 
 Le site relayé est identique à l'original, puisque **c'est** l'original, vu à travers l'attaquant. L'apparence de la page ne prouve donc rien. En HTTPS, l'attaquant n'a pas de certificat valable pour ce site : le navigateur affiche un **avertissement**. Tout repose alors sur la réaction de Nadia.
@@ -112,7 +112,7 @@ Nadia a une solution simple : utiliser le partage de connexion de son téléphon
 
 ## À retenir
 
-- Une attaque est une **chaîne** : se placer, repérer, perturber, détourner, rester discret.
+- Une attaque est une **chaîne** : se placer, repérer, perturber, rediriger, rester discret.
 - L'attaquant contourne le chiffrement plutôt que de le casser.
 - Un VPN qui échoue ou un avertissement est un signal d'arrêt.
 - Heartbleed : le serveur croyait la longueur annoncée sans la vérifier.

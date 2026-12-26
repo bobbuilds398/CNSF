@@ -5,6 +5,8 @@ Usage : python3 tools/build.py   (nécessite : pip install markdown)
 - questions/*.json : les questions.
 - fiches/<catégorie>--<NN>-<nom>.md : une fiche par sujet. « {{fig:nom}} » insère
   figures/nom.svg. Une fiche avancée commence par « <!-- avancé --> ». Dans « Questions types », « ? » ouvre une question, « ! » sa réponse.
+- data/termes.json : termes à dire en anglais ou en français, avec leur traduction. Le contrôle
+  refuse la forme française d'un terme anglais, sauf entre parenthèses.
 - data/glossaire.js : seule source des développés. La fiche des acronymes en est tirée.
 Le script s'arrête à la première série d'erreurs, sans rien écrire.
 """
@@ -53,6 +55,17 @@ def unknown_acronyms(text, glossary, extra=()):
     return {f for f in found if f not in KNOWN and f not in extra and not f.isdigit()}
 
 
+TERMS = json.loads((ROOT / "data" / "termes.json").read_text(encoding="utf-8"))
+FRENCH = [(t["terme"], re.compile(r"(?<!\w)(?:" + "|".join(t["refuse"]) + r")(?!\w)", re.I)) for t in TERMS["anglais"] if t["refuse"]]
+
+
+def french_terms(text):
+    """Termes à dire en anglais, trouvés en français ailleurs qu'entre parenthèses."""
+    text = re.sub(r"(?m)^(\* \S+) commutateur ", r"\1 ", text)  # type d'icône des schémas
+    text = re.sub(r"`[^`\n]*`|\([^()]*\)", " ", text)
+    return [f"« {m[0]} » (dire « {english} »)" for english, rx in FRENCH for m in rx.finditer(text)]
+
+
 def check_questions(questions, glossary, cats):
     errors, seen = [], set()
     for q in questions:
@@ -89,6 +102,8 @@ def check_questions(questions, glossary, cats):
         right = [len(q["options"][i]) for i in q["answers"]]
         if max(right) > 1.25 * max(wrong) and max(right) - max(wrong) > 12:
             err(f"bonne réponse trop longue ({max(right)} contre {max(wrong)})")
+        for found in french_terms(everything + " " + q["theme"]):
+            err(f"terme français {found}")
         extra = set(q.get("glossary", {})) | set(q.get("no_expand", []))
         unknown = unknown_acronyms(everything + " " + q["source"], glossary, extra)
         if unknown:
@@ -138,6 +153,7 @@ def load_fiches(glossary, cats, pattern="*.md"):
             errors.append(f"{path.name} : mention interdite « {FORBIDDEN.search(text).group(0)} »")
         if "## Questions types" not in text:
             errors.append(f"{path.name} : questions types absentes")
+        errors += [f"{path.name} : terme français {found}" for found in dict.fromkeys(french_terms(text))]
         unknown = unknown_acronyms(text, glossary)
         if unknown:
             errors.append(f"{path.name} : sigles absents du glossaire {sorted(unknown)}")
@@ -164,6 +180,20 @@ def load_fiches(glossary, cats, pattern="*.md"):
         "html": "<h1>Liste des acronymes</h1><p>Chaque sigle, avec son sens dans sa langue d'origine. "
                 "Les majuscules correspondent aux lettres du sigle.</p>"
                 f"<table class=\"no-acr\"><thead><tr><th>Sigle</th><th>Sens</th></tr></thead><tbody>{rows}</tbody></table>",
+    })
+    def table(head, lines):
+        cells = lambda tag, row: "".join(f"<{tag}>{html.escape(c)}</{tag}>" for c in row)
+        return (f"<table class=\"no-acr\"><thead><tr>{cells('th', head)}</tr></thead><tbody>"
+                + "".join(f"<tr>{cells('td', row)}</tr>" for row in lines) + "</tbody></table>")
+    by_name = lambda t: t["terme"].lower()
+    fiches.append({
+        "id": "acronymes--02-termes", "section": "acronymes", "title": "Termes anglais et français", "level": "base",
+        "html": "<h1>Termes anglais et français</h1><p>Les normes, les outils et les commandes sont en anglais. "
+                "Un terme reste donc en anglais quand c'est le nom exact à retenir. Il reste en français quand le mot est courant et sans ambiguïté.</p>"
+                "<h2>À connaître en anglais</h2>"
+                + table(("Terme", "En français"), [(f"{t['terme']}", t["traduction"]) for t in sorted(TERMS["anglais"], key=by_name)])
+                + "<h2>Se disent bien en français</h2>"
+                + table(("Terme", "En anglais"), [(t["terme"], t["traduction"]) for t in sorted(TERMS["francais"], key=by_name)]),
     })
     return fiches, errors
 

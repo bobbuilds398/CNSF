@@ -61,7 +61,7 @@ Retour, avant la box : Source / 203.0.113.80 : 443 | Destination / 198.51.100.7 
 Retour, après la box : Source / 203.0.113.80 : 443 | Destination / 192.168.1.11 : 50000! :: Au retour, la box remplace la **destination**. La source reste celle du serveur.
 ```
 
-À chaque traduction, la box recalcule la somme de contrôle d'IP, et celle de TCP ou d'UDP, car elles dépendent des champs modifiés.
+À chaque traduction, la box recalcule le checksum (somme de contrôle) d'IP, et celui de TCP ou d'UDP, car ils dépendent des champs modifiés.
 
 :::analogie
 La box est comme le standard d'une entreprise qui n'a qu'un numéro public. Vers l'extérieur, tout le monde semble appeler du même numéro. Le port public joue le rôle du numéro de poste, noté par le standard pour savoir à qui passer la réponse.

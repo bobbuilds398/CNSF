@@ -96,7 +96,7 @@ UDP est donc le choix habituel. Mais la taille d'un message y est limitée. À l
 titre: Une réponse trop longue fait passer à TCP
 acteurs: Résolveur | Serveur
 Résolveur > Serveur : question, en UDP :: On commence normalement par UDP, sur le port 53.
-Serveur > Résolveur : réponse tronquée, TC :: La réponse est trop longue. Le serveur la coupe et lève le drapeau TC. Un **drapeau** est un bit du message, qu'on met à 1 pour signaler quelque chose. Ici, il veut dire « il en manque ».
+Serveur > Résolveur : réponse tronquée, TC :: La réponse est trop longue. Le serveur la coupe et lève le flag TC. Un **flag** (drapeau) est un bit du message, qu'on met à 1 pour signaler quelque chose. Ici, il veut dire « il en manque ».
 --- le résolveur recommence en TCP
 Résolveur > Serveur : SYN :: Le résolveur ouvre une connexion TCP, toujours vers le port 53.
 Serveur > Résolveur : SYN, ACK :: Le serveur accepte. Cet aller-retour est le prix de TCP.
@@ -124,4 +124,4 @@ On croit parfois que certaines questions exigent TCP, par exemple sur un nom qui
 ! D'abord les mises à jour : chaque organisation modifie sa zone sans passer par un point central. Ensuite la charge : on demande une ligne au lieu de copier le fichier entier. Enfin les conflits : chaque organisation nomme ses machines sous son propre domaine, donc deux organisations ne peuvent pas se disputer un même nom.
 
 ? Un pare-feu laisse passer le port 53 en UDP, mais le bloque en TCP. La plupart des sites fonctionnent, quelques-uns non. Pourquoi ?
-! La plupart des réponses DNS sont courtes et tiennent dans un message UDP. Quand une réponse est trop longue, le serveur la tronque et lève le drapeau TC. Le résolveur doit alors recommencer en TCP, ce que le pare-feu empêche. Seuls les noms dont la réponse est longue échouent.
+! La plupart des réponses DNS sont courtes et tiennent dans un message UDP. Quand une réponse est trop longue, le serveur la tronque et lève le flag TC. Le résolveur doit alors recommencer en TCP, ce que le pare-feu empêche. Seuls les noms dont la réponse est longue échouent.

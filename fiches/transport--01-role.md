@@ -16,7 +16,7 @@ Léa a deux onglets ouverts sur le même site, et elle passe un appel vocal. Tou
 
 ## De programme à programme
 
-Les routeurs lisent l'adresse IP pour choisir le chemin. Ils ne s'occupent ni des programmes, ni des connexions. Seules les deux machines aux extrémités gèrent le transport : on parle d'une communication **de bout en bout**.
+Les routeurs lisent l'adresse IP pour choisir le chemin. Ils ne s'occupent ni des programmes, ni des connexions. Seules les deux machines aux extrémités gèrent le transport : on parle d'une communication **end-to-end** (de bout en bout).
 
 ```reseau
 titre: Deux onglets, une seule adresse, un seul serveur
@@ -87,12 +87,12 @@ Pendant un appel, un son perdu n'est utile que s'il revient avant le moment de l
 ```champs
 titre: L'en-tête UDP
 Ligne 1 : Port source! | Port destination!
-Ligne 2 : Longueur | Somme de contrôle!
+Ligne 2 : Longueur | Checksum!
 ```
 
 En couleur, les champs que TCP possède aussi. En blanc, la longueur, propre à UDP.
 
-La **somme de contrôle** est un nombre calculé sur le contenu. Le récepteur refait le calcul : un résultat différent révèle une corruption. Le reste dépend du protocole. TCP ajoute par exemple des numéros, pour remettre les données dans l'ordre.
+Le **checksum** (somme de contrôle) est un nombre calculé sur le contenu. Le récepteur refait le calcul : un résultat différent révèle une corruption. Le reste dépend du protocole. TCP ajoute par exemple des numéros, pour remettre les données dans l'ordre.
 
 ## Les trois phases d'une connexion
 
@@ -107,7 +107,7 @@ Cette mémoire réservée s'appelle l'**état de la connexion**. UDP n'a que la 
 
 Dans chaque phase, l'autre machine peut disparaître, à cause d'une panne ou d'un câble débranché. Il faut donc toujours un **délai maximal** : on attend, on réessaie, puis on abandonne. Sinon, la mémoire ne serait jamais libérée.
 
-TCP abandonne seul quand ses données restent sans ACK. Mais si la connexion est silencieuse, il ne remarque rien. C'est alors au programme de fixer un délai, ou d'activer des messages de contrôle (*keep-alive*).
+TCP abandonne seul quand ses données restent sans ACK. Mais si la connexion est silencieuse, il ne remarque rien. C'est alors au programme de fixer un délai, ou d'activer des messages **keep-alive** (maintien en vie), qui vérifient que l'autre répond encore.
 
 ## À retenir
 
@@ -119,7 +119,7 @@ TCP abandonne seul quand ses données restent sans ACK. Mais si la connexion est
 ## Questions types
 
 ? Un collègue affirme que la couche transport garantit une livraison fiable et ordonnée. A-t-il raison ?
-! Non, pas en général. Le rôle commun de la couche est de relier deux programmes de bout en bout. TCP ajoute la fiabilité et l'ordre grâce à des numéros et des ACK. UDP n'ajoute rien de tout cela, et il fait pourtant partie de la même couche.
+! Non, pas en général. Le rôle commun de la couche est de relier deux programmes, de façon end-to-end. TCP ajoute la fiabilité et l'ordre grâce à des numéros et des ACK. UDP n'ajoute rien de tout cela, et il fait pourtant partie de la même couche.
 
 ? Deux onglets ouvrent chacun leur connexion TCP vers le même site. Comment TCP distingue-t-il leurs données ?
 ! Par le port source du navigateur, qui est différent pour chaque connexion. L'adresse du client, l'adresse du serveur et le port du serveur sont identiques. Il suffit qu'une seule des quatre valeurs change pour que la connexion soit différente.

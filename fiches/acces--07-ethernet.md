@@ -1,6 +1,6 @@
 # Ethernet (IEEE 802.3)
 
-**Ethernet partagé utilise CSMA/CD 1-persistant, avec un recul exponentiel binaire tronqué. Sa trame minimale de 64 octets existe pour que l'émetteur puisse toujours remarquer une collision.**
+**Ethernet partagé utilise CSMA/CD 1-persistant, avec un truncated binary exponential backoff (recul exponentiel binaire tronqué). Sa trame minimale de 64 octets existe pour que l'émetteur puisse toujours remarquer une collision.**
 
 :::situation
 Dans les années 1980, vingt ordinateurs partagent un même câble à 10 Mbit/s. Celui de Marc veut envoyer un message de 10 octets, et la norme l'oblige à émettre une trame de 64 octets. Pourquoi ce gaspillage apparent ? Et que fait sa carte si un autre ordinateur parle en même temps ?
@@ -10,19 +10,19 @@ Dans les années 1980, vingt ordinateurs partagent un même câble à 10 Mbit/s.
 
 - **IEEE** : une organisation qui publie des normes. Celles des réseaux locaux commencent par 802 : 802.3 pour Ethernet, 802.11 pour le Wi-Fi.
 - **Temps bit** : la durée d'un bit sur le câble. À 10 Mbit/s, elle vaut 0,1 µs.
-- **Brouillage** (*jam*) : un court signal envoyé après une collision, pour que toutes les stations la remarquent.
-- **Bourrage** (*padding*) : des octets sans signification, ajoutés pour atteindre la taille minimale.
-- **Duplex intégral** (*full duplex*) : le fait d'émettre et de recevoir en même temps, sans se gêner.
+- **Jam** (signal de brouillage) : un court signal envoyé après une collision, pour que toutes les stations la remarquent.
+- **Padding** (bourrage) : des octets sans signification, ajoutés pour atteindre la taille minimale.
+- **Full duplex** (duplex intégral) : le fait d'émettre et de recevoir en même temps, sans se gêner.
 
 ## La trame
 
 ```champs
 titre: Une trame Ethernet, tailles en octets
 Trame ordinaire, 64 à 1518 octets : Vers / 6 {1} | De / 6 {1} | Type / 2 {1} | Données / 46 à 1500! {3} | Contrôle / 4 {1.5} :: Deux adresses, le type du contenu, les données, puis le code de contrôle. L'enveloppe occupe 6 + 6 + 2 + 4 = 18 octets.
-Message de Marc, 64 octets : 6 {1} | 6 {1} | 2 {1} | 10! {0.8} | bourrage 36~ {2.2} | 4 {1.5} :: Le message fait 10 octets, il en faut 46 au moins. La carte ajoute 36 octets de **bourrage** : 18 + 10 + 36 = 64.
+Message de Marc, 64 octets : 6 {1} | 6 {1} | 2 {1} | 10! {0.8} | padding 36~ {2.2} | 4 {1.5} :: Le message fait 10 octets, il en faut 46 au moins. La carte ajoute 36 octets de **padding** : 18 + 10 + 36 = 64.
 ```
 
-La charge utile maximale est de 1500 octets : c'est la MTU d'Ethernet ordinaire.
+Le payload (charge utile) mesure au maximum 1500 octets : c'est la MTU d'Ethernet ordinaire.
 
 ## Pourquoi 64 octets au minimum
 
@@ -49,7 +49,7 @@ La règle est donc : la durée d'une trame doit couvrir au moins **un aller-reto
 titre: Envoyer une trame sur Ethernet partagé
 Écouter :: Émettre si le canal est libre depuis **96 temps bit**. Sinon, attendre qu'il le soit.
 Émettre en écoutant :: Si aucune collision n'apparaît jusqu'à la fin, c'est terminé.
-En cas de collision, arrêter :: Envoyer un brouillage de **32 bits** (certains ouvrages disent 48).
+En cas de collision, arrêter :: Envoyer un jam de **32 bits** (certains ouvrages disent 48).
 Tirer une attente au hasard :: Après la n-ième collision de suite, K est tiré entre 0 et 2^m − 1, avec m = min(n, 10). Attendre K × 512 temps bit.
 Recommencer, ou abandonner :: Après **16 tentatives** sans succès, la trame est abandonnée.
 ```
@@ -61,7 +61,7 @@ titre: Les valeurs possibles de K doublent à chaque collision
 1re collision, 2 valeurs : 0! | 1! | _ {6} :: Deux stations ont encore une chance sur deux de tirer le même nombre.
 2e collision, 4 valeurs : 0! | 1! | 2! | 3! | _ {4} :: Le risque descend à une chance sur quatre.
 3e collision, 8 valeurs : 0! | 1! | 2! | 3! | 4! | 5! | 6! | 7! :: Une chance sur huit. Le nombre de valeurs continue de doubler jusqu'à la 10e collision.
-10e à 15e collision, 1024 valeurs : 0 à 1023! :: La fenêtre ne grandit plus : c'est pourquoi on dit que ce recul est **tronqué**.
+10e à 15e collision, 1024 valeurs : 0 à 1023! :: La fenêtre ne grandit plus : c'est pourquoi on dit que ce backoff est **truncated** (tronqué).
 ```
 
 :::exemple
@@ -94,14 +94,14 @@ Convention de G. E. Thomas : haut! | bas | bas | haut! | haut! | bas | haut! | b
 ## Aujourd'hui : plus de collision
 
 ```duel
-titre: Du câble partagé au commutateur
+titre: Du câble partagé au switch (commutateur)
 # Ethernet partagé
 - Un seul médium pour tous
 - Une seule station parle à la fois
 - CSMA/CD indispensable
 # Ethernet commuté
 - Un lien par machine
-- Duplex intégral : chacun émet et reçoit
+- Full duplex : chacun émet et reçoit
 - Aucune collision, CSMA/CD ne sert plus
 ```
 
@@ -111,7 +111,7 @@ titre: Du câble partagé au commutateur
 - Après la n-ième collision, K est tiré entre 0 et 2^m − 1, avec m = min(n, 10). Abandon après 16 tentatives.
 - Ethernet n'acquitte pas ses trames : une collision non remarquée est une perte silencieuse.
 - En Manchester IEEE 802.3, un 1 va du bas vers le haut.
-- Avec des commutateurs et le duplex intégral, CSMA/CD ne sert plus.
+- Avec des switches et le full duplex, CSMA/CD ne sert plus.
 
 ## Questions types
 
@@ -121,8 +121,8 @@ titre: Du câble partagé au commutateur
 ? Après la 3e collision de suite, quelles sont les attentes possibles à 10 Mbit/s ?
 ! Après la n-ième collision, et jusqu'à la dixième, la station tire un nombre K entre 0 et 2^n − 1. Ici n = 3, donc K va de 0 à 7. Chaque unité vaut 512 temps bit, soit 51,2 µs. L'attente est donc un multiple de 51,2 µs, compris entre 0 et 7 × 51,2 = 358,4 µs.
 
-? Un bureau remplace son câble partagé par un commutateur, avec des liens en duplex intégral. Pourquoi CSMA/CD devient-il inutile ?
-! Chaque machine a maintenant son propre lien avec le commutateur. Sur ce lien, les deux sens sont séparés : la machine et le commutateur peuvent émettre en même temps sans se gêner. Le médium n'est plus partagé, donc aucune collision n'est possible et il n'y a plus rien à détecter.
+? Un bureau remplace son câble partagé par un switch, avec des liens en full duplex. Pourquoi CSMA/CD devient-il inutile ?
+! Chaque machine a maintenant son propre lien avec le switch. Sur ce lien, les deux sens sont séparés : la machine et le switch peuvent émettre en même temps sans se gêner. Le médium n'est plus partagé, donc aucune collision n'est possible et il n'y a plus rien à détecter.
 
 ? À quoi sert la transition au milieu de chaque bit dans le codage Manchester, et que coûte-t-elle ?
 ! Elle donne un repère régulier au récepteur, qui règle son horloge dessus même si les données contiennent une longue suite de bits identiques. En échange, le signal peut changer deux fois par bit : il occupe une bande passante deux fois plus grande.

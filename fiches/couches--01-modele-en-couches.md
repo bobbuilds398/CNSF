@@ -77,7 +77,7 @@ Deux personnes se parlent, puis passent par un interprète en langue des signes.
 | Couche | Service rendu | Exemples |
 | --- | --- | --- |
 | Application | Le dialogue utile entre programmes | HTTP, DNS |
-| Transport | De bout en bout, entre deux programmes | TCP, UDP |
+| Transport | Service end-to-end (de bout en bout), entre deux programmes | TCP, UDP |
 | Réseau | Choisir le chemin d'un bout à l'autre, en passant par des routeurs | IP |
 | Liaison | Franchir une seule étape de ce chemin, entre deux machines directement reliées | Ethernet, Wi-Fi |
 
@@ -112,7 +112,7 @@ La présentation (le format des données) et la session (l'organisation du dialo
 
 ## Qui garantit quoi
 
-La couche réseau travaille **au mieux** (*best effort*). Elle essaie de livrer chaque paquet, mais ne promet rien.
+La couche réseau travaille en **best effort** (au mieux). Elle essaie de livrer chaque paquet, mais ne promet rien.
 
 ```champs
 titre: Ce que le réseau peut faire de quatre paquets
@@ -122,10 +122,10 @@ Désordre : 1 | 3! | 2! | 4 :: Le paquet 2 a suivi un chemin plus lent. Il arriv
 Copie en double : 1 | 2 | 2! | 3 | 4 :: Le paquet 2 est arrivé deux fois. Un paquet peut aussi arriver abîmé.
 ```
 
-La fiabilité se construit au-dessus, **de bout en bout**, c'est-à-dire dans les deux machines qui communiquent. TCP numérote les octets, confirme leur réception (acquitte), renvoie ce qui manque et remet dans l'ordre. UDP n'ajoute presque rien : des numéros de port, qui disent à quel programme remettre le message, et une somme de contrôle, un petit calcul qui détecte les erreurs.
+La fiabilité se construit au-dessus, de façon **end-to-end**, c'est-à-dire dans les deux machines qui communiquent. TCP numérote les octets, confirme leur réception (acquitte), renvoie ce qui manque et remet dans l'ordre. UDP n'ajoute presque rien : des numéros de port, qui disent à quel programme remettre le message, et un checksum (somme de contrôle), un petit calcul qui détecte les erreurs.
 
 :::piege
-« Au mieux » ne veut pas dire « de mauvaise qualité ». La plupart des paquets arrivent très bien. Cela veut dire que **personne ne le garantit**, donc que celui qui en a besoin doit vérifier.
+« Best effort » ne veut pas dire « de mauvaise qualité ». La plupart des paquets arrivent très bien. Cela veut dire que **personne ne le garantit**, donc que celui qui en a besoin doit vérifier.
 :::
 
 ## Hôtes et routeurs

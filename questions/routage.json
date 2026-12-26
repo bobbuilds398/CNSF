@@ -2,8 +2,8 @@
   {
     "id": "ip-09",
     "category": "routage",
-    "theme": "Vecteur de distances",
-    "question": "Avec un protocole à vecteur de distances, le routeur x a deux voisins : y à un coût de 3 et z à un coût de 1. Pour la destination d, y annonce une distance de 4 et z une distance de 7. Que retient x ?",
+    "theme": "Distance vector",
+    "question": "Avec un protocole distance vector (vecteur de distances), le routeur x a deux voisins : y à un coût de 3 et z à un coût de 1. Pour la destination d, y annonce une distance de 4 et z une distance de 7. Que retient x ?",
     "explanation": "La règle est le minimum, sur tous les voisins, du coût du lien plus la distance annoncée.",
     "source": "RFC 2453, section 3.4",
     "level": "base",
@@ -26,32 +26,32 @@
   {
     "id": "ip-10",
     "category": "routage",
-    "theme": "Vecteur de distances",
-    "question": "Que sait un routeur qui utilise un protocole à vecteur de distances ?",
-    "explanation": "Le routeur se fie à ses voisins sans voir le chemin. Cette ignorance est à l'origine du comptage à l'infini.",
+    "theme": "Distance vector",
+    "question": "Que sait un routeur qui utilise un protocole distance vector (vecteur de distances) ?",
+    "explanation": "Le routeur se fie à ses voisins sans voir le chemin. Cette ignorance est à l'origine du count to infinity (comptage à l'infini).",
     "source": "RFC 2453, section 3.4",
     "level": "base",
     "options": [
       "La liste ordonnée des routeurs jusqu'à chaque destination",
       "La carte complète des routeurs et des liens du réseau",
       "La liste des seuls réseaux directement reliés à ses voisins",
-      "Pour chaque destination, une distance et le prochain saut"
+      "Pour chaque destination, une distance et le next hop (prochain saut)"
     ],
     "answers": [
       3
     ],
     "options_explanations": [
-      "Faux : c'est le cas d'un protocole à vecteur de chemins, comme BGP.",
-      "Faux : c'est le cas d'un protocole à état de liens.",
+      "Faux : c'est le cas d'un protocole path vector (vecteur de chemins), comme BGP.",
+      "Faux : c'est le cas d'un protocole link state (état de liens).",
       "Faux : il apprend aussi les destinations lointaines.",
-      "Juste : la distance vient de l'annonce, et le prochain saut est le voisin qui l'a envoyée."
+      "Juste : la distance vient de l'annonce, et le next hop est le voisin qui l'a envoyée."
     ]
   },
   {
     "id": "ip-11",
     "category": "routage",
-    "theme": "Comptage à l'infini",
-    "question": "Trois routeurs, x, y et z, sont reliés en ligne et utilisent un vecteur de distances. Coûts : x–y = 1 et y–z = 1. Le lien x–y tombe. Sans parade, quelle annonce de z trompe y ?",
+    "theme": "Count to infinity",
+    "question": "Trois routeurs, x, y et z, sont reliés en ligne et utilisent un protocole distance vector (vecteur de distances). Coûts : x–y = 1 et y–z = 1. Le lien x–y tombe. Sans parade, quelle annonce de z trompe y ?",
     "explanation": "y croit trouver un autre chemin et passe à 3. z suit avec 4, puis y avec 5, et ainsi de suite.",
     "source": "RFC 2453, section 3.4.2",
     "level": "avance",
@@ -67,16 +67,16 @@
     "options_explanations": [
       "Faux : cette annonce serait au contraire la bonne.",
       "Juste : cette route passe par y lui-même, qui ne le sait pas.",
-      "Faux : un vecteur de distances ne décrit pas les liens.",
+      "Faux : un distance vector ne décrit pas les liens.",
       "Faux : cette information est exacte et sans danger."
     ]
   },
   {
     "id": "ip-12",
     "category": "routage",
-    "theme": "Comptage à l'infini",
-    "question": "Dans un protocole à vecteur de distances, l'horizon partagé (split horizon) limite le comptage à l'infini. En quoi consiste-t-il ?",
-    "explanation": "Chaque voisin peut donc recevoir un vecteur différent. Avec le retour empoisonné, la route est annoncée à ce voisin avec un coût infini.",
+    "theme": "Count to infinity",
+    "question": "Dans un protocole distance vector (vecteur de distances), le split horizon (horizon partagé) limite le count to infinity (comptage à l'infini). En quoi consiste-t-il ?",
+    "explanation": "Chaque voisin peut donc recevoir une annonce différente. Avec le poison reverse (retour empoisonné), la route est annoncée à ce voisin avec un coût infini.",
     "source": "RFC 2453, section 3.4.3",
     "level": "avance",
     "options": [
@@ -98,9 +98,9 @@
   {
     "id": "ip-13",
     "category": "routage",
-    "theme": "Comptage à l'infini",
-    "question": "Des routeurs à vecteur de distances appliquent l'horizon partagé : aucun n'annonce une route au voisin qui l'a fournie. Dans quel cas le comptage à l'infini reste-t-il possible ?",
-    "explanation": "L'information périmée tourne dans la boucle. Les mises à jour déclenchées réduisent le risque, et l'infini à 16 borne la durée.",
+    "theme": "Count to infinity",
+    "question": "Des routeurs distance vector (vecteur de distances) appliquent le split horizon (horizon partagé) : aucun n'annonce une route au voisin qui l'a fournie. Dans quel cas le count to infinity (comptage à l'infini) reste-t-il possible ?",
+    "explanation": "L'information périmée tourne dans la boucle. Les triggered updates (mises à jour déclenchées) réduisent le risque, et l'infini à 16 borne la durée.",
     "source": "RFC 2453, sections 3.4.3 et 3.4.4",
     "level": "avance",
     "options": [
@@ -162,7 +162,7 @@
       0
     ],
     "options_explanations": [
-      "Juste : les messages décrivent le réseau, le calcul en tire les prochains sauts.",
+      "Juste : les messages décrivent le réseau, le calcul en tire les next hops (prochains sauts).",
       "Faux : les paquets de données ne servent pas à explorer.",
       "Faux : les routeurs calculent eux-mêmes leurs routes.",
       "Faux : les routes ne dépendent pas des échanges."
@@ -171,8 +171,8 @@
   {
     "id": "rou-02",
     "category": "routage",
-    "theme": "État de liens",
-    "question": "Dans un protocole à état de liens, quel algorithme calcule les routes ?",
+    "theme": "Link state",
+    "question": "Dans un protocole link state (état de liens), quel algorithme calcule les routes ?",
     "explanation": "Dijkstra est aussi appelé « plus court chemin d'abord », d'où le nom d'OSPF.",
     "source": "RFC 2328, sections 1.1 et 16.1",
     "level": "base",
@@ -187,7 +187,7 @@
     ],
     "options_explanations": [
       "Faux : il sert à établir une clé secrète commune.",
-      "Faux : c'est la base des protocoles à vecteur de distances.",
+      "Faux : c'est la base des protocoles distance vector (vecteur de distances).",
       "Faux : il sert à lisser un débit.",
       "Juste : chaque routeur l'applique à la carte complète du réseau."
     ]
@@ -195,8 +195,8 @@
   {
     "id": "rou-03",
     "category": "routage",
-    "theme": "État de liens",
-    "question": "Quels messages permettent à un routeur de construire la carte du réseau dans un protocole à état de liens ?",
+    "theme": "Link state",
+    "question": "Quels messages permettent à un routeur de construire la carte du réseau dans un protocole link state (état de liens) ?",
     "explanation": "Dans une même zone, tous les routeurs reçoivent tous les LSA. Ils ont donc la même carte.",
     "source": "RFC 2328, sections 7.1, 12 et 13",
     "level": "base",
@@ -211,16 +211,16 @@
     ],
     "options_explanations": [
       "Faux : les rôles sont inversés.",
-      "Juste : le premier reste local, le second est diffusé partout.",
+      "Juste : le premier reste local, le second est transmis partout par flooding (inondation).",
       "Faux : aucun routeur central ne calcule la carte.",
-      "Faux : envoyer sa table est le propre du vecteur de distances."
+      "Faux : envoyer sa table est le propre du distance vector (vecteur de distances)."
     ]
   },
   {
     "id": "rou-04",
     "category": "routage",
-    "theme": "État de liens",
-    "question": "Dans un protocole à état de liens comme OSPF, les routeurs envoient des messages HELLO et des LSA. Les LSA sont relayés dans tout le réseau. Pourquoi les HELLO ne le sont-ils jamais ?",
+    "theme": "Link state",
+    "question": "Dans un protocole link state (état de liens) comme OSPF, les routeurs envoient des messages HELLO et des LSA. Les LSA sont relayés dans tout le réseau. Pourquoi les HELLO ne le sont-ils jamais ?",
     "explanation": "HELLO liste aussi des voisins qu'on entend sans savoir s'ils nous entendent. Un LSA n'annonce que des liens qui marchent dans les deux sens.",
     "source": "RFC 2328, sections 7.1 et 13.3",
     "level": "avance",
@@ -243,8 +243,8 @@
   {
     "id": "rou-05",
     "category": "routage",
-    "theme": "État de liens",
-    "question": "Dans un protocole à état de liens, un routeur envoie un LSA, qui est inondé dans tout le réseau. Quelles affirmations sont exactes ?",
+    "theme": "Link state",
+    "question": "Dans un protocole link state (état de liens), un routeur envoie un LSA, transmis à tout le réseau par flooding (inondation). Quelles affirmations sont exactes ?",
     "explanation": "Le numéro de séquence permet de distinguer un LSA nouveau d'une copie déjà vue.",
     "source": "RFC 2328, section 13",
     "level": "avance",
@@ -262,14 +262,14 @@
       "Juste : les copies suivantes sont reconnues et ignorées.",
       "Juste : elles arrivent par des voisins différents.",
       "Faux : chaque routeur décrit ses liens dans son propre LSA.",
-      "Faux : l'inondation ne dépend pas des routes, qui restent à calculer."
+      "Faux : le flooding ne dépend pas des routes, qui restent à calculer."
     ]
   },
   {
     "id": "rou-06",
     "category": "routage",
-    "theme": "État de liens",
-    "question": "Dans un protocole à état de liens, chaque LSA porte un numéro de séquence. À quoi sert-il ?",
+    "theme": "Link state",
+    "question": "Dans un protocole link state (état de liens), chaque LSA porte un numéro de séquence. À quoi sert-il ?",
     "explanation": "Un LSA est identifié par son origine et daté par son numéro. Il a aussi un âge, qui finit par l'éliminer.",
     "source": "RFC 2328, sections 12.1.6 et 13.1",
     "level": "avance",
@@ -284,7 +284,7 @@
     ],
     "options_explanations": [
       "Juste : une copie ancienne ne remplace pas une nouvelle.",
-      "Faux : il ne change pas pendant l'inondation.",
+      "Faux : il ne change pas pendant le flooding (inondation).",
       "Faux : le coût de chaque lien est donné à part.",
       "Faux : cela relève du transport."
     ]
@@ -317,9 +317,9 @@
   {
     "id": "rou-08",
     "category": "routage",
-    "theme": "Comptage à l'infini",
-    "question": "Ce réseau utilise un vecteur de distances avec retour empoisonné. Il a convergé, puis un routeur tombe en panne. Dans quel cas le comptage à l'infini est-il impossible ?",
-    "explanation": "Le retour empoisonné supprime les boucles à deux routeurs. Il faut encore un cycle d'au moins trois routeurs pour compter à l'infini.",
+    "theme": "Count to infinity",
+    "question": "Ce réseau utilise un protocole distance vector (vecteur de distances) avec poison reverse (retour empoisonné). Il a convergé, puis un routeur tombe en panne. Dans quel cas le count to infinity (comptage à l'infini) est-il impossible ?",
+    "explanation": "Le poison reverse supprime les boucles à deux routeurs. Il faut encore un cycle d'au moins trois routeurs pour déclencher un count to infinity.",
     "source": "RFC 2453, section 3.4.3",
     "level": "avance",
     "figure": "graphe",
@@ -343,8 +343,8 @@
     "id": "rou-09",
     "category": "routage",
     "theme": "Comparaison",
-    "question": "Quel est le prix à payer pour passer d'un vecteur de distances à un état de liens ?",
-    "explanation": "Un vecteur de distances ne garde que des distances. Un état de liens garde tous les liens.",
+    "question": "Quel est le prix à payer pour passer d'un protocole distance vector (vecteur de distances) à un protocole link state (état de liens) ?",
+    "explanation": "Un protocole distance vector ne garde que des distances. Un protocole link state garde tous les liens.",
     "source": "J. McQuillan, I. Richer et E. Rosen, The New Routing Algorithm for the ARPANET, IEEE Trans. on Communications, 1980 ; RFC 2453, section 3.2",
     "level": "base",
     "options": [
@@ -358,7 +358,7 @@
     ],
     "options_explanations": [
       "Faux : 15 sauts est la limite de RIP.",
-      "Faux : c'est l'un des défauts du vecteur de distances.",
+      "Faux : c'est l'un des défauts du distance vector.",
       "Juste : en échange, la convergence est plus rapide.",
       "Faux : tous finissent avec la même carte."
     ]
@@ -367,7 +367,7 @@
     "id": "rou-10",
     "category": "routage",
     "theme": "Comparaison",
-    "question": "Un lien tombe dans un réseau à état de liens. Des boucles de routage peuvent-elles apparaître ?",
+    "question": "Un lien tombe dans un réseau link state (état de liens). Des boucles de routage peuvent-elles apparaître ?",
     "explanation": "Le TTL limite les dégâts pendant ce court moment.",
     "source": "RFC 1812, section 5.3.1 ; P. Francois et O. Bonaventure, Avoiding Transient Loops during the Convergence of Link-State Routing Protocols, Transactions on Networking (IEEE et ACM), 2007",
     "level": "avance",
@@ -392,7 +392,7 @@
     "category": "routage",
     "theme": "BGP",
     "question": "Avec BGP, chaque réseau d'opérateur, ou AS, annonce des routes à ses voisins. Comment ce protocole évite-t-il les boucles entre eux ?",
-    "explanation": "BGP est un protocole à vecteur de chemins : il annonce le chemin, pas seulement une distance.",
+    "explanation": "BGP est un protocole path vector (vecteur de chemins) : il annonce le chemin, pas seulement une distance.",
     "source": "RFC 4271, sections 5.1.2 et 9.1.2",
     "level": "base",
     "options": [
@@ -405,7 +405,7 @@
       2
     ],
     "options_explanations": [
-      "Faux : BGP n'est pas un protocole à état de liens.",
+      "Faux : BGP n'est pas un protocole link state (état de liens).",
       "Faux : cette limite est celle de RIP.",
       "Juste : chaque annonce porte la liste des AS traversés.",
       "Faux : ce délai vient aussi de RIP."
@@ -439,24 +439,24 @@
     "id": "rou-13",
     "category": "routage",
     "theme": "Interconnexion",
-    "question": "Pour échanger du trafic Internet, deux opérateurs peuvent choisir le transit ou l'appairage (peering). Quelle est la différence ?",
-    "explanation": "L'appairage est souvent gratuit, car chacun y trouve son intérêt.",
+    "question": "Pour échanger du trafic Internet, deux opérateurs peuvent choisir le transit ou le peering (appairage). Quelle est la différence ?",
+    "explanation": "Le peering est souvent gratuit, car chacun y trouve son intérêt.",
     "source": "W. Norton, The Internet Peering Playbook, 2014",
     "level": "base",
     "options": [
-      "Le transit passe par des liens privés, l'appairage par Internet",
-      "Le transit est réservé aux opérateurs de rang 1, l'appairage aux autres opérateurs",
-      "Le transit donne accès à tout Internet, l'appairage au réseau du partenaire et à ses clients",
-      "Le transit relie deux opérateurs de même taille, l'appairage un opérateur et un abonné"
+      "Le transit passe par des liens privés, le peering par Internet",
+      "Le transit est réservé aux opérateurs de rang 1, le peering aux autres opérateurs",
+      "Le transit donne accès à tout Internet, le peering au réseau du partenaire et à ses clients",
+      "Le transit relie deux opérateurs de même taille, le peering un opérateur et un abonné"
     ],
     "answers": [
       2
     ],
     "options_explanations": [
       "Faux : ce qui change est l'accord entre les opérateurs, pas le type de lien.",
-      "Faux : les opérateurs de rang 1 s'appairent entre eux.",
+      "Faux : les opérateurs de rang 1 font du peering entre eux.",
       "Juste : le transit est payé par le client.",
-      "Faux : l'appairage peut lier des réseaux de toutes tailles."
+      "Faux : le peering peut lier des réseaux de toutes tailles."
     ]
   },
   {
@@ -471,16 +471,16 @@
       "Il atteint tout Internet sans acheter de transit",
       "Il est désigné par l'ICANN pour gérer le cœur du réseau",
       "Il possède le plus grand nombre d'abonnés de son pays",
-      "Il refuse tout accord d'appairage avec d'autres opérateurs"
+      "Il refuse tout accord de peering (appairage) avec d'autres opérateurs"
     ],
     "answers": [
       0
     ],
     "options_explanations": [
-      "Juste : l'appairage avec les autres opérateurs de rang 1 lui suffit.",
+      "Juste : le peering (appairage) avec les autres opérateurs de rang 1 lui suffit.",
       "Faux : personne n'attribue ce statut.",
       "Faux : la taille de la clientèle n'entre pas dans la définition.",
-      "Faux : sans appairage, il ne pourrait pas tout atteindre."
+      "Faux : sans peering, il ne pourrait pas tout atteindre."
     ]
   },
   {
@@ -510,16 +510,16 @@
   {
     "id": "rou-16",
     "category": "routage",
-    "theme": "Principe",
-    "question": "Un routeur assure deux fonctions, l'acheminement (forwarding) et le routage (routing). Quelle est la différence ?",
-    "explanation": "L'acheminement se fait en une fraction de microseconde. Le routage se met à jour quand le réseau change.",
+    "theme": "Forwarding et routage",
+    "question": "Un routeur assure deux fonctions, le forwarding (acheminement) et le routage (routing). Quelle est la différence ?",
+    "explanation": "Le forwarding se fait en une fraction de microseconde. Le routage se met à jour quand le réseau change.",
     "source": "RFC 1812, sections 2.2.3 et 5.2",
     "level": "base",
     "options": [
-      "L'acheminement construit la table, le routage choisit la sortie de chaque paquet",
-      "L'acheminement concerne le réseau local, le routage concerne Internet",
-      "L'acheminement est fait par les machines, le routage par les commutateurs",
-      "L'acheminement choisit la sortie de chaque paquet, le routage construit la table"
+      "Le forwarding construit la table, le routage choisit la sortie de chaque paquet",
+      "Le forwarding concerne le réseau local, le routage concerne Internet",
+      "Le forwarding est fait par les machines, le routage par les switches",
+      "Le forwarding choisit la sortie de chaque paquet, le routage construit la table"
     ],
     "answers": [
       3
@@ -527,7 +527,7 @@
     "options_explanations": [
       "Faux : les rôles sont inversés.",
       "Faux : un routeur fait les deux, partout.",
-      "Faux : les deux fonctions sont dans le routeur. Un commutateur ordinaire ne lit pas l'adresse IP.",
+      "Faux : les deux fonctions sont dans le routeur. Un switch (commutateur) ordinaire ne lit pas l'adresse IP.",
       "Juste : le premier lit la table, le second la prépare."
     ]
   },
@@ -535,7 +535,7 @@
     "id": "rou-17",
     "category": "routage",
     "theme": "Histoire",
-    "question": "Vers 1979, ARPANET a remplacé son vecteur de distances par un état de liens. Pourquoi ?",
+    "question": "Vers 1979, ARPANET a remplacé son protocole distance vector (vecteur de distances) par un protocole link state (état de liens). Pourquoi ?",
     "explanation": "Le nouvel algorithme demandait environ trois fois plus de mémoire. Ses auteurs ont jugé ce coût acceptable, car il réagissait bien mieux aux pannes.",
     "source": "J. McQuillan, I. Richer et E. Rosen, The New Routing Algorithm for the ARPANET, IEEE Trans. on Communications, 1980",
     "level": "avance",
@@ -551,15 +551,15 @@
     "options_explanations": [
       "Faux : ce besoin est venu plus tard, avec BGP.",
       "Faux : c'est le passage à IPv6, bien plus récent.",
-      "Faux : l'état de liens demande au contraire plus de mémoire.",
+      "Faux : le link state demande au contraire plus de mémoire.",
       "Juste : la croissance du réseau aggravait les deux problèmes."
     ]
   },
   {
     "id": "rou-18",
     "category": "routage",
-    "theme": "Vecteur de distances",
-    "question": "Des routeurs à vecteur de distances échangent leurs annonces dans un ordre quelconque, sans horloge commune. Le réseau est stable. Que peut-on dire du résultat final ?",
+    "theme": "Distance vector",
+    "question": "Des routeurs distance vector (vecteur de distances) échangent leurs annonces dans un ordre quelconque, sans horloge commune. Le réseau est stable. Que peut-on dire du résultat final ?",
     "explanation": "Les bonnes nouvelles se propagent vite. Ce sont les pannes qui posent problème.",
     "source": "D. Bertsekas et R. Gallager, Data Networks, 2e éd., section 5.2.4",
     "level": "avance",

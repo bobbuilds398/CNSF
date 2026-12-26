@@ -53,14 +53,14 @@ window.QUIZ_QUESTIONS = [
   "category": "couches",
   "theme": "Modèle TCP/IP",
   "question": "Quel service la couche réseau d'Internet rend-elle à la couche transport ?",
-  "explanation": "IP est un service « au mieux » : des paquets peuvent se perdre, se dupliquer ou se doubler. Les extrémités corrigent si l'application en a besoin.",
+  "explanation": "IP est un service best effort : des paquets peuvent se perdre, se dupliquer ou se doubler. Les extrémités corrigent si l'application en a besoin.",
   "source": "RFC 1122, section 1.1.3",
   "level": "base",
   "options": [
-   "Un acheminement ordonné, avec retransmission des paquets perdus",
+   "Un envoi ordonné, avec retransmission des paquets perdus",
    "Un circuit réservé entre les deux machines pendant l'échange",
    "Une liaison directe entre deux machines reliées par le même câble",
-   "Un acheminement de proche en proche, sans garantie de livraison ni d'ordre"
+   "Un envoi de proche en proche, sans garantie de livraison ni d'ordre"
   ],
   "answers": [
    3
@@ -69,7 +69,7 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est ce que TCP construit au-dessus.",
    "Faux : IP traite chaque paquet séparément, sans réservation.",
    "Faux : c'est le rôle de la couche liaison.",
-   "Juste : c'est le service « au mieux »."
+   "Juste : c'est le service best effort (au mieux)."
   ]
  },
  {
@@ -77,7 +77,7 @@ window.QUIZ_QUESTIONS = [
   "category": "couches",
   "theme": "Modèle TCP/IP",
   "question": "Quelles fonctions TCP assure-t-il, contrairement à UDP ?",
-  "explanation": "TCP fournit un flux fiable et ordonné. UDP se limite au multiplexage par ports et à une somme de contrôle.",
+  "explanation": "TCP fournit un flux fiable et ordonné. UDP se limite au multiplexage par ports et à un checksum (somme de contrôle).",
   "source": "RFC 9293, section 2.2",
   "level": "base",
   "options": [
@@ -116,7 +116,7 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Faux : il a besoin de la couche liaison pour recevoir et émettre, et peut ignorer le transport.",
-   "Faux : c'est le cas d'un commutateur, qui ne lit pas les adresses IP.",
+   "Faux : c'est le cas d'un switch (commutateur), qui ne lit pas les adresses IP.",
    "Faux : seules les extrémités ont besoin de toute la pile pour cet échange.",
    "Juste : il reçoit une trame, lit la destination IP, puis émet une nouvelle trame."
   ]
@@ -181,7 +181,7 @@ window.QUIZ_QUESTIONS = [
    "Elle lit le champ Protocole de l'en-tête IPv4",
    "Elle lit le numéro de port de destination",
    "Elle lit l'EtherType de la trame reçue",
-   "Elle essaie TCP, puis UDP si la somme de contrôle est fausse"
+   "Elle essaie TCP, puis UDP si le checksum (somme de contrôle) est faux"
   ],
   "answers": [
    0
@@ -246,12 +246,12 @@ window.QUIZ_QUESTIONS = [
   "category": "couches",
   "theme": "Résolution d'adresses",
   "question": "Une machine envoie un paquet à une destination située hors de son réseau local. Quelle adresse MAC de destination met-elle dans la trame ?",
-  "explanation": "La question est toujours celle du prochain saut. Si la destination n'est pas voisine, ce saut est le routeur, alors que l'adresse IP reste celle de la destination finale.",
+  "explanation": "La question est toujours celle du next hop. Si la destination n'est pas voisine, le next hop est le routeur, alors que l'adresse IP reste celle de la destination finale.",
   "source": "RFC 1122, section 3.3.1.1",
   "level": "base",
   "options": [
    "Celle de son routeur de sortie",
-   "L'adresse de diffusion du réseau local",
+   "L'adresse de broadcast (diffusion) du réseau local",
    "Celle de la machine finale",
    "Celle du serveur DNS configuré"
   ],
@@ -259,7 +259,7 @@ window.QUIZ_QUESTIONS = [
    0
   ],
   "options_explanations": [
-   "Juste : c'est le prochain saut.",
+   "Juste : c'est le next hop (prochain saut).",
    "Faux : toutes les machines recevraient le paquet sans devoir le relayer.",
    "Faux : elle n'est pas joignable directement et son adresse MAC reste inconnue.",
    "Faux : il ne sert qu'à résoudre les noms."
@@ -269,7 +269,7 @@ window.QUIZ_QUESTIONS = [
   "id": "cou-12",
   "category": "couches",
   "theme": "Architecture d'Internet",
-  "question": "Selon le principe de bout en bout, où placer le contrôle final de la bonne réception des données ?",
+  "question": "Selon le principe end-to-end (de bout en bout), où placer le contrôle final de la bonne réception des données ?",
   "explanation": "Des contrôles à chaque saut améliorent les performances, mais ne remplacent pas la vérification aux extrémités.",
   "source": "RFC 1958, section 2.3",
   "level": "avance",
@@ -277,7 +277,7 @@ window.QUIZ_QUESTIONS = [
    "Dans le premier routeur du chemin",
    "Dans les machines situées aux extrémités",
    "Dans chaque routeur du chemin",
-   "Dans les commutateurs du réseau local"
+   "Dans les switches (commutateurs) du réseau local"
   ],
   "answers": [
    1
@@ -342,7 +342,7 @@ window.QUIZ_QUESTIONS = [
   "id": "cou-15",
   "category": "couches",
   "theme": "Architecture d'Internet",
-  "question": "On compare souvent l'architecture d'Internet à un sablier. Que désigne sa partie la plus étroite ?",
+  "question": "On compare souvent l'architecture d'Internet à un sablier (hourglass). Que désigne sa partie la plus étroite ?",
   "explanation": "Beaucoup de technologies de liaison en bas, beaucoup d'applications en haut, et un seul protocole au milieu. On peut donc innover en haut et en bas sans toucher au centre.",
   "source": "S. Deering, Watching the Waist of the Protocol Hourglass, IETF 51, 2001",
   "level": "base",
@@ -381,10 +381,10 @@ window.QUIZ_QUESTIONS = [
    2
   ],
   "options_explanations": [
-   "Faux : elles ne connaissent en général que leur premier routeur. Chaque routeur, lui, choisit seulement le prochain saut.",
+   "Faux : elles ne connaissent en général que leur premier routeur. Chaque routeur, lui, choisit seulement le next hop (prochain saut).",
    "Juste : une retransmission arrive souvent trop tard pour la voix.",
    "Juste : les routeurs n'ont pas à le connaître.",
-   "Faux : ils le peuvent, c'est le principe du service au mieux."
+   "Faux : ils le peuvent, c'est le principe du service best effort (au mieux)."
   ]
  },
  {
@@ -423,7 +423,7 @@ window.QUIZ_QUESTIONS = [
    "Un proxy HTTP",
    "Un serveur de messagerie",
    "Un routeur, quand il relaie un paquet",
-   "Un commutateur Ethernet"
+   "Un switch (commutateur) Ethernet"
   ],
   "answers": [
    0,
@@ -440,12 +440,12 @@ window.QUIZ_QUESTIONS = [
   "id": "cou-19",
   "category": "couches",
   "theme": "Principe des couches",
-  "question": "TCP calcule sa somme de contrôle en y incluant les adresses IP. Pourquoi est-ce une entorse au modèle en couches ?",
+  "question": "TCP calcule son checksum (somme de contrôle) en y incluant les adresses IP. Pourquoi est-ce une entorse au modèle en couches ?",
   "explanation": "Ce calcul utilise un pseudo-en-tête. C'est une des raisons pour lesquelles un NAT doit aussi corriger l'en-tête TCP ou UDP.",
   "source": "RFC 9293, section 3.1 ; RFC 768",
   "level": "avance",
   "options": [
-   "Le réseau vérifie lui-même la somme de contrôle à chaque saut",
+   "Le réseau vérifie lui-même le checksum à chaque saut",
    "Le transport modifie l'en-tête réseau avant l'envoi du paquet",
    "Le transport dépend d'informations qui appartiennent à l'en-tête réseau",
    "Le réseau doit lire l'en-tête du transport pour choisir la route"
@@ -454,7 +454,7 @@ window.QUIZ_QUESTIONS = [
    2
   ],
   "options_explanations": [
-   "Faux : les routeurs ne vérifient pas celle de TCP.",
+   "Faux : les routeurs ne vérifient pas celui de TCP.",
    "Faux : TCP lit ces adresses, il ne les modifie pas.",
    "Juste : changer d'adresses oblige alors à recalculer un champ de TCP.",
    "Faux : la route dépend de l'adresse de destination."
@@ -537,13 +537,13 @@ window.QUIZ_QUESTIONS = [
   "category": "couches",
   "theme": "Normalisation",
   "question": "À l'IETF, comment l'approbation d'un standard est-elle décidée ?",
-  "explanation": "L'IETF travaille par consensus. Avant la décision de l'IESG, un dernier appel permet à toute la communauté de réagir. Une position « Discuss » bloque le document tant que le point soulevé n'est pas résolu.",
+  "explanation": "L'IETF travaille par rough consensus (consensus approximatif) : les objections sérieuses doivent avoir été examinées. Avant la décision de l'IESG, un Last Call (dernier appel) permet à toute la communauté de réagir. Une position « Discuss » bloque le document tant que le point soulevé n'est pas résolu.",
   "source": "RFC 2026, section 6.1.2 ; RFC 7282 ; IESG, Ballot Procedures for Documents, 2025",
   "level": "avance",
   "options": [
    "Vote pondéré des entreprises membres, selon leur cotisation annuelle",
    "Décision de l'ICANN, après une consultation des opérateurs",
-   "Consensus approximatif du groupe de travail, puis évaluation par l'IESG",
+   "Rough consensus du groupe de travail, puis évaluation par l'IESG",
    "Vote à la majorité des participants, puis validation par les États"
   ],
   "answers": [
@@ -590,7 +590,7 @@ window.QUIZ_QUESTIONS = [
   "level": "base",
   "options": [
    "Comme un en-tête à remplacer, dont elle garde les champs utiles",
-   "Comme une charge utile opaque, à laquelle elle ajoute son en-tête",
+   "Comme un payload (charge utile) opaque, auquel elle ajoute son en-tête",
    "Comme un message à chiffrer, avant de le passer plus bas",
    "Comme un message à analyser, dont elle adapte le contenu"
   ],
@@ -707,12 +707,12 @@ window.QUIZ_QUESTIONS = [
   "id": "cou-30",
   "category": "couches",
   "theme": "Observer le trafic",
-  "question": "Un ordinateur branché sur un commutateur lance Wireshark. Pourquoi ne voit-il pas les échanges de ses voisins entre eux ?",
-  "explanation": "Pour observer ce trafic légitimement, l'administrateur configure sur le commutateur une prise qui reçoit une copie des trames. On l'appelle port de recopie.",
+  "question": "Un ordinateur branché sur un switch (commutateur) lance Wireshark. Pourquoi ne voit-il pas les échanges de ses voisins entre eux ?",
+  "explanation": "Pour observer ce trafic légitimement, l'administrateur configure sur le switch une prise qui reçoit une copie des trames. C'est le port mirroring (recopie de port).",
   "source": "Wireshark User's Guide, partie 4 ; IEEE 802.1D-2004, article 7.7",
   "level": "avance",
   "options": [
-   "Le commutateur n'envoie ces trames que vers les prises concernées",
+   "Le switch n'envoie ces trames que vers les prises concernées",
    "Les échanges entre voisins sont toujours chiffrés sur un réseau filaire",
    "Wireshark cache par défaut les paquets des autres machines",
    "La carte réseau efface les trames des autres après lecture"
@@ -721,7 +721,7 @@ window.QUIZ_QUESTIONS = [
    0
   ],
   "options_explanations": [
-   "Juste : l'ordinateur ne reçoit que ses propres trames et celles adressées à tous ou à un groupe. Seule exception, passagère : si le commutateur ne sait pas encore où est le destinataire, il envoie la trame partout.",
+   "Juste : l'ordinateur ne reçoit que ses propres trames et celles adressées à tous ou à un groupe. Seule exception, passagère : si le switch ne sait pas encore où est le destinataire, il envoie la trame partout.",
    "Faux : Ethernet ne chiffre rien par défaut.",
    "Faux : il affiche tout ce que la carte reçoit.",
    "Faux : ces trames n'arrivent même pas jusqu'à elle."
@@ -779,8 +779,8 @@ window.QUIZ_QUESTIONS = [
   "id": "dns-03",
   "category": "dns",
   "theme": "Délégation",
-  "question": "Dans le DNS, la zone .fr confie la gestion de exemple.fr à d'autres serveurs de noms : c'est une délégation. Dans quel cas la zone .fr doit-elle aussi donner l'adresse IP de ces serveurs, dans un « glue record » (enregistrement de rattachement) ?",
-  "explanation": "Pour joindre ns1.exemple.fr, il faut demander son adresse à la zone exemple.fr, donc à ns1.exemple.fr. Le « glue record », placé dans la zone .fr, donne cette adresse et rompt le cercle.",
+  "question": "Dans le DNS, la zone .fr confie la gestion de exemple.fr à d'autres serveurs de noms : c'est une délégation. Dans quel cas la zone .fr doit-elle aussi donner l'adresse IP de ces serveurs, dans un glue record (enregistrement de rattachement) ?",
+  "explanation": "Pour joindre ns1.exemple.fr, il faut demander son adresse à la zone exemple.fr, donc à ns1.exemple.fr. Le glue record, placé dans la zone .fr, donne cette adresse et rompt le cercle.",
   "source": "RFC 9499, section 7 ; RFC 1034, section 4.2.1",
   "level": "base",
   "options": [
@@ -1043,7 +1043,7 @@ window.QUIZ_QUESTIONS = [
   "id": "dns-14",
   "category": "dns",
   "theme": "Attaques",
-  "question": "Un attaquant tente de faire garder une fausse adresse à un résolveur DNS, en lui envoyant de fausses réponses. Quelles mesures rendent cet empoisonnement du cache plus difficile ?",
+  "question": "Un attaquant tente de faire garder une fausse adresse à un résolveur DNS, en lui envoyant de fausses réponses. Quelles mesures rendent ce cache poisoning (empoisonnement de cache) plus difficile ?",
   "explanation": "L'identifiant ne compte que 16 bits. Le port ajoute une grande partie de l'aléa. DNSSEC apporte une protection de fond.",
   "source": "RFC 5452, sections 3, 6 et 9.2",
   "level": "avance",
@@ -1083,7 +1083,7 @@ window.QUIZ_QUESTIONS = [
    1
   ],
   "options_explanations": [
-   "Juste : les noms changeaient plus vite que la diffusion.",
+   "Juste : les noms changeaient plus vite que la distribution du fichier.",
    "Juste : chaque machine téléchargeait le fichier entier.",
    "Faux : le fichier acceptait plusieurs noms pour une machine.",
    "Faux : une copie locale marchait au contraire hors connexion."
@@ -1190,8 +1190,8 @@ window.QUIZ_QUESTIONS = [
   "id": "dns-20",
   "category": "dns",
   "theme": "Outil dig",
-  "question": "L'outil dig interroge un serveur DNS et affiche les drapeaux de la réponse. Que signale le drapeau « aa » ?",
-  "explanation": "Pour voir ce drapeau, on interroge directement un serveur de la zone, avec « dig @serveur nom ».",
+  "question": "L'outil dig interroge un serveur DNS et affiche les flags (drapeaux) de la réponse. Que signale le flag « aa » ?",
+  "explanation": "Pour voir ce flag, on interroge directement un serveur de la zone, avec « dig @serveur nom ».",
   "source": "RFC 1035, section 4.1.1 ; manuel de dig (BIND 9)",
   "level": "base",
   "options": [
@@ -1205,8 +1205,8 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Faux : le nombre de réponses figure sur la ligne ANSWER.",
-   "Faux : ce serait le drapeau ra.",
-   "Faux : ce serait le drapeau ad.",
+   "Faux : ce serait le flag ra.",
+   "Faux : ce serait le flag ad.",
    "Juste : la réponse vient de sa zone, pas d'un cache."
   ]
  },
@@ -1360,7 +1360,7 @@ window.QUIZ_QUESTIONS = [
   "category": "dnssec",
   "theme": "DS",
   "question": "En DNSSEC, un enregistrement DS relie une zone à sa zone parente. Quelle donnée contient-il ?",
-  "explanation": "Le DS contient aussi l'étiquette de la clé, son algorithme et le type d'empreinte.",
+  "explanation": "Le DS contient aussi le key tag (étiquette de la clé), son algorithme et le type d'empreinte.",
   "source": "RFC 4034, section 5.1.4",
   "level": "base",
   "options": [
@@ -1412,7 +1412,7 @@ window.QUIZ_QUESTIONS = [
   "source": "RFC 4035, section 2.2",
   "level": "avance",
   "options": [
-   "Les « glue records »",
+   "Les glue records (enregistrements de rattachement)",
    "La preuve qu'une délégation n'a pas de DS",
    "Les NS de la délégation",
    "Le DS de exemple.fr"
@@ -1486,7 +1486,7 @@ window.QUIZ_QUESTIONS = [
   "level": "avance",
   "options": [
    "Comme une zone inexistante : il répond NXDOMAIN au client",
-   "Comme une zone validée : il active le drapeau AD",
+   "Comme une zone validée : il active le flag (drapeau) AD",
    "Comme une zone non signée : il accepte ses réponses",
    "Comme une zone invalide : il répond SERVFAIL au client"
   ],
@@ -1496,8 +1496,8 @@ window.QUIZ_QUESTIONS = [
   "options_explanations": [
    "Faux : la délégation existe bien.",
    "Faux : rien n'a été authentifié pour cette zone.",
-   "Juste : c'est l'état « insecure » : rien n'est authentifié, rien n'est bloqué.",
-   "Faux : cet état suppose une chaîne qui aurait dû fonctionner."
+   "Juste : c'est l'état insecure (non sécurisé) : rien n'est authentifié, rien n'est bloqué.",
+   "Faux : cet état, dit bogus (invalide), suppose une chaîne qui aurait dû fonctionner."
   ]
  },
  {
@@ -1518,7 +1518,7 @@ window.QUIZ_QUESTIONS = [
    0
   ],
   "options_explanations": [
-   "Juste : le drapeau CD demande de ne pas bloquer la réponse sur la validation.",
+   "Juste : le flag (drapeau) CD demande de ne pas bloquer la réponse sur la validation.",
    "Faux : la seconde requête échouerait aussi, sauf copie en cache.",
    "Faux : on obtiendrait NXDOMAIN dans les deux cas.",
    "Faux : un TTL court ne provoque pas d'échec."
@@ -1593,7 +1593,7 @@ window.QUIZ_QUESTIONS = [
    "Faux : elle l'est depuis 2010.",
    "Faux : la révocation est prévue en 2027.",
    "Faux : elle y figure depuis le 11 janvier 2025.",
-   "Juste : son étiquette est 38696, celle de l'ancienne 20326."
+   "Juste : son key tag (étiquette) est 38696, celui de l'ancienne 20326."
   ]
  },
  {
@@ -1801,7 +1801,7 @@ window.QUIZ_QUESTIONS = [
   "category": "dnssec",
   "theme": "Validation",
   "question": "On demande une adresse à un résolveur DNS de confiance avec « dig +dnssec ». Quel indice montre qu'il a validé la réponse ?",
-  "explanation": "Ce drapeau n'a de valeur que si l'on fait confiance au résolveur et au chemin qui mène à lui.",
+  "explanation": "Ce flag n'a de valeur que si l'on fait confiance au résolveur et au chemin qui mène à lui.",
   "source": "RFC 4035, section 3.2.3 ; manuel de dig (BIND 9)",
   "level": "base",
   "no_expand": [
@@ -1809,9 +1809,9 @@ window.QUIZ_QUESTIONS = [
   ],
   "options": [
    "La réponse contient un RRSIG",
-   "Le drapeau ad est présent",
+   "Le flag (drapeau) ad est présent",
    "Le statut est NOERROR",
-   "Le drapeau aa est présent"
+   "Le flag (drapeau) aa est présent"
   ],
   "answers": [
    1
@@ -1833,7 +1833,7 @@ window.QUIZ_QUESTIONS = [
   "level": "base",
   "options": [
    "Répartir l'accès au lien entre les machines d'un même réseau",
-   "Offrir aux applications une communication de bout en bout",
+   "Offrir aux applications une communication end-to-end (de bout en bout)",
    "Offrir à toutes les applications une livraison fiable et ordonnée",
    "Acheminer les paquets de routeur en routeur jusqu'à la destination"
   ],
@@ -1946,8 +1946,8 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "tra-06",
   "category": "transport",
-  "theme": "Bit alterné",
-  "question": "Dans le protocole du bit alterné, l'émetteur envoie un message, attend son ACK, puis passe au suivant. Chaque message porte le numéro 0 ou 1. À quoi sert ce numéro ?",
+  "theme": "Alternating bit",
+  "question": "Dans le protocole alternating bit (bit alterné), l'émetteur envoie un message, attend son ACK, puis passe au suivant. Chaque message porte le numéro 0 ou 1. À quoi sert ce numéro ?",
   "explanation": "Un seul message est en attente à la fois. Deux valeurs suffisent donc, si le lien ne change pas l'ordre des messages.",
   "source": "K. Bartlett, R. Scantlebury et P. Wilkinson, A Note on Reliable Full-Duplex Transmission over Half-Duplex Links, CACM, 1969 ; L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
   "level": "base",
@@ -1961,7 +1961,7 @@ window.QUIZ_QUESTIONS = [
    1
   ],
   "options_explanations": [
-   "Faux : c'est le rôle de la somme de contrôle.",
+   "Faux : c'est le rôle du checksum (somme de contrôle).",
    "Juste : une retransmission garde le même numéro.",
    "Faux : le type du message est indiqué autrement.",
    "Faux : ce compteur reste chez l'émetteur."
@@ -1970,8 +1970,8 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "tra-07",
   "category": "transport",
-  "theme": "Bit alterné",
-  "question": "Dans le protocole du bit alterné, un récepteur a déjà livré le message 0 et attend le 1. Il reçoit de nouveau le message 0. Que fait-il ?",
+  "theme": "Alternating bit",
+  "question": "Dans le protocole alternating bit (bit alterné), un récepteur a déjà livré le message 0 et attend le 1. Il reçoit de nouveau le message 0. Que fait-il ?",
   "explanation": "Il faut éviter le doublon pour l'application, tout en débloquant l'émetteur.",
   "source": "K. Bartlett, R. Scantlebury et P. Wilkinson, A Note on Reliable Full-Duplex Transmission over Half-Duplex Links, CACM, 1969 ; L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
   "level": "avance",
@@ -2042,7 +2042,7 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "tra-10",
   "category": "transport",
-  "theme": "Fenêtre glissante",
+  "theme": "Sliding window",
   "question": "Un émetteur attend l'ACK de chaque message avant d'envoyer le suivant. L'envoi d'un message dure 1 ms et le RTT est de 19 ms. Quelle part du temps le lien est-il utilisé ?",
   "explanation": "On suppose un ACK très court. Plus le RTT est grand devant le temps d'envoi, plus l'attente coûte cher.",
   "source": "L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
@@ -2066,8 +2066,8 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "tra-11",
   "category": "transport",
-  "theme": "Fenêtre glissante",
-  "question": "Avec une fenêtre glissante, un émetteur envoie plusieurs messages sans attendre chaque ACK. Que signifie une fenêtre d'émission de 15 messages ?",
+  "theme": "Sliding window",
+  "question": "Avec une sliding window (fenêtre glissante), un émetteur envoie plusieurs messages sans attendre chaque ACK. Que signifie une fenêtre d'émission de 15 messages ?",
   "explanation": "Quand un ACK arrive, la fenêtre glisse et de nouveaux messages peuvent partir.",
   "source": "L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
   "level": "base",
@@ -2090,7 +2090,7 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "tra-12",
   "category": "transport",
-  "theme": "Fenêtre glissante",
+  "theme": "Sliding window",
   "question": "Un récepteur confirme les messages avec des ACK cumulatifs, qui portent le numéro du prochain message attendu. Que signifie « ACK 6 » ?",
   "explanation": "Un ACK perdu n'est donc pas grave : le suivant couvre aussi les messages précédents.",
   "source": "RFC 9293, section 3.4 ; L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
@@ -2114,9 +2114,9 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "tra-13",
   "category": "transport",
-  "theme": "Fenêtre glissante",
-  "question": "Un émetteur utilise une fenêtre glissante avec la méthode Go-Back-N. Il envoie les messages 1 à 6, et seul le 3 est perdu. Que retransmet-il ?",
-  "explanation": "Go-Back-N simplifie le récepteur, au prix de retransmissions inutiles. La retransmission sélective demande une mémoire au récepteur.",
+  "theme": "Sliding window",
+  "question": "Un émetteur utilise une sliding window (fenêtre glissante) avec la méthode Go-Back-N. Il envoie les messages 1 à 6, et seul le 3 est perdu. Que retransmet-il ?",
+  "explanation": "Go-Back-N simplifie le récepteur, au prix de retransmissions inutiles. Le selective repeat demande une mémoire au récepteur.",
   "source": "L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
   "level": "avance",
   "options": [
@@ -2132,14 +2132,14 @@ window.QUIZ_QUESTIONS = [
    "Faux : il faut commencer par celui qui manque.",
    "Juste : le récepteur a jeté tout ce qui suivait le message manquant.",
    "Faux : 1 et 2 sont déjà acquittés.",
-   "Faux : ce serait la retransmission sélective."
+   "Faux : ce serait le selective repeat (retransmission sélective)."
   ]
  },
  {
   "id": "tra-14",
   "category": "transport",
-  "theme": "Contrôle de flux",
-  "question": "À quoi sert le contrôle de flux ?",
+  "theme": "Flow control",
+  "question": "À quoi sert le flow control (contrôle de flux) ?",
   "explanation": "Une fenêtre annoncée à 0 met l'émetteur en pause.",
   "source": "RFC 9293, sections 3.1 et 3.8.6",
   "level": "base",
@@ -2156,13 +2156,13 @@ window.QUIZ_QUESTIONS = [
    "Faux : il n'agit pas sur les erreurs de transmission.",
    "Faux : TCP ne garantit aucun débit.",
    "Juste : le récepteur annonce sa place libre dans chaque segment qu'il envoie.",
-   "Faux : c'est le contrôle de congestion."
+   "Faux : c'est le congestion control (contrôle de congestion)."
   ]
  },
  {
   "id": "tra-15",
   "category": "transport",
-  "theme": "Contrôle de flux",
+  "theme": "Flow control",
   "question": "Un émetteur TCP utilise un lien de 100 Mbit/s, avec un RTT de 40 ms. Quelle fenêtre lui faut-il au minimum pour occuper le lien en permanence ?",
   "explanation": "C'est le produit du débit par le délai. Il mesure la quantité de données en route.",
   "source": "RFC 7323, section 1.1",
@@ -2187,7 +2187,7 @@ window.QUIZ_QUESTIONS = [
   "id": "tra-16",
   "category": "transport",
   "theme": "Ouverture TCP",
-  "question": "Dans quel ordre les segments d'ouverture d'une connexion TCP sont-ils échangés ? Le signe + réunit deux drapeaux dans un même segment.",
+  "question": "Dans quel ordre les segments d'ouverture d'une connexion TCP sont-ils échangés ? Le signe + réunit deux flags (drapeaux) dans un même segment.",
   "explanation": "Trois segments suffisent, car le serveur réunit son SYN et son ACK dans un seul segment.",
   "source": "RFC 9293, section 3.5",
   "level": "base",
@@ -2332,7 +2332,7 @@ window.QUIZ_QUESTIONS = [
   "id": "tra-22",
   "category": "transport",
   "theme": "Congestion",
-  "question": "Quelle est la différence entre contrôle de flux et contrôle de congestion ?",
+  "question": "Quelle est la différence entre flow control (contrôle de flux) et congestion control (contrôle de congestion) ?",
   "explanation": "L'émetteur respecte la plus petite des deux limites.",
   "source": "RFC 9293, section 3.8.6 ; RFC 5681, sections 2 et 3.1",
   "level": "base",
@@ -2356,8 +2356,8 @@ window.QUIZ_QUESTIONS = [
   "id": "tra-23",
   "category": "transport",
   "theme": "Congestion",
-  "question": "Un émetteur TCP a déjà envoyé 5 segments, pas encore acquittés. La fenêtre annoncée par le récepteur est de 20 segments, la fenêtre de congestion de 8. Combien de segments peut-il encore envoyer ?",
-  "explanation": "Fenêtre utilisable = min(fenêtre du récepteur, fenêtre de congestion) − données en route.",
+  "question": "Un émetteur TCP a déjà envoyé 5 segments, pas encore acquittés. La fenêtre annoncée par le récepteur est de 20 segments, la congestion window (fenêtre de congestion) de 8. Combien de segments peut-il encore envoyer ?",
+  "explanation": "Fenêtre utilisable = min(fenêtre du récepteur, congestion window) − données en route.",
   "source": "RFC 5681, sections 2 et 3.1",
   "level": "base",
   "options": [
@@ -2372,7 +2372,7 @@ window.QUIZ_QUESTIONS = [
   "options_explanations": [
    "Faux : les 5 segments déjà en route occupent une partie de la fenêtre.",
    "Juste : la limite est la plus petite des deux fenêtres, 8, moins les 5 déjà en route.",
-   "Faux : ce calcul oublie la fenêtre de congestion.",
+   "Faux : ce calcul oublie la congestion window.",
    "Faux : les deux fenêtres ne s'additionnent pas."
   ]
  },
@@ -2380,7 +2380,7 @@ window.QUIZ_QUESTIONS = [
   "id": "tra-24",
   "category": "transport",
   "theme": "Congestion",
-  "question": "Tous les émetteurs retransmettent les paquets perdus sans jamais ralentir. Par quel mécanisme cela provoque-t-il un effondrement de congestion ?",
+  "question": "Tous les émetteurs retransmettent les paquets perdus sans jamais ralentir. Par quel mécanisme cela provoque-t-il un congestion collapse (effondrement de congestion) ?",
   "explanation": "Ce phénomène a été observé sur Internet en octobre 1986. Le remède est de ralentir quand des pertes apparaissent.",
   "source": "V. Jacobson et M. Karels, Congestion Avoidance and Control, novembre 1988, version révisée de l'article de SIGCOMM 1988",
   "level": "avance",
@@ -2428,8 +2428,8 @@ window.QUIZ_QUESTIONS = [
   "id": "tra-26",
   "category": "transport",
   "theme": "Tahoe et Reno",
-  "question": "Au début d'une connexion, TCP est en démarrage lent (slow start). Comment évolue sa fenêtre de congestion tant qu'aucun segment ne se perd ?",
-  "explanation": "Le démarrage est « lent » car il part de très bas, mais la croissance est exponentielle.",
+  "question": "Au début d'une connexion, TCP est en slow start (démarrage lent). Comment évolue sa congestion window (fenêtre de congestion) tant qu'aucun segment ne se perd ?",
+  "explanation": "Le slow start est « lent » car il part de très bas, mais la croissance est exponentielle.",
   "source": "RFC 5681, section 3.1",
   "level": "avance",
   "options": [
@@ -2445,14 +2445,14 @@ window.QUIZ_QUESTIONS = [
    "Faux : elle grandit au contraire pour sonder le réseau.",
    "Faux : sans perte, elle grandit pendant cette phase.",
    "Juste : elle augmente d'un segment pour chaque segment acquitté.",
-   "Faux : c'est la phase suivante, l'évitement de congestion."
+   "Faux : c'est la phase suivante, la congestion avoidance (évitement de congestion)."
   ]
  },
  {
   "id": "tra-27",
   "category": "transport",
   "theme": "Tahoe et Reno",
-  "question": "Une connexion TCP Reno a une fenêtre de congestion de 16 segments, tous en route. Le délai de retransmission expire. Que deviennent le seuil et la fenêtre ?",
+  "question": "Une connexion TCP Reno a une congestion window (fenêtre de congestion) de 16 segments, tous en route. Le délai de retransmission se termine sans ACK : c'est un timeout (délai expiré). Que deviennent le seuil et la fenêtre ?",
   "explanation": "La fenêtre remonte vite jusqu'à 8, puis lentement au-delà.",
   "source": "RFC 5681, section 3.1",
   "level": "avance",
@@ -2466,8 +2466,8 @@ window.QUIZ_QUESTIONS = [
    1
   ],
   "options_explanations": [
-   "Faux : ce serait le cas après trois ACK dupliqués.",
-   "Juste : le seuil prend la moitié, et le démarrage lent recommence.",
+   "Faux : ce serait le cas après trois duplicate ACK, des ACK répétés.",
+   "Juste : le seuil prend la moitié, et le slow start (démarrage lent) recommence.",
    "Faux : le seuil doit passer sous la valeur qui a posé problème.",
    "Faux : les deux valeurs sont inversées, et 1 est trop bas pour le seuil."
   ]
@@ -2476,7 +2476,7 @@ window.QUIZ_QUESTIONS = [
   "id": "tra-28",
   "category": "transport",
   "theme": "Tahoe et Reno",
-  "question": "Un émetteur TCP détecte une perte de deux façons : trois ACK dupliqués, ou l'expiration du délai de retransmission. Pourquoi les ACK dupliqués sont-ils moins inquiétants ?",
+  "question": "Un émetteur TCP détecte une perte de deux façons : trois duplicate ACK, c'est-à-dire des ACK répétés, ou un timeout (délai expiré). Pourquoi les duplicate ACK sont-ils moins inquiétants ?",
   "explanation": "Reno renvoie aussitôt le segment manquant et réduit sa fenêtre de moitié, au lieu de repartir de 1.",
   "source": "RFC 5681, section 3.2",
   "level": "avance",
@@ -2500,8 +2500,8 @@ window.QUIZ_QUESTIONS = [
   "id": "tra-29",
   "category": "transport",
   "theme": "Tahoe et Reno",
-  "question": "Lors d'un envoi TCP, un seul segment est perdu et les suivants arrivent. L'émetteur reçoit donc trois ACK dupliqués. Comment réagissent Tahoe et Reno ?",
-  "explanation": "Reno ajoute la récupération rapide. Après l'expiration du délai, les deux se comportent de la même façon.",
+  "question": "Lors d'un envoi TCP, un seul segment est perdu et les suivants arrivent. L'émetteur reçoit donc trois duplicate ACK, c'est-à-dire des ACK répétés. Comment réagissent Tahoe et Reno ?",
+  "explanation": "Reno ajoute le fast recovery (récupération rapide). Après un timeout, les deux se comportent de la même façon.",
   "source": "K. Fall et S. Floyd, Simulation-based Comparisons of Tahoe, Reno, and SACK TCP, 1996",
   "level": "avance",
   "no_expand": [
@@ -2519,7 +2519,7 @@ window.QUIZ_QUESTIONS = [
   "options_explanations": [
    "Faux : Tahoe réagit aussi, et plus fort.",
    "Faux : c'est l'inverse.",
-   "Faux : c'est vrai après l'expiration du délai, pas ici.",
+   "Faux : c'est vrai après un timeout (délai expiré), pas ici.",
    "Juste : Reno traite une perte isolée avec plus de souplesse."
   ]
  },
@@ -2527,8 +2527,8 @@ window.QUIZ_QUESTIONS = [
   "id": "tra-30",
   "category": "transport",
   "theme": "Vegas",
-  "question": "TCP Vegas ajuste sa fenêtre de congestion sans attendre une perte de paquet. Quel signal surveille-t-il ?",
-  "explanation": "Vegas agit avant les pertes, pendant la phase d'évitement de congestion.",
+  "question": "TCP Vegas ajuste sa congestion window (fenêtre de congestion) sans attendre une perte de paquet. Quel signal surveille-t-il ?",
+  "explanation": "Vegas agit avant les pertes, pendant la phase de congestion avoidance (évitement de congestion).",
   "source": "L. Brakmo et L. Peterson, TCP Vegas: End to End Congestion Avoidance on a Global Internet, IEEE JSAC, 1995",
   "level": "avance",
   "no_expand": [
@@ -2547,7 +2547,7 @@ window.QUIZ_QUESTIONS = [
    "Faux : Vegas n'a besoin d'aucune aide des routeurs.",
    "Juste : elle révèle que les files des routeurs se remplissent.",
    "Faux : Tahoe et Reno attendent les pertes, Vegas cherche à les éviter.",
-   "Faux : elle sert au contrôle de flux, dans toutes les versions de TCP."
+   "Faux : elle sert au flow control (contrôle de flux), dans toutes les versions de TCP."
   ]
  },
  {
@@ -2562,7 +2562,7 @@ window.QUIZ_QUESTIONS = [
    "JSAC"
   ],
   "options": [
-   "Il ramène sa fenêtre à 1 et relance le démarrage lent",
+   "Il ramène sa fenêtre à 1 et relance le slow start (démarrage lent)",
    "Il garde sa fenêtre et attend la première perte pour agir",
    "Il augmente sa fenêtre, car le lien semble sous-utilisé",
    "Il réduit sa fenêtre, car des segments attendent dans les files"
@@ -2621,7 +2621,7 @@ window.QUIZ_QUESTIONS = [
    1
   ],
   "options_explanations": [
-   "Juste : contrôle de flux et de congestion restent utiles.",
+   "Juste : flow control (contrôle de flux) et congestion control (contrôle de congestion) restent utiles.",
    "Juste : les pertes ne viennent pas seulement des liens.",
    "Faux : il fonctionne aussi très bien sans perte.",
    "Faux : des paquets peuvent encore prendre des chemins différents."
@@ -2660,7 +2660,7 @@ window.QUIZ_QUESTIONS = [
   "source": "RFC 6598, sections 1 et 7",
   "level": "avance",
   "options": [
-   "À la diffusion d'un même flux vers un groupe de machines",
+   "À l'envoi d'un même flux vers un groupe de machines",
    "À l'adressage interne des réseaux domestiques, comme 192.168.0.0/16",
    "À la rédaction d'exemples dans les documentations techniques",
    "À l'adressage entre un opérateur et ses abonnés, derrière un CGN"
@@ -2669,7 +2669,7 @@ window.QUIZ_QUESTIONS = [
    3
   ],
   "options_explanations": [
-   "Faux : c'est le rôle du bloc 224.0.0.0/4.",
+   "Faux : c'est le multicast (multidiffusion), avec le bloc 224.0.0.0/4.",
    "Faux : les blocs privés de la RFC 1918 suffisent pour cela.",
    "Faux : d'autres blocs sont réservés à cet usage, comme 192.0.2.0/24.",
    "Juste : ce bloc évite les conflits avec les adresses privées des abonnés."
@@ -2728,7 +2728,7 @@ window.QUIZ_QUESTIONS = [
   "category": "ip",
   "theme": "NAPT",
   "question": "Une machine d'un réseau privé a contacté un serveur d'Internet à travers un routeur NAPT. La réponse arrive sur le routeur. Quels champs remplace-t-il ?",
-  "explanation": "À l'aller, on traduit la source. Au retour, on traduit la destination. Les sommes de contrôle sont recalculées à chaque fois.",
+  "explanation": "À l'aller, on traduit la source. Au retour, on traduit la destination. Les checksums (sommes de contrôle) sont recalculés à chaque fois.",
   "source": "RFC 3022, sections 2.2 et 4.1",
   "level": "avance",
   "options": [
@@ -2752,7 +2752,7 @@ window.QUIZ_QUESTIONS = [
   "category": "ip",
   "theme": "NAPT",
   "question": "Un réseau privé accède à Internet à travers un NAPT, avec une seule adresse publique. Quelles en sont des conséquences directes ?",
-  "explanation": "Le NAPT introduit un état dans le réseau et rompt l'adressage de bout en bout.",
+  "explanation": "Le NAPT introduit un état dans le réseau et rompt l'adressage end-to-end (de bout en bout).",
   "source": "RFC 2993, sections 6 et 7.1",
   "level": "avance",
   "options": [
@@ -2800,7 +2800,7 @@ window.QUIZ_QUESTIONS = [
   "id": "ip-08",
   "category": "ip",
   "theme": "Traversée de NAT",
-  "question": "Deux machines placées derrière des NAT veulent communiquer directement en UDP, par perçage (hole punching). Quel comportement des NAT leur facilite la tâche ?",
+  "question": "Deux machines placées derrière des NAT veulent communiquer directement en UDP, par hole punching (perçage). Quel comportement des NAT leur facilite la tâche ?",
   "explanation": "La RFC 4787 exige une correspondance indépendante de la destination. Sans elle, il faut souvent un relais.",
   "source": "RFC 4787, section 4.1, première exigence",
   "level": "avance",
@@ -2840,15 +2840,15 @@ window.QUIZ_QUESTIONS = [
   "options_explanations": [
    "Faux : c'est le contrôle d'accès au médium.",
    "Juste : c'est sa raison d'être.",
-   "Faux : c'est le contrôle de congestion, assuré par le transport.",
+   "Faux : c'est le congestion control (contrôle de congestion), assuré par le transport.",
    "Faux : TCP s'en charge, dans la machine de destination."
   ]
  },
  {
   "id": "ip-16",
   "category": "ip",
-  "theme": "Service au mieux",
-  "question": "Le service d'IP est dit « au mieux » (best effort). Qu'est-ce que cela autorise ?",
+  "theme": "Service best effort",
+  "question": "Le service d'IP est dit « best effort » (au mieux). Qu'est-ce que cela autorise ?",
   "explanation": "Une application qui a besoin de fiabilité utilise un transport qui la fournit, comme TCP.",
   "source": "RFC 1812, sections 2.2.1 et 5.3.6",
   "level": "base",
@@ -2865,7 +2865,7 @@ window.QUIZ_QUESTIONS = [
   "options_explanations": [
    "Juste : ils peuvent suivre des chemins différents.",
    "Faux : le TTL borne le nombre de sauts.",
-   "Faux : la charge utile n'est pas à lui.",
+   "Faux : le payload (charge utile) n'est pas à lui.",
    "Juste : IP ne promet pas la livraison."
   ]
  },
@@ -2921,7 +2921,7 @@ window.QUIZ_QUESTIONS = [
   "id": "ip-19",
   "category": "ip",
   "theme": "En-tête IP",
-  "question": "L'en-tête d'un paquet IPv4 contient une somme de contrôle. Que protège-t-elle ?",
+  "question": "L'en-tête d'un paquet IPv4 contient un checksum (somme de contrôle). Que protège-t-il ?",
   "explanation": "Un en-tête corrompu fait jeter le paquet. IPv6 a supprimé ce champ pour alléger le travail des routeurs.",
   "source": "RFC 791, section 3.1 ; RFC 1812, section 5.2.2",
   "level": "avance",
@@ -2937,7 +2937,7 @@ window.QUIZ_QUESTIONS = [
   "options_explanations": [
    "Faux : la protection des données est laissée aux autres couches.",
    "Faux : IP ne contrôle pas ce qu'il transporte.",
-   "Juste : elle est recalculée à chaque saut, car le TTL change.",
+   "Juste : il est recalculé à chaque saut, car le TTL change.",
    "Faux : tous les champs de l'en-tête sont couverts."
   ]
  },
@@ -2992,9 +2992,9 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "ip-22",
   "category": "ip",
-  "theme": "Plus long préfixe",
-  "question": "Un ordinateur possède cette table de routage. La passerelle est le prochain saut. L'interface est la sortie utilisée : eth0 est la carte réseau, tun0 est un tunnel. Quelle ligne sert pour un paquet envoyé à 8.8.8.8 ?",
-  "explanation": "Quand plusieurs lignes correspondent, le préfixe le plus long l'emporte. L'ordre des lignes ne compte pas.",
+  "theme": "Longest prefix match",
+  "question": "Un ordinateur possède cette table de routage. La passerelle est le next hop (prochain saut). L'interface est la sortie utilisée : eth0 est la carte réseau, tun0 est un tunnel. Quelle ligne sert pour un paquet envoyé à 8.8.8.8 ?",
+  "explanation": "Quand plusieurs lignes correspondent, la plus précise l'emporte : c'est le longest prefix match (plus long préfixe). L'ordre des lignes ne compte pas.",
   "source": "RFC 1812, section 5.2.4.3",
   "level": "base",
   "code": "Ligne Destination     Passerelle   Interface\n1     0.0.0.0/0       192.168.1.1  eth0\n2     0.0.0.0/1       10.8.0.1     tun0\n3     128.0.0.0/1     10.8.0.1     tun0\n4     192.168.1.0/24  directe      eth0\n5     203.0.113.9/32  192.168.1.1  eth0",
@@ -3017,8 +3017,8 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "ip-23",
   "category": "ip",
-  "theme": "Plus long préfixe",
-  "question": "Un ordinateur connecté à un VPN possède cette table de routage. La passerelle est le prochain saut. eth0 est la carte réseau, tun0 est le tunnel VPN, et 203.0.113.9 est l'adresse du serveur VPN. À quoi sert la ligne 5 ?",
+  "theme": "Longest prefix match",
+  "question": "Un ordinateur connecté à un VPN possède cette table de routage. La passerelle est le next hop (prochain saut). eth0 est la carte réseau, tun0 est le tunnel VPN, et 203.0.113.9 est l'adresse du serveur VPN. À quoi sert la ligne 5 ?",
   "explanation": "Un /32 désigne une seule adresse et l'emporte sur toutes les autres lignes.",
   "source": "RFC 1812, section 5.2.4.3",
   "level": "avance",
@@ -3042,9 +3042,9 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "ip-24",
   "category": "ip",
-  "theme": "Table d'acheminement",
+  "theme": "RIB et FIB",
   "question": "Un routeur garde ses routes dans deux tables, la RIB et la FIB. Quelle est la différence entre elles ?",
-  "explanation": "Le protocole de routage remplit la RIB. Les meilleures routes sont copiées dans la FIB, faite pour une lecture rapide.",
+  "explanation": "Le protocole de routage remplit la RIB. Les meilleures routes sont copiées dans la FIB, faite pour le forwarding (acheminement), donc pour une lecture rapide.",
   "source": "RFC 3222, section 5.3",
   "level": "avance",
   "options": [
@@ -3066,8 +3066,8 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "ip-25",
   "category": "ip",
-  "theme": "Circuits et paquets",
-  "question": "Le téléphone classique ouvre un circuit pour chaque appel. IP, lui, envoie des datagrammes. Qu'est-ce qui caractérise la méthode d'IP ?",
+  "theme": "Circuit switching et packet switching",
+  "question": "Le téléphone classique utilise le circuit switching (commutation de circuits) : il ouvre un circuit pour chaque appel. IP utilise le packet switching (commutation de paquets) : il envoie des datagrammes. Qu'est-ce qui caractérise la méthode d'IP ?",
   "explanation": "Un circuit garantit une capacité, mais il faut l'établir et elle est perdue pendant les silences.",
   "source": "RFC 1812, section 2.2 ; P. Baran, On Distributed Communications: I. Introduction to Distributed Communications Networks, RAND, mémorandum 3420, 1964",
   "level": "base",
@@ -3093,14 +3093,14 @@ window.QUIZ_QUESTIONS = [
   "category": "ip",
   "theme": "MPLS",
   "question": "Dans un réseau MPLS, à l'intérieur du domaine, que lit un routeur pour relayer un paquet ?",
-  "explanation": "À l'entrée, un LER classe le paquet et pose l'étiquette. À l'intérieur, les LSR suivent les étiquettes.",
+  "explanation": "À l'entrée, un LER classe le paquet et pose le label. À l'intérieur, les LSR suivent les labels.",
   "source": "RFC 3031, sections 2.1 et 3.13",
   "level": "avance",
   "options": [
    "Le numéro de port de destination, pour deviner l'application",
    "La liste complète des routeurs, inscrite par la machine émettrice",
    "L'adresse IP de destination, comparée à toute sa table de routage",
-   "L'étiquette d'arrivée, qu'il remplace par celle du lien suivant"
+   "Le label (étiquette) d'arrivée, qu'il remplace par celui du lien suivant"
   ],
   "answers": [
    3
@@ -3109,22 +3109,22 @@ window.QUIZ_QUESTIONS = [
    "Faux : il n'est pas consulté par ces routeurs.",
    "Faux : la machine émettrice ne connaît pas ces routeurs. C'est l'opérateur qui prépare le chemin.",
    "Faux : MPLS évite cette recherche à chaque saut.",
-   "Juste : c'est l'échange d'étiquettes."
+   "Juste : c'est l'échange de labels."
   ]
  },
  {
   "id": "ip-27",
   "category": "ip",
   "theme": "MPLS",
-  "question": "Dans un réseau MPLS, chaque paquet porte une étiquette que les routeurs lisent. Pourquoi cette étiquette n'a-t-elle de sens qu'entre deux routeurs voisins ?",
-  "explanation": "Une étiquette unique dans tout le réseau demanderait une vue globale et un champ plus long.",
+  "question": "Dans un réseau MPLS, chaque paquet porte un label (étiquette) que les routeurs lisent. Pourquoi ce label n'a-t-il de sens qu'entre deux routeurs voisins ?",
+  "explanation": "Un label unique dans tout le réseau demanderait une vue globale et un champ plus long.",
   "source": "RFC 3031, sections 3.1 et 3.14",
   "level": "avance",
   "options": [
-   "Deux routeurs voisins peuvent alors la choisir sans coordination globale",
-   "Elle est chiffrée avec une clé propre à chaque paire de routeurs",
-   "Elle s'use à chaque saut et doit être remplacée après quelques liens",
-   "Elle contient l'adresse MAC du voisin, qui change à chaque lien"
+   "Deux routeurs voisins peuvent alors le choisir sans coordination globale",
+   "Il est chiffré avec une clé propre à chaque paire de routeurs",
+   "Il s'use à chaque saut et doit être remplacé après quelques liens",
+   "Il contient l'adresse MAC du voisin, qui change à chaque lien"
   ],
   "answers": [
    0
@@ -3132,8 +3132,8 @@ window.QUIZ_QUESTIONS = [
   "options_explanations": [
    "Juste : le même numéro peut resservir ailleurs.",
    "Faux : MPLS ne chiffre rien.",
-   "Faux : elle est remplacée à chaque saut, par principe.",
-   "Faux : une étiquette est un simple numéro."
+   "Faux : il est remplacé à chaque saut, par principe.",
+   "Faux : un label est un simple numéro."
   ]
  },
  {
@@ -3158,7 +3158,7 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Faux : ce routeur s'appelle un LER.",
-   "Juste : ils suivent le même chemin et reçoivent la même étiquette.",
+   "Juste : ils suivent le même chemin et reçoivent le même label (étiquette).",
    "Faux : une FEC décrit un trafic, pas un chemin de secours.",
    "Faux : c'est l'autre sens du sigle, en théorie des codes."
   ]
@@ -3216,7 +3216,7 @@ window.QUIZ_QUESTIONS = [
   "category": "ip",
   "theme": "NAPT",
   "question": "Un appel arrive d'Internet vers un téléphone placé derrière un NAPT, sans échange préalable. Que se passe-t-il ?",
-  "explanation": "On peut ajouter une ligne fixe, la redirection de port. Cette protection apparente ne remplace pas un pare-feu.",
+  "explanation": "On peut ajouter une ligne fixe, la redirection de port (port forwarding). Cette protection apparente ne remplace pas un pare-feu.",
   "source": "RFC 2663, section 9 ; RFC 4787, section 5",
   "level": "base",
   "options": [
@@ -3229,7 +3229,7 @@ window.QUIZ_QUESTIONS = [
    3
   ],
   "options_explanations": [
-   "Faux : il ne diffuse pas ce qu'il ne sait pas placer.",
+   "Faux : il n'envoie pas en broadcast (diffusion) ce qu'il ne sait pas placer.",
    "Faux : aucun mécanisme de ce type n'existe.",
    "Faux : il se fie à sa table, pas à l'activité récente.",
    "Juste : les lignes de la table sont créées par le trafic sortant."
@@ -3238,8 +3238,8 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "ip-09",
   "category": "routage",
-  "theme": "Vecteur de distances",
-  "question": "Avec un protocole à vecteur de distances, le routeur x a deux voisins : y à un coût de 3 et z à un coût de 1. Pour la destination d, y annonce une distance de 4 et z une distance de 7. Que retient x ?",
+  "theme": "Distance vector",
+  "question": "Avec un protocole distance vector (vecteur de distances), le routeur x a deux voisins : y à un coût de 3 et z à un coût de 1. Pour la destination d, y annonce une distance de 4 et z une distance de 7. Que retient x ?",
   "explanation": "La règle est le minimum, sur tous les voisins, du coût du lien plus la distance annoncée.",
   "source": "RFC 2453, section 3.4",
   "level": "base",
@@ -3262,32 +3262,32 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "ip-10",
   "category": "routage",
-  "theme": "Vecteur de distances",
-  "question": "Que sait un routeur qui utilise un protocole à vecteur de distances ?",
-  "explanation": "Le routeur se fie à ses voisins sans voir le chemin. Cette ignorance est à l'origine du comptage à l'infini.",
+  "theme": "Distance vector",
+  "question": "Que sait un routeur qui utilise un protocole distance vector (vecteur de distances) ?",
+  "explanation": "Le routeur se fie à ses voisins sans voir le chemin. Cette ignorance est à l'origine du count to infinity (comptage à l'infini).",
   "source": "RFC 2453, section 3.4",
   "level": "base",
   "options": [
    "La liste ordonnée des routeurs jusqu'à chaque destination",
    "La carte complète des routeurs et des liens du réseau",
    "La liste des seuls réseaux directement reliés à ses voisins",
-   "Pour chaque destination, une distance et le prochain saut"
+   "Pour chaque destination, une distance et le next hop (prochain saut)"
   ],
   "answers": [
    3
   ],
   "options_explanations": [
-   "Faux : c'est le cas d'un protocole à vecteur de chemins, comme BGP.",
-   "Faux : c'est le cas d'un protocole à état de liens.",
+   "Faux : c'est le cas d'un protocole path vector (vecteur de chemins), comme BGP.",
+   "Faux : c'est le cas d'un protocole link state (état de liens).",
    "Faux : il apprend aussi les destinations lointaines.",
-   "Juste : la distance vient de l'annonce, et le prochain saut est le voisin qui l'a envoyée."
+   "Juste : la distance vient de l'annonce, et le next hop est le voisin qui l'a envoyée."
   ]
  },
  {
   "id": "ip-11",
   "category": "routage",
-  "theme": "Comptage à l'infini",
-  "question": "Trois routeurs, x, y et z, sont reliés en ligne et utilisent un vecteur de distances. Coûts : x–y = 1 et y–z = 1. Le lien x–y tombe. Sans parade, quelle annonce de z trompe y ?",
+  "theme": "Count to infinity",
+  "question": "Trois routeurs, x, y et z, sont reliés en ligne et utilisent un protocole distance vector (vecteur de distances). Coûts : x–y = 1 et y–z = 1. Le lien x–y tombe. Sans parade, quelle annonce de z trompe y ?",
   "explanation": "y croit trouver un autre chemin et passe à 3. z suit avec 4, puis y avec 5, et ainsi de suite.",
   "source": "RFC 2453, section 3.4.2",
   "level": "avance",
@@ -3303,16 +3303,16 @@ window.QUIZ_QUESTIONS = [
   "options_explanations": [
    "Faux : cette annonce serait au contraire la bonne.",
    "Juste : cette route passe par y lui-même, qui ne le sait pas.",
-   "Faux : un vecteur de distances ne décrit pas les liens.",
+   "Faux : un distance vector ne décrit pas les liens.",
    "Faux : cette information est exacte et sans danger."
   ]
  },
  {
   "id": "ip-12",
   "category": "routage",
-  "theme": "Comptage à l'infini",
-  "question": "Dans un protocole à vecteur de distances, l'horizon partagé (split horizon) limite le comptage à l'infini. En quoi consiste-t-il ?",
-  "explanation": "Chaque voisin peut donc recevoir un vecteur différent. Avec le retour empoisonné, la route est annoncée à ce voisin avec un coût infini.",
+  "theme": "Count to infinity",
+  "question": "Dans un protocole distance vector (vecteur de distances), le split horizon (horizon partagé) limite le count to infinity (comptage à l'infini). En quoi consiste-t-il ?",
+  "explanation": "Chaque voisin peut donc recevoir une annonce différente. Avec le poison reverse (retour empoisonné), la route est annoncée à ce voisin avec un coût infini.",
   "source": "RFC 2453, section 3.4.3",
   "level": "avance",
   "options": [
@@ -3334,9 +3334,9 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "ip-13",
   "category": "routage",
-  "theme": "Comptage à l'infini",
-  "question": "Des routeurs à vecteur de distances appliquent l'horizon partagé : aucun n'annonce une route au voisin qui l'a fournie. Dans quel cas le comptage à l'infini reste-t-il possible ?",
-  "explanation": "L'information périmée tourne dans la boucle. Les mises à jour déclenchées réduisent le risque, et l'infini à 16 borne la durée.",
+  "theme": "Count to infinity",
+  "question": "Des routeurs distance vector (vecteur de distances) appliquent le split horizon (horizon partagé) : aucun n'annonce une route au voisin qui l'a fournie. Dans quel cas le count to infinity (comptage à l'infini) reste-t-il possible ?",
+  "explanation": "L'information périmée tourne dans la boucle. Les triggered updates (mises à jour déclenchées) réduisent le risque, et l'infini à 16 borne la durée.",
   "source": "RFC 2453, sections 3.4.3 et 3.4.4",
   "level": "avance",
   "options": [
@@ -3398,7 +3398,7 @@ window.QUIZ_QUESTIONS = [
    0
   ],
   "options_explanations": [
-   "Juste : les messages décrivent le réseau, le calcul en tire les prochains sauts.",
+   "Juste : les messages décrivent le réseau, le calcul en tire les next hops (prochains sauts).",
    "Faux : les paquets de données ne servent pas à explorer.",
    "Faux : les routeurs calculent eux-mêmes leurs routes.",
    "Faux : les routes ne dépendent pas des échanges."
@@ -3407,8 +3407,8 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "rou-02",
   "category": "routage",
-  "theme": "État de liens",
-  "question": "Dans un protocole à état de liens, quel algorithme calcule les routes ?",
+  "theme": "Link state",
+  "question": "Dans un protocole link state (état de liens), quel algorithme calcule les routes ?",
   "explanation": "Dijkstra est aussi appelé « plus court chemin d'abord », d'où le nom d'OSPF.",
   "source": "RFC 2328, sections 1.1 et 16.1",
   "level": "base",
@@ -3423,7 +3423,7 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Faux : il sert à établir une clé secrète commune.",
-   "Faux : c'est la base des protocoles à vecteur de distances.",
+   "Faux : c'est la base des protocoles distance vector (vecteur de distances).",
    "Faux : il sert à lisser un débit.",
    "Juste : chaque routeur l'applique à la carte complète du réseau."
   ]
@@ -3431,8 +3431,8 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "rou-03",
   "category": "routage",
-  "theme": "État de liens",
-  "question": "Quels messages permettent à un routeur de construire la carte du réseau dans un protocole à état de liens ?",
+  "theme": "Link state",
+  "question": "Quels messages permettent à un routeur de construire la carte du réseau dans un protocole link state (état de liens) ?",
   "explanation": "Dans une même zone, tous les routeurs reçoivent tous les LSA. Ils ont donc la même carte.",
   "source": "RFC 2328, sections 7.1, 12 et 13",
   "level": "base",
@@ -3447,16 +3447,16 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Faux : les rôles sont inversés.",
-   "Juste : le premier reste local, le second est diffusé partout.",
+   "Juste : le premier reste local, le second est transmis partout par flooding (inondation).",
    "Faux : aucun routeur central ne calcule la carte.",
-   "Faux : envoyer sa table est le propre du vecteur de distances."
+   "Faux : envoyer sa table est le propre du distance vector (vecteur de distances)."
   ]
  },
  {
   "id": "rou-04",
   "category": "routage",
-  "theme": "État de liens",
-  "question": "Dans un protocole à état de liens comme OSPF, les routeurs envoient des messages HELLO et des LSA. Les LSA sont relayés dans tout le réseau. Pourquoi les HELLO ne le sont-ils jamais ?",
+  "theme": "Link state",
+  "question": "Dans un protocole link state (état de liens) comme OSPF, les routeurs envoient des messages HELLO et des LSA. Les LSA sont relayés dans tout le réseau. Pourquoi les HELLO ne le sont-ils jamais ?",
   "explanation": "HELLO liste aussi des voisins qu'on entend sans savoir s'ils nous entendent. Un LSA n'annonce que des liens qui marchent dans les deux sens.",
   "source": "RFC 2328, sections 7.1 et 13.3",
   "level": "avance",
@@ -3479,8 +3479,8 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "rou-05",
   "category": "routage",
-  "theme": "État de liens",
-  "question": "Dans un protocole à état de liens, un routeur envoie un LSA, qui est inondé dans tout le réseau. Quelles affirmations sont exactes ?",
+  "theme": "Link state",
+  "question": "Dans un protocole link state (état de liens), un routeur envoie un LSA, transmis à tout le réseau par flooding (inondation). Quelles affirmations sont exactes ?",
   "explanation": "Le numéro de séquence permet de distinguer un LSA nouveau d'une copie déjà vue.",
   "source": "RFC 2328, section 13",
   "level": "avance",
@@ -3498,14 +3498,14 @@ window.QUIZ_QUESTIONS = [
    "Juste : les copies suivantes sont reconnues et ignorées.",
    "Juste : elles arrivent par des voisins différents.",
    "Faux : chaque routeur décrit ses liens dans son propre LSA.",
-   "Faux : l'inondation ne dépend pas des routes, qui restent à calculer."
+   "Faux : le flooding ne dépend pas des routes, qui restent à calculer."
   ]
  },
  {
   "id": "rou-06",
   "category": "routage",
-  "theme": "État de liens",
-  "question": "Dans un protocole à état de liens, chaque LSA porte un numéro de séquence. À quoi sert-il ?",
+  "theme": "Link state",
+  "question": "Dans un protocole link state (état de liens), chaque LSA porte un numéro de séquence. À quoi sert-il ?",
   "explanation": "Un LSA est identifié par son origine et daté par son numéro. Il a aussi un âge, qui finit par l'éliminer.",
   "source": "RFC 2328, sections 12.1.6 et 13.1",
   "level": "avance",
@@ -3520,7 +3520,7 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Juste : une copie ancienne ne remplace pas une nouvelle.",
-   "Faux : il ne change pas pendant l'inondation.",
+   "Faux : il ne change pas pendant le flooding (inondation).",
    "Faux : le coût de chaque lien est donné à part.",
    "Faux : cela relève du transport."
   ]
@@ -3553,9 +3553,9 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "rou-08",
   "category": "routage",
-  "theme": "Comptage à l'infini",
-  "question": "Ce réseau utilise un vecteur de distances avec retour empoisonné. Il a convergé, puis un routeur tombe en panne. Dans quel cas le comptage à l'infini est-il impossible ?",
-  "explanation": "Le retour empoisonné supprime les boucles à deux routeurs. Il faut encore un cycle d'au moins trois routeurs pour compter à l'infini.",
+  "theme": "Count to infinity",
+  "question": "Ce réseau utilise un protocole distance vector (vecteur de distances) avec poison reverse (retour empoisonné). Il a convergé, puis un routeur tombe en panne. Dans quel cas le count to infinity (comptage à l'infini) est-il impossible ?",
+  "explanation": "Le poison reverse supprime les boucles à deux routeurs. Il faut encore un cycle d'au moins trois routeurs pour déclencher un count to infinity.",
   "source": "RFC 2453, section 3.4.3",
   "level": "avance",
   "figure": "<svg viewBox=\"0 0 344 190\" role=\"img\" aria-label=\"Réseau de cinq routeurs. Coûts : A–B 5, A–C 2, A–D 1, B–D 3, C–D 4, B–E 2, D–E 4\"><line x1=\"50\" y1=\"40\" x2=\"190\" y2=\"40\" class=\"c1\"/><line x1=\"50\" y1=\"40\" x2=\"50\" y2=\"150\" class=\"c1\"/><line x1=\"50\" y1=\"40\" x2=\"190\" y2=\"150\" class=\"c1\"/><line x1=\"190\" y1=\"40\" x2=\"190\" y2=\"150\" class=\"c1\"/><line x1=\"50\" y1=\"150\" x2=\"190\" y2=\"150\" class=\"c1\"/><line x1=\"190\" y1=\"40\" x2=\"300\" y2=\"95\" class=\"c1\"/><line x1=\"190\" y1=\"150\" x2=\"300\" y2=\"95\" class=\"c1\"/><circle cx=\"50\" cy=\"40\" r=\"17\" class=\"node\"/><text x=\"50\" y=\"45\" text-anchor=\"middle\" class=\"b\">A</text><circle cx=\"190\" cy=\"40\" r=\"17\" class=\"node\"/><text x=\"190\" y=\"45\" text-anchor=\"middle\" class=\"b\">B</text><circle cx=\"50\" cy=\"150\" r=\"17\" class=\"node\"/><text x=\"50\" y=\"155\" text-anchor=\"middle\" class=\"b\">C</text><circle cx=\"190\" cy=\"150\" r=\"17\" class=\"node\"/><text x=\"190\" y=\"155\" text-anchor=\"middle\" class=\"b\">D</text><circle cx=\"300\" cy=\"95\" r=\"17\" class=\"node\"/><text x=\"300\" y=\"100\" text-anchor=\"middle\" class=\"b\">E</text><text x=\"120\" y=\"32\" text-anchor=\"middle\" class=\"b\">5</text><text x=\"36\" y=\"99\" text-anchor=\"middle\" class=\"b\">2</text><text x=\"130\" y=\"88\" text-anchor=\"middle\" class=\"b\">1</text><text x=\"203\" y=\"99\" text-anchor=\"middle\" class=\"b\">3</text><text x=\"120\" y=\"169\" text-anchor=\"middle\" class=\"b\">4</text><text x=\"252\" y=\"56\" text-anchor=\"middle\" class=\"b\">2</text><text x=\"252\" y=\"143\" text-anchor=\"middle\" class=\"b\">4</text></svg>",
@@ -3579,8 +3579,8 @@ window.QUIZ_QUESTIONS = [
   "id": "rou-09",
   "category": "routage",
   "theme": "Comparaison",
-  "question": "Quel est le prix à payer pour passer d'un vecteur de distances à un état de liens ?",
-  "explanation": "Un vecteur de distances ne garde que des distances. Un état de liens garde tous les liens.",
+  "question": "Quel est le prix à payer pour passer d'un protocole distance vector (vecteur de distances) à un protocole link state (état de liens) ?",
+  "explanation": "Un protocole distance vector ne garde que des distances. Un protocole link state garde tous les liens.",
   "source": "J. McQuillan, I. Richer et E. Rosen, The New Routing Algorithm for the ARPANET, IEEE Trans. on Communications, 1980 ; RFC 2453, section 3.2",
   "level": "base",
   "options": [
@@ -3594,7 +3594,7 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Faux : 15 sauts est la limite de RIP.",
-   "Faux : c'est l'un des défauts du vecteur de distances.",
+   "Faux : c'est l'un des défauts du distance vector.",
    "Juste : en échange, la convergence est plus rapide.",
    "Faux : tous finissent avec la même carte."
   ]
@@ -3603,7 +3603,7 @@ window.QUIZ_QUESTIONS = [
   "id": "rou-10",
   "category": "routage",
   "theme": "Comparaison",
-  "question": "Un lien tombe dans un réseau à état de liens. Des boucles de routage peuvent-elles apparaître ?",
+  "question": "Un lien tombe dans un réseau link state (état de liens). Des boucles de routage peuvent-elles apparaître ?",
   "explanation": "Le TTL limite les dégâts pendant ce court moment.",
   "source": "RFC 1812, section 5.3.1 ; P. Francois et O. Bonaventure, Avoiding Transient Loops during the Convergence of Link-State Routing Protocols, Transactions on Networking (IEEE et ACM), 2007",
   "level": "avance",
@@ -3628,7 +3628,7 @@ window.QUIZ_QUESTIONS = [
   "category": "routage",
   "theme": "BGP",
   "question": "Avec BGP, chaque réseau d'opérateur, ou AS, annonce des routes à ses voisins. Comment ce protocole évite-t-il les boucles entre eux ?",
-  "explanation": "BGP est un protocole à vecteur de chemins : il annonce le chemin, pas seulement une distance.",
+  "explanation": "BGP est un protocole path vector (vecteur de chemins) : il annonce le chemin, pas seulement une distance.",
   "source": "RFC 4271, sections 5.1.2 et 9.1.2",
   "level": "base",
   "options": [
@@ -3641,7 +3641,7 @@ window.QUIZ_QUESTIONS = [
    2
   ],
   "options_explanations": [
-   "Faux : BGP n'est pas un protocole à état de liens.",
+   "Faux : BGP n'est pas un protocole link state (état de liens).",
    "Faux : cette limite est celle de RIP.",
    "Juste : chaque annonce porte la liste des AS traversés.",
    "Faux : ce délai vient aussi de RIP."
@@ -3675,24 +3675,24 @@ window.QUIZ_QUESTIONS = [
   "id": "rou-13",
   "category": "routage",
   "theme": "Interconnexion",
-  "question": "Pour échanger du trafic Internet, deux opérateurs peuvent choisir le transit ou l'appairage (peering). Quelle est la différence ?",
-  "explanation": "L'appairage est souvent gratuit, car chacun y trouve son intérêt.",
+  "question": "Pour échanger du trafic Internet, deux opérateurs peuvent choisir le transit ou le peering (appairage). Quelle est la différence ?",
+  "explanation": "Le peering est souvent gratuit, car chacun y trouve son intérêt.",
   "source": "W. Norton, The Internet Peering Playbook, 2014",
   "level": "base",
   "options": [
-   "Le transit passe par des liens privés, l'appairage par Internet",
-   "Le transit est réservé aux opérateurs de rang 1, l'appairage aux autres opérateurs",
-   "Le transit donne accès à tout Internet, l'appairage au réseau du partenaire et à ses clients",
-   "Le transit relie deux opérateurs de même taille, l'appairage un opérateur et un abonné"
+   "Le transit passe par des liens privés, le peering par Internet",
+   "Le transit est réservé aux opérateurs de rang 1, le peering aux autres opérateurs",
+   "Le transit donne accès à tout Internet, le peering au réseau du partenaire et à ses clients",
+   "Le transit relie deux opérateurs de même taille, le peering un opérateur et un abonné"
   ],
   "answers": [
    2
   ],
   "options_explanations": [
    "Faux : ce qui change est l'accord entre les opérateurs, pas le type de lien.",
-   "Faux : les opérateurs de rang 1 s'appairent entre eux.",
+   "Faux : les opérateurs de rang 1 font du peering entre eux.",
    "Juste : le transit est payé par le client.",
-   "Faux : l'appairage peut lier des réseaux de toutes tailles."
+   "Faux : le peering peut lier des réseaux de toutes tailles."
   ]
  },
  {
@@ -3707,16 +3707,16 @@ window.QUIZ_QUESTIONS = [
    "Il atteint tout Internet sans acheter de transit",
    "Il est désigné par l'ICANN pour gérer le cœur du réseau",
    "Il possède le plus grand nombre d'abonnés de son pays",
-   "Il refuse tout accord d'appairage avec d'autres opérateurs"
+   "Il refuse tout accord de peering (appairage) avec d'autres opérateurs"
   ],
   "answers": [
    0
   ],
   "options_explanations": [
-   "Juste : l'appairage avec les autres opérateurs de rang 1 lui suffit.",
+   "Juste : le peering (appairage) avec les autres opérateurs de rang 1 lui suffit.",
    "Faux : personne n'attribue ce statut.",
    "Faux : la taille de la clientèle n'entre pas dans la définition.",
-   "Faux : sans appairage, il ne pourrait pas tout atteindre."
+   "Faux : sans peering, il ne pourrait pas tout atteindre."
   ]
  },
  {
@@ -3746,16 +3746,16 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "rou-16",
   "category": "routage",
-  "theme": "Principe",
-  "question": "Un routeur assure deux fonctions, l'acheminement (forwarding) et le routage (routing). Quelle est la différence ?",
-  "explanation": "L'acheminement se fait en une fraction de microseconde. Le routage se met à jour quand le réseau change.",
+  "theme": "Forwarding et routage",
+  "question": "Un routeur assure deux fonctions, le forwarding (acheminement) et le routage (routing). Quelle est la différence ?",
+  "explanation": "Le forwarding se fait en une fraction de microseconde. Le routage se met à jour quand le réseau change.",
   "source": "RFC 1812, sections 2.2.3 et 5.2",
   "level": "base",
   "options": [
-   "L'acheminement construit la table, le routage choisit la sortie de chaque paquet",
-   "L'acheminement concerne le réseau local, le routage concerne Internet",
-   "L'acheminement est fait par les machines, le routage par les commutateurs",
-   "L'acheminement choisit la sortie de chaque paquet, le routage construit la table"
+   "Le forwarding construit la table, le routage choisit la sortie de chaque paquet",
+   "Le forwarding concerne le réseau local, le routage concerne Internet",
+   "Le forwarding est fait par les machines, le routage par les switches",
+   "Le forwarding choisit la sortie de chaque paquet, le routage construit la table"
   ],
   "answers": [
    3
@@ -3763,7 +3763,7 @@ window.QUIZ_QUESTIONS = [
   "options_explanations": [
    "Faux : les rôles sont inversés.",
    "Faux : un routeur fait les deux, partout.",
-   "Faux : les deux fonctions sont dans le routeur. Un commutateur ordinaire ne lit pas l'adresse IP.",
+   "Faux : les deux fonctions sont dans le routeur. Un switch (commutateur) ordinaire ne lit pas l'adresse IP.",
    "Juste : le premier lit la table, le second la prépare."
   ]
  },
@@ -3771,7 +3771,7 @@ window.QUIZ_QUESTIONS = [
   "id": "rou-17",
   "category": "routage",
   "theme": "Histoire",
-  "question": "Vers 1979, ARPANET a remplacé son vecteur de distances par un état de liens. Pourquoi ?",
+  "question": "Vers 1979, ARPANET a remplacé son protocole distance vector (vecteur de distances) par un protocole link state (état de liens). Pourquoi ?",
   "explanation": "Le nouvel algorithme demandait environ trois fois plus de mémoire. Ses auteurs ont jugé ce coût acceptable, car il réagissait bien mieux aux pannes.",
   "source": "J. McQuillan, I. Richer et E. Rosen, The New Routing Algorithm for the ARPANET, IEEE Trans. on Communications, 1980",
   "level": "avance",
@@ -3787,15 +3787,15 @@ window.QUIZ_QUESTIONS = [
   "options_explanations": [
    "Faux : ce besoin est venu plus tard, avec BGP.",
    "Faux : c'est le passage à IPv6, bien plus récent.",
-   "Faux : l'état de liens demande au contraire plus de mémoire.",
+   "Faux : le link state demande au contraire plus de mémoire.",
    "Juste : la croissance du réseau aggravait les deux problèmes."
   ]
  },
  {
   "id": "rou-18",
   "category": "routage",
-  "theme": "Vecteur de distances",
-  "question": "Des routeurs à vecteur de distances échangent leurs annonces dans un ordre quelconque, sans horloge commune. Le réseau est stable. Que peut-on dire du résultat final ?",
+  "theme": "Distance vector",
+  "question": "Des routeurs distance vector (vecteur de distances) échangent leurs annonces dans un ordre quelconque, sans horloge commune. Le réseau est stable. Que peut-on dire du résultat final ?",
   "explanation": "Les bonnes nouvelles se propagent vite. Ce sont les pannes qui posent problème.",
   "source": "D. Bertsekas et R. Gallager, Data Networks, 2e éd., section 5.2.4",
   "level": "avance",
@@ -3843,32 +3843,32 @@ window.QUIZ_QUESTIONS = [
   "id": "acc-02",
   "category": "acces",
   "theme": "Partage du médium",
-  "question": "Avec TDMA, chaque station d'un canal partagé émet dans sa propre tranche de temps. Dans quelle situation cette méthode est-elle le plus efficace ?",
-  "explanation": "TDMA attribue une tranche fixe à chacun. C'est idéal si chacun la remplit, et un gâchis dans le cas contraire.",
+  "question": "Avec TDMA, chaque station d'un canal partagé émet dans son propre slot (tranche de temps). Dans quelle situation cette méthode est-elle le plus efficace ?",
+  "explanation": "TDMA attribue un slot fixe à chacun. C'est idéal si chacun le remplit, et un gâchis dans le cas contraire.",
   "source": "A. Tanenbaum et D. Wetherall, Computer Networks, 5e éd., section 4.1",
   "level": "base",
   "options": [
    "Toutes les stations ont toujours des données, en quantités proches",
    "Une station émet beaucoup et les autres presque jamais",
    "Le nombre de stations change sans arrêt et sans prévenir",
-   "Les stations émettent rarement, par courtes rafales"
+   "Les stations émettent rarement, par courts bursts (rafales)"
   ],
   "answers": [
    0
   ],
   "options_explanations": [
-   "Juste : aucune tranche n'est perdue et il n'y a pas de collision.",
-   "Faux : elle reste limitée à sa tranche.",
+   "Juste : aucun slot n'est perdu et il n'y a pas de collision.",
+   "Faux : elle reste limitée à son slot.",
    "Faux : il faudrait recalculer la répartition en permanence.",
-   "Faux : la plupart des tranches resteraient vides."
+   "Faux : la plupart des slots resteraient vides."
   ]
  },
  {
   "id": "acc-03",
   "category": "acces",
   "theme": "ALOHA",
-  "question": "Avec ALOHA pur, une station émet dès qu'elle a une trame, sans écouter le canal. Pourquoi la période pendant laquelle une autre trame peut provoquer une collision dure-t-elle deux durées de trame ?",
-  "explanation": "Avec une trame émise à t, les débuts dangereux vont de t − 1 à t + 1. En discrétisant, il ne reste que la même tranche.",
+  "question": "Avec pure ALOHA (ALOHA pur), une station émet dès qu'elle a une trame, sans écouter le canal. Pourquoi la période pendant laquelle une autre trame peut provoquer une collision dure-t-elle deux durées de trame ?",
+  "explanation": "Avec une trame émise à t, les débuts dangereux vont de t − 1 à t + 1. Avec slotted ALOHA (ALOHA discrétisé), le danger se limite au même slot.",
   "source": "N. Abramson, The ALOHA System, Fall Joint Computer Conference, 1970",
   "level": "avance",
   "options": [
@@ -3891,8 +3891,8 @@ window.QUIZ_QUESTIONS = [
   "id": "acc-04",
   "category": "acces",
   "theme": "ALOHA",
-  "question": "Avec ALOHA discrétisé, les stations n'émettent qu'au début d'une tranche de temps. Quel est le débit maximal théorique, avec un grand nombre de stations ?",
-  "explanation": "S = G·e^(−G) est maximal pour G = 1 et vaut 1/e ≈ 0,368, soit le double d'ALOHA pur.",
+  "question": "Avec slotted ALOHA (ALOHA discrétisé), les stations n'émettent qu'au début d'un slot (tranche de temps). Quel est le débit maximal théorique, avec un grand nombre de stations ?",
+  "explanation": "S = G·e^(−G) est maximal pour G = 1 et vaut 1/e ≈ 0,368, soit le double de pure ALOHA.",
   "source": "L. Roberts, ALOHA Packet System With and Without Slots and Capture, 1975",
   "level": "base",
   "options": [
@@ -3905,18 +3905,18 @@ window.QUIZ_QUESTIONS = [
    0
   ],
   "options_explanations": [
-   "Juste : c'est 1/e, avec e ≈ 2,718. On l'atteint quand une trame part en moyenne dans chaque tranche (G = 1).",
+   "Juste : c'est 1/e, avec e ≈ 2,718. On l'atteint quand une trame part en moyenne dans chaque slot (G = 1).",
    "Faux : ce serait 2/e, un doublement appliqué à la mauvaise variante.",
    "Faux : aucune des deux variantes n'atteint cette valeur dans ce modèle.",
-   "Faux : c'est 1/(2e), le maximum d'ALOHA pur."
+   "Faux : c'est 1/(2e), le maximum de pure ALOHA (ALOHA pur)."
   ]
  },
  {
   "id": "acc-05",
   "category": "acces",
   "theme": "ALOHA",
-  "question": "Dans un réseau ALOHA pur, G est le nombre moyen de trames émises par durée de trame. Le réseau fonctionne à G = 1, et la charge augmente encore. Que fait le débit utile ?",
-  "explanation": "S = G·e^(−2G) décroît au-delà de G = 0,5. C'est pourquoi un réseau à contention a besoin d'un mécanisme de recul.",
+  "question": "Dans un réseau pure ALOHA (ALOHA pur), G est le nombre moyen de trames émises par durée de trame. Le réseau fonctionne à G = 1, et la charge augmente encore. Que fait le débit utile ?",
+  "explanation": "S = G·e^(−2G) décroît au-delà de G = 0,5. C'est pourquoi un réseau à contention a besoin d'un mécanisme de backoff (recul).",
   "source": "N. Abramson, The Throughput of Packet Broadcasting Channels, IEEE Trans. on Communications, 1977",
   "level": "avance",
   "options": [
@@ -3930,7 +3930,7 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Faux : les trames ajoutées en détruisent d'autres.",
-   "Faux : ce maximum est celui d'ALOHA discrétisé.",
+   "Faux : ce maximum est celui de slotted ALOHA (ALOHA discrétisé).",
    "Juste : le maximum est atteint à G = 0,5.",
    "Faux : la courbe redescend au lieu de former un plateau."
   ]
@@ -3939,7 +3939,7 @@ window.QUIZ_QUESTIONS = [
   "id": "acc-06",
   "category": "acces",
   "theme": "ALOHA",
-  "question": "N stations toujours actives utilisent ALOHA discrétisé. Quelle probabilité d'émission par tranche maximise l'utilisation ?",
+  "question": "N stations toujours actives utilisent slotted ALOHA (ALOHA discrétisé). Quelle probabilité d'émission par slot (tranche de temps) maximise l'utilisation ?",
   "explanation": "U = N·p·(1−p)^(N−1). La dérivée s'annule pour p = 1/N.",
   "source": "L. Roberts, ALOHA Packet System With and Without Slots and Capture, 1975",
   "level": "avance",
@@ -3953,18 +3953,18 @@ window.QUIZ_QUESTIONS = [
    3
   ],
   "options_explanations": [
-   "Faux : avec beaucoup de stations, presque toutes les tranches seraient en collision.",
-   "Faux : les stations seraient trop prudentes et laisseraient trop de tranches vides.",
+   "Faux : avec beaucoup de stations, presque tous les slots seraient en collision.",
+   "Faux : les stations seraient trop prudentes et laisseraient trop de slots vides.",
    "Faux : c'est la limite de l'utilisation, pas la probabilité à choisir.",
-   "Juste : en moyenne, une seule station émet par tranche."
+   "Juste : en moyenne, une seule station émet par slot."
   ]
  },
  {
   "id": "acc-07",
   "category": "acces",
   "theme": "ALOHA",
-  "question": "ALOHA discrétisé fonctionne à son point optimal, avec beaucoup de stations. Quelle part des tranches reste vide ?",
-  "explanation": "À G = 1 : 37 % de succès, 37 % de tranches vides et 26 % de collisions. Réduire les tranches vides augmenterait les collisions.",
+  "question": "Slotted ALOHA (ALOHA discrétisé) fonctionne à son point optimal, avec beaucoup de stations. Quelle part des slots (tranches de temps) reste vide ?",
+  "explanation": "À G = 1 : 37 % de succès, 37 % de slots vides et 26 % de collisions. Réduire les slots vides augmenterait les collisions.",
   "source": "L. Roberts, ALOHA Packet System With and Without Slots and Capture, 1975",
   "level": "avance",
   "options": [
@@ -3977,18 +3977,18 @@ window.QUIZ_QUESTIONS = [
    3
   ],
   "options_explanations": [
-   "Faux : c'est la part totale des tranches sans succès.",
-   "Faux : c'est le débit maximal d'ALOHA pur.",
-   "Faux : c'est la part des tranches en collision.",
-   "Juste : e^(−1), autant que de tranches réussies."
+   "Faux : c'est la part totale des slots sans succès.",
+   "Faux : c'est le débit maximal de pure ALOHA (ALOHA pur).",
+   "Faux : c'est la part des slots en collision.",
+   "Juste : e^(−1), autant que de slots réussis."
   ]
  },
  {
   "id": "acc-08",
   "category": "acces",
   "theme": "Stabilisation",
-  "question": "Sur un canal partagé, une station dont la trame a subi une collision applique le recul exponentiel binaire. Que règle ce mécanisme ?",
-  "explanation": "Après chaque collision, la fenêtre de tirage double, ce qui divise environ par deux la probabilité d'émettre dans une tranche donnée.",
+  "question": "Sur un canal partagé, une station dont la trame a subi une collision applique le binary exponential backoff (recul exponentiel binaire). Que règle ce mécanisme ?",
+  "explanation": "Après chaque collision, la fenêtre de tirage double, ce qui divise environ par deux la probabilité d'émettre dans un slot (tranche de temps) donné.",
   "source": "IEEE 802.3-2022, article 4.2.3.2.5",
   "level": "base",
   "options": [
@@ -4016,19 +4016,19 @@ window.QUIZ_QUESTIONS = [
   "source": "K. K. Ramakrishnan et H. Yang, The Ethernet Capture Effect: Analysis and Solution, IEEE Conference on Local Computer Networks, 1994",
   "level": "avance",
   "options": [
-   "L'effet de capture",
-   "Le problème de la station cachée",
+   "Le capture effect",
+   "Le problème de la hidden station",
    "La famine",
-   "Le problème de la station exposée"
+   "Le problème de l'exposed station"
   ],
   "answers": [
    0
   ],
   "options_explanations": [
-   "Juste : une station monopolise le canal pendant un moment.",
-   "Faux : il vient de la portée radio, pas du recul.",
+   "Juste : cet effet (effet de capture) apparaît quand une station monopolise le canal pendant un moment.",
+   "Faux : cette station (cachée) pose un problème de portée radio, pas de backoff (recul).",
    "Faux : c'est ce que subissent les stations perdantes, pas la domination de l'autre.",
-   "Faux : il vient de la portée radio, une station se tait alors qu'elle ne gênerait personne."
+   "Faux : cette station (exposée) pose un problème de portée radio : elle se tait alors qu'elle ne gênerait personne."
   ]
  },
  {
@@ -4042,7 +4042,7 @@ window.QUIZ_QUESTIONS = [
   "options": [
    "Elle émet quand même, mais avec une trame plus courte",
    "Elle écoute sans arrêt et émet dès que le canal se libère",
-   "Elle attend la tranche suivante et émet avec une probabilité p",
+   "Elle attend le slot suivant et émet avec une probabilité p",
    "Elle attend un délai aléatoire, puis écoute de nouveau"
   ],
   "answers": [
@@ -4051,7 +4051,7 @@ window.QUIZ_QUESTIONS = [
   "options_explanations": [
    "Faux : aucune variante de CSMA ne fait cela.",
    "Faux : c'est la variante 1-persistante.",
-   "Faux : c'est la variante p-persistante.",
+   "Faux : c'est la variante p-persistante, avec des slots (tranches de temps).",
    "Juste : elle évite ainsi de partir en même temps que les autres."
   ]
  },
@@ -4114,15 +4114,15 @@ window.QUIZ_QUESTIONS = [
   "level": "avance",
   "options": [
    "Pour que l'en-tête reste plus court que les données transportées",
-   "Pour que la somme de contrôle détecte toutes les erreurs de transmission",
-   "Pour que les commutateurs aient le temps de lire l'adresse de destination",
+   "Pour que le checksum (somme de contrôle) détecte toutes les erreurs de transmission",
+   "Pour que les switches (commutateurs) aient le temps de lire l'adresse de destination",
    "Pour que l'émetteur émette encore quand une collision lointaine lui revient"
   ],
   "answers": [
    3
   ],
   "options_explanations": [
-   "Faux : le bourrage ne sert pas à améliorer ce rapport.",
+   "Faux : le padding (bourrage) ne sert pas à améliorer ce rapport.",
    "Faux : la détection ne dépend pas de ce minimum.",
    "Faux : l'adresse se trouve dans les premiers octets.",
    "Juste : la durée de la trame doit couvrir l'aller-retour."
@@ -4133,7 +4133,7 @@ window.QUIZ_QUESTIONS = [
   "category": "acces",
   "theme": "Wi-Fi",
   "question": "Les stations A et C sont hors de portée l'une de l'autre, mais la station B les entend toutes deux. A et C émettent vers B en même temps. Quel mécanisme vise ce problème ?",
-  "explanation": "C'est le problème de la station cachée. La réponse du récepteur prévient les stations que l'émetteur ne peut pas atteindre.",
+  "explanation": "C'est le problème de la hidden station (station cachée). La réponse du récepteur prévient les stations que l'émetteur ne peut pas atteindre.",
   "source": "IEEE 802.11-2020, article 10.3",
   "level": "base",
   "options": [
@@ -4157,7 +4157,7 @@ window.QUIZ_QUESTIONS = [
   "category": "acces",
   "theme": "Wi-Fi",
   "question": "En Wi-Fi, une station a trouvé le canal occupé et a tiré un décompte au hasard. Que devient ce décompte si le canal est de nouveau occupé avant la fin ?",
-  "explanation": "Seules les tranches libres sont décomptées. Une station qui attend depuis longtemps finit donc par passer.",
+  "explanation": "Seuls les slots (tranches de temps) libres sont décomptés. Une station qui attend depuis longtemps finit donc par passer.",
   "source": "IEEE 802.11-2020, article 10.3.4",
   "level": "avance",
   "options": [
@@ -4187,7 +4187,7 @@ window.QUIZ_QUESTIONS = [
   "options": [
    "Pour laisser à l'émetteur le temps de détecter une collision",
    "Pour doubler la fenêtre de contention de ses voisines",
-   "Pour que les stations cachées aient le temps d'émettre",
+   "Pour que les hidden stations (stations cachées) aient le temps d'émettre",
    "Pour passer avant les stations qui attendent un DIFS"
   ],
   "answers": [
@@ -4203,8 +4203,8 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "acc-17",
   "category": "acces",
-  "theme": "Anneau à jeton",
-  "question": "Sur un anneau à jeton, seule la station qui détient le jeton peut émettre. Dans quel cas cette méthode a-t-elle un net avantage sur Ethernet partagé ?",
+  "theme": "Token Ring",
+  "question": "Sur un réseau Token Ring (anneau à jeton), seule la station qui détient le jeton peut émettre. Dans quel cas cette méthode a-t-elle un net avantage sur Ethernet partagé ?",
   "explanation": "Le jeton supprime les collisions et borne l'attente. En échange, il faut surveiller le jeton et l'attendre même quand le canal est libre.",
   "source": "IEEE 802.5-1998",
   "level": "avance",
@@ -4276,8 +4276,8 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "acc-20",
   "category": "acces",
-  "theme": "Commutation",
-  "question": "Un commutateur reçoit une trame pour une adresse MAC absente de sa table. Que fait-il ?",
+  "theme": "Switch",
+  "question": "Un switch (commutateur) reçoit une trame pour une adresse MAC absente de sa table. Que fait-il ?",
   "explanation": "Il apprend les adresses en lisant l'adresse source des trames reçues. La réponse de la destination lui apprendra donc son port.",
   "source": "IEEE 802.1D-2004, articles 7.7 et 7.8",
   "level": "base",
@@ -4292,8 +4292,8 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Faux : il ne sait pas ce qu'est un routeur.",
-   "Faux : un commutateur ne renvoie pas d'erreur à l'émetteur.",
-   "Juste : c'est l'inondation, la destination la recevra si elle est là.",
+   "Faux : un switch ne renvoie pas d'erreur à l'émetteur.",
+   "Juste : c'est le flooding (inondation), la destination la recevra si elle est là.",
    "Faux : il n'attend pas pour relayer."
   ]
  },
@@ -4302,7 +4302,7 @@ window.QUIZ_QUESTIONS = [
   "category": "acces",
   "theme": "Couche liaison",
   "question": "Du point de vue d'IP, qu'est-ce qu'un lien ?",
-  "explanation": "Plusieurs commutateurs reliés entre eux forment donc un seul lien pour IP.",
+  "explanation": "Plusieurs switches (commutateurs) reliés entre eux forment donc un seul lien pour IP.",
   "source": "RFC 4903, section 2 ; RFC 4861, section 2.1",
   "level": "avance",
   "options": [
@@ -4441,7 +4441,7 @@ window.QUIZ_QUESTIONS = [
    0
   ],
   "options_explanations": [
-   "Juste : c'est le remplissage d'octets (byte stuffing).",
+   "Juste : c'est le byte stuffing (remplissage d'octets).",
    "Faux : le récepteur ne pourrait pas le retrouver.",
    "Faux : toutes les données doivent pouvoir être envoyées.",
    "Faux : l'octet resterait à transmettre."
@@ -4458,7 +4458,7 @@ window.QUIZ_QUESTIONS = [
   "options": [
    "Dans le routeur suivant",
    "Dans la machine de destination",
-   "Dans le commutateur de la destination",
+   "Dans le switch de la destination",
    "Dans le dernier routeur du chemin"
   ],
   "answers": [
@@ -4467,7 +4467,7 @@ window.QUIZ_QUESTIONS = [
   "options_explanations": [
    "Faux : il ne voit pas forcément tous les fragments.",
    "Juste : les fragments peuvent prendre des chemins différents.",
-   "Faux : un commutateur ne traite pas les paquets IP.",
+   "Faux : un switch (commutateur) ne traite pas les paquets IP.",
    "Faux : rien n'oblige tous les fragments à passer par lui."
   ]
  },
@@ -4476,11 +4476,11 @@ window.QUIZ_QUESTIONS = [
   "category": "acces",
   "theme": "MTU et fragmentation",
   "question": "Un paquet IPv6 est trop grand pour le lien suivant. Que fait le routeur ?",
-  "explanation": "C'est la base de la découverte de la MTU du chemin. Bloquer ces messages provoque des pannes difficiles à comprendre.",
+  "explanation": "C'est la base de la path MTU discovery (découverte de la MTU du chemin). Bloquer ces messages provoque des pannes difficiles à comprendre.",
   "source": "RFC 8200, sections 4.5 et 5 ; RFC 8201",
   "level": "avance",
   "options": [
-   "Il le jette sans prévenir, selon le service au mieux",
+   "Il le jette sans prévenir, selon le principe best effort (au mieux)",
    "Il le fragmente et envoie les morceaux à la suite",
    "Il le compresse pour le faire entrer dans la trame",
    "Il le jette et prévient la source avec un message ICMPv6"
@@ -4504,18 +4504,18 @@ window.QUIZ_QUESTIONS = [
   "source": "A. Tanenbaum et D. Wetherall, Computer Networks, 5e éd., sections 4.1 et 4.2",
   "level": "base",
   "options": [
-   "L'anneau à jeton",
+   "Token Ring",
    "CSMA/CD",
-   "ALOHA discrétisé",
+   "Slotted ALOHA",
    "CSMA persistant"
   ],
   "answers": [
    0
   ],
   "options_explanations": [
-   "Juste : seule la station qui détient le jeton émet.",
+   "Juste : dans ce réseau (anneau à jeton), seule la station qui détient le jeton émet.",
    "Faux : il détecte les collisions, il ne les empêche pas.",
-   "Faux : deux stations peuvent choisir la même tranche.",
+   "Faux : deux stations peuvent choisir le même slot (tranche de temps).",
    "Faux : deux stations peuvent démarrer ensemble quand le canal se libère."
   ]
  },
@@ -4573,23 +4573,23 @@ window.QUIZ_QUESTIONS = [
   "category": "securite",
   "theme": "Configuration du réseau",
   "question": "Un attaquant branche un faux serveur DHCP sur une prise du réseau de l'entreprise. Quelle mesure le bloque ?",
-  "explanation": "Le commutateur connaît le port du vrai serveur. Il jette les offres venues d'ailleurs.",
+  "explanation": "Le switch connaît le port du vrai serveur. Il jette les offres venues d'ailleurs.",
   "source": "RFC 7513 ; documentation Cisco IOS, DHCP Snooping",
   "level": "avance",
   "no_expand": [
    "IOS"
   ],
   "options": [
-   "N'accepter les offres DHCP que sur les ports désignés du commutateur",
+   "N'accepter les offres DHCP que sur les ports désignés du switch (commutateur)",
    "Allonger la durée des baux distribués par le vrai serveur",
    "Chiffrer les réponses du résolveur DNS avec TLS",
-   "Interdire toute diffusion sur tous les ports du commutateur"
+   "Interdire tout broadcast (diffusion) sur tous les ports du switch"
   ],
   "answers": [
    0
   ],
   "options_explanations": [
-   "Juste : c'est la surveillance DHCP (DHCP snooping).",
+   "Juste : c'est le DHCP snooping (surveillance DHCP).",
    "Faux : un nouvel arrivant peut toujours être trompé.",
    "Faux : l'attaque a lieu avant, au moment de la configuration.",
    "Faux : cela casserait DHCP et d'autres services légitimes."
@@ -4623,7 +4623,7 @@ window.QUIZ_QUESTIONS = [
   "id": "atk-05",
   "category": "securite",
   "theme": "Attaques sur TCP",
-  "question": "Un segment TCP peut porter le drapeau RST. Hors de toute attaque, à quoi sert-il ?",
+  "question": "Un segment TCP peut porter le flag (drapeau) RST. Hors de toute attaque, à quoi sert-il ?",
   "explanation": "Un RST accepté ferme la connexion aussitôt, sans attendre les données en route.",
   "source": "RFC 5961, section 1 ; RFC 9293, section 3.5.2",
   "level": "avance",
@@ -4687,7 +4687,7 @@ window.QUIZ_QUESTIONS = [
   "options_explanations": [
    "Faux : les données sont chiffrées.",
    "Faux : le navigateur affiche un avertissement.",
-   "Juste : TLS protège les données transportées, pas l'en-tête TCP, où se trouve le drapeau RST.",
+   "Juste : TLS protège les données transportées, pas l'en-tête TCP, où se trouve le flag (drapeau) RST.",
    "Faux : une donnée altérée est détectée et rejetée."
   ]
  },
@@ -4719,8 +4719,8 @@ window.QUIZ_QUESTIONS = [
   "id": "atk-09",
   "category": "securite",
   "theme": "Lien local",
-  "question": "Que cherche un attaquant qui envoie des milliers de fausses adresses MAC à un commutateur ?",
-  "explanation": "Une destination absente de la table est envoyée partout. Limiter le nombre d'adresses par port bloque l'attaque.",
+  "question": "Que cherche un attaquant qui envoie des milliers de fausses adresses MAC à un switch (commutateur) ?",
+  "explanation": "Une destination absente de la table est envoyée partout. Cette attaque s'appelle MAC flooding (inondation d'adresses MAC). La port security, qui limite le nombre d'adresses par port, bloque l'attaque.",
   "source": "IEEE 802.1D-2004, article 7.9 ; documentation Cisco IOS, Port Security",
   "level": "base",
   "no_expand": [
@@ -4729,7 +4729,7 @@ window.QUIZ_QUESTIONS = [
   "options": [
    "Remplir sa table pour que les trames partent sur tous les ports",
    "Remplacer l'adresse MAC du routeur sur chaque machine",
-   "Faire redémarrer le commutateur sans configuration",
+   "Faire redémarrer le switch sans configuration",
    "Épuiser les adresses IP du serveur DHCP"
   ],
   "answers": [
@@ -4737,7 +4737,7 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Juste : il peut alors observer le trafic des autres.",
-   "Faux : c'est l'empoisonnement ARP.",
+   "Faux : c'est l'ARP spoofing (empoisonnement ARP).",
    "Faux : la configuration n'est pas effacée par cette attaque.",
    "Faux : c'est une autre attaque, avec de fausses demandes de bail."
   ]
@@ -4746,14 +4746,14 @@ window.QUIZ_QUESTIONS = [
   "id": "atk-10",
   "category": "securite",
   "theme": "Lien local",
-  "question": "Sur un réseau local, un attaquant se fait passer pour le routeur en envoyant de fausses réponses ARP. Pourquoi cet empoisonnement ARP fonctionne-t-il ?",
-  "explanation": "Un commutateur peut comparer les réponses ARP aux baux DHCP connus, et jeter les fausses.",
+  "question": "Sur un réseau local, un attaquant se fait passer pour le routeur en envoyant de fausses réponses ARP. Pourquoi cet ARP spoofing (empoisonnement ARP) fonctionne-t-il ?",
+  "explanation": "Un switch (commutateur) peut comparer les réponses ARP aux baux DHCP connus, et jeter les fausses.",
   "source": "RFC 826 ; RFC 5227, section 5",
   "level": "base",
   "options": [
    "Une machine accepte n'importe quelle réponse du DNS",
    "Une machine garde ses réponses ARP sans limite de temps",
-   "Une machine diffuse son mot de passe à chaque requête ARP",
+   "Une machine envoie son mot de passe à chaque requête ARP",
    "Une machine croit les réponses ARP sans pouvoir les vérifier"
   ],
   "answers": [
@@ -4794,47 +4794,47 @@ window.QUIZ_QUESTIONS = [
   "id": "atk-12",
   "category": "securite",
   "theme": "VLAN",
-  "question": "Deux machines sont sur le même commutateur, mais dans des VLAN différents. Comment communiquent-elles ?",
+  "question": "Deux machines sont sur le même switch (commutateur), mais dans des VLAN différents. Comment communiquent-elles ?",
   "explanation": "Ce passage obligé permet de filtrer le trafic, par exemple entre les invités et les serveurs.",
   "source": "IEEE 802.1Q-2022 ; RFC 1812, section 2.2.3",
   "level": "base",
   "options": [
    "En passant par un routeur",
-   "Par diffusion, reçue par tous les VLAN",
+   "En broadcast, reçu par tous les VLAN",
    "Elles ne peuvent pas communiquer",
-   "Directement, car le commutateur est le même"
+   "Directement, car le switch est le même"
   ],
   "answers": [
    0
   ],
   "options_explanations": [
    "Juste : chaque VLAN se comporte comme un réseau local séparé.",
-   "Faux : une diffusion reste dans son VLAN.",
+   "Faux : un broadcast (diffusion) reste dans son VLAN.",
    "Faux : c'est possible si un routeur l'autorise.",
-   "Faux : le commutateur isole justement les VLAN."
+   "Faux : le switch isole justement les VLAN."
   ]
  },
  {
   "id": "atk-13",
   "category": "securite",
   "theme": "VLAN",
-  "question": "Un lien relie deux commutateurs et transporte plusieurs VLAN. Comment le second sait-il à quel VLAN appartient une trame ?",
+  "question": "Un lien relie deux switches (commutateurs) et transporte plusieurs VLAN. Comment le second sait-il à quel VLAN appartient une trame ?",
   "explanation": "Un tel lien est souvent appelé « trunk ». Avec 12 bits, on peut numéroter 4094 VLAN utilisables.",
   "source": "IEEE 802.1Q-2022, article 9.6",
   "level": "avance",
   "options": [
    "L'adresse IP source de la trame désigne le VLAN",
-   "Une étiquette de 4 octets, ajoutée à la trame, donne le numéro du VLAN",
-   "Chaque VLAN utilise son propre câble entre les commutateurs",
+   "Un tag de 4 octets, ajouté à la trame, donne le numéro du VLAN",
+   "Chaque VLAN utilise son propre câble entre les switches",
    "L'adresse MAC de destination contient le numéro du VLAN"
   ],
   "answers": [
    1
   ],
   "options_explanations": [
-   "Faux : un commutateur n'a pas besoin de lire l'adresse IP.",
-   "Juste : ce numéro occupe 12 bits.",
-   "Faux : l'étiquette évite justement cela.",
+   "Faux : un switch n'a pas besoin de lire l'adresse IP.",
+   "Juste : dans ce tag (étiquette), le numéro occupe 12 bits.",
+   "Faux : le tag évite justement cela.",
    "Faux : une adresse MAC désigne une carte réseau. Elle ne contient aucun numéro de VLAN."
   ]
  },
@@ -4931,7 +4931,7 @@ window.QUIZ_QUESTIONS = [
    3
   ],
   "options_explanations": [
-   "Faux : n'importe qui peut diffuser ce nom.",
+   "Faux : n'importe qui peut donner ce nom à son Wi-Fi.",
    "Faux : une copie peut être identique à l'original.",
    "Faux : il peut installer un résolveur ou une autorité malveillants.",
    "Juste : une erreur du VPN peut signaler une attaque."
@@ -4995,7 +4995,7 @@ window.QUIZ_QUESTIONS = [
   "id": "atk-20",
   "category": "securite",
   "theme": "DMZ",
-  "question": "Qu'est-ce qui distingue un pare-feu à états d'un simple filtre de paquets ?",
+  "question": "Qu'est-ce qui distingue un pare-feu stateful (à états) d'un simple filtre de paquets ?",
   "explanation": "Un simple filtre juge chaque paquet séparément, d'après ses adresses et ses ports.",
   "source": "NIST SP 800-41 rev. 1, section 2.1.2",
   "level": "base",
@@ -5238,8 +5238,8 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Faux : le jeton est une autre méthode d'accès.",
-   "Faux : la tranche est attribuée d'avance, pas à la demande.",
-   "Juste : chaque station reçoit des tranches de temps.",
+   "Faux : le slot (tranche de temps) est attribué d'avance, pas à la demande.",
+   "Juste : chaque station reçoit des slots (tranches de temps).",
    "Faux : il n'est pas question de retard, mais de découpage."
   ],
   "no_expand": [
@@ -5299,7 +5299,7 @@ window.QUIZ_QUESTIONS = [
   "options_explanations": [
    "Faux : il est plus long et précède une nouvelle trame de données.",
    "Faux : c'est un compteur de réservation, pas un silence.",
-   "Faux : c'est la fenêtre dans laquelle on tire l'attente aléatoire.",
+   "Faux : c'est la fenêtre dans laquelle on tire le backoff (recul), une attente aléatoire.",
    "Juste : il est réservé aux réponses prioritaires."
   ]
  },
@@ -5391,7 +5391,7 @@ window.QUIZ_QUESTIONS = [
   "category": "acronymes",
   "theme": "Transport",
   "question": "Que signifie UDP ?",
-  "explanation": "Il ajoute à IP des ports et une somme de contrôle, et presque rien d'autre.",
+  "explanation": "Il ajoute à IP des ports et un checksum (somme de contrôle), et presque rien d'autre.",
   "source": "RFC 768",
   "level": "base",
   "options": [
@@ -5434,7 +5434,7 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est un protocole, pas un programme.",
    "Faux : il ne se limite pas aux terminaux.",
    "Faux : il établit une connexion, mais ce n'est pas son nom.",
-   "Juste : il contrôle la transmission de bout en bout."
+   "Juste : il contrôle la transmission end-to-end (de bout en bout)."
   ],
   "no_expand": [
    "TCP"
@@ -5465,7 +5465,7 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Faux : il échange des routes entre routeurs.",
-   "Juste : il diffuse la question sur le réseau local, et la machine concernée répond.",
+   "Juste : il envoie la question en broadcast (diffusion) sur le réseau local, et la machine concernée répond.",
    "Faux : il associe des noms à des valeurs.",
    "Faux : il transporte des messages d'erreur et de diagnostic."
   ]
@@ -5580,7 +5580,7 @@ window.QUIZ_QUESTIONS = [
   "category": "acronymes",
   "theme": "Routage",
   "question": "Que signifie RIP ?",
-  "explanation": "Chaque routeur annonce à ses voisins les réseaux qu'il connaît et leur distance, comptée en sauts. On appelle cela un vecteur de distances. Au-delà de 15 sauts, RIP considère que le réseau est injoignable.",
+  "explanation": "Chaque routeur annonce à ses voisins les réseaux qu'il connaît et leur distance, comptée en sauts. C'est un protocole distance vector (vecteur de distances). Au-delà de 15 sauts, RIP considère que le réseau est injoignable.",
   "source": "RFC 2453",
   "level": "base",
   "options": [
@@ -5884,8 +5884,8 @@ window.QUIZ_QUESTIONS = [
   "id": "acr-28",
   "category": "acronymes",
   "theme": "DNSSEC",
-  "question": "Une requête DNS peut demander que les signatures DNSSEC soient jointes à la réponse. Quel drapeau l'indique ?",
-  "explanation": "La commande « dig +dnssec » place ce drapeau.",
+  "question": "Une requête DNS peut demander que les signatures DNSSEC soient jointes à la réponse. Quel flag (drapeau) l'indique ?",
+  "explanation": "La commande « dig +dnssec » place ce flag.",
   "source": "RFC 3225 ; RFC 4035, section 3.2",
   "level": "base",
   "no_expand": [
@@ -5986,7 +5986,7 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Faux : c'est un maximum, pas un minimum.",
-   "Faux : la MTU ne concerne pas les liens entre commutateurs.",
+   "Faux : la MTU ne concerne pas les liens entre switches (commutateurs).",
    "Faux : ce n'est pas une unité de la couche transport.",
    "Juste : la plus grande taille de paquet transportable dans une trame."
   ],
@@ -6068,7 +6068,7 @@ window.QUIZ_QUESTIONS = [
    0
   ],
   "options_explanations": [
-   "Juste : un protocole de routage, et les annonces qu'il diffuse.",
+   "Juste : un protocole de routage, et les annonces qu'il envoie par flooding (inondation).",
    "Faux : les routes d'OSPF ne sont pas statiques.",
    "Faux : OSPF ne vient pas du modèle OSI.",
    "Faux : une annonce contient des coûts, pas une vitesse moyenne."
@@ -6097,7 +6097,7 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Juste : le protocole de routage entre opérateurs, et le réseau de chacun.",
-   "Faux : BGP n'utilise pas la diffusion.",
+   "Faux : BGP n'utilise pas le broadcast (diffusion).",
    "Faux : BGP sert aux frontières entre réseaux.",
    "Faux : la politique compte dans BGP, mais ce n'est pas son nom."
   ],
@@ -6124,7 +6124,7 @@ window.QUIZ_QUESTIONS = [
    0
   ],
   "options_explanations": [
-   "Juste : les routes apprises, et celles utilisées pour relayer.",
+   "Juste : les routes apprises, et celles utilisées pour le forwarding (acheminement).",
    "Faux : ce ne sont pas des mémoires de paquets.",
    "Faux : le B désigne une base d'informations.",
    "Faux : ces sigles ne désignent pas des adresses."
@@ -6137,7 +6137,7 @@ window.QUIZ_QUESTIONS = [
  {
   "id": "acr-37",
   "category": "acronymes",
-  "theme": "Circuits",
+  "theme": "Virtual circuit",
   "question": "Que signifient MPLS et LSR ?",
   "explanation": "« Multiprotocole » car il peut transporter autre chose qu'IP.",
   "source": "RFC 3031, section 2",
@@ -6152,10 +6152,10 @@ window.QUIZ_QUESTIONS = [
    0
   ],
   "options_explanations": [
-   "Juste : une commutation par étiquettes, et le routeur qui la pratique.",
+   "Juste : une commutation fondée sur des labels (étiquettes), et le routeur qui la pratique.",
    "Faux : MPLS sert à vendre ce genre de service, mais ce n'est pas son sens.",
    "Faux : répartir la charge est un usage possible, pas le nom.",
-   "Faux : ce n'est pas un protocole à état de liens."
+   "Faux : ce n'est pas un protocole link state (état de liens)."
   ],
   "no_expand": [
    "LER",
@@ -6195,7 +6195,7 @@ window.QUIZ_QUESTIONS = [
   "category": "acronymes",
   "theme": "Sécurité",
   "question": "Que signifie DMZ ?",
-  "explanation": "L'image vient de la zone tampon entre deux territoires.",
+  "explanation": "L'image vient de la zone neutre qui sépare deux territoires.",
   "source": "NIST SP 800-41 rev. 1",
   "level": "base",
   "no_expand": [
@@ -6212,7 +6212,7 @@ window.QUIZ_QUESTIONS = [
    0
   ],
   "options_explanations": [
-   "Juste : une zone tampon entre Internet et le réseau interne.",
+   "Juste : une zone intermédiaire entre Internet et le réseau interne.",
    "Faux : la surveillance y est utile, mais ce n'est pas son nom.",
    "Faux : elle ne sert pas à l'administration.",
    "Faux : ce sigle n'a pas de lien avec le DNS."

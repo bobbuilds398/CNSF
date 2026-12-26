@@ -1,20 +1,20 @@
-# L'état de liens et OSPF
+# Link state (état de liens) et OSPF
 
 **Chaque routeur décrit ses liens à tous les autres. Tous obtiennent la même carte, puis chacun calcule ses propres routes.**
 
 :::situation
-Cinq routeurs, de A à E, sont reliés par sept liens. A veut envoyer un paquet à B. Il existe un lien direct, qui coûte 5. En regardant une carte du réseau, tu verrais vite un détour moins cher. L'idée de l'état de liens est là : donner cette **carte complète** à chaque routeur.
+Cinq routeurs, de A à E, sont reliés par sept liens. A veut envoyer un paquet à B. Il existe un lien direct, qui coûte 5. En regardant une carte du réseau, tu verrais vite un détour moins cher. L'idée du link state (état de liens) est là : donner cette **carte complète** à chaque routeur.
 :::
 
 ## Les mots à connaître
 
 - **HELLO** : un petit message envoyé régulièrement aux voisins directs, pour vérifier qu'ils sont là.
 - **LSA** : l'annonce dans laquelle un routeur décrit ses liens et leurs coûts.
-- **Inondation** (*flooding*) : la méthode pour faire parvenir un LSA à tous les routeurs.
-- **OSPF** : le protocole à état de liens le plus cité, utilisé à l'intérieur du réseau d'un opérateur ou d'une entreprise.
+- **Flooding** (inondation) : la méthode pour faire parvenir un LSA à tous les routeurs.
+- **OSPF** : le protocole link state le plus cité, utilisé à l'intérieur du réseau d'un opérateur ou d'une entreprise.
 
 ```flux
-titre: Les quatre temps de l'état de liens
+titre: Les quatre temps du link state
 Découvrir ses voisins :: Avec des messages HELLO, sur chaque lien.
 Décrire ses liens :: Dans un LSA, envoyé à tout le réseau.
 Assembler la carte :: Chacun réunit les LSA de tous. Dans une même zone, c'est-à-dire une partie du réseau, tout le monde a la même carte.
@@ -36,10 +36,10 @@ A > B : HELLO, entendus : B :: B voit son nom à son tour. Le lien est **établi
 | | HELLO | LSA |
 | --- | --- | --- |
 | But | Vérifier que le voisin entend et est entendu | Décrire ses liens à tous |
-| Portée | Le lien seulement, jamais relayé | Inondé dans toute la zone |
+| Portée | Le lien seulement, jamais relayé | Toute la zone, par flooding |
 | Contenu | Les voisins entendus | Les liens établis, avec leurs coûts |
 
-## Inonder sans tourner en rond
+## Le flooding, sans tourner en rond
 
 Quand un routeur reçoit un LSA **nouveau**, il le relaie à ses autres voisins. S'il le reçoit encore, il reconnaît une copie et l'ignore. Il relaie donc chaque LSA **une seule fois**.
 
@@ -103,7 +103,7 @@ Le même calcul, sous la forme à écrire sur une feuille. Entre parenthèses : 
 | 4 | B à 4 | E 5 (D) |
 | 5 | E à 5 | Terminé |
 
-Pour trouver le prochain saut vers B, on **remonte** le chemin : B vient de D, et D vient de A. A donne donc à **D** ses paquets pour B, pour un coût de 4.
+Pour trouver le next hop (prochain saut) vers B, on **remonte** le chemin : B vient de D, et D vient de A. A donne donc à **D** ses paquets pour B, pour un coût de 4.
 :::
 
 :::pourquoi
@@ -131,7 +131,7 @@ c - d : 4
 ```
 
 :::piege
-« Dijkstra ne donne que des chemins sans boucle, donc un réseau à état de liens n'en a jamais. » C'est vrai pour **une** carte. Quand deux routeurs utilisent deux cartes différentes, une boucle brève est possible. Le TTL des paquets limite alors les dégâts.
+« Dijkstra ne donne que des chemins sans boucle, donc un réseau link state n'en a jamais. » C'est vrai pour **une** carte. Quand deux routeurs utilisent deux cartes différentes, une boucle brève est possible. Le TTL des paquets limite alors les dégâts.
 :::
 
 ## À retenir
@@ -143,7 +143,7 @@ c - d : 4
 
 ## Questions types
 
-? Dans un protocole à état de liens, les LSA sont relayés dans tout le réseau. Pourquoi les HELLO ne le sont-ils jamais ?
+? Dans un protocole link state, les LSA sont relayés dans tout le réseau. Pourquoi les HELLO ne le sont-ils jamais ?
 ! HELLO sert à prouver qu'un routeur est un voisin direct, et que le lien marche dans les deux sens. S'il était relayé, un routeur recevrait le HELLO d'une machine lointaine et la prendrait pour une voisine. La carte contiendrait alors un lien qui n'existe pas.
 
 ? Les HELLO et les LSA d'un routeur contiennent-ils la même information ?

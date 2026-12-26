@@ -9,7 +9,7 @@ Ton ordinateur (`192.0.2.10`) demande une page à `www.exemple.fr`. Le serveur (
 ## Les mots à connaître
 
 - **En-tête** : les informations qu'une couche place devant un message, comme une adresse ou un numéro.
-- **Charge utile** : ce que la couche transporte, donc tout ce qui vient de la couche du dessus.
+- **Payload** (charge utile) : ce que la couche transporte, donc tout ce qui vient de la couche du dessus.
 - **Encapsulation** : le fait de mettre un message dans un autre, avec un en-tête de plus.
 - **Saut** : le passage d'une machine à la suivante, sur un seul lien.
 - **Réseau local** : les machines qui se joignent directement, sans passer par un routeur, par exemple celles de ta maison.
@@ -21,7 +21,7 @@ Ton ordinateur (`192.0.2.10`) demande une page à `www.exemple.fr`. Le serveur (
 titre: Ta demande descend la pile
 Application : Demande HTTP {3} :: Le navigateur écrit sa demande : 100 octets.
 Transport : TCP! {1} | Demande HTTP {3} :: TCP ajoute les ports, qui désignent les programmes, et les numéros qui servent à la fiabilité. L'ensemble s'appelle un **segment**.
-Réseau : IP! {1} | TCP~ {1} | Demande HTTP~ {3} :: IP ajoute les adresses des deux extrémités. Le segment entier est pour lui une charge utile **opaque** : il ne regarde pas dedans.
+Réseau : IP! {1} | TCP~ {1} | Demande HTTP~ {3} :: IP ajoute les adresses des deux extrémités. Le segment entier est pour lui un payload **opaque** : il ne regarde pas dedans.
 Liaison : Ethernet! {1.4} | IP~ {.7} | TCP~ {.8} | Demande HTTP~ {2.3} | CRC! {.8} :: Ethernet ajoute devant les adresses MAC, valables sur ce seul lien. Il ajoute derrière un code qui détecte les erreurs, le CRC. L'ensemble s'appelle une **trame**.
 ```
 
@@ -70,13 +70,13 @@ titre: Avant d'envoyer la demande
 acteurs: Toi | Résolveur DNS | Routeur 1
 Toi > Résolveur DNS : www.exemple.fr ? :: Première traduction, du nom de domaine vers l'adresse IP. Ici, ton résolveur est sur ton réseau local, et tu sais déjà le joindre.
 Résolveur DNS > Toi : 203.0.113.80 :: Tu connais maintenant la destination finale.
-Toi = Prochain saut : 192.0.2.1 :: Deuxième traduction : ta **table de routage** dit à qui confier le paquet. Le serveur est lointain, c'est donc le routeur 1.
-Toi > Routeur 1 : ARP : qui a 192.0.2.1 ? :: Troisième traduction, de l'adresse IPv4 vers l'adresse MAC. Le protocole qui la fait s'appelle ARP. Il envoie sa question à toutes les machines du réseau local : c'est une **diffusion**. Seul le routeur 1 répond, car cette adresse est la sienne.
+Toi = Next hop : 192.0.2.1 :: Deuxième traduction : ta **table de routage** dit à qui confier le paquet. Ce voisin s'appelle le **next hop** (prochain saut). Le serveur est lointain, c'est donc le routeur 1.
+Toi > Routeur 1 : ARP : qui a 192.0.2.1 ? :: Troisième traduction, de l'adresse IPv4 vers l'adresse MAC. Le protocole qui la fait s'appelle ARP. Il envoie sa question à toutes les machines du réseau local : c'est un **broadcast** (diffusion). Seul le routeur 1 répond, car cette adresse est la sienne.
 Routeur 1 > Toi : ARP : moi, voici ma MAC :: Tu gardes cette réponse en mémoire pour les paquets suivants.
 Toi > Routeur 1 : première trame :: Toutes les adresses sont connues : les trames peuvent partir. Les premières servent à TCP, qui prend contact avec le serveur. Ta demande suit, de la même façon.
 ```
 
-Que la destination soit voisine ou lointaine, la couche réseau pose toujours la même question : **quel est le prochain saut ?** Si la destination est sur ton réseau local, le prochain saut est la destination elle-même. Sinon, c'est un routeur.
+Que la destination soit voisine ou lointaine, la couche réseau pose toujours la même question : **quel est le next hop ?** Si la destination est sur ton réseau local, le next hop est la destination elle-même. Sinon, c'est un routeur.
 
 ## Multiplexage et démultiplexage
 
@@ -109,7 +109,7 @@ IPv4 et IPv6 sont deux versions d'IP : l'ancienne, encore très utilisée, et la
 
 - L'ordre sur le câble est Ethernet, IP, TCP, HTTP : l'en-tête le plus bas est à l'extérieur.
 - Sans NAT, les adresses MAC changent à chaque saut et les adresses IP restent les mêmes.
-- Avant d'envoyer, on résout : le nom avec DNS, le prochain saut avec la table de routage, l'adresse MAC avec ARP.
+- Avant d'envoyer, on résout : le nom avec DNS, le next hop avec la table de routage, l'adresse MAC avec ARP.
 - Sans identifiant dans l'en-tête, le récepteur ne saurait pas à qui remettre le contenu.
 
 ## Questions types
@@ -118,10 +118,10 @@ IPv4 et IPv6 sont deux versions d'IP : l'ancienne, encore très utilisée, et la
 ! Les adresses MAC changent à chaque saut, car elles désignent les deux voisins d'un même lien. Il y a trois liens, donc trois trames différentes. Les adresses IP désignent les deux extrémités : elles restent les mêmes. Chaque routeur a besoin de la destination pour choisir la route, et le destinataire a besoin de la source pour répondre.
 
 ? Ta machine envoie un paquet à un serveur lointain. Quelle adresse MAC de destination écrit-elle, et comment la trouve-t-elle ?
-! Celle de son routeur de sortie, pas celle du serveur. La table de routage indique que le prochain saut est ce routeur, et donne son adresse IP. ARP demande ensuite, sur le réseau local, l'adresse MAC qui correspond. L'adresse MAC du serveur reste inconnue, et elle ne servirait à rien sur ce lien.
+! Celle de son routeur de sortie, pas celle du serveur. La table de routage indique que le next hop est ce routeur, et donne son adresse IP. ARP demande ensuite, sur le réseau local, l'adresse MAC qui correspond. L'adresse MAC du serveur reste inconnue, et elle ne servirait à rien sur ce lien.
 
 ? Un paquet IPv4 arrive à destination. À quoi sert son champ Protocole ?
-! Il sert au démultiplexage. La couche réseau a fini son travail et doit remettre la charge utile à la couche du dessus. Le champ dit à qui : 6 pour TCP, 17 pour UDP. Sans lui, il faudrait deviner en lisant le contenu.
+! Il sert au démultiplexage. La couche réseau a fini son travail et doit remettre le payload à la couche du dessus. Le champ dit à qui : 6 pour TCP, 17 pour UDP. Sans lui, il faudrait deviner en lisant le contenu.
 
-? Pourquoi une couche ne lit-elle pas la charge utile qu'on lui confie ?
+? Pourquoi une couche ne lit-elle pas le payload qu'on lui confie ?
 ! Pour rester indépendante. Si IP devait comprendre HTTP, chaque nouvelle version de HTTP obligerait à modifier IP dans toutes les machines. Comme le contenu est opaque, on peut changer le protocole du dessus sans toucher à la couche.

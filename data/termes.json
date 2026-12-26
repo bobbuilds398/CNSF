@@ -1,0 +1,749 @@
+{
+ "anglais": [
+  {
+   "terme": "distance vector",
+   "traduction": "vecteur de distances",
+   "article": "le",
+   "refuse": [
+    "vecteurs? de distances?"
+   ]
+  },
+  {
+   "terme": "link state",
+   "traduction": "état de liens",
+   "article": "le",
+   "refuse": [
+    "états? de liens?"
+   ]
+  },
+  {
+   "terme": "path vector",
+   "traduction": "vecteur de chemins",
+   "article": "le",
+   "refuse": [
+    "vecteurs? de chemins?"
+   ]
+  },
+  {
+   "terme": "virtual circuit",
+   "traduction": "circuit virtuel",
+   "article": "le",
+   "refuse": [
+    "circuits? virtuels?"
+   ]
+  },
+  {
+   "terme": "circuit switching",
+   "traduction": "commutation de circuits",
+   "article": "le",
+   "refuse": [
+    "commutation de circuits?"
+   ]
+  },
+  {
+   "terme": "packet switching",
+   "traduction": "commutation de paquets",
+   "article": "le",
+   "refuse": [
+    "commutation de paquets?"
+   ]
+  },
+  {
+   "terme": "count to infinity",
+   "traduction": "comptage à l'infini",
+   "article": "le",
+   "refuse": [
+    "comptage à l'infini"
+   ]
+  },
+  {
+   "terme": "split horizon",
+   "traduction": "horizon partagé",
+   "article": "le",
+   "refuse": [
+    "horizon partagé"
+   ]
+  },
+  {
+   "terme": "poison reverse",
+   "traduction": "retour empoisonné",
+   "article": "le",
+   "refuse": [
+    "retour empoisonné"
+   ]
+  },
+  {
+   "terme": "triggered updates",
+   "traduction": "mises à jour déclenchées",
+   "article": "les",
+   "refuse": [
+    "mises? à jour déclenchées?"
+   ]
+  },
+  {
+   "terme": "longest prefix match",
+   "traduction": "plus long préfixe",
+   "article": "le",
+   "refuse": [
+    "plus long préfixe",
+    "préfixe le plus long"
+   ]
+  },
+  {
+   "terme": "next hop",
+   "traduction": "prochain saut",
+   "article": "le",
+   "refuse": [
+    "prochains? sauts?"
+   ]
+  },
+  {
+   "terme": "forwarding",
+   "traduction": "acheminement",
+   "article": "le",
+   "refuse": [
+    "acheminement"
+   ]
+  },
+  {
+   "terme": "flooding",
+   "traduction": "inondation",
+   "article": "le",
+   "refuse": [
+    "inondations?"
+   ]
+  },
+  {
+   "terme": "peering",
+   "traduction": "appairage",
+   "article": "le",
+   "refuse": [
+    "appairage"
+   ]
+  },
+  {
+   "terme": "best effort",
+   "traduction": "au mieux",
+   "article": "le",
+   "refuse": []
+  },
+  {
+   "terme": "end-to-end",
+   "traduction": "de bout en bout",
+   "article": "",
+   "refuse": [
+    "de bout en bout"
+   ]
+  },
+  {
+   "terme": "label",
+   "traduction": "étiquette MPLS ou élément d'un nom DNS",
+   "article": "le",
+   "refuse": []
+  },
+  {
+   "terme": "tag",
+   "traduction": "étiquette VLAN",
+   "article": "le",
+   "refuse": []
+  },
+  {
+   "terme": "switch",
+   "traduction": "commutateur",
+   "article": "le",
+   "refuse": [
+    "commutateurs?"
+   ]
+  },
+  {
+   "terme": "port mirroring",
+   "traduction": "recopie de port",
+   "article": "le",
+   "refuse": [
+    "ports? de recopie",
+    "recopie de port"
+   ]
+  },
+  {
+   "terme": "broadcast",
+   "traduction": "diffusion",
+   "article": "le",
+   "refuse": [
+    "diffusions?"
+   ]
+  },
+  {
+   "terme": "multicast",
+   "traduction": "multidiffusion",
+   "article": "le",
+   "refuse": [
+    "multidiffusions?"
+   ]
+  },
+  {
+   "terme": "flag",
+   "traduction": "drapeau",
+   "article": "le",
+   "refuse": [
+    "drapeaux?"
+   ]
+  },
+  {
+   "terme": "checksum",
+   "traduction": "somme de contrôle",
+   "article": "le",
+   "refuse": [
+    "sommes? de contrôle"
+   ]
+  },
+  {
+   "terme": "payload",
+   "traduction": "charge utile",
+   "article": "le",
+   "refuse": [
+    "charges? utiles?"
+   ]
+  },
+  {
+   "terme": "buffer",
+   "traduction": "tampon",
+   "article": "le",
+   "refuse": [
+    "tampons?"
+   ]
+  },
+  {
+   "terme": "timer",
+   "traduction": "minuteur",
+   "article": "le",
+   "refuse": [
+    "minuteurs?"
+   ]
+  },
+  {
+   "terme": "timeout",
+   "traduction": "délai expiré",
+   "article": "le",
+   "refuse": [
+    "délais? (de retransmission )?expirés?"
+   ]
+  },
+  {
+   "terme": "alternating bit",
+   "traduction": "bit alterné",
+   "article": "le",
+   "refuse": [
+    "bit alterné"
+   ]
+  },
+  {
+   "terme": "sliding window",
+   "traduction": "fenêtre glissante",
+   "article": "la",
+   "refuse": [
+    "fenêtres? glissantes?"
+   ]
+  },
+  {
+   "terme": "flow control",
+   "traduction": "contrôle de flux",
+   "article": "le",
+   "refuse": [
+    "contrôle de flux"
+   ]
+  },
+  {
+   "terme": "congestion control",
+   "traduction": "contrôle de congestion",
+   "article": "le",
+   "refuse": [
+    "contrôle de (la )?congestion"
+   ]
+  },
+  {
+   "terme": "congestion window",
+   "traduction": "fenêtre de congestion",
+   "article": "la",
+   "refuse": [
+    "fenêtres? de congestion"
+   ]
+  },
+  {
+   "terme": "slow start",
+   "traduction": "démarrage lent",
+   "article": "le",
+   "refuse": [
+    "démarrage lent"
+   ]
+  },
+  {
+   "terme": "congestion avoidance",
+   "traduction": "évitement de congestion",
+   "article": "la",
+   "refuse": [
+    "évitement de (la )?congestion"
+   ]
+  },
+  {
+   "terme": "fast retransmit",
+   "traduction": "retransmission rapide",
+   "article": "le",
+   "refuse": [
+    "retransmission rapide"
+   ]
+  },
+  {
+   "terme": "fast recovery",
+   "traduction": "récupération rapide",
+   "article": "le",
+   "refuse": [
+    "récupération rapide"
+   ]
+  },
+  {
+   "terme": "selective repeat",
+   "traduction": "retransmission sélective",
+   "article": "le",
+   "refuse": [
+    "retransmission sélective"
+   ]
+  },
+  {
+   "terme": "duplicate ACK",
+   "traduction": "ACK dupliqué",
+   "article": "le",
+   "refuse": [
+    "ACK dupliqués?"
+   ]
+  },
+  {
+   "terme": "hole punching",
+   "traduction": "perçage",
+   "article": "le",
+   "refuse": [
+    "perçage"
+   ]
+  },
+  {
+   "terme": "hairpinning",
+   "traduction": "retour en épingle",
+   "article": "le",
+   "refuse": [
+    "retour en épingle"
+   ]
+  },
+  {
+   "terme": "byte stuffing",
+   "traduction": "remplissage d'octets",
+   "article": "le",
+   "refuse": [
+    "remplissage d'octets"
+   ]
+  },
+  {
+   "terme": "padding",
+   "traduction": "bourrage",
+   "article": "le",
+   "refuse": [
+    "bourrage"
+   ]
+  },
+  {
+   "terme": "jam",
+   "traduction": "signal de brouillage",
+   "article": "le",
+   "refuse": [
+    "brouillage"
+   ]
+  },
+  {
+   "terme": "backoff",
+   "traduction": "recul",
+   "article": "le",
+   "refuse": [
+    "recul"
+   ]
+  },
+  {
+   "terme": "pure ALOHA",
+   "traduction": "ALOHA pur",
+   "article": "",
+   "refuse": [
+    "ALOHA pur"
+   ]
+  },
+  {
+   "terme": "slotted ALOHA",
+   "traduction": "ALOHA discrétisé",
+   "article": "",
+   "refuse": [
+    "ALOHA discrétisé",
+    "discrétisé"
+   ]
+  },
+  {
+   "terme": "slot",
+   "traduction": "tranche de temps",
+   "article": "le",
+   "refuse": []
+  },
+  {
+   "terme": "Token Ring",
+   "traduction": "anneau à jeton",
+   "article": "le",
+   "refuse": [
+    "anneaux? à jeton"
+   ]
+  },
+  {
+   "terme": "hidden station",
+   "traduction": "station cachée",
+   "article": "la",
+   "refuse": [
+    "stations? cachées?"
+   ]
+  },
+  {
+   "terme": "exposed station",
+   "traduction": "station exposée",
+   "article": "la",
+   "refuse": [
+    "stations? exposées?"
+   ]
+  },
+  {
+   "terme": "capture effect",
+   "traduction": "effet de capture",
+   "article": "le",
+   "refuse": [
+    "effet de capture"
+   ]
+  },
+  {
+   "terme": "cache poisoning",
+   "traduction": "empoisonnement de cache",
+   "article": "le",
+   "refuse": [
+    "empoisonnement"
+   ]
+  },
+  {
+   "terme": "spoofing",
+   "traduction": "usurpation",
+   "article": "le",
+   "refuse": [
+    "usurpation"
+   ]
+  },
+  {
+   "terme": "hijacking",
+   "traduction": "détournement",
+   "article": "le",
+   "refuse": [
+    "détournement"
+   ]
+  },
+  {
+   "terme": "stateful",
+   "traduction": "à états",
+   "article": "",
+   "refuse": []
+  },
+  {
+   "terme": "wildcard",
+   "traduction": "joker",
+   "article": "le",
+   "refuse": [
+    "jokers?"
+   ]
+  },
+  {
+   "terme": "three-way handshake",
+   "traduction": "ouverture en trois temps",
+   "article": "le",
+   "refuse": [
+    "ouverture en trois temps"
+   ]
+  },
+  {
+   "terme": "burst",
+   "traduction": "rafale",
+   "article": "le",
+   "refuse": []
+  },
+  {
+   "terme": "full duplex",
+   "traduction": "duplex intégral",
+   "article": "le",
+   "refuse": [
+    "duplex intégral"
+   ]
+  },
+  {
+   "terme": "binary exponential backoff",
+   "traduction": "recul exponentiel binaire",
+   "article": "le",
+   "refuse": []
+  },
+  {
+   "terme": "carrier sense",
+   "traduction": "écoute du canal",
+   "article": "le",
+   "refuse": []
+  },
+  {
+   "terme": "path MTU discovery",
+   "traduction": "découverte de la MTU du chemin",
+   "article": "la",
+   "refuse": []
+  },
+  {
+   "terme": "MAC flooding",
+   "traduction": "inondation d'adresses MAC",
+   "article": "le",
+   "refuse": []
+  },
+  {
+   "terme": "ARP spoofing",
+   "traduction": "empoisonnement ARP",
+   "article": "le",
+   "refuse": []
+  },
+  {
+   "terme": "DHCP snooping",
+   "traduction": "surveillance DHCP",
+   "article": "le",
+   "refuse": []
+  },
+  {
+   "terme": "Router Advertisement",
+   "traduction": "annonce de routeur",
+   "article": "le",
+   "refuse": [
+    "annonces? de routeur"
+   ]
+  },
+  {
+   "terme": "trunk",
+   "traduction": "lien qui porte plusieurs VLAN",
+   "article": "le",
+   "refuse": []
+  },
+  {
+   "terme": "stateless",
+   "traduction": "sans état",
+   "article": "",
+   "refuse": []
+  },
+  {
+   "terme": "congestion collapse",
+   "traduction": "effondrement de congestion",
+   "article": "le",
+   "refuse": [
+    "effondrement de congestion"
+   ]
+  },
+  {
+   "terme": "open resolver",
+   "traduction": "résolveur ouvert",
+   "article": "le",
+   "refuse": [
+    "résolveurs? ouverts?"
+   ]
+  },
+  {
+   "terme": "keep-alive",
+   "traduction": "maintien en vie",
+   "article": "le",
+   "refuse": [
+    "maintien en vie"
+   ]
+  },
+  {
+   "terme": "glue record",
+   "traduction": "enregistrement de rattachement",
+   "article": "le",
+   "refuse": [
+    "enregistrements? de rattachement",
+    "enregistrements? de colle"
+   ]
+  }
+ ],
+ "francais": [
+  {
+   "terme": "trame",
+   "traduction": "frame",
+   "raison": "Mot courant et sans ambiguïté en français."
+  },
+  {
+   "terme": "paquet",
+   "traduction": "packet",
+   "raison": "Mot courant, identique dans l'usage."
+  },
+  {
+   "terme": "en-tête",
+   "traduction": "header",
+   "raison": "Mot courant et précis."
+  },
+  {
+   "terme": "routeur",
+   "traduction": "router",
+   "raison": "Mot courant."
+  },
+  {
+   "terme": "couche",
+   "traduction": "layer",
+   "raison": "Couche liaison, réseau, transport : l'usage français est bien établi."
+  },
+  {
+   "terme": "pare-feu",
+   "traduction": "firewall",
+   "raison": "Les deux se disent. Le mot français est compris de tous."
+  },
+  {
+   "terme": "table de routage",
+   "traduction": "routing table",
+   "raison": "Expression courante."
+  },
+  {
+   "terme": "sous-réseau",
+   "traduction": "subnet",
+   "raison": "Mot courant."
+  },
+  {
+   "terme": "préfixe",
+   "traduction": "prefix",
+   "raison": "Mot presque identique."
+  },
+  {
+   "terme": "enregistrement",
+   "traduction": "record",
+   "raison": "Usage établi pour le DNS en français."
+  },
+  {
+   "terme": "résolveur",
+   "traduction": "resolver",
+   "raison": "Mot presque identique."
+  },
+  {
+   "terme": "serveur faisant autorité",
+   "traduction": "authoritative server",
+   "raison": "Usage établi pour le DNS en français."
+  },
+  {
+   "terme": "délégation",
+   "traduction": "delegation",
+   "raison": "Mot presque identique."
+  },
+  {
+   "terme": "chaîne de confiance",
+   "traduction": "chain of trust",
+   "raison": "Usage établi pour DNSSEC en français."
+  },
+  {
+   "terme": "ancre de confiance",
+   "traduction": "trust anchor",
+   "raison": "Usage établi pour DNSSEC en français."
+  },
+  {
+   "terme": "empreinte",
+   "traduction": "hash, digest",
+   "raison": "Mot courant en cryptographie."
+  },
+  {
+   "terme": "chiffrement",
+   "traduction": "encryption",
+   "raison": "Mot courant et plus précis que « cryptage »."
+  },
+  {
+   "terme": "clé publique, clé privée",
+   "traduction": "public key, private key",
+   "raison": "Expressions courantes."
+  },
+  {
+   "terme": "file d'attente",
+   "traduction": "queue",
+   "raison": "Mot courant."
+  },
+  {
+   "terme": "fenêtre",
+   "traduction": "window",
+   "raison": "Mot courant, seul. Les noms composés restent en anglais."
+  },
+  {
+   "terme": "seuil",
+   "traduction": "threshold",
+   "raison": "Mot courant. Le nom exact de la variable est ssthresh."
+  },
+  {
+   "terme": "aller-retour",
+   "traduction": "round trip",
+   "raison": "Mot courant. La durée se dit RTT."
+  },
+  {
+   "terme": "jeton",
+   "traduction": "token",
+   "raison": "Mot courant. Le nom du réseau reste Token Ring."
+  },
+  {
+   "terme": "déni de service",
+   "traduction": "denial of service",
+   "raison": "Expression courante."
+  },
+  {
+   "terme": "sablier",
+   "traduction": "hourglass",
+   "raison": "Une image, pas un nom normalisé."
+  },
+  {
+   "terme": "routage",
+   "traduction": "routing",
+   "raison": "Mot courant, à distinguer de forwarding."
+  },
+  {
+   "terme": "équité",
+   "traduction": "fairness",
+   "raison": "Mot courant."
+  },
+  {
+   "terme": "redirection de port",
+   "traduction": "port forwarding",
+   "raison": "Expression courante."
+  },
+  {
+   "terme": "seau percé",
+   "traduction": "leaky bucket",
+   "raison": "Une image, facile à comprendre en français."
+  },
+  {
+   "terme": "rang 1",
+   "traduction": "tier 1",
+   "raison": "On dit aussi un opérateur tier 1."
+  },
+  {
+   "terme": "horodatage",
+   "traduction": "timestamp",
+   "raison": "Mot courant."
+  },
+  {
+   "terme": "transfert de zone",
+   "traduction": "zone transfer",
+   "raison": "Usage établi pour le DNS en français."
+  },
+  {
+   "terme": "passerelle par défaut",
+   "traduction": "default gateway",
+   "raison": "Expression courante. On dit aussi routeur de sortie."
+  },
+  {
+   "terme": "multiplexage",
+   "traduction": "multiplexing",
+   "raison": "Mot presque identique."
+  },
+  {
+   "terme": "médium",
+   "traduction": "medium",
+   "raison": "Mot identique."
+  }
+ ]
+}

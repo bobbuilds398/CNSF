@@ -51,8 +51,8 @@
     "id": "dns-03",
     "category": "dns",
     "theme": "Délégation",
-    "question": "Dans le DNS, la zone .fr confie la gestion de exemple.fr à d'autres serveurs de noms : c'est une délégation. Dans quel cas la zone .fr doit-elle aussi donner l'adresse IP de ces serveurs, dans un « glue record » (enregistrement de rattachement) ?",
-    "explanation": "Pour joindre ns1.exemple.fr, il faut demander son adresse à la zone exemple.fr, donc à ns1.exemple.fr. Le « glue record », placé dans la zone .fr, donne cette adresse et rompt le cercle.",
+    "question": "Dans le DNS, la zone .fr confie la gestion de exemple.fr à d'autres serveurs de noms : c'est une délégation. Dans quel cas la zone .fr doit-elle aussi donner l'adresse IP de ces serveurs, dans un glue record (enregistrement de rattachement) ?",
+    "explanation": "Pour joindre ns1.exemple.fr, il faut demander son adresse à la zone exemple.fr, donc à ns1.exemple.fr. Le glue record, placé dans la zone .fr, donne cette adresse et rompt le cercle.",
     "source": "RFC 9499, section 7 ; RFC 1034, section 4.2.1",
     "level": "base",
     "options": [
@@ -315,7 +315,7 @@
     "id": "dns-14",
     "category": "dns",
     "theme": "Attaques",
-    "question": "Un attaquant tente de faire garder une fausse adresse à un résolveur DNS, en lui envoyant de fausses réponses. Quelles mesures rendent cet empoisonnement du cache plus difficile ?",
+    "question": "Un attaquant tente de faire garder une fausse adresse à un résolveur DNS, en lui envoyant de fausses réponses. Quelles mesures rendent ce cache poisoning (empoisonnement de cache) plus difficile ?",
     "explanation": "L'identifiant ne compte que 16 bits. Le port ajoute une grande partie de l'aléa. DNSSEC apporte une protection de fond.",
     "source": "RFC 5452, sections 3, 6 et 9.2",
     "level": "avance",
@@ -355,7 +355,7 @@
       1
     ],
     "options_explanations": [
-      "Juste : les noms changeaient plus vite que la diffusion.",
+      "Juste : les noms changeaient plus vite que la distribution du fichier.",
       "Juste : chaque machine téléchargeait le fichier entier.",
       "Faux : le fichier acceptait plusieurs noms pour une machine.",
       "Faux : une copie locale marchait au contraire hors connexion."
@@ -462,8 +462,8 @@
     "id": "dns-20",
     "category": "dns",
     "theme": "Outil dig",
-    "question": "L'outil dig interroge un serveur DNS et affiche les drapeaux de la réponse. Que signale le drapeau « aa » ?",
-    "explanation": "Pour voir ce drapeau, on interroge directement un serveur de la zone, avec « dig @serveur nom ».",
+    "question": "L'outil dig interroge un serveur DNS et affiche les flags (drapeaux) de la réponse. Que signale le flag « aa » ?",
+    "explanation": "Pour voir ce flag, on interroge directement un serveur de la zone, avec « dig @serveur nom ».",
     "source": "RFC 1035, section 4.1.1 ; manuel de dig (BIND 9)",
     "level": "base",
     "options": [
@@ -477,8 +477,8 @@
     ],
     "options_explanations": [
       "Faux : le nombre de réponses figure sur la ligne ANSWER.",
-      "Faux : ce serait le drapeau ra.",
-      "Faux : ce serait le drapeau ad.",
+      "Faux : ce serait le flag ra.",
+      "Faux : ce serait le flag ad.",
       "Juste : la réponse vient de sa zone, pas d'un cache."
     ]
   },

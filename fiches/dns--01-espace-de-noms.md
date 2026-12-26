@@ -8,7 +8,7 @@ Léa administre le réseau de l'entreprise qui possède `exemple.fr`. À 15 h, e
 
 ## Les mots à connaître
 
-- **Nom de domaine** : une suite d'étiquettes séparées par des points, comme `docs.exemple.fr`.
+- **Nom de domaine** : une suite de **labels** (étiquettes) séparés par des points. Dans `docs.exemple.fr`, les labels sont `docs`, `exemple` et `fr`.
 - **TLD** : un domaine placé juste sous la racine, comme `.fr` ou `.com`.
 - **Serveur de noms** : une machine qui répond aux questions sur une partie des noms.
 - **Zone** : la partie des noms gérée ensemble, dans un même fichier. Une entreprise peut avoir plusieurs zones, par exemple une pour chaque équipe.
@@ -84,7 +84,7 @@ Le **domaine** `exemple.fr` contient les six noms du dessin. La **zone** `exempl
 
 Confier une branche à d'autres serveurs s'appelle une **délégation**. Concrètement, la zone parente publie des **enregistrements**, c'est-à-dire des lignes de son fichier. Ceux de type NS donnent le nom des serveurs de la zone fille. C'est ainsi que `.fr` renvoie vers les serveurs de Léa. Elle peut ensuite modifier sa zone sans rien demander à `.fr`.
 
-Un problème apparaît si le serveur de `exemple.fr` s'appelle `ns1.exemple.fr` : son nom se trouve dans la zone qu'il sert.
+Un problème apparaît si le serveur de `exemple.fr` s'appelle `ns1.exemple.fr` : son nom se trouve dans la zone qu'il sert. La solution est le **glue record** (enregistrement de rattachement), une adresse donnée par la zone parente.
 
 ```echange
 titre: Le cercle vicieux, puis le glue record
@@ -98,7 +98,7 @@ Résolveur > .fr : www.exemple.fr ? :: Reprenons, avec une délégation correcte
 .fr > Résolveur : vois ns1.exemple.fr, à 192.0.2.53 :: Cette fois, `.fr` donne aussi l'**adresse**. Le résolveur peut contacter `ns1` tout de suite.
 ```
 
-Cette adresse publiée par le parent s'appelle un ***glue record*** (enregistrement de rattachement). Elle est indispensable quand le nom du serveur se trouve **dans la zone déléguée**. Si le serveur porte un nom d'un autre domaine, comme `ns1.example.com` (avec un a, un domaine différent), le résolveur trouve son adresse en passant par `.com`, sans tourner en rond.
+Le glue record est indispensable quand le nom du serveur se trouve **dans la zone déléguée**. Si le serveur porte un nom d'un autre domaine, comme `ns1.example.com` (avec un a, un domaine différent), le résolveur trouve son adresse en passant par `.com`, sans tourner en rond.
 
 Voici les deux lignes que `.fr` publie pour Léa :
 
@@ -107,7 +107,7 @@ exemple.fr.      NS  ns1.exemple.fr.
 ns1.exemple.fr.  A   192.0.2.53
 ```
 
-La première est la délégation. La seconde est le *glue record* : la lettre A y annonce une adresse IPv4. La fiche suivante présente les autres types. Pour simplifier, Léa n'a ici qu'un serveur de noms. En pratique, il en faut au moins deux, pour que la zone survive à une panne.
+La première est la délégation. La seconde est le glue record : la lettre A y annonce une adresse IPv4. La fiche suivante présente les autres types. Pour simplifier, Léa n'a ici qu'un serveur de noms. En pratique, il en faut au moins deux, pour que la zone survive à une panne.
 
 :::exemple
 Léa crée 500 noms sous `exemple.fr`. Son propre fichier gagne 500 lignes. Celui de `.fr` n'en gagne aucune : il garde ses **2 lignes** pour elle.
@@ -130,7 +130,7 @@ Titulaire du nom :: Léa a réservé `exemple.fr`. Elle gère sa zone, ou la con
 - Les noms forment un arbre, et un nom se lit de droite à gauche en partant de la racine.
 - Le domaine est tout le sous-arbre. La zone s'arrête là où commence une délégation.
 - Une zone, c'est concrètement un fichier. Une délégation, ce sont des lignes NS dans le fichier du parent.
-- Le *glue record* (enregistrement de rattachement) est nécessaire quand le serveur porte un nom situé dans la zone qu'il sert.
+- Le glue record est nécessaire quand le serveur porte un nom situé dans la zone qu'il sert.
 
 ## Questions types
 
@@ -138,7 +138,7 @@ Titulaire du nom :: Léa a réservé `exemple.fr`. Elle gère sa zone, ou la con
 ! Il est dans le domaine, car le domaine est tout le sous-arbre placé sous exemple.fr. Il n'est pas dans la zone exemple.fr, car la zone s'arrête aux délégations. Ce nom figure dans le fichier de la zone labo.exemple.fr, géré par l'équipe de recherche.
 
 ? La zone exemple.fr est déléguée à un serveur de noms. Dans quel cas la zone .fr doit-elle publier aussi l'adresse de ce serveur, et pourquoi ?
-! Quand le serveur porte un nom situé dans la zone déléguée, comme ns1.exemple.fr. Pour connaître son adresse, il faudrait interroger la zone exemple.fr, donc ce serveur lui-même. Le *glue record* (enregistrement de rattachement) publié par .fr donne l'adresse et rompt ce cercle.
+! Quand le serveur porte un nom situé dans la zone déléguée, comme ns1.exemple.fr. Pour connaître son adresse, il faudrait interroger la zone exemple.fr, donc ce serveur lui-même. Le glue record publié par .fr donne l'adresse et rompt ce cercle.
 
 ? Un administrateur écrit www.exemple.fr sans point final dans le fichier de la zone exemple.fr. Le site reste introuvable, sans message d'erreur. Que s'est-il passé ?
 ! Un nom sans point final est considéré comme relatif : le serveur lui ajoute le nom de la zone. Il a donc créé www.exemple.fr.exemple.fr. La syntaxe est valide, c'est pourquoi aucune erreur n'apparaît. Il faut écrire www seul, ou le nom complet avec son point final.

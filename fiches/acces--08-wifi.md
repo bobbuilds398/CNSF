@@ -26,7 +26,7 @@ titre: Envoyer une trame en Wi-Fi
 Écouter pendant un DIFS :: Si le canal reste libre tout ce temps, émettre.
 Sinon, tirer un décompte :: Un nombre au hasard dans la fenêtre CW. Il ne diminue que lorsque le canal est **libre**, et se **fige** quand il est occupé.
 À zéro, émettre la trame entière :: Impossible de s'arrêter en route : on n'entend pas la collision.
-Attendre l'ACK :: Le récepteur répond après un SIFS. Une trame de diffusion n'est pas acquittée : toutes les stations répondraient en même temps.
+Attendre l'ACK :: Le récepteur répond après un SIFS. Une trame de broadcast (diffusion) n'est pas acquittée : toutes les stations répondraient en même temps.
 Pas d'ACK ? Recommencer :: La trame est considérée comme perdue. La fenêtre s'agrandit avant le nouvel essai.
 ```
 
@@ -34,8 +34,8 @@ Anna et Bruno, qui s'entendent, attendent la fin d'une trame. Anna a tiré 3, Br
 
 ```temps
 titre: Deux stations décomptent en même temps
-axe: 0..30 tranches de temps
-Anna : 0-3 DIFS_ | 3-6 3 2 1~ | 6-13 Trame! :: Après un DIFS de silence, Anna décompte ses 3 tranches. Elle arrive à zéro la première et émet.
+axe: 0..30 slots
+Anna : 0-3 DIFS_ | 3-6 3 2 1~ | 6-13 Trame! :: Après un DIFS de silence, Anna décompte ses 3 slots (tranches de temps). Elle arrive à zéro la première et émet.
 Borne : 13-14 _ | 14-17 ACK! :: La borne attend seulement un SIFS, le petit espace de 13 à 14, puis envoie son ACK. Plus court qu'un DIFS, ce silence lui donne la **priorité** sur toute nouvelle trame.
 Bruno : 0-3 DIFS_ | 3-6 5 4 3~ | 6-17 figé à 2_ | 17-20 DIFS_ | 20-22 2 1~ | 22-29 Trame! :: Bruno décompte aussi, mais le canal devient occupé alors qu'il lui reste 2. Il **se fige**, puis reprend à 2 après un nouveau DIFS. Son attente n'est pas perdue : il finira par passer.
 ```
@@ -44,10 +44,12 @@ Bruno : 0-3 DIFS_ | 3-6 5 4 3~ | 6-17 figé à 2_ | 17-20 DIFS_ | 20-22 2 1~ | 2
 Si le décompte continuait pendant la trame d'Anna, plusieurs stations arriveraient à zéro avant sa fin. Elles partiraient toutes ensemble dès la libération du canal.
 :::
 
-## Station cachée, station exposée
+## Hidden station et exposed station
+
+La **hidden station** (station cachée) est celle qu'un émetteur n'entend pas, alors qu'elle vise le même récepteur.
 
 ```reseau
-titre: La station cachée : Anna et Chris ne s'entendent pas
+titre: La hidden station : Anna et Chris ne s'entendent pas
 hauteur: 90
 zone -0.35 -0.3 1.3 1 Portée d'Anna
 zone 0.7 0.05 2.35 1.3
@@ -59,10 +61,10 @@ zone 0.7 0.05 2.35 1.3
 étape ! b :: Collision ! Les deux signaux se mélangent **chez la borne**. Ni Anna ni Chris ne le remarquent.
 ```
 
-La **station exposée** est le problème inverse. Une station se tait alors que son émission n'aurait gêné personne.
+L'**exposed station** (station exposée) est le problème inverse. Une station se tait alors que son émission n'aurait gêné personne.
 
 ```reseau
-titre: La station exposée : Bruno se tait pour rien
+titre: L'exposed station : Bruno se tait pour rien
 hauteur: 90
 zone -0.4 -0.3 2.4 1 Portée de Karim
 zone 0.6 0.05 3.4 1.3
@@ -82,20 +84,20 @@ C'est une vue simplifiée, qui ne compte que les trames de données. Les ACK rev
 Puisque Chris entend la borne, c'est à elle de le prévenir.
 
 ```echange
-titre: La borne fait taire la station cachée
+titre: La borne fait taire la hidden station
 acteurs: Anna | Borne | Chris
 Anna > Borne : RTS :: Anna demande la parole avec un message très court, qui annonce la durée de l'échange. Chris ne l'entend pas.
 Borne > Anna : CTS :: La borne accorde la parole. Le CTS annonce aussi la durée restante.
 Borne > Chris : le même CTS :: C'est le même signal radio : **Chris l'entend aussi**.
-Chris = NAV : silence :: Il note la durée dans son NAV, un minuteur, et se tait jusqu'à la fin. C'est l'**écoute virtuelle** : il sait le canal occupé sans l'entendre.
+Chris = NAV : silence :: Il note la durée dans son NAV, un timer (minuteur), et se tait jusqu'à la fin. C'est le **virtual carrier sense** (écoute virtuelle) : il sait le canal occupé sans l'entendre.
 Anna > Borne : données :: Anna envoie sa longue trame sans être gênée par Chris.
 Borne > Anna : ACK :: La trame est confirmée. Le NAV de Chris arrive à son terme, et le canal est de nouveau ouvert à tous.
 ```
 
-L'écoute virtuelle **complète** l'écoute physique du canal, elle ne la remplace pas.
+Le virtual carrier sense **complète** l'écoute réelle du canal, il ne la remplace pas.
 
 :::exemple
-Supposons que l'échange RTS/CTS coûte 100 µs, et qu'une trame sur cinq soit perdue à cause d'une station cachée.
+Supposons que l'échange RTS/CTS coûte 100 µs, et qu'une trame sur cinq soit perdue à cause d'une hidden station.
 
 - Trame longue de 2000 µs : on perd en moyenne 2000 / 5 = 400 µs par envoi. Payer 100 µs est **rentable**.
 - Trame courte de 100 µs : on perd en moyenne 100 / 5 = 20 µs. Payer 100 µs **coûte plus cher** que le problème.
@@ -114,11 +116,11 @@ titre: Deux réponses au même problème
 # CSMA/CD
 - Collision détectée, émission interrompue
 - Pas d'ACK
-- Recul aléatoire après une collision
+- Backoff (recul) aléatoire après une collision
 # CSMA/CA
 - Collision évitée autant que possible, sinon déduite de l'absence d'ACK
 - ACK si une seule station est visée
-- Recul aussi **avant** d'émettre, si le canal était occupé
+- Backoff aussi **avant** d'émettre, si le canal était occupé
 ```
 
 ## À retenir
@@ -126,7 +128,7 @@ titre: Deux réponses au même problème
 - Le problème se joue au **récepteur**, alors que l'écoute se fait à l'**émetteur**.
 - Le décompte se fige quand le canal est occupé, puis reprend où il en était.
 - Le SIFS est plus court que le DIFS : l'ACK passe toujours en premier.
-- La station cachée n'entend pas le RTS, mais elle entend le CTS et se tait.
+- La hidden station n'entend pas le RTS, mais elle entend le CTS et se tait.
 
 ## Questions types
 

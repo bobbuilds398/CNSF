@@ -1,6 +1,6 @@
-# Le plus long préfixe
+# Longest prefix match (plus long préfixe)
 
-**Quand plusieurs lignes de la table correspondent à une destination, la plus précise gagne.**
+**Quand plusieurs lignes de la table correspondent à une destination, la plus précise gagne. C'est la règle du longest prefix match (plus long préfixe).**
 
 :::situation
 Nadia travaille dans un café et active son VPN. Tout son trafic doit passer par un tunnel, sauf l'imprimante du café, qui est sur le réseau local. Son ordinateur a maintenant cinq routes, et plusieurs correspondent à la même adresse. Laquelle choisir pour chaque paquet ?
@@ -10,7 +10,7 @@ Nadia travaille dans un café et active son VPN. Tout son trafic doit passer par
 
 - **Table de routage** : une liste de lignes « pour ce préfixe, sors par ici ».
 - **Route par défaut** : la ligne `0.0.0.0/0`. Elle correspond à toutes les adresses.
-- **Prochain saut** (*next hop*) : le routeur voisin à qui remettre le paquet.
+- **Next hop** (prochain saut) : le routeur voisin à qui remettre le paquet.
 - **Tunnel** : un chemin où chaque paquet voyage enfermé dans un autre paquet.
 - **VPN** : un logiciel qui fait passer le trafic par un serveur de confiance, dans un tunnel chiffré. Les autres clients du café ne peuvent pas le lire.
 
@@ -43,7 +43,7 @@ titre: Qui couvre quoi, sur l'ensemble des adresses
 ```flux
 titre: Choisir une ligne pour un paquet
 Garder les lignes qui correspondent :: Ce sont celles dont le préfixe contient la destination.
-Choisir le préfixe le plus long :: /24 l'emporte sur /1, et /1 sur /0.
+Appliquer le longest prefix match :: On choisit la ligne qui fixe le plus de bits : /24 l'emporte sur /1, et /1 sur /0.
 Départager les ex æquo :: À longueur égale, on prend le coût le plus faible. Le coût est un nombre associé à la route : plus il est petit, plus elle est intéressante.
 Si rien ne correspond, jeter :: Sans route, le paquet ne peut aller nulle part.
 ```
@@ -100,10 +100,10 @@ Un routeur possède quatre routes : `10.0.0.0/8` vers A, `10.1.0.0/16` vers B, `
 
 ## Et ensuite ?
 
-La table donne un prochain saut, par exemple la box en `192.168.1.1`. Il reste à trouver son adresse MAC, celle qui sert sur le lien local.
+La table donne un next hop, par exemple la box en `192.168.1.1`. Il reste à trouver son adresse MAC, celle qui sert sur le lien local.
 
 ```echange
-titre: Joindre le prochain saut
+titre: Joindre le next hop
 acteurs: Nadia | Box
 Nadia > Box : qui a 192.168.1.1 ? :: C'est une question ARP, envoyée à toutes les machines du lien. Elle porte sur la **box**, pas sur la destination finale.
 Box > Nadia : moi, voici mon adresse MAC :: Seule la machine qui possède cette adresse répond. Nadia garde la réponse en mémoire.
@@ -112,7 +112,7 @@ Nadia > Box : trame pour la box / paquet pour 203.0.113.9 :: La trame est adress
 
 ## À retenir
 
-- On garde les lignes qui contiennent la destination, puis on prend le préfixe le plus long.
+- On garde les lignes qui contiennent la destination, puis on prend la plus précise : c'est le longest prefix match.
 - La route par défaut est le préfixe le plus court : elle ne sert qu'en dernier recours.
 - Un /32 désigne une seule adresse et bat toutes les autres lignes.
 - Aucune ligne ne correspond : le paquet est jeté.
@@ -120,7 +120,7 @@ Nadia > Box : trame pour la box / paquet pour 203.0.113.9 :: La trame est adress
 ## Questions types
 
 ? La ligne 0.0.0.0/0 correspond à toutes les destinations. Pourquoi n'est-elle pas toujours choisie ?
-! Parce que la règle choisit le préfixe le plus long, et que /0 est le plus court possible. N'importe quelle autre ligne qui correspond passe donc avant elle. Elle sert seulement quand aucune autre ne convient.
+! Parce que le longest prefix match choisit la ligne la plus précise, et que /0 est le préfixe le plus court possible. N'importe quelle autre ligne qui correspond passe donc avant elle. Elle sert seulement quand aucune autre ne convient.
 
 ? Avec la table de Nadia, par où part un paquet vers 198.51.100.7 ?
 ! Les lignes 1 et 3 correspondent, car 128.0.0.0/1 couvre de 128.0.0.0 à 255.255.255.255. Le /1 est plus long que le /0, donc la ligne 3 gagne. Le paquet part par le tunnel.

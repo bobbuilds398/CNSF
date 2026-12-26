@@ -43,7 +43,7 @@ La zone publie ses deux clés publiques, chacune dans un enregistrement DNSKEY. 
 | | KSK | ZSK |
 | --- | --- | --- |
 | Signe | L'ensemble DNSKEY | Les autres données de la zone |
-| Nombre affiché dans le champ *Flags* du DNSKEY | 257 | 256 |
+| Nombre affiché dans le champ Flags du DNSKEY | 257 | 256 |
 | Connue du parent | Oui, par le DS | Non |
 | À changer | Rarement | Facilement |
 
@@ -113,7 +113,7 @@ Une zone signe seulement les données sur lesquelles elle fait **autorité**. À
 
 ```champs
 titre: En couleur, ce qui est signé pour exemple.fr
-Chez le parent, .fr : DS! | NS~ | glue~ :: Les NS de **délégation** et les *glue records* (enregistrements de rattachement) ne sont pas signés, car `.fr` n'a pas autorité sur eux. Le DS, lui, appartient au parent, qui le signe.
+Chez le parent, .fr : DS! | NS~ | glue~ :: Les NS de **délégation** et les **glue records** (enregistrements de rattachement) ne sont pas signés, car `.fr` n'a pas autorité sur eux. Le DS, lui, appartient au parent, qui le signe.
 Au sommet de exemple.fr : DNSKEY! | NS! | SOA! :: Les mêmes NS existent aussi dans la zone fille. Là, ils sont signés, car elle fait autorité.
 ```
 

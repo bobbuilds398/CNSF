@@ -10,9 +10,9 @@ Un site met du temps à s'ouvrir. Est-ce la recherche du nom, le réseau, ou le 
 
 - **Capture** : l'enregistrement des trames qui passent par une carte réseau.
 - **Filtre** : une condition qui ne garde qu'une partie des trames.
-- **Commutateur** : l'appareil qui relie les machines d'un réseau local par câble.
-- **Diffusion** : une trame adressée à toutes les machines du réseau local.
-- **Multidiffusion** : une trame adressée à un groupe de machines.
+- **Switch** (commutateur) : l'appareil qui relie les machines d'un réseau local par câble.
+- **Broadcast** (diffusion) : une trame adressée à toutes les machines du réseau local.
+- **Multicast** (multidiffusion) : une trame adressée à un groupe de machines.
 
 ## Les deux filtres
 
@@ -40,28 +40,28 @@ Le filtre d'affichage décide de la montrer :: Il s'écrit par exemple `dns`. Ce
 
 Wireshark montre ce que la carte reçoit, pas ce qui circule ailleurs. Tout dépend donc de l'endroit où tu es branché.
 
-Normalement, la carte jette les trames adressées aux autres machines. Pendant une capture, Wireshark lui demande de garder tout ce qu'elle reçoit : c'est le mode **promiscuous** (sans tri). Ce mode ne fait pas venir les trames que le commutateur n'envoie pas vers ta prise.
+Normalement, la carte jette les trames adressées aux autres machines. Pendant une capture, Wireshark lui demande de garder tout ce qu'elle reçoit : c'est le mode **promiscuous** (sans tri). Ce mode ne fait pas venir les trames que le switch n'envoie pas vers ta prise.
 
 ```reseau
-titre: Toi, Alice et Bob sur un même commutateur
+titre: Toi, Alice et Bob sur un même switch
 hauteur: 88
 * a pc 0 0 Alice
-* s commutateur 1 0 Commutateur
+* s commutateur 1 0 Switch
 * b pc 2 0 Bob
 * t pc 1 1 Toi
 a - s
 s - b
 s - t
-étape a > s > b :: Alice écrit à Bob. Le commutateur sait sur quelle prise se trouve Bob, et n'envoie la trame que là. **Tu ne vois rien.**
-étape a > s > t :: Alice envoie une diffusion, par exemple une question ARP. Le commutateur la copie vers toutes les autres prises, dont la tienne. Tu la vois, et Bob aussi.
+étape a > s > b :: Alice écrit à Bob. Le switch sait sur quelle prise se trouve Bob, et n'envoie la trame que là. **Tu ne vois rien.**
+étape a > s > t :: Alice envoie un broadcast, par exemple une question ARP. Le switch le copie vers toutes les autres prises, dont la tienne. Tu le vois, et Bob aussi.
 étape t > s > b :: Tu écris à Bob. Tu vois ta propre trame, puis sa réponse.
 ```
 
-Il existe une exception passagère. Quand le commutateur ne sait pas encore où se trouve le destinataire, il envoie la trame partout.
+Il existe une exception passagère. Quand le switch ne sait pas encore où se trouve le destinataire, il envoie la trame partout.
 
-Pour observer ce trafic légitimement, l'administrateur configure un **port de recopie**. Attention, le mot port désigne ici une **prise** du commutateur, pas un numéro de programme. Le commutateur envoie sur cette prise une copie des trames choisies.
+Pour observer ce trafic légitimement, l'administrateur configure le **port mirroring** (recopie de port). Attention, le mot port désigne ici une **prise** du switch, pas un numéro de programme. L'administrateur choisit une prise, et le switch y envoie une copie des trames voulues.
 
-En Wi-Fi, la radio porte dans toute la pièce. Pour capter les trames des autres, la carte doit en général passer dans un mode d'écoute spécial, appelé mode **moniteur**. Sur un réseau **ouvert**, sans mot de passe ni chiffrement, les trames des autres peuvent être captées et lues. C'est une bonne raison d'utiliser TLS, qui protège le contenu même dans ce cas.
+En Wi-Fi, la radio porte dans toute la pièce. Pour capter les trames des autres, la carte doit en général passer dans un mode d'écoute spécial, appelé **monitor mode** (mode moniteur). Sur un réseau **ouvert**, sans mot de passe ni chiffrement, les trames des autres peuvent être captées et lues. C'est une bonne raison d'utiliser TLS, qui protège le contenu même dans ce cas.
 
 ## Ce que le chiffrement cache
 
@@ -114,7 +114,7 @@ L'identifiant DNS sert aussi à la sécurité. Un attaquant qui ne voit pas ta r
 ## À retenir
 
 - Le filtre de capture choisit ce qui est enregistré. Le filtre d'affichage choisit ce qui est montré.
-- Sur un commutateur, tu vois tes trames, les diffusions et souvent les multidiffusions, pas les échanges entre voisins.
+- Sur un switch, tu vois tes trames, les broadcasts et souvent les multicasts, pas les échanges entre voisins.
 - TLS cache le contenu, mais pas les adresses, les ports, les tailles ni, en général, le nom du site.
 - Ne capture que sur un réseau où tu as **l'autorisation** de le faire : les échanges des autres sont privés.
 
@@ -123,8 +123,8 @@ L'identifiant DNS sert aussi à la sécurité. Un attaquant qui ne voit pas ta r
 ? Tu as capturé 400 paquets. Comment afficher seulement ceux de la machine 192.0.2.1, sans perdre les autres ?
 ! Avec le filtre d'affichage `ip.addr == 192.0.2.1`. Il garde les paquets dont cette adresse est la source ou la destination. Les autres sont seulement masqués : ils reviennent dès qu'on efface le filtre. Un filtre de capture, lui, les aurait éliminés pour toujours.
 
-? Ton ordinateur est branché sur un commutateur. Pourquoi Wireshark ne montre-t-il pas les échanges entre deux voisins ?
-! Le commutateur apprend sur quelle prise se trouve chaque adresse MAC, et n'envoie une trame que vers la prise concernée. Celles des voisins n'arrivent donc même pas à ta carte réseau, et Wireshark ne peut pas montrer ce qu'elle n'a pas reçu. Tu vois seulement tes propres trames, les diffusions et souvent les multidiffusions. Un administrateur peut configurer un port de recopie pour en voir plus.
+? Ton ordinateur est branché sur un switch. Pourquoi Wireshark ne montre-t-il pas les échanges entre deux voisins ?
+! Le switch apprend sur quelle prise se trouve chaque adresse MAC, et n'envoie une trame que vers la prise concernée. Celles des voisins n'arrivent donc même pas à ta carte réseau, et Wireshark ne peut pas montrer ce qu'elle n'a pas reçu. Tu vois seulement tes propres trames, les broadcasts et souvent les multicasts. Un administrateur peut configurer le port mirroring pour en voir plus.
 
 ? Pourquoi une réponse DNS porte-t-elle le même identifiant que la requête ?
 ! Une machine peut poser plusieurs questions à la fois, et les réponses peuvent revenir dans le désordre. L'identifiant permet d'associer chaque réponse à sa question. Il gêne aussi un attaquant qui ne voit pas la requête : une fausse réponse avec le mauvais identifiant est ignorée.

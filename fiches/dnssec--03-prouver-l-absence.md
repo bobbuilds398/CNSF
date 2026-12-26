@@ -12,7 +12,7 @@ La zone `exemple.fr` contient quatre noms : `exemple.fr`, `alpha`, `delta` et `w
 - **NXDOMAIN** : la réponse « ce nom n'existe pas ».
 - **NODATA** : la réponse « ce nom existe, mais pas avec ce type de donnée ».
 - **RRSIG** : la signature d'un ensemble d'enregistrements.
-- **Joker** (`*`) : un enregistrement qui répond pour les noms absents d'un domaine. Par exemple, `*.exemple.fr` répondrait pour `bravo.exemple.fr`.
+- **Wildcard** (joker), écrit `*` : un enregistrement qui répond pour les noms absents d'un domaine. Par exemple, `*.exemple.fr` répondrait pour `bravo.exemple.fr`.
 - **DS** : l'empreinte de la clé d'une zone fille, publiée par le parent.
 
 ## NSEC : signer les trous
@@ -44,12 +44,12 @@ Dans un annuaire papier, tu cherches « Masson ». Tu vois que « Martin » est 
 
 ## Une réponse négative complète
 
-Prouver l'absence de `bravo` ne suffit pas. Un joker `*.exemple.fr` aurait pu répondre à sa place. Il faut prouver que ce joker n'existe pas non plus.
+Prouver l'absence de `bravo` ne suffit pas. Un wildcard `*.exemple.fr` aurait pu répondre à sa place. Il faut prouver que ce wildcard n'existe pas non plus.
 
 ```champs
 titre: La réponse NXDOMAIN pour bravo.exemple.fr
 Le nom est absent : NSEC alpha à delta! {3} | RRSIG {1} :: `bravo` tombe entre `alpha` et `delta`.
-Aucun joker : NSEC exemple.fr à alpha! {3} | RRSIG {1} :: Le caractère `*` se classe avant les lettres. Le joker serait donc entre `exemple.fr` et `alpha`, et cet intervalle est vide.
+Aucun wildcard : NSEC exemple.fr à alpha! {3} | RRSIG {1} :: Le caractère `*` se classe avant les lettres. Le wildcard serait donc entre `exemple.fr` et `alpha`, et cet intervalle est vide.
 Durée en cache : SOA~ {3} | RRSIG {1} :: Le SOA indique combien de temps garder cette absence en mémoire.
 ```
 
@@ -107,11 +107,11 @@ Le résolveur distingue donc deux situations :
 
 ```duel
 titre: Deux zones sans validation réussie
-# Non sécurisée (insecure)
+# Insecure (non sécurisée)
 - Le parent **prouve** qu'il n'y a pas de DS
 - La situation est normale
 - Les réponses sont acceptées, sans garantie
-# Invalide (bogus)
+# Bogus (invalide)
 - La chaîne devrait fonctionner, mais elle échoue
 - C'est une attaque ou une panne
 - Le client reçoit SERVFAIL
@@ -120,7 +120,7 @@ titre: Deux zones sans validation réussie
 ## À retenir
 
 - NSEC signe les **intervalles** entre les noms, et la clé peut rester hors ligne.
-- Une réponse NXDOMAIN prouve l'absence du nom **et** celle d'un joker.
+- Une réponse NXDOMAIN prouve l'absence du nom **et** celle d'un wildcard.
 - NSEC3 cache les noms derrière des empreintes, mais on peut les retrouver en essayant une longue liste de noms probables.
 - Sans preuve signée de l'absence de DS, un attaquant ferait passer une zone signée pour une zone qui ne l'est pas.
 
@@ -133,7 +133,7 @@ titre: Deux zones sans validation réussie
 ! Il interroge la zone et récolte les empreintes des noms. Il calcule ensuite, sur sa propre machine, les empreintes d'une liste de noms probables. Quand deux empreintes sont égales, il a trouvé un nom. Seuls les noms difficiles à deviner restent cachés.
 
 ? Pour un nom inexistant, une réponse signée contient souvent deux NSEC au lieu d'un. Pourquoi ?
-! Le premier prouve que le nom demandé n'existe pas. Le second prouve qu'aucun joker n'aurait pu répondre à sa place. Sans lui, un attaquant pourrait cacher l'existence d'un joker. Parfois, un seul NSEC couvre les deux.
+! Le premier prouve que le nom demandé n'existe pas. Le second prouve qu'aucun wildcard n'aurait pu répondre à sa place. Sans lui, un attaquant pourrait cacher l'existence d'un wildcard. Parfois, un seul NSEC couvre les deux.
 
-? Quelle est la différence entre une zone non sécurisée et une zone invalide ?
-! Pour une zone non sécurisée, le parent prouve qu'il n'y a pas de DS. Ses réponses sont acceptées, sans garantie. Pour une zone invalide, la chaîne de confiance devrait fonctionner mais échoue. Le résolveur soupçonne une attaque ou une panne et répond SERVFAIL.
+? Quelle est la différence entre une zone insecure et une zone bogus ?
+! Pour une zone insecure, le parent prouve qu'il n'y a pas de DS. Ses réponses sont acceptées, sans garantie. Pour une zone bogus, la chaîne de confiance devrait fonctionner mais échoue. Le résolveur soupçonne une attaque ou une panne et répond SERVFAIL.

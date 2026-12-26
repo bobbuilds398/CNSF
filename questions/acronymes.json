@@ -99,8 +99,8 @@
     ],
     "options_explanations": [
       "Faux : le jeton est une autre méthode d'accès.",
-      "Faux : la tranche est attribuée d'avance, pas à la demande.",
-      "Juste : chaque station reçoit des tranches de temps.",
+      "Faux : le slot (tranche de temps) est attribué d'avance, pas à la demande.",
+      "Juste : chaque station reçoit des slots (tranches de temps).",
       "Faux : il n'est pas question de retard, mais de découpage."
     ],
     "no_expand": [
@@ -160,7 +160,7 @@
     "options_explanations": [
       "Faux : il est plus long et précède une nouvelle trame de données.",
       "Faux : c'est un compteur de réservation, pas un silence.",
-      "Faux : c'est la fenêtre dans laquelle on tire l'attente aléatoire.",
+      "Faux : c'est la fenêtre dans laquelle on tire le backoff (recul), une attente aléatoire.",
       "Juste : il est réservé aux réponses prioritaires."
     ]
   },
@@ -252,7 +252,7 @@
     "category": "acronymes",
     "theme": "Transport",
     "question": "Que signifie UDP ?",
-    "explanation": "Il ajoute à IP des ports et une somme de contrôle, et presque rien d'autre.",
+    "explanation": "Il ajoute à IP des ports et un checksum (somme de contrôle), et presque rien d'autre.",
     "source": "RFC 768",
     "level": "base",
     "options": [
@@ -295,7 +295,7 @@
       "Faux : c'est un protocole, pas un programme.",
       "Faux : il ne se limite pas aux terminaux.",
       "Faux : il établit une connexion, mais ce n'est pas son nom.",
-      "Juste : il contrôle la transmission de bout en bout."
+      "Juste : il contrôle la transmission end-to-end (de bout en bout)."
     ],
     "no_expand": [
       "TCP"
@@ -326,7 +326,7 @@
     ],
     "options_explanations": [
       "Faux : il échange des routes entre routeurs.",
-      "Juste : il diffuse la question sur le réseau local, et la machine concernée répond.",
+      "Juste : il envoie la question en broadcast (diffusion) sur le réseau local, et la machine concernée répond.",
       "Faux : il associe des noms à des valeurs.",
       "Faux : il transporte des messages d'erreur et de diagnostic."
     ]
@@ -441,7 +441,7 @@
     "category": "acronymes",
     "theme": "Routage",
     "question": "Que signifie RIP ?",
-    "explanation": "Chaque routeur annonce à ses voisins les réseaux qu'il connaît et leur distance, comptée en sauts. On appelle cela un vecteur de distances. Au-delà de 15 sauts, RIP considère que le réseau est injoignable.",
+    "explanation": "Chaque routeur annonce à ses voisins les réseaux qu'il connaît et leur distance, comptée en sauts. C'est un protocole distance vector (vecteur de distances). Au-delà de 15 sauts, RIP considère que le réseau est injoignable.",
     "source": "RFC 2453",
     "level": "base",
     "options": [
@@ -745,8 +745,8 @@
     "id": "acr-28",
     "category": "acronymes",
     "theme": "DNSSEC",
-    "question": "Une requête DNS peut demander que les signatures DNSSEC soient jointes à la réponse. Quel drapeau l'indique ?",
-    "explanation": "La commande « dig +dnssec » place ce drapeau.",
+    "question": "Une requête DNS peut demander que les signatures DNSSEC soient jointes à la réponse. Quel flag (drapeau) l'indique ?",
+    "explanation": "La commande « dig +dnssec » place ce flag.",
     "source": "RFC 3225 ; RFC 4035, section 3.2",
     "level": "base",
     "no_expand": [
@@ -847,7 +847,7 @@
     ],
     "options_explanations": [
       "Faux : c'est un maximum, pas un minimum.",
-      "Faux : la MTU ne concerne pas les liens entre commutateurs.",
+      "Faux : la MTU ne concerne pas les liens entre switches (commutateurs).",
       "Faux : ce n'est pas une unité de la couche transport.",
       "Juste : la plus grande taille de paquet transportable dans une trame."
     ],
@@ -929,7 +929,7 @@
       0
     ],
     "options_explanations": [
-      "Juste : un protocole de routage, et les annonces qu'il diffuse.",
+      "Juste : un protocole de routage, et les annonces qu'il envoie par flooding (inondation).",
       "Faux : les routes d'OSPF ne sont pas statiques.",
       "Faux : OSPF ne vient pas du modèle OSI.",
       "Faux : une annonce contient des coûts, pas une vitesse moyenne."
@@ -958,7 +958,7 @@
     ],
     "options_explanations": [
       "Juste : le protocole de routage entre opérateurs, et le réseau de chacun.",
-      "Faux : BGP n'utilise pas la diffusion.",
+      "Faux : BGP n'utilise pas le broadcast (diffusion).",
       "Faux : BGP sert aux frontières entre réseaux.",
       "Faux : la politique compte dans BGP, mais ce n'est pas son nom."
     ],
@@ -985,7 +985,7 @@
       0
     ],
     "options_explanations": [
-      "Juste : les routes apprises, et celles utilisées pour relayer.",
+      "Juste : les routes apprises, et celles utilisées pour le forwarding (acheminement).",
       "Faux : ce ne sont pas des mémoires de paquets.",
       "Faux : le B désigne une base d'informations.",
       "Faux : ces sigles ne désignent pas des adresses."
@@ -998,7 +998,7 @@
   {
     "id": "acr-37",
     "category": "acronymes",
-    "theme": "Circuits",
+    "theme": "Virtual circuit",
     "question": "Que signifient MPLS et LSR ?",
     "explanation": "« Multiprotocole » car il peut transporter autre chose qu'IP.",
     "source": "RFC 3031, section 2",
@@ -1013,10 +1013,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : une commutation par étiquettes, et le routeur qui la pratique.",
+      "Juste : une commutation fondée sur des labels (étiquettes), et le routeur qui la pratique.",
       "Faux : MPLS sert à vendre ce genre de service, mais ce n'est pas son sens.",
       "Faux : répartir la charge est un usage possible, pas le nom.",
-      "Faux : ce n'est pas un protocole à état de liens."
+      "Faux : ce n'est pas un protocole link state (état de liens)."
     ],
     "no_expand": [
       "LER",
@@ -1056,7 +1056,7 @@
     "category": "acronymes",
     "theme": "Sécurité",
     "question": "Que signifie DMZ ?",
-    "explanation": "L'image vient de la zone tampon entre deux territoires.",
+    "explanation": "L'image vient de la zone neutre qui sépare deux territoires.",
     "source": "NIST SP 800-41 rev. 1",
     "level": "base",
     "no_expand": [
@@ -1073,7 +1073,7 @@
       0
     ],
     "options_explanations": [
-      "Juste : une zone tampon entre Internet et le réseau interne.",
+      "Juste : une zone intermédiaire entre Internet et le réseau interne.",
       "Faux : la surveillance y est utile, mais ce n'est pas son nom.",
       "Faux : elle ne sert pas à l'administration.",
       "Faux : ce sigle n'a pas de lien avec le DNS."

@@ -3,7 +3,7 @@
 **La couche liaison transporte des données entre des interfaces raccordées au même lien, et rien de plus. Pour aller plus loin, il faut un routeur.**
 
 :::situation
-Léa travaille dans un petit bureau. Son ordinateur est branché sur un commutateur, l'imprimante sur un autre, et les deux commutateurs sont reliés. Elle imprime une page, puis ouvre un site hébergé à 600 km. Dans les deux cas, les données partent par le même câble. Pourtant, la couche liaison fait tout le trajet dans le premier cas, et seulement le début dans le second.
+Léa travaille dans un petit bureau. Son ordinateur est branché sur un switch (commutateur), l'imprimante sur un autre, et les deux switches sont reliés. Elle imprime une page, puis ouvre un site hébergé à 600 km. Dans les deux cas, les données partent par le même câble. Pourtant, la couche liaison fait tout le trajet dans le premier cas, et seulement le début dans le second.
 :::
 
 ## Les mots à connaître
@@ -11,12 +11,12 @@ Léa travaille dans un petit bureau. Son ordinateur est branché sur un commutat
 - **Interface** : le point de raccordement d'une machine au réseau, par exemple sa carte Ethernet ou sa carte Wi-Fi. Un ordinateur peut en avoir plusieurs.
 - **Trame** : l'unité qui circule sur un lien. Elle contient un paquet, avec un en-tête devant et un code de contrôle derrière.
 - **Médium** : ce qui porte le signal, comme un câble ou l'air.
-- **Commutateur** (*switch*) : un boîtier qui relie des machines d'un même lien et transmet leurs trames.
-- **Port** : ici, une prise du commutateur. Rien à voir avec le port de TCP, qui désigne un programme.
+- **Switch** (commutateur) : un boîtier qui relie des machines d'un même lien et transmet leurs trames.
+- **Port** : ici, une prise du switch. Rien à voir avec le port de TCP, qui désigne un programme.
 
 ## Un lien n'est pas un câble
 
-Pour IP, un **lien** est un ensemble d'interfaces qui se joignent **sans passer par un routeur**. Plusieurs commutateurs reliés entre eux, ou un réseau Wi-Fi entier, forment donc un seul lien.
+Pour IP, un **lien** est un ensemble d'interfaces qui se joignent **sans passer par un routeur**. Plusieurs switches reliés entre eux, ou un réseau Wi-Fi entier, forment donc un seul lien.
 
 Un indice permet de le vérifier. Chaque routeur retire 1 au TTL du paquet, un compteur qui limite le nombre de routeurs traversés. Sur un même lien, le TTL **ne change pas**.
 
@@ -36,7 +36,7 @@ h - i
 h - r
 r - w
 étape pc > g : 64 :: L'ordinateur de Léa place le paquet dans une trame adressée à l'interface de l'imprimante.
-étape g > h > i : 64 :: Les commutateurs transmettent la trame. Ils ne touchent pas au paquet : le TTL reste à 64. Tout s'est passé sur **un seul lien**.
+étape g > h > i : 64 :: Les switches transmettent la trame. Ils ne touchent pas au paquet : le TTL reste à 64. Tout s'est passé sur **un seul lien**.
 étape pc > g > h > r : 64 :: Pour le site, l'imprimante n'a rien à faire là. La trame est adressée au **routeur**, seule sortie du lien. Le paquet qu'elle contient reste adressé au site.
 étape r > w : 63 :: Le routeur ouvre la trame, retire 1 au TTL, puis met le paquet dans une **nouvelle trame**, sur un autre lien. En réalité, d'autres routeurs suivent.
 ```
@@ -55,28 +55,28 @@ Détecter les erreurs : Vers {1} | De {1} | Type {1} | Paquet IP {2} | Contrôle
 
 La cinquième tâche ne se voit pas dans la trame : **régler l'accès au médium** quand il est partagé. Si deux stations Wi-Fi émettent en même temps, leurs signaux se mélangent. Il faut donc une règle pour savoir qui parle, et quand.
 
-## Comment le commutateur choisit le bon port
+## Comment le switch choisit le bon port
 
-Personne ne donne au commutateur la liste des machines. Il l'**apprend** en lisant l'adresse source de chaque trame reçue.
+Personne ne donne au switch la liste des machines. Il l'**apprend** en lisant l'adresse source de chaque trame reçue.
 
 ```echange
-titre: Un commutateur qui vient de démarrer
-acteurs: A / port 1 | Commuta- / teur | B / port 2 | C / port 3
-A port 1 > Commuta- teur : trame pour C :: A écrit à C. La table du commutateur est encore vide.
-Commuta- teur = apprend : A est au port 1 :: Il lit l'adresse **source**, celle de A, et retient le port d'arrivée.
-Commuta- teur > B port 2 : copie :: L'adresse de C est inconnue. Le commutateur envoie donc la trame sur tous les ports, sauf celui d'arrivée : c'est l'**inondation**. B reçoit une copie et l'ignore.
-Commuta- teur > C port 3 : copie :: C reçoit l'autre copie. Elle lui est adressée, donc elle la garde.
-C port 3 > Commuta- teur : réponse pour A :: C répond à A.
-Commuta- teur = apprend : C est au port 3 :: Même méthode : l'adresse source de la réponse révèle où se trouve C.
-Commuta- teur > A port 1 : un seul port :: A est déjà dans la table. B ne reçoit rien cette fois.
+titre: Un switch qui vient de démarrer
+acteurs: A / port 1 | Switch | B / port 2 | C / port 3
+A port 1 > Switch : trame pour C :: A écrit à C. La table du switch est encore vide.
+Switch = apprend : A est au port 1 :: Il lit l'adresse **source**, celle de A, et retient le port d'arrivée.
+Switch > B port 2 : copie :: L'adresse de C est inconnue. Le switch envoie donc la trame sur tous les ports, sauf celui d'arrivée : c'est le **flooding** (inondation). B reçoit une copie et l'ignore.
+Switch > C port 3 : copie :: C reçoit l'autre copie. Elle lui est adressée, donc elle la garde.
+C port 3 > Switch : réponse pour A :: C répond à A.
+Switch = apprend : C est au port 3 :: Même méthode : l'adresse source de la réponse révèle où se trouve C.
+Switch > A port 1 : un seul port :: A est déjà dans la table. B ne reçoit rien cette fois.
 ```
 
-Une trame de **diffusion**, destinée à tout le monde, part sur tous les ports du même réseau local, sauf celui d'arrivée.
+Une trame de **broadcast** (diffusion), destinée à tout le monde, part sur tous les ports du même réseau local, sauf celui d'arrivée.
 
 :::exemple
-Un paquet part avec un TTL de 64. Il traverse 4 commutateurs et 2 routeurs, puis arrive.
+Un paquet part avec un TTL de 64. Il traverse 4 switches et 2 routeurs, puis arrive.
 
-- Les 4 commutateurs ne changent rien au TTL.
+- Les 4 switches ne changent rien au TTL.
 - Les 2 routeurs retirent 1 chacun : 64 − 2 = **62** à l'arrivée.
 - Deux routeurs séparent **3 liens**. Le paquet a donc voyagé dans 3 trames successives, avec 3 couples d'adresses de couche liaison.
 :::
@@ -105,18 +105,18 @@ titre: Deux adresses, deux rôles
 
 ## À retenir
 
-- Un lien réunit les interfaces qui se joignent sans routeur. Il peut contenir plusieurs commutateurs.
+- Un lien réunit les interfaces qui se joignent sans routeur. Il peut contenir plusieurs switches.
 - La couche liaison met en trames, adresse, détecte les erreurs, règle l'accès au médium et indique le protocole transporté.
 - À chaque routeur, le paquet change de trame et perd 1 de TTL.
-- Le commutateur apprend avec l'adresse **source** et inonde quand la destination est inconnue.
+- Le switch apprend avec l'adresse **source** et fait du flooding quand la destination est inconnue.
 
 ## Questions types
 
-? Deux ordinateurs sont branchés sur deux commutateurs différents, eux-mêmes reliés par un câble. Sont-ils sur le même lien pour IP ?
-! Oui, dans un réseau ordinaire. Un commutateur transmet les trames sans modifier le paquet ni son TTL. Les deux ordinateurs se joignent donc sans routeur, et c'est la définition d'un lien. Une exception existe : on peut régler un commutateur pour qu'il sépare ses prises en plusieurs réseaux, les VLAN. Une fiche de sécurité leur est consacrée.
+? Deux ordinateurs sont branchés sur deux switches différents, eux-mêmes reliés par un câble. Sont-ils sur le même lien pour IP ?
+! Oui, dans un réseau ordinaire. Un switch transmet les trames sans modifier le paquet ni son TTL. Les deux ordinateurs se joignent donc sans routeur, et c'est la définition d'un lien. Une exception existe : on peut régler un switch pour qu'il sépare ses prises en plusieurs réseaux, les VLAN. Une fiche de sécurité leur est consacrée.
 
-? Un commutateur reçoit une trame pour une adresse qu'il ne connaît pas. Que fait-il, et comment finira-t-il par la connaître ?
-! Il envoie la trame sur tous les ports, sauf celui d'arrivée. Si la destination est présente, elle la reçoit. Dès qu'elle émet à son tour, par exemple pour répondre, le commutateur lit son adresse source et retient son port. Les trames suivantes ne partiront que par ce port.
+? Un switch reçoit une trame pour une adresse qu'il ne connaît pas. Que fait-il, et comment finira-t-il par la connaître ?
+! Il envoie la trame sur tous les ports, sauf celui d'arrivée. Si la destination est présente, elle la reçoit. Dès qu'elle émet à son tour, par exemple pour répondre, le switch lit son adresse source et retient son port. Les trames suivantes ne partiront que par ce port.
 
 ? La couche liaison garantit-elle qu'un paquet atteindra sa destination ?
 ! Non. D'abord, elle s'arrête au bout du lien, alors que la destination peut se trouver plusieurs routeurs plus loin. Ensuite, elle peut perdre des trames sur le lien lui-même : Ethernet jette une trame corrompue sans la redemander.

@@ -11,7 +11,7 @@ Léa, à Lyon, envoie une photo de 3 Mo à Sami, à Lille. Son ordinateur la dé
 - **Paquet** : un morceau de données, précédé d'un en-tête IP qui porte l'adresse de destination.
 - **Routeur** : une machine reliée à plusieurs réseaux, qui fait passer les paquets de l'un à l'autre.
 - **Saut** : le passage d'une machine à la suivante, sur un seul lien.
-- **Au mieux** (*best effort*) : le réseau essaie de livrer, sans rien promettre.
+- **Best effort** (au mieux) : le réseau essaie de livrer, sans rien promettre.
 
 ## Le voyage de deux paquets
 
@@ -53,7 +53,7 @@ titre: Le sort d'un paquet reçu par un routeur
 - Le paquet disparaît
 ```
 
-## Au mieux, et rien de plus
+## Best effort, et rien de plus
 
 Quand un routeur jette un paquet, il ne le renvoie pas plus tard, et il ne prévient pas toujours l'émetteur. Ce sont les machines des deux bouts qui réparent, grâce à la couche transport.
 
@@ -82,16 +82,16 @@ Pour garder une copie pendant 0,1 seconde, le temps qu'un accusé revienne, il d
 
 ```champs
 titre: Une même photo, vue par trois couches
-Transport : un seul échange, de Léa à Sami! :: Le transport va **de bout en bout**. Seules les deux machines d'extrémité y participent.
+Transport : un seul échange, de Léa à Sami! :: Le transport travaille **end-to-end** (de bout en bout). Seules les deux machines d'extrémité y participent.
 Réseau : Léa | A | B | D | Sami :: La couche réseau avance **de saut en saut**, jusqu'à la destination. Chaque routeur du chemin y participe.
 Liaison : lien 1~ | lien 2~ | lien 3~ | lien 4~ :: La couche liaison ne connaît qu'**un seul lien**. Elle recommence à zéro sur le suivant, avec une autre trame.
 ```
 
-## Acheminer n'est pas router
+## Forwarding et routage, deux métiers
 
-Relayer un paquet suppose une table déjà remplie. Il y a donc deux métiers différents.
+Relayer un paquet suppose une table déjà remplie. Il y a donc deux métiers différents : le **forwarding** (acheminement), qui lit la table, et le **routage** (*routing*), qui la prépare.
 
-| | Acheminement (*forwarding*) | Routage (*routing*) |
+| | Forwarding | Routage |
 | --- | --- | --- |
 | Question | Par où sort ce paquet ? | Quels chemins existent ? |
 | Quand | À chaque paquet | Quand le réseau change |
@@ -115,30 +115,30 @@ fib > s
 ```
 
 :::analogie
-Le routage, c'est préparer les panneaux d'un carrefour en étudiant la carte. L'acheminement, c'est lire le panneau et tourner. On étudie la carte de temps en temps ; on lit le panneau à chaque voiture.
+Le routage, c'est préparer les panneaux d'un carrefour en étudiant la carte. Le forwarding, c'est lire le panneau et tourner. On étudie la carte de temps en temps ; on lit le panneau à chaque voiture.
 :::
 
 :::piege
-« Le réseau ralentit l'émetteur quand il est encombré. » Non : le contrôle de congestion est assuré par le **transport**, dans les machines d'extrémité. Le routeur, lui, se contente en général de jeter. C'est l'émetteur qui remarque la perte et ralentit.
+« Le réseau ralentit l'émetteur quand il est encombré. » Non : le **congestion control** (contrôle de congestion) est assuré par le **transport**, dans les machines d'extrémité. Le routeur, lui, se contente en général de jeter. C'est l'émetteur qui remarque la perte et ralentit.
 :::
 
 ## À retenir
 
 - Un routeur délivre, relaie ou jette. Il ne garde pas d'état par échange.
-- « Au mieux » veut dire que des paquets peuvent se perdre, arriver en double ou dans le désordre.
+- « Best effort » veut dire que des paquets peuvent se perdre, arriver en double ou dans le désordre.
 - L'ordre, les pertes et la congestion sont l'affaire du transport, dans les machines d'extrémité.
 - La RIB rassemble toutes les routes apprises. La FIB en est tirée et sert à relayer chaque paquet.
 
 ## Questions types
 
-? Un lien est encombré et l'émetteur doit ralentir. Ce contrôle de congestion est-il une fonction de la couche réseau ?
+? Un lien est encombré et l'émetteur doit ralentir. Ce congestion control est-il une fonction de la couche réseau ?
 ! Non. Il est assuré par le transport, dans les machines d'extrémité. La couche réseau relaie les paquets, et les jette quand une file est pleine. TCP remarque ces pertes et réduit son débit.
 
 ? Un paquet se perd entre Lyon et Lille. Pourquoi les routeurs n'en gardent-ils pas une copie pour le renvoyer ?
 ! Il leur faudrait une mémoire énorme et un état pour chaque échange, alors que des milliers d'échanges les traversent. De plus, seule l'application sait si un renvoi est encore utile : dans un appel vocal, un son en retard ne sert plus à rien. La réparation est donc laissée aux extrémités.
 
 ? Sami reçoit le paquet n° 2 avant le n° 1. Est-ce une panne du réseau ?
-! Non. IP traite chaque paquet séparément, et deux paquets d'un même échange peuvent suivre des chemins différents. Le service au mieux autorise ce désordre. C'est TCP, dans la machine de Sami, qui remet les données dans l'ordre.
+! Non. IP traite chaque paquet séparément, et deux paquets d'un même échange peuvent suivre des chemins différents. Le service best effort autorise ce désordre. C'est TCP, dans la machine de Sami, qui remet les données dans l'ordre.
 
 ? Un routeur connaît trois routes vers la même destination. Où sont-elles rangées, et laquelle sert à relayer un paquet ?
 ! Les trois sont dans la RIB, qui rassemble tout ce que le routeur a appris. La meilleure est copiée dans la FIB. Quand un paquet arrive, le routeur lit seulement la FIB, car elle est faite pour une recherche très rapide.

@@ -101,7 +101,7 @@
     "category": "dnssec",
     "theme": "DS",
     "question": "En DNSSEC, un enregistrement DS relie une zone à sa zone parente. Quelle donnée contient-il ?",
-    "explanation": "Le DS contient aussi l'étiquette de la clé, son algorithme et le type d'empreinte.",
+    "explanation": "Le DS contient aussi le key tag (étiquette de la clé), son algorithme et le type d'empreinte.",
     "source": "RFC 4034, section 5.1.4",
     "level": "base",
     "options": [
@@ -153,7 +153,7 @@
     "source": "RFC 4035, section 2.2",
     "level": "avance",
     "options": [
-      "Les « glue records »",
+      "Les glue records (enregistrements de rattachement)",
       "La preuve qu'une délégation n'a pas de DS",
       "Les NS de la délégation",
       "Le DS de exemple.fr"
@@ -227,7 +227,7 @@
     "level": "avance",
     "options": [
       "Comme une zone inexistante : il répond NXDOMAIN au client",
-      "Comme une zone validée : il active le drapeau AD",
+      "Comme une zone validée : il active le flag (drapeau) AD",
       "Comme une zone non signée : il accepte ses réponses",
       "Comme une zone invalide : il répond SERVFAIL au client"
     ],
@@ -237,8 +237,8 @@
     "options_explanations": [
       "Faux : la délégation existe bien.",
       "Faux : rien n'a été authentifié pour cette zone.",
-      "Juste : c'est l'état « insecure » : rien n'est authentifié, rien n'est bloqué.",
-      "Faux : cet état suppose une chaîne qui aurait dû fonctionner."
+      "Juste : c'est l'état insecure (non sécurisé) : rien n'est authentifié, rien n'est bloqué.",
+      "Faux : cet état, dit bogus (invalide), suppose une chaîne qui aurait dû fonctionner."
     ]
   },
   {
@@ -259,7 +259,7 @@
       0
     ],
     "options_explanations": [
-      "Juste : le drapeau CD demande de ne pas bloquer la réponse sur la validation.",
+      "Juste : le flag (drapeau) CD demande de ne pas bloquer la réponse sur la validation.",
       "Faux : la seconde requête échouerait aussi, sauf copie en cache.",
       "Faux : on obtiendrait NXDOMAIN dans les deux cas.",
       "Faux : un TTL court ne provoque pas d'échec."
@@ -334,7 +334,7 @@
       "Faux : elle l'est depuis 2010.",
       "Faux : la révocation est prévue en 2027.",
       "Faux : elle y figure depuis le 11 janvier 2025.",
-      "Juste : son étiquette est 38696, celle de l'ancienne 20326."
+      "Juste : son key tag (étiquette) est 38696, celui de l'ancienne 20326."
     ]
   },
   {
@@ -542,7 +542,7 @@
     "category": "dnssec",
     "theme": "Validation",
     "question": "On demande une adresse à un résolveur DNS de confiance avec « dig +dnssec ». Quel indice montre qu'il a validé la réponse ?",
-    "explanation": "Ce drapeau n'a de valeur que si l'on fait confiance au résolveur et au chemin qui mène à lui.",
+    "explanation": "Ce flag n'a de valeur que si l'on fait confiance au résolveur et au chemin qui mène à lui.",
     "source": "RFC 4035, section 3.2.3 ; manuel de dig (BIND 9)",
     "level": "base",
     "no_expand": [
@@ -550,9 +550,9 @@
     ],
     "options": [
       "La réponse contient un RRSIG",
-      "Le drapeau ad est présent",
+      "Le flag (drapeau) ad est présent",
       "Le statut est NOERROR",
-      "Le drapeau aa est présent"
+      "Le flag (drapeau) aa est présent"
     ],
     "answers": [
       1

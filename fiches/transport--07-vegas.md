@@ -11,7 +11,7 @@ Inès envoie un fichier à travers un routeur qui laisse passer 100 segments par
 
 - **RTT** : la durée d'un aller-retour.
 - **RTT minimal** : le plus petit RTT observé. Il correspond au chemin quand les files sont vides.
-- **Fenêtre de congestion** : le nombre de segments que l'émetteur s'autorise à avoir en route.
+- **Congestion window** (fenêtre de congestion) : le nombre de segments que l'émetteur s'autorise à avoir en route.
 
 ## L'idée : le délai prévient avant la perte
 
@@ -65,7 +65,7 @@ Avec un seul seuil, la fenêtre monterait et descendrait sans arrêt autour de l
 
 ## Reno et Vegas sur le même chemin
 
-Chacun est seul sur le lien et commence à 10 segments, en évitement de congestion.
+Chacun est seul sur le lien et commence à 10 segments, en congestion avoidance (évitement de congestion).
 
 ```courbe
 titre: Reno en dents de scie, Vegas stable
@@ -83,7 +83,7 @@ La fenêtre reste toujours d'au moins 10 segments, donc le lien est plein dans l
 
 ## Ce que Vegas remplace
 
-Vegas change surtout la phase d'**évitement de congestion**. Le démarrage lent est gardé, sous une forme plus prudente. Les pertes qui surviennent malgré tout sont détectées plus tôt.
+Vegas change surtout la phase de **congestion avoidance**. Le slow start (démarrage lent) est gardé, sous une forme plus prudente. Les pertes qui surviennent malgré tout sont détectées plus tôt.
 
 ## Sa limite : trop poli face à Reno
 

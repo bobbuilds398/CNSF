@@ -10,8 +10,8 @@ Une entreprise a quatre sites : Paris, Lyon, Nantes et Nice. Chaque site a un ro
 
 - **Routeur** : une machine reliée à plusieurs réseaux, qui fait passer les paquets de l'un à l'autre.
 - **Coût** : un nombre attribué à un lien. Plus il est petit, plus le lien est intéressant.
-- **Prochain saut** (*next hop*) : le routeur voisin à qui il faut remettre le paquet.
-- **Table de routage** : la liste des destinations connues, avec le prochain saut de chacune.
+- **Next hop** (prochain saut) : le routeur voisin à qui il faut remettre le paquet.
+- **Table de routage** : la liste des destinations connues, avec le next hop de chacune.
 
 ## Le réseau est un graphe
 
@@ -42,16 +42,14 @@ Et si le lien entre Paris et Lyon est coupé cette nuit ? Les routeurs s'en aper
 
 ## Construire la table, puis s'en servir
 
-Un routeur a deux fonctions, souvent confondues.
+Un routeur a deux fonctions, souvent confondues : le **routage** (*routing*) et le **forwarding** (acheminement).
 
 ```duel
 titre: Deux fonctions dans la même machine
 # Routage
-- *Routing* en anglais
 - Construit la table
 - Travaille quand le réseau change
-# Acheminement
-- *Forwarding* en anglais
+# Forwarding
 - Lit la table pour choisir la sortie
 - Travaille à chaque paquet, en une fraction de microseconde
 ```
@@ -65,19 +63,19 @@ Nice > Lyon : 10.4.0.0/16 est chez moi :: **Routage.** Nice annonce à son voisi
 Lyon = note : 4, par Nice :: Lyon ajoute le coût du lien et remplit sa table.
 Lyon > Paris : 10.4.0.0/16, distance 4 :: Lyon prévient à son tour son voisin.
 Paris = note : 3 + 4 = 7, par Lyon :: Paris ajoute le coût de son lien vers Lyon. Sa table est prête.
-Paris > Lyon : paquet pour 10.4.0.9 :: **Acheminement.** Un paquet arrive. Paris lit sa table et le donne à Lyon.
+Paris > Lyon : paquet pour 10.4.0.9 :: **Forwarding.** Un paquet arrive. Paris lit sa table et le donne à Lyon.
 Lyon > Nice : paquet pour 10.4.0.9 :: Lyon lit sa propre table et le donne à Nice.
 ```
 
 ## Trois familles de protocoles
 
-Elles se distinguent par ce que les routeurs s'échangent. Le schéma ci-dessus montre la première.
+Ces familles s'appellent **distance vector** (vecteur de distances), **link state** (état de liens) et **path vector** (vecteur de chemins). Elles se distinguent par ce que les routeurs s'échangent. Le schéma ci-dessus montre la première.
 
 | Famille | On échange | Calcul |
 | --- | --- | --- |
-| Vecteur de distances, comme RIP | Ses distances, avec ses voisins | Bellman-Ford |
-| État de liens, comme OSPF | Ses liens, avec tous | Dijkstra |
-| Vecteur de chemins, comme BGP | Le chemin entier, avec ses voisins | Selon la politique |
+| Distance vector, comme RIP | Ses distances, avec ses voisins | Bellman-Ford |
+| Link state, comme OSPF | Ses liens, avec tous | Dijkstra |
+| Path vector, comme BGP | Le chemin entier, avec ses voisins | Selon la politique |
 
 Bellman-Ford et Dijkstra sont deux méthodes de calcul du chemin le moins cher. La « politique » désigne les choix de l'opérateur, par exemple ses accords commerciaux.
 
@@ -85,9 +83,9 @@ Bellman-Ford et Dijkstra sont deux méthodes de calcul du chemin le moins cher. 
 
 ```chrono
 titre: Du premier réseau à Internet
-1969 : ARPANET démarre avec un vecteur de distances :: Les routeurs voisins échangent leurs tables plus d'une fois par seconde.
+1969 : ARPANET démarre avec un protocole distance vector :: Les routeurs voisins échangent leurs tables plus d'une fois par seconde.
 Puis : Dans les années 1970, le réseau grandit et la méthode s'essouffle :: Les pannes sont mal gérées, et les messages de routage prennent de plus en plus de capacité.
-1979 : ARPANET passe à l'état de liens :: Chaque routeur garde la carte entière. Il faut environ trois fois plus de mémoire, un coût jugé acceptable car le réseau réagit bien mieux aux pannes.
+1979 : ARPANET passe au link state :: Chaque routeur garde la carte entière. Il faut environ trois fois plus de mémoire, un coût jugé acceptable car le réseau réagit bien mieux aux pannes.
 Après : Le routage devient hiérarchique :: Internet est découpé en réseaux d'opérateurs, les AS. BGP relie ces AS entre eux.
 ```
 
@@ -123,19 +121,19 @@ Ce résumé n'est possible que si des adresses voisines se trouvent au même end
 ## À retenir
 
 - Un protocole de routage associe un **échange de messages** et un **calcul de chemins**.
-- Le routeur cherche seulement le **prochain saut** vers chaque destination.
-- Le routage construit la table. L'acheminement la lit pour chaque paquet.
+- Le routeur cherche seulement le **next hop** vers chaque destination.
+- Le routage construit la table. Le forwarding la lit pour chaque paquet.
 - Un grand réseau est découpé en zones, résumées par leurs préfixes.
 
 ## Questions types
 
-? Pourquoi ARPANET a-t-il abandonné le vecteur de distances en 1979 ?
-! Le réseau grandissait, ce qui aggravait deux problèmes. D'une part, les pannes étaient plus fréquentes, et les routeurs mettaient trop de temps à retrouver des routes correctes. D'autre part, les messages de routage prenaient trop de capacité. L'état de liens demandait environ trois fois plus de mémoire, mais il réagissait bien mieux aux pannes.
+? Pourquoi ARPANET a-t-il abandonné le distance vector en 1979 ?
+! Le réseau grandissait, ce qui aggravait deux problèmes. D'une part, les pannes étaient plus fréquentes, et les routeurs mettaient trop de temps à retrouver des routes correctes. D'autre part, les messages de routage prenaient trop de capacité. Le link state demandait environ trois fois plus de mémoire, mais il réagissait bien mieux aux pannes.
 
 ? Quelle différence y a-t-il entre un protocole de routage et une table de routage ?
 ! Le protocole est la méthode : les routeurs échangent des informations, puis calculent des chemins. La table est le résultat de ce calcul. Quand un paquet arrive, le routeur consulte seulement la table, sans refaire le calcul.
 
-? Un routeur connaît le chemin le moins cher vers une destination située à six routeurs de lui. Pourquoi ne garde-t-il que le prochain saut dans sa table ?
+? Un routeur connaît le chemin le moins cher vers une destination située à six routeurs de lui. Pourquoi ne garde-t-il que le next hop dans sa table ?
 ! Parce qu'il ne peut agir que sur ce saut : il remet le paquet à un voisin, et son rôle s'arrête là. Le voisin consulte ensuite sa propre table, et ainsi de suite. Si toutes les tables sont cohérentes, le paquet suit bien le chemin le moins cher.
 
 ? Dans un très grand réseau, pourquoi découpe-t-on le routage en zones ?

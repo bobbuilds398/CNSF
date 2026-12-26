@@ -73,7 +73,7 @@ titre: Les quatre blocs /26 de 10.0.5.0/24
 :::exemple
 Un bureau compte 50 machines. Quel est le plus petit bloc suffisant ?
 
-En IPv4, la **première** adresse du bloc désigne le réseau lui-même. La **dernière** sert à la diffusion (*broadcast*), c'est-à-dire à écrire à toutes les machines à la fois. On en retire donc deux. Les très petits blocs, /31 et /32, font exception.
+En IPv4, la **première** adresse du bloc désigne le réseau lui-même. La **dernière** sert au **broadcast** (diffusion), c'est-à-dire à écrire à toutes les machines à la fois. On en retire donc deux. Les très petits blocs, /31 et /32, font exception.
 
 Le routeur du bureau prend lui aussi une adresse du bloc. Il en faut donc 50 + 1 = **51**.
 
@@ -98,7 +98,7 @@ a - sw
 b - sw
 sw - r
 r - p
-étape a > sw > b :: Vers `10.0.5.100` : 100 est entre 64 et 127. Même préfixe, donc l'envoi est **direct**. Le commutateur, qui relie les machines d'un même réseau local, relaie la trame. Aucun routeur n'intervient.
+étape a > sw > b :: Vers `10.0.5.100` : 100 est entre 64 et 127. Même préfixe, donc l'envoi est **direct**. Le switch (commutateur), qui relie les machines d'un même réseau local, relaie la trame. Aucun routeur n'intervient.
 étape a > sw > r :: Vers `10.0.5.130` : l'adresse est hors du bloc. Ton ordinateur confie le paquet à son **routeur de sortie**.
 étape r > p :: Le routeur a aussi une prise réseau, appelée **interface**, dans l'autre sous-réseau. Il remet le paquet à l'imprimante.
 ```
@@ -115,7 +115,7 @@ C'est comme un numéro de téléphone fixe : le début indique la région, la fi
 
 - `/n` veut dire que n bits sont fixés. Le bloc contient 2^(32 − n) adresses en IPv4.
 - Un bloc commence toujours à un multiple de sa taille.
-- La première adresse désigne le réseau et la dernière la diffusion.
+- La première adresse désigne le réseau et la dernière sert au broadcast.
 - Même préfixe : envoi direct. Sinon : envoi au routeur de sortie.
 
 ## Questions types
@@ -127,7 +127,7 @@ C'est comme un numéro de téléphone fixe : le début indique la région, la fi
 ! On fixe un bit de plus, le 25e. S'il vaut 0, on obtient 192.168.2.0/25, qui va de 0 à 127. S'il vaut 1, on obtient 192.168.2.128/25, qui va de 128 à 255. Chaque moitié contient 128 adresses.
 
 ? Combien de machines peut-on numéroter dans un /26 en IPv4, et pourquoi pas 64 ?
-! On peut en numéroter 62. Il reste 32 − 26 = 6 bits libres, donc 64 adresses. La première désigne le réseau et la dernière sert à la diffusion : on ne les donne pas à des machines.
+! On peut en numéroter 62. Il reste 32 − 26 = 6 bits libres, donc 64 adresses. La première désigne le réseau et la dernière sert au broadcast : on ne les donne pas à des machines.
 
 ? Pourquoi un routeur situé à l'autre bout du monde n'a-t-il pas besoin d'une ligne par machine ?
 ! Parce que les adresses d'un même préfixe se trouvent au même endroit du réseau. Une seule ligne, comme 192.0.2.0/24, indique alors la direction à prendre pour les 256 adresses du bloc.

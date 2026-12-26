@@ -1,6 +1,6 @@
 # Interroger le DNS avec dig
 
-**dig est un petit programme qui s'utilise dans un terminal, la fenêtre où l'on tape des commandes. Il pose une question DNS et montre la réponse complète, drapeaux compris.**
+**dig est un petit programme qui s'utilise dans un terminal, la fenêtre où l'on tape des commandes. Il pose une question DNS et montre la réponse complète, flags (drapeaux) compris.**
 
 :::situation
 À 9 h, Nadia a changé l'adresse de `www.exemple.fr`. À 9 h 30, elle voit le nouveau site. Son collègue Paul, chez lui, voit encore l'ancien. Un navigateur ne dit pas pourquoi. Il faut un outil qui montre **qui** a répondu, **quoi**, et pour **combien de temps** encore.
@@ -11,7 +11,7 @@
 - **Résolveur** : le serveur qui cherche la réponse pour toi et la garde en cache.
 - **Serveur faisant autorité** : le serveur qui détient les vraies données d'une zone.
 - **Récursion** : le fait, pour un serveur, de mener toute la recherche à ta place.
-- **Drapeau** : un bit, levé ou non, qui donne une information sur la réponse.
+- **Flag** (drapeau) : un bit, levé ou non, qui donne une information sur la réponse.
 
 ## Lire une réponse
 
@@ -28,14 +28,14 @@ www.exemple.fr.  1140  IN  A  192.0.2.17
 ```flux
 titre: Dans quel ordre lire
 Le statut :: `NOERROR` : la question a été traitée sans erreur. C'est la première chose à regarder.
-Les drapeaux :: `qr rd ra` : ils disent quel genre de serveur a répondu.
+Les flags :: `qr rd ra` : ils disent quel genre de serveur a répondu.
 Le nombre de réponses :: `ANSWER: 1` : une seule ligne de réponse. Zéro serait aussi une information.
 La réponse :: Le nom, le TTL en secondes, la classe, le type et la valeur. Ici, le résolveur peut encore garder l'adresse 1140 secondes.
 ```
 
-## Les drapeaux
+## Les flags
 
-| Drapeau | Sens |
+| Flag | Sens |
 | --- | --- |
 | qr | C'est une réponse, et non une question |
 | aa | Le serveur fait autorité sur ce nom |
@@ -45,12 +45,12 @@ La réponse :: Le nom, le TTL en secondes, la classe, le type et la valeur. Ici,
 | ad | Le résolveur a validé la réponse avec DNSSEC |
 | cd | Le client a demandé de ne pas valider |
 
-dig affiche toujours les drapeaux levés dans cet ordre.
+dig affiche toujours les flags levés dans cet ordre.
 
-Le drapeau `rd` vient de **toi** : le serveur le recopie de ta question. Le drapeau `ra` vient du **serveur**. La combinaison permet de reconnaître qui parle.
+Le flag `rd` vient de **toi** : le serveur le recopie de ta question. Le flag `ra` vient du **serveur**. La combinaison permet de reconnaître qui parle.
 
 ```champs
-titre: Qui a répondu ? Les drapeaux levés sont en couleur
+titre: Qui a répondu ? Les flags levés sont en couleur
 Un résolveur classique : qr! | aa~ | rd! | ra! | ad~ :: Tu as demandé la récursion (`rd`) et il la propose (`ra`). La réponse vient de son cache ou de sa recherche.
 Un résolveur qui valide avec DNSSEC : qr! | aa~ | rd! | ra! | ad! :: `ad` s'ajoute : le résolveur a vérifié les signatures.
 Un serveur de la zone : qr! | aa! | rd! | ra~ | ad~ :: `aa` indique que la réponse vient de sa zone, et non d'un cache. C'est la donnée de référence.
@@ -131,15 +131,15 @@ Quand un résolveur et le serveur de la zone donnent des réponses différentes,
 
 ## À retenir
 
-- On lit le statut, puis les drapeaux, puis la réponse et son TTL.
+- On lit le statut, puis les flags, puis la réponse et son TTL.
 - `aa` signale la donnée de référence. `ra` signale un résolveur.
 - `@serveur` choisit qui interroger, et `+trace` montre à quel étage une délégation est cassée.
 - SERVFAIL, mais une réponse avec `+cd` : la validation DNSSEC échoue.
 
 ## Questions types
 
-? Une réponse porte les drapeaux « qr rd », sans « ra » ni « aa ». Quel genre de serveur a répondu ?
-! Le drapeau rd montre que le client a demandé la récursion. L'absence de ra montre que ce serveur ne la propose pas. L'absence de aa montre qu'il ne fait pas autorité sur ce nom. C'est typique d'un serveur racine ou de premier niveau, qui renvoie vers d'autres serveurs.
+? Une réponse porte les flags « qr rd », sans « ra » ni « aa ». Quel genre de serveur a répondu ?
+! Le flag rd montre que le client a demandé la récursion. L'absence de ra montre que ce serveur ne la propose pas. L'absence de aa montre qu'il ne fait pas autorité sur ce nom. C'est typique d'un serveur racine ou de premier niveau, qui renvoie vers d'autres serveurs.
 
 ? Tu viens de modifier un enregistrement. Comment savoir quand la modification sera visible partout ?
 ! Il faut attendre au plus un TTL complet, compté depuis la mise à jour de tous les serveurs de la zone. C'est l'ancien TTL qui compte, car les caches appliquent celui qu'ils ont reçu avec l'ancienne donnée. Le TTL affiché par un résolveur ne renseigne que sur son propre cache.

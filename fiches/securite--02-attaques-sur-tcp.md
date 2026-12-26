@@ -1,5 +1,5 @@
 <!-- avancé -->
-# Couper ou détourner une connexion TCP
+# TCP hijacking (détournement) et faux RST
 
 **TCP reconnaît son correspondant à des numéros, pas à une preuve d'identité. Qui voit les numéros de séquence peut donc parler à la place d'une des deux machines.**
 
@@ -11,7 +11,7 @@ Karim lit un site en HTTP dans un café. Sa connexion se coupe trois fois en dix
 
 - **Numéro de séquence** : la position d'un octet dans le flux. Le destinataire s'en sert pour remettre les données dans l'ordre et écarter les copies.
 - **Segment** : un morceau de ce flux, précédé d'un en-tête TCP.
-- **RST** : un drapeau de l'en-tête qui ferme la connexion immédiatement.
+- **RST** : un flag (drapeau) de l'en-tête qui ferme la connexion immédiatement.
 - **Fenêtre** : l'intervalle de numéros que le destinataire accepte à cet instant.
 - **HTTPS** : HTTP transporté dans TLS, qui chiffre les données et vérifie l'identité du site.
 
@@ -21,11 +21,11 @@ Une connexion est identifiée par deux adresses et deux ports. Pour y glisser un
 
 ```duel
 titre: Où se trouve l'attaquant ?
-# Sur le chemin
+# Sur le chemin (on-path)
 - Les paquets passent devant lui
 - Il lit les adresses, les ports et les numéros
 - Exemple : un Wi-Fi ouvert, un routeur piégé
-# Hors du chemin
+# Hors du chemin (off-path)
 - Il ne voit rien passer
 - Il doit deviner chaque valeur
 - Exemple : une machine ailleurs sur Internet
@@ -49,7 +49,7 @@ Serveur > Karim : données, à partir de 5001 :: Le serveur ne sait rien et cont
 Karim > Serveur : RST :: Cette fois le RST est sincère : pour Karim, la connexion n'existe plus.
 ```
 
-Comment l'attaquant peut-il écrire l'adresse du serveur ? L'adresse source est un simple champ, rempli par l'émetteur. Un programme peut y mettre ce qu'il veut, comme on écrit un faux expéditeur au dos d'une enveloppe. Ni IP ni TCP ne le vérifient.
+Comment l'attaquant peut-il écrire l'adresse du serveur ? L'adresse source est un simple champ, rempli par l'émetteur. Un programme peut y mettre ce qu'il veut, comme on écrit un faux expéditeur au dos d'une enveloppe. C'est le **spoofing** (usurpation) d'adresse IP. Ni IP ni TCP ne vérifient ce champ.
 
 C'est un **déni de service ciblé** : l'attaquant ne vole et ne modifie aucune donnée, mais il empêche une personne précise de travailler.
 
@@ -74,9 +74,9 @@ Un attaquant hors du chemin connaît déjà les adresses et les ports, mais pas 
 Deviner devient 65 536 fois plus long. Mais l'attaquant **sur le chemin** ne devine pas : il lit le numéro et réussit du premier coup.
 :::
 
-## Détourner : l'injection
+## Le hijacking : injecter des données
 
-L'attaquant peut aussi envoyer des **données**. Il doit seulement répondre avant le serveur, ce qui est facile s'il est plus proche.
+L'attaquant peut aussi envoyer des **données** à la place du serveur. Il prend ainsi la main sur la connexion : c'est le **hijacking** (détournement). Il doit seulement répondre avant le serveur, ce qui est facile s'il est plus proche.
 
 ```echange
 titre: La fausse réponse arrive avant la vraie

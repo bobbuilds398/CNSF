@@ -28,13 +28,13 @@ Il existe trois solutions.
 
 | Solution | Principe | Limite |
 | --- | --- | --- |
-| Redirection de port | Une ligne fixe, écrite à la main | Un service par port public |
-| Perçage (*hole punching*) | Les deux émettent presque en même temps | Échoue avec certains NAT |
+| Redirection de port (*port forwarding*) | Une ligne fixe, écrite à la main | Un service par port public |
+| Hole punching (perçage) | Les deux émettent presque en même temps | Échoue avec certains NAT |
 | Relais TURN | Tout passe par un serveur | Coût et délai |
 
-La **redirection de port** convient à un serveur domestique. Par exemple, la box envoie toujours ce qui arrive sur son port public 8443 vers `192.168.1.30`, port 443. Pour un appel, on préfère le perçage.
+La **redirection de port** convient à un serveur domestique. Par exemple, la box envoie toujours ce qui arrive sur son port public 8443 vers `192.168.1.30`, port 443. Pour un appel, on préfère le **hole punching** (perçage).
 
-## Le perçage, étape par étape
+## Le hole punching, étape par étape
 
 Avoir une ligne ne suffit pas toujours. Beaucoup de box vérifient aussi l'**expéditeur** : elles n'acceptent, sur ce port, que les paquets d'une machine à qui l'on a déjà écrit. Lina et Marc doivent donc s'écrire tous les deux.
 
@@ -65,7 +65,7 @@ Tout dépend du port public choisi par le NAT. La RFC 4787 distingue trois compo
 ```champs
 titre: Quel port public pour chaque destination ?
 Destination : serveur / STUN~ | Marc / port 52000~ | Marc / port 52001~ :: Le téléphone contacte d'abord le serveur STUN, puis deux ports différents chez Marc.
-Indépendante de la destination : 40001! | 40001! | 40001! :: Le port public est **toujours le même**. Celui découvert avec STUN reste valable pour Marc : le perçage fonctionne. C'est ce que la RFC exige.
+Indépendante de la destination : 40001! | 40001! | 40001! :: Le port public est **toujours le même**. Celui découvert avec STUN reste valable pour Marc : le hole punching fonctionne. C'est ce que la RFC exige.
 Dépendante de l'adresse : 40001! | 40002 | 40002 :: Le NAT utilise un port public par **adresse** de destination. Le serveur STUN a vu 40001, et c'est ce port qui est donné à Marc. Mais pour écrire à Marc, la box de Lina utilise 40002. Marc envoie donc ses paquets au mauvais port, et la box peut les rejeter.
 Dépendante de l'adresse et du port : 40001! | 40002 | 40003 :: Le NAT utilise un port public par **couple** adresse et port. Le port vu par STUN ne sert que pour le serveur STUN.
 ```
@@ -119,7 +119,7 @@ Avec maintien : 0-10 ouverte! :: L'application envoie un petit message bien avan
 
 ## Deux cas particuliers
 
-- **Le retour en épingle** (*hairpinning*). Deux machines du même réseau peuvent se joindre par leur adresse **publique**. Le paquet va jusqu'à la box, qui doit le renvoyer vers l'intérieur. La RFC 4787 exige que le NAT sache le faire.
+- **Le hairpinning** (retour en épingle). Deux machines du même réseau peuvent se joindre par leur adresse **publique**. Le paquet va jusqu'à la box, qui doit le renvoyer vers l'intérieur. La RFC 4787 exige que le NAT sache le faire.
 - **Le CGN**. L'opérateur ajoute son propre NAT, que l'abonné ne contrôle pas.
 
 :::piege
@@ -129,8 +129,8 @@ Avec maintien : 0-10 ouverte! :: L'application envoie un petit message bien avan
 ## À retenir
 
 - Une correspondance naît du trafic sortant. Sans elle, un paquet entrant est rejeté.
-- STUN fait découvrir l'adresse publique, le perçage ouvre un chemin direct, TURN relaie.
-- Le perçage marche bien si le NAT garde le même port public pour toutes les destinations.
+- STUN fait découvrir l'adresse publique, le hole punching ouvre un chemin direct, TURN relaie.
+- Le hole punching marche bien si le NAT garde le même port public pour toutes les destinations.
 - Des messages de maintien évitent que la correspondance UDP expire.
 
 ## Questions types
@@ -138,7 +138,7 @@ Avec maintien : 0-10 ouverte! :: L'application envoie un petit message bien avan
 ? Un appel vocal arrive d'Internet vers un téléphone placé derrière un NAT, sans échange préalable. Pourquoi échoue-t-il ?
 ! Les lignes de la table sont créées par le trafic sortant. Comme aucune machine interne n'a écrit à l'appelant, aucune ligne ne correspond à son paquet. Le NAT ne sait pas à qui le remettre et le rejette.
 
-? Lina et Marc utilisent STUN et connaissent leurs adresses publiques, mais le perçage échoue. Quand faut-il un relais TURN ?
+? Lina et Marc utilisent STUN et connaissent leurs adresses publiques, mais le hole punching échoue. Quand faut-il un relais TURN ?
 ! Quand aucun chemin direct ne fonctionne, par exemple si les deux NAT attribuent un port différent à chaque destination. Le port vu par le serveur STUN n'est alors pas celui utilisé vers le correspondant. Le relais marche malgré tout, car chacun n'ouvre qu'une connexion sortante vers lui.
 
 ? Une application vocale envoie un petit message toutes les quelques secondes, même en silence. Pourquoi ?

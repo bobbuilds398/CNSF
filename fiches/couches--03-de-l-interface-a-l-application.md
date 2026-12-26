@@ -39,7 +39,7 @@ i - u
 t - n1
 t - n2
 t - m
-étape c > e :: **Est-ce pour moi ?** La carte compare l'adresse MAC de destination avec la sienne. C'est la bonne : la trame est gardée. Une diffusion, adressée à tous, serait gardée aussi.
+étape c > e :: **Est-ce pour moi ?** La carte compare l'adresse MAC de destination avec la sienne. C'est la bonne : la trame est gardée. Un broadcast (diffusion), adressé à tous, serait gardé aussi.
 étape e > i :: **À qui remettre ?** L'EtherType vaut 0x0800, ce qui désigne IPv4. On retire l'en-tête Ethernet.
 étape i > t :: IPv4 vérifie que l'adresse de destination est bien 192.0.2.10. Puis il lit le champ Protocole : 6 désigne TCP. Avec 17, le contenu irait à UDP.
 étape t > n2 :: TCP lit les ports. Le port de destination 50002 appartient à une connexion du navigateur 2. Les données lui sont remises.
@@ -85,17 +85,17 @@ Un équipement ne traite que les couches utiles à sa fonction. Moins il en trai
 
 ```champs
 titre: Jusqu'où chaque équipement lit
-Commutateur : Liaison! | Réseau~ | Transport~ | Application~ :: Le **commutateur** est le boîtier qui relie par câble les machines d'un même réseau local. Il choisit la prise de sortie grâce à l'adresse MAC. Il ignore les adresses IP.
+Switch : Liaison! | Réseau~ | Transport~ | Application~ :: Le **switch** (commutateur) est le boîtier qui relie par câble les machines d'un même réseau local. Il choisit la prise de sortie grâce à l'adresse MAC. Il ignore les adresses IP.
 Routeur : Liaison! | Réseau! | Transport~ | Application~ :: Il reçoit une trame, lit l'adresse IP de destination, puis émet une nouvelle trame.
 Ordinateur, serveur, proxy web : Liaison! | Réseau! | Transport! | Application! :: Ils ont besoin de comprendre le contenu. Un **proxy web** lit la demande HTTP d'un client, puis en émet une autre à sa place.
 ```
 
 ## Une entorse au modèle
 
-En théorie, une couche ne regarde pas l'en-tête d'une autre. TCP et UDP le font pourtant. Leur **somme de contrôle**, le nombre qui sert à détecter les erreurs, est calculée aussi sur les adresses IP, le numéro de protocole et la longueur. Ces valeurs forment un **pseudo-en-tête** : il entre dans le calcul, mais n'est pas transmis en plus.
+En théorie, une couche ne regarde pas l'en-tête d'une autre. TCP et UDP le font pourtant. Leur **checksum** (somme de contrôle), le nombre qui sert à détecter les erreurs, est calculé aussi sur les adresses IP, le numéro de protocole et la longueur. Ces valeurs forment un **pseudo-en-tête** : il entre dans le calcul, mais n'est pas transmis en plus.
 
 ```champs
-titre: Ce qui entre dans la somme de contrôle de TCP
+titre: Ce qui entre dans le checksum de TCP
 Dans le calcul : Pseudo-en-tête : / adresses IP…! {1.4} | En-tête TCP {1} | Données {1}
 ```
 
@@ -104,21 +104,21 @@ Ce choix permet de repérer un segment livré à la mauvaise adresse. Son prix e
 :::
 
 :::exemple
-Un NAT remplace l'adresse source `192.168.1.10` par `203.0.113.5`. Pour la somme, on groupe les quatre nombres de l'adresse deux par deux. Dans chaque groupe, on multiplie le premier par 256, puis on ajoute le second.
+Un NAT remplace l'adresse source `192.168.1.10` par `203.0.113.5`. Pour le checksum, on groupe les quatre nombres de l'adresse deux par deux. Dans chaque groupe, on multiplie le premier par 256, puis on ajoute le second.
 
 - Ancienne adresse : 192 × 256 + 168 = 49320, puis 1 × 256 + 10 = 266. Total : **49586**.
 - Nouvelle adresse : 203 × 256 + 0 = 51968, puis 113 × 256 + 5 = 28933. Total : 80901.
 - La case prévue ne dépasse pas 65535. Quand le total est plus grand, on retire 65535 : 80901 − 65535 = **15366**.
 :::
 
-49586 et 15366 sont différents : la somme de contrôle n'est plus la même. Si le NAT ne corrigeait pas la somme dans l'en-tête TCP, le serveur croirait le segment abîmé et le jetterait.
+49586 et 15366 sont différents : le checksum n'est plus le même. Si le NAT ne corrigeait pas le checksum dans l'en-tête TCP, le serveur croirait le segment abîmé et le jetterait.
 
 ## À retenir
 
 - Chaque en-tête répond à deux questions : est-ce pour moi, et à qui remettre ?
 - L'ordre de lecture est EtherType, Protocole, puis port.
 - On dit trame en liaison, datagramme ou paquet pour IP, segment pour TCP, datagramme pour UDP.
-- Le commutateur s'arrête à la liaison, le routeur au réseau. Le proxy web va jusqu'à l'application.
+- Le switch s'arrête à la liaison, le routeur au réseau. Le proxy web va jusqu'à l'application.
 
 ## Questions types
 
@@ -126,7 +126,7 @@ Un NAT remplace l'adresse source `192.168.1.10` par `203.0.113.5`. Pour la somme
 ! D'abord l'EtherType de la trame : 0x0800 désigne IPv4. Ensuite le champ Protocole de l'en-tête IPv4 : 6 désigne TCP. Enfin le port de destination, dans l'en-tête TCP, qui désigne la connexion du navigateur. L'ordre est imposé par l'encapsulation : on ouvre toujours l'en-tête le plus externe en premier.
 
 ? Un NAT remplace seulement une adresse IP. Pourquoi doit-il aussi modifier l'en-tête TCP ?
-! La somme de contrôle de TCP inclut les adresses IP, dans un pseudo-en-tête. Si l'adresse change, la somme écrite par l'émetteur ne correspond plus. Le destinataire croirait à une erreur et jetterait le segment. Le NAT doit donc la recalculer.
+! Le checksum de TCP inclut les adresses IP, dans un pseudo-en-tête. Si l'adresse change, le checksum écrit par l'émetteur ne correspond plus. Le destinataire croirait à une erreur et jetterait le segment. Le NAT doit donc le recalculer.
 
 ? Quel équipement traite le plus de couches : un routeur ou un proxy web ?
 ! Le proxy web. Il doit comprendre la demande HTTP pour y répondre ou la refaire à son nom, donc il traite toutes les couches. Un routeur n'a besoin que de l'adresse IP de destination pour relayer : il s'arrête à la couche réseau.

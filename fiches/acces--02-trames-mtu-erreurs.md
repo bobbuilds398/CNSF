@@ -16,7 +16,7 @@ Nina envoie une photo depuis son bureau. Son réseau Ethernet accepte des paquet
 
 ## Délimiter : où commence la trame ?
 
-Le récepteur voit arriver une suite de bits sans fin. Une méthode courante place un octet spécial, une **borne**, au début et à la fin de la trame. Mais cet octet peut aussi se trouver dans les données. On le fait alors précéder d'un octet d'**échappement**, qui veut dire « le suivant est une donnée ordinaire ». C'est le remplissage d'octets (*byte stuffing*). Certains protocoles modifient en plus l'octet protégé, pour que la borne n'apparaisse jamais dans les données.
+Le récepteur voit arriver une suite de bits sans fin. Une méthode courante place un octet spécial, une **borne**, au début et à la fin de la trame. Mais cet octet peut aussi se trouver dans les données. On le fait alors précéder d'un octet d'**échappement**, qui veut dire « le suivant est une donnée ordinaire ». C'est le **byte stuffing** (remplissage d'octets). Certains protocoles modifient en plus l'octet protégé, pour que la borne n'apparaisse jamais dans les données.
 
 ```champs
 titre: Envoyer des données qui contiennent la borne
@@ -50,7 +50,7 @@ acteurs: Source | Routeur | Destination
 Source > Routeur : 1500 octets :: Un paquet de 1500 octets part. La source utilise la MTU de son propre lien. Elle ignore celle des liens suivants.
 Routeur = lien suivant : 1400 au plus :: Le paquet ne passe pas. Le routeur le jette.
 Routeur > Source : trop grand, / MTU 1400 :: Un message ICMPv6 explique le refus et donne la taille acceptée.
-Source > Routeur : 1400 octets :: La source réduit ses paquets. C'est la **découverte de la MTU du chemin**.
+Source > Routeur : 1400 octets :: La source réduit ses paquets. C'est la **path MTU discovery** (découverte de la MTU du chemin).
 Routeur > Destination : 1400 octets :: Cette fois, le paquet passe entier.
 ```
 
@@ -85,9 +85,9 @@ Avec une distance `d`, on détecte `d − 1` erreurs, **ou bien** on en corrige 
 | --- | --- | --- |
 | Bit de parité | 2 | Détecte 1 erreur |
 | Code de Hamming | 3 | Détecte 2 erreurs, **ou** en corrige 1 |
-| CRC de 32 bits | Dépend de la taille de la trame | Détecte toute rafale de 32 bits au plus, et presque toutes les autres erreurs |
+| CRC de 32 bits | Dépend de la taille de la trame | Détecte tout burst de 32 bits au plus, et presque toutes les autres erreurs |
 
-Une **rafale** est un groupe de bits faux proches les uns des autres. Le **code de Hamming** place plusieurs bits de parité dans le message : ensemble, ils désignent la position du bit faux.
+Un **burst** (rafale) est un groupe de bits faux proches les uns des autres. Le **code de Hamming** place plusieurs bits de parité dans le message : ensemble, ils désignent la position du bit faux.
 
 :::exemple
 Le bit de parité rend pair le nombre de 1. Le message 1011001 contient quatre 1, donc on ajoute **0** et on envoie 10110010.

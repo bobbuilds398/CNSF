@@ -8,7 +8,7 @@ Dans un long bâtiment, un seul câble de 1 km relie tous les ordinateurs. Alice
 
 ## Les mots à connaître
 
-- **Écouter le canal** (*carrier sense*) : vérifier si un signal y circule déjà.
+- **Carrier sense** (écoute du canal) : vérifier si un signal y circule déjà.
 - **Délai de propagation** : le temps que met le signal pour aller d'un point à un autre.
 - **Persistant** : qui continue d'écouter sans relâche un canal occupé, pour partir dès sa libération.
 
@@ -53,18 +53,18 @@ Bilal : 1-4 délai tiré_ | 4-6 Trame! :: Bilal trouve le canal occupé à 1. Il
 Chloé : 2-7 délai tiré_ | 7-9 Trame! :: Chloé a tiré un délai plus long et revient à 7. Pas de collision, mais le canal est resté vide de 3 à 4, puis de 6 à 7.
 ```
 
-La troisième variante, **p-persistante**, s'utilise sur un canal découpé en tranches. Quand le canal est libre, la station tire au sort. Avec la probabilité `p`, elle émet. Si le tirage dit non, elle attend la tranche suivante et recommence.
+La troisième variante, **p-persistante**, s'utilise sur un canal découpé en slots (tranches de temps). Quand le canal est libre, la station tire au sort. Avec la probabilité `p`, elle émet. Si le tirage dit non, elle attend le slot suivant et recommence.
 
 | Variante | Canal libre | Canal occupé |
 | --- | --- | --- |
 | 1-persistant | Émet aussitôt | Écoute sans arrêt, émet dès la libération |
 | Non persistant | Émet aussitôt | Attend un délai **aléatoire**, puis réécoute |
-| p-persistant | Émet avec la probabilité `p` | Attend la tranche suivante, puis applique la règle |
+| p-persistant | Émet avec la probabilité `p` | Attend le slot suivant, puis applique la règle |
 
 Le 1-persistant réagit vite quand il y a peu de trafic. Le non persistant utilise mieux un canal chargé, mais fait attendre plus longtemps.
 
 :::exemple
-Trois stations attendent la fin de la même trame. Que se passe-t-il dans la tranche suivante ?
+Trois stations attendent la fin de la même trame. Que se passe-t-il dans le slot suivant ?
 
 - **1-persistant** : les trois émettent. Collision dans 100 % des cas.
 - **p-persistant avec p = 1/3** : une station donnée émet (1/3) et les deux autres se taisent (2/3 × 2/3). Chacune des trois peut être la seule à émettre, donc on multiplie par 3 : 3 × 1/3 × (2/3)² = 4/9, soit **44 %** de succès. Aucune n'émet dans (2/3)³ ≈ 30 % des cas. Il reste environ **26 %** de collisions.
@@ -72,19 +72,19 @@ Trois stations attendent la fin de la même trame. Que se passe-t-il dans la tra
 
 ## CSMA/CD : écouter aussi pendant l'émission
 
-Une collision est inévitable de temps en temps. Autant s'en rendre compte vite. Avec CSMA/CD, la station compare ce qu'elle entend à ce qu'elle émet. Si les deux diffèrent, elle **s'arrête tout de suite**, puis envoie un court signal de brouillage (*jam*) pour que toutes les stations remarquent la collision.
+Une collision est inévitable de temps en temps. Autant s'en rendre compte vite. Avec CSMA/CD, la station compare ce qu'elle entend à ce qu'elle émet. Si les deux diffèrent, elle **s'arrête tout de suite**, puis envoie un court signal, le **jam** (signal de brouillage), pour que toutes les stations remarquent la collision.
 
 ```temps
 titre: La même collision, vue par Alice
 axe: 0..20 µs
 Sans arrêt : 0-20 Trame perdue, jusqu'au bout x :: Sans détection, Alice continue sa trame abîmée. Le dessin s'arrête à 20 µs, mais une trame de 1500 octets durerait 1200 µs à 10 Mbit/s.
-Avec arrêt : 0-8 Trame x | 8-11.2 jam x :: Le signal de Chloé arrive à 8 µs. Alice s'arrête et envoie 32 bits de brouillage, soit 3,2 µs (case « jam »). Elle se tait après **11 µs** environ, au lieu de 1200. Le canal redevient libre quelques microsecondes plus tard, quand les derniers signaux ont fini de se propager.
+Avec arrêt : 0-8 Trame x | 8-11.2 jam x :: Le signal de Chloé arrive à 8 µs. Alice s'arrête et envoie un jam de 32 bits, soit 3,2 µs. Elle se tait après **11 µs** environ, au lieu de 1200. Le canal redevient libre quelques microsecondes plus tard, quand les derniers signaux ont fini de se propager.
 ```
 
 Il faut pour cela émettre et écouter en même temps. C'est facile sur un câble, difficile en radio : le signal que l'on émet couvre tous les autres.
 
 :::piege
-« Le canal est libre, donc ma trame passera. » L'écoute renseigne sur le canal **autour de l'émetteur**, pas autour du **récepteur**. Sur un câble, la différence dure quelques microsecondes. En Wi-Fi, elle peut être permanente : c'est le problème de la station cachée.
+« Le canal est libre, donc ma trame passera. » L'écoute renseigne sur le canal **autour de l'émetteur**, pas autour du **récepteur**. Sur un câble, la différence dure quelques microsecondes. En Wi-Fi, elle peut être permanente : c'est le problème de la **hidden station** (station cachée).
 :::
 
 ## À retenir
@@ -103,7 +103,7 @@ Il faut pour cela émettre et écouter en même temps. C'est facile sur un câbl
 ! En 1-persistant, toutes les stations en attente guettent la fin de la trame et partent ensemble dès la libération : elles se heurtent. En non persistant, chacune revient écouter après un délai aléatoire différent. Les collisions sont plus rares et le canal est mieux utilisé, mais chaque station attend davantage, parfois devant un canal libre.
 
 ? Une trame dure 1200 µs. Qu'apporte la détection de collision quand une collision survient au tout début ?
-! Sans détection, la station émet la trame abîmée jusqu'au bout, et le canal est perdu pendant 1200 µs. Avec CSMA/CD, elle s'arrête dès qu'elle remarque la collision et envoie un court brouillage. Le canal n'est perdu que quelques microsecondes, puis redevient disponible.
+! Sans détection, la station émet la trame abîmée jusqu'au bout, et le canal est perdu pendant 1200 µs. Avec CSMA/CD, elle s'arrête dès qu'elle remarque la collision et envoie un court jam. Le canal n'est perdu que quelques microsecondes, puis redevient disponible.
 
 ? Pourquoi l'écoute du canal devient-elle moins utile quand la distance augmente ?
 ! La station entend toujours l'état du canal avec un retard égal au délai de propagation. Plus ce retard est grand par rapport à la durée d'une trame, plus il est probable qu'une autre trame soit déjà partie sans être encore perceptible. L'information obtenue est trop ancienne pour être fiable.

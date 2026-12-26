@@ -1,13 +1,13 @@
 <!-- avancé -->
-# Anneau à jeton (IEEE 802.5)
+# Token Ring (IEEE 802.5)
 
-**Un jeton circule de station en station. Seule celle qui le détient peut émettre : il n'y a donc jamais de collision, et l'attente est bornée.**
+**Dans un réseau Token Ring (anneau à jeton), un jeton circule de station en station. Seule celle qui le détient peut émettre : il n'y a donc jamais de collision, et l'attente est bornée.**
 
 :::situation
 Une usine relie 50 machines. Chacune doit envoyer ses mesures régulièrement, et aucune ne doit attendre plus d'une demi-seconde. Avec Ethernet partagé, l'attente dépend du hasard : une station malchanceuse peut enchaîner les collisions. Peut-on garantir à chacune que son tour viendra, et à quel moment au plus tard ?
 :::
 
-L'anneau à jeton a surtout servi dans les années 1980 et 1990. L'Ethernet à commutateurs l'a remplacé. On l'étudie encore, car il montre comment garantir un temps d'attente maximal.
+Token Ring a surtout servi dans les années 1980 et 1990. Ethernet, avec ses switches (commutateurs), l'a remplacé. On l'étudie encore, car il montre comment garantir un temps d'attente maximal.
 
 ## Les mots à connaître
 
@@ -51,9 +51,9 @@ Le jeton est un TDMA qui **saute les stations muettes**.
 
 ```temps
 titre: Ali et Léo ont deux trames, Béa et Dan n'ont rien
-axe: 0..8 tranches
-TDMA : 0-1 Ali! | 1-2 vide_ | 2-3 Léo! | 3-4 vide_ | 4-5 Ali! | 5-6 vide_ | 6-7 Léo! | 7-8 vide_ :: Chaque station garde sa tranche. Celles de Béa et de Dan restent vides : la quatrième trame ne se termine qu'après 7 tranches.
-Jeton : 0-1 Ali! | 1.2-2.2 Léo! | 2.4-3.4 Ali! | 3.6-4.6 Léo! :: Béa et Dan passent le jeton aussitôt. Il ne reste entre les trames que le temps de le transmettre : tout est fini en moins de 5 tranches.
+axe: 0..8 slots
+TDMA : 0-1 Ali! | 1-2 vide_ | 2-3 Léo! | 3-4 vide_ | 4-5 Ali! | 5-6 vide_ | 6-7 Léo! | 7-8 vide_ :: Chaque station garde son slot (tranche de temps). Ceux de Béa et de Dan restent vides : la quatrième trame ne se termine qu'après 7 slots.
+Jeton : 0-1 Ali! | 1.2-2.2 Léo! | 2.4-3.4 Ali! | 3.6-4.6 Léo! :: Béa et Dan passent le jeton aussitôt. Il ne reste entre les trames que le temps de le transmettre : tout est fini en moins de 5 slots.
 ```
 
 :::exemple
@@ -105,7 +105,7 @@ La perte du jeton ou une rupture de l'anneau bloquent aussi tout le monde. Si au
 Contre les ruptures, certains réseaux, comme FDDI, ont un **anneau double**. Les deux stations voisines de la coupure renvoient les trames par le second anneau, et la boucle est refermée.
 
 :::piege
-« Sans collision, l'anneau à jeton est toujours meilleur. » À faible charge, c'est l'inverse. Une station seule à parler doit attendre le passage du jeton, même si l'anneau est vide. Sur Ethernet partagé, elle émet aussitôt.
+« Sans collision, Token Ring est toujours meilleur. » À faible charge, c'est l'inverse. Une station seule à parler doit attendre le passage du jeton, même si l'anneau est vide. Sur Ethernet partagé, elle émet aussitôt.
 :::
 
 ## À retenir
@@ -120,11 +120,11 @@ Contre les ruptures, certains réseaux, comme FDDI, ont un **anneau double**. Le
 ? Une trame fait le tour de l'anneau. À quoi sert son bit M ?
 ! Il sert à repérer une trame orpheline, que son émetteur n'a pas retirée. Le moniteur actif met M à 1 au premier passage. En temps normal, la trame est retirée avant de revenir devant lui. S'il la revoit avec M à 1, elle a donc fait un tour de trop : il la supprime, sinon elle occuperait l'anneau pour toujours.
 
-? Sur un anneau à jeton, le destinataire n'envoie pas de message de réponse. Comment l'émetteur sait-il que sa trame a été copiée ?
+? En Token Ring, le destinataire n'envoie pas de message de réponse. Comment l'émetteur sait-il que sa trame a été copiée ?
 ! La trame continue son tour après le destinataire et revient à l'émetteur. Au passage, le destinataire a modifié deux bits : le bit A signale qu'il a reconnu son adresse, et le bit C qu'il a copié la trame. L'émetteur les lit avant de retirer la trame. Si le bit A vaut 1 et le bit C vaut 0, le destinataire est présent mais n'a pas pu copier.
 
-? Dans quel cas l'anneau à jeton est-il moins bon qu'Ethernet partagé, et dans quel cas est-il meilleur ?
+? Dans quel cas Token Ring est-il moins bon qu'Ethernet partagé, et dans quel cas est-il meilleur ?
 ! Il est moins bon à faible charge : une station seule doit attendre le jeton alors que personne ne parle, tandis qu'Ethernet émettrait aussitôt. Il est meilleur à forte charge : aucune collision ne gaspille le canal, et chaque station est sûre de recevoir le jeton après un temps limité.
 
 ? Pourquoi dit-on que le jeton est un TDMA qui saute les stations muettes ?
-! Dans les deux cas, les stations parlent chacune à leur tour, sans collision. Mais TDMA réserve une tranche fixe, perdue si la station n'a rien à dire. Avec le jeton, une station sans données le passe aussitôt à la suivante. Le temps qu'elle n'utilise pas profite donc aux autres.
+! Dans les deux cas, les stations parlent chacune à leur tour, sans collision. Mais TDMA réserve un slot fixe, perdu si la station n'a rien à dire. Avec le jeton, une station sans données le passe aussitôt à la suivante. Le temps qu'elle n'utilise pas profite donc aux autres.

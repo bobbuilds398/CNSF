@@ -15,13 +15,13 @@ Une boutique vend des lampes en ligne. Son serveur web doit être ouvert au mond
 
 ## Deux sortes de pare-feu
 
-Un simple filtre juge chaque paquet **séparément**, d'après ses adresses et ses ports. Un pare-feu à états (*stateful*) **se souvient** des connexions. Il reconnaît donc une réponse attendue.
+Un simple filtre juge chaque paquet **séparément**, d'après ses adresses et ses ports. Un pare-feu **stateful** (à états) **se souvient** des connexions. Il reconnaît donc une réponse attendue.
 
 ```echange
-titre: Un pare-feu à états suit les connexions
+titre: Un pare-feu stateful suit les connexions
 acteurs: Poste interne | Pare-feu | Internet
 Poste interne > Pare-feu : SYN :: Un poste ouvre une connexion vers le site 203.0.113.9. La politique l'autorise.
-Pare-feu = note la connexion :: Il retient les deux adresses et les deux ports dans sa table d'états.
+Pare-feu = note la connexion :: Il retient les deux adresses et les deux ports dans sa table de connexions.
 Pare-feu > Internet : SYN transmis :: Le paquet continue sa route.
 Internet > Pare-feu : SYN et ACK :: Une réponse arrive de 203.0.113.9.
 Pare-feu > Poste interne : attendu, transmis :: Elle correspond à une connexion notée. Elle passe, sans règle spéciale.
@@ -35,7 +35,7 @@ titre: Ce que voit chaque pare-feu
 - Un paquet à la fois
 - Il juge les adresses et les ports
 - Une fausse réponse bien écrite peut passer
-# À états
+# Pare-feu stateful
 - La connexion entière
 - Il admet les réponses attendues
 - Il admet aussi les nouvelles connexions autorisées
@@ -73,7 +73,7 @@ On peut utiliser deux pare-feu, ou un seul équipement avec trois connexions : I
 | Interne vers DMZ | Seulement ce qui est nécessaire |
 | Interne vers Internet | De préférence par un proxy de la DMZ |
 
-Ces règles parlent de qui **ouvre** la connexion. Une fois qu'elle est ouverte dans le sens permis, les réponses reviennent normalement, grâce au suivi des états.
+Ces règles parlent de qui **ouvre** la connexion. Une fois qu'elle est ouverte dans le sens permis, les réponses reviennent normalement, grâce au suivi des connexions.
 
 :::analogie
 Pense au guichet d'une banque. Le public entre dans le hall, mais le coffre est derrière une autre porte. C'est un employé qui sort du coffre pour apporter quelque chose au hall. Le hall, lui, n'a pas la clé du coffre.
@@ -117,7 +117,7 @@ Autre confusion : un NAT n'est pas un pare-feu. Il traduit des adresses pour par
 ## À retenir
 
 - La DMZ accueille ce qui doit être joignable depuis Internet, **pas** les données sensibles.
-- Un pare-feu à états suit les connexions et reconnaît les réponses attendues.
+- Un pare-feu stateful suit les connexions et reconnaît les réponses attendues.
 - La règle centrale : la DMZ n'ouvre pas de connexion vers l'intérieur.
 - L'intérieur pousse le contenu et vient chercher les données.
 - La « DMZ » d'une box et un NAT ne remplacent pas un pare-feu.
@@ -130,8 +130,8 @@ Autre confusion : un NAT n'est pas un pare-feu. Il traduit des adresses pour par
 ? Le site doit transmettre ses commandes au réseau interne. Pourquoi ne pas lui permettre d'écrire directement dans la base ?
 ! Si le site est compromis, l'attaquant utilise le même accès et atteint la base. Il vaut mieux qu'une machine interne vienne chercher les commandes à intervalles réguliers. Aucune connexion ne part alors de la DMZ vers l'intérieur.
 
-? Un paquet arrive d'Internet et ressemble à une réponse. Comment un pare-feu à états décide-t-il, et que ferait un simple filtre ?
-! Le pare-feu à états cherche dans sa table une connexion ouverte avec ces adresses et ces ports. S'il n'en trouve pas, et si aucune règle n'autorise ce paquet, il le jette. Un simple filtre ne connaît pas le passé : il juge seulement les adresses et les ports, et peut donc laisser passer une fausse réponse.
+? Un paquet arrive d'Internet et ressemble à une réponse. Comment un pare-feu stateful décide-t-il, et que ferait un simple filtre ?
+! Le pare-feu stateful cherche dans sa table une connexion ouverte avec ces adresses et ces ports. S'il n'en trouve pas, et si aucune règle n'autorise ce paquet, il le jette. Un simple filtre ne connaît pas le passé : il juge seulement les adresses et les ports, et peut donc laisser passer une fausse réponse.
 
 ? Pourquoi surveiller aussi le trafic qui sort de la DMZ ?
 ! Un serveur web répond normalement à des demandes. S'il ouvre lui-même des connexions inhabituelles, un attaquant le contrôle peut-être et cherche à envoyer des données ailleurs. Filtrer et surveiller les sorties permet de le remarquer et de limiter les dégâts.

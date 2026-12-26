@@ -32,7 +32,7 @@
     "source": "RFC 6598, sections 1 et 7",
     "level": "avance",
     "options": [
-      "À la diffusion d'un même flux vers un groupe de machines",
+      "À l'envoi d'un même flux vers un groupe de machines",
       "À l'adressage interne des réseaux domestiques, comme 192.168.0.0/16",
       "À la rédaction d'exemples dans les documentations techniques",
       "À l'adressage entre un opérateur et ses abonnés, derrière un CGN"
@@ -41,7 +41,7 @@
       3
     ],
     "options_explanations": [
-      "Faux : c'est le rôle du bloc 224.0.0.0/4.",
+      "Faux : c'est le multicast (multidiffusion), avec le bloc 224.0.0.0/4.",
       "Faux : les blocs privés de la RFC 1918 suffisent pour cela.",
       "Faux : d'autres blocs sont réservés à cet usage, comme 192.0.2.0/24.",
       "Juste : ce bloc évite les conflits avec les adresses privées des abonnés."
@@ -100,7 +100,7 @@
     "category": "ip",
     "theme": "NAPT",
     "question": "Une machine d'un réseau privé a contacté un serveur d'Internet à travers un routeur NAPT. La réponse arrive sur le routeur. Quels champs remplace-t-il ?",
-    "explanation": "À l'aller, on traduit la source. Au retour, on traduit la destination. Les sommes de contrôle sont recalculées à chaque fois.",
+    "explanation": "À l'aller, on traduit la source. Au retour, on traduit la destination. Les checksums (sommes de contrôle) sont recalculés à chaque fois.",
     "source": "RFC 3022, sections 2.2 et 4.1",
     "level": "avance",
     "options": [
@@ -124,7 +124,7 @@
     "category": "ip",
     "theme": "NAPT",
     "question": "Un réseau privé accède à Internet à travers un NAPT, avec une seule adresse publique. Quelles en sont des conséquences directes ?",
-    "explanation": "Le NAPT introduit un état dans le réseau et rompt l'adressage de bout en bout.",
+    "explanation": "Le NAPT introduit un état dans le réseau et rompt l'adressage end-to-end (de bout en bout).",
     "source": "RFC 2993, sections 6 et 7.1",
     "level": "avance",
     "options": [
@@ -172,7 +172,7 @@
     "id": "ip-08",
     "category": "ip",
     "theme": "Traversée de NAT",
-    "question": "Deux machines placées derrière des NAT veulent communiquer directement en UDP, par perçage (hole punching). Quel comportement des NAT leur facilite la tâche ?",
+    "question": "Deux machines placées derrière des NAT veulent communiquer directement en UDP, par hole punching (perçage). Quel comportement des NAT leur facilite la tâche ?",
     "explanation": "La RFC 4787 exige une correspondance indépendante de la destination. Sans elle, il faut souvent un relais.",
     "source": "RFC 4787, section 4.1, première exigence",
     "level": "avance",
@@ -212,15 +212,15 @@
     "options_explanations": [
       "Faux : c'est le contrôle d'accès au médium.",
       "Juste : c'est sa raison d'être.",
-      "Faux : c'est le contrôle de congestion, assuré par le transport.",
+      "Faux : c'est le congestion control (contrôle de congestion), assuré par le transport.",
       "Faux : TCP s'en charge, dans la machine de destination."
     ]
   },
   {
     "id": "ip-16",
     "category": "ip",
-    "theme": "Service au mieux",
-    "question": "Le service d'IP est dit « au mieux » (best effort). Qu'est-ce que cela autorise ?",
+    "theme": "Service best effort",
+    "question": "Le service d'IP est dit « best effort » (au mieux). Qu'est-ce que cela autorise ?",
     "explanation": "Une application qui a besoin de fiabilité utilise un transport qui la fournit, comme TCP.",
     "source": "RFC 1812, sections 2.2.1 et 5.3.6",
     "level": "base",
@@ -237,7 +237,7 @@
     "options_explanations": [
       "Juste : ils peuvent suivre des chemins différents.",
       "Faux : le TTL borne le nombre de sauts.",
-      "Faux : la charge utile n'est pas à lui.",
+      "Faux : le payload (charge utile) n'est pas à lui.",
       "Juste : IP ne promet pas la livraison."
     ]
   },
@@ -293,7 +293,7 @@
     "id": "ip-19",
     "category": "ip",
     "theme": "En-tête IP",
-    "question": "L'en-tête d'un paquet IPv4 contient une somme de contrôle. Que protège-t-elle ?",
+    "question": "L'en-tête d'un paquet IPv4 contient un checksum (somme de contrôle). Que protège-t-il ?",
     "explanation": "Un en-tête corrompu fait jeter le paquet. IPv6 a supprimé ce champ pour alléger le travail des routeurs.",
     "source": "RFC 791, section 3.1 ; RFC 1812, section 5.2.2",
     "level": "avance",
@@ -309,7 +309,7 @@
     "options_explanations": [
       "Faux : la protection des données est laissée aux autres couches.",
       "Faux : IP ne contrôle pas ce qu'il transporte.",
-      "Juste : elle est recalculée à chaque saut, car le TTL change.",
+      "Juste : il est recalculé à chaque saut, car le TTL change.",
       "Faux : tous les champs de l'en-tête sont couverts."
     ]
   },
@@ -364,9 +364,9 @@
   {
     "id": "ip-22",
     "category": "ip",
-    "theme": "Plus long préfixe",
-    "question": "Un ordinateur possède cette table de routage. La passerelle est le prochain saut. L'interface est la sortie utilisée : eth0 est la carte réseau, tun0 est un tunnel. Quelle ligne sert pour un paquet envoyé à 8.8.8.8 ?",
-    "explanation": "Quand plusieurs lignes correspondent, le préfixe le plus long l'emporte. L'ordre des lignes ne compte pas.",
+    "theme": "Longest prefix match",
+    "question": "Un ordinateur possède cette table de routage. La passerelle est le next hop (prochain saut). L'interface est la sortie utilisée : eth0 est la carte réseau, tun0 est un tunnel. Quelle ligne sert pour un paquet envoyé à 8.8.8.8 ?",
+    "explanation": "Quand plusieurs lignes correspondent, la plus précise l'emporte : c'est le longest prefix match (plus long préfixe). L'ordre des lignes ne compte pas.",
     "source": "RFC 1812, section 5.2.4.3",
     "level": "base",
     "code": "Ligne Destination     Passerelle   Interface\n1     0.0.0.0/0       192.168.1.1  eth0\n2     0.0.0.0/1       10.8.0.1     tun0\n3     128.0.0.0/1     10.8.0.1     tun0\n4     192.168.1.0/24  directe      eth0\n5     203.0.113.9/32  192.168.1.1  eth0",
@@ -389,8 +389,8 @@
   {
     "id": "ip-23",
     "category": "ip",
-    "theme": "Plus long préfixe",
-    "question": "Un ordinateur connecté à un VPN possède cette table de routage. La passerelle est le prochain saut. eth0 est la carte réseau, tun0 est le tunnel VPN, et 203.0.113.9 est l'adresse du serveur VPN. À quoi sert la ligne 5 ?",
+    "theme": "Longest prefix match",
+    "question": "Un ordinateur connecté à un VPN possède cette table de routage. La passerelle est le next hop (prochain saut). eth0 est la carte réseau, tun0 est le tunnel VPN, et 203.0.113.9 est l'adresse du serveur VPN. À quoi sert la ligne 5 ?",
     "explanation": "Un /32 désigne une seule adresse et l'emporte sur toutes les autres lignes.",
     "source": "RFC 1812, section 5.2.4.3",
     "level": "avance",
@@ -414,9 +414,9 @@
   {
     "id": "ip-24",
     "category": "ip",
-    "theme": "Table d'acheminement",
+    "theme": "RIB et FIB",
     "question": "Un routeur garde ses routes dans deux tables, la RIB et la FIB. Quelle est la différence entre elles ?",
-    "explanation": "Le protocole de routage remplit la RIB. Les meilleures routes sont copiées dans la FIB, faite pour une lecture rapide.",
+    "explanation": "Le protocole de routage remplit la RIB. Les meilleures routes sont copiées dans la FIB, faite pour le forwarding (acheminement), donc pour une lecture rapide.",
     "source": "RFC 3222, section 5.3",
     "level": "avance",
     "options": [
@@ -438,8 +438,8 @@
   {
     "id": "ip-25",
     "category": "ip",
-    "theme": "Circuits et paquets",
-    "question": "Le téléphone classique ouvre un circuit pour chaque appel. IP, lui, envoie des datagrammes. Qu'est-ce qui caractérise la méthode d'IP ?",
+    "theme": "Circuit switching et packet switching",
+    "question": "Le téléphone classique utilise le circuit switching (commutation de circuits) : il ouvre un circuit pour chaque appel. IP utilise le packet switching (commutation de paquets) : il envoie des datagrammes. Qu'est-ce qui caractérise la méthode d'IP ?",
     "explanation": "Un circuit garantit une capacité, mais il faut l'établir et elle est perdue pendant les silences.",
     "source": "RFC 1812, section 2.2 ; P. Baran, On Distributed Communications: I. Introduction to Distributed Communications Networks, RAND, mémorandum 3420, 1964",
     "level": "base",
@@ -465,14 +465,14 @@
     "category": "ip",
     "theme": "MPLS",
     "question": "Dans un réseau MPLS, à l'intérieur du domaine, que lit un routeur pour relayer un paquet ?",
-    "explanation": "À l'entrée, un LER classe le paquet et pose l'étiquette. À l'intérieur, les LSR suivent les étiquettes.",
+    "explanation": "À l'entrée, un LER classe le paquet et pose le label. À l'intérieur, les LSR suivent les labels.",
     "source": "RFC 3031, sections 2.1 et 3.13",
     "level": "avance",
     "options": [
       "Le numéro de port de destination, pour deviner l'application",
       "La liste complète des routeurs, inscrite par la machine émettrice",
       "L'adresse IP de destination, comparée à toute sa table de routage",
-      "L'étiquette d'arrivée, qu'il remplace par celle du lien suivant"
+      "Le label (étiquette) d'arrivée, qu'il remplace par celui du lien suivant"
     ],
     "answers": [
       3
@@ -481,22 +481,22 @@
       "Faux : il n'est pas consulté par ces routeurs.",
       "Faux : la machine émettrice ne connaît pas ces routeurs. C'est l'opérateur qui prépare le chemin.",
       "Faux : MPLS évite cette recherche à chaque saut.",
-      "Juste : c'est l'échange d'étiquettes."
+      "Juste : c'est l'échange de labels."
     ]
   },
   {
     "id": "ip-27",
     "category": "ip",
     "theme": "MPLS",
-    "question": "Dans un réseau MPLS, chaque paquet porte une étiquette que les routeurs lisent. Pourquoi cette étiquette n'a-t-elle de sens qu'entre deux routeurs voisins ?",
-    "explanation": "Une étiquette unique dans tout le réseau demanderait une vue globale et un champ plus long.",
+    "question": "Dans un réseau MPLS, chaque paquet porte un label (étiquette) que les routeurs lisent. Pourquoi ce label n'a-t-il de sens qu'entre deux routeurs voisins ?",
+    "explanation": "Un label unique dans tout le réseau demanderait une vue globale et un champ plus long.",
     "source": "RFC 3031, sections 3.1 et 3.14",
     "level": "avance",
     "options": [
-      "Deux routeurs voisins peuvent alors la choisir sans coordination globale",
-      "Elle est chiffrée avec une clé propre à chaque paire de routeurs",
-      "Elle s'use à chaque saut et doit être remplacée après quelques liens",
-      "Elle contient l'adresse MAC du voisin, qui change à chaque lien"
+      "Deux routeurs voisins peuvent alors le choisir sans coordination globale",
+      "Il est chiffré avec une clé propre à chaque paire de routeurs",
+      "Il s'use à chaque saut et doit être remplacé après quelques liens",
+      "Il contient l'adresse MAC du voisin, qui change à chaque lien"
     ],
     "answers": [
       0
@@ -504,8 +504,8 @@
     "options_explanations": [
       "Juste : le même numéro peut resservir ailleurs.",
       "Faux : MPLS ne chiffre rien.",
-      "Faux : elle est remplacée à chaque saut, par principe.",
-      "Faux : une étiquette est un simple numéro."
+      "Faux : il est remplacé à chaque saut, par principe.",
+      "Faux : un label est un simple numéro."
     ]
   },
   {
@@ -530,7 +530,7 @@
     ],
     "options_explanations": [
       "Faux : ce routeur s'appelle un LER.",
-      "Juste : ils suivent le même chemin et reçoivent la même étiquette.",
+      "Juste : ils suivent le même chemin et reçoivent le même label (étiquette).",
       "Faux : une FEC décrit un trafic, pas un chemin de secours.",
       "Faux : c'est l'autre sens du sigle, en théorie des codes."
     ]
@@ -588,7 +588,7 @@
     "category": "ip",
     "theme": "NAPT",
     "question": "Un appel arrive d'Internet vers un téléphone placé derrière un NAPT, sans échange préalable. Que se passe-t-il ?",
-    "explanation": "On peut ajouter une ligne fixe, la redirection de port. Cette protection apparente ne remplace pas un pare-feu.",
+    "explanation": "On peut ajouter une ligne fixe, la redirection de port (port forwarding). Cette protection apparente ne remplace pas un pare-feu.",
     "source": "RFC 2663, section 9 ; RFC 4787, section 5",
     "level": "base",
     "options": [
@@ -601,7 +601,7 @@
       3
     ],
     "options_explanations": [
-      "Faux : il ne diffuse pas ce qu'il ne sait pas placer.",
+      "Faux : il n'envoie pas en broadcast (diffusion) ce qu'il ne sait pas placer.",
       "Faux : aucun mécanisme de ce type n'existe.",
       "Faux : il se fie à sa table, pas à l'activité récente.",
       "Juste : les lignes de la table sont créées par le trafic sortant."

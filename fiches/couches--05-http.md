@@ -56,7 +56,7 @@ Corps : 1256 octets de page :: Le contenu. Il peut être du texte, une image, ou
 
 ## Une requête n'a pas de mémoire
 
-**GET** demande une page. **POST** envoie des données, par exemple un formulaire. Chaque requête est indépendante : HTTP ne garde aucun souvenir de la précédente. On dit qu'il est **sans état**. Pour te reconnaître, un site utilise des **cookies** : de petites valeurs qu'il confie au navigateur, et que celui-ci renvoie à chaque requête.
+**GET** demande une page. **POST** envoie des données, par exemple un formulaire. Chaque requête est indépendante : HTTP ne garde aucun souvenir de la précédente. On dit qu'il est **stateless** (sans état). Pour te reconnaître, un site utilise des **cookies** : de petites valeurs qu'il confie au navigateur, et que celui-ci renvoie à chaque requête.
 
 En version 1.1, une même connexion TCP peut servir à plusieurs requêtes, l'une après l'autre.
 

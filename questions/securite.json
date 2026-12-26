@@ -53,23 +53,23 @@
     "category": "securite",
     "theme": "Configuration du réseau",
     "question": "Un attaquant branche un faux serveur DHCP sur une prise du réseau de l'entreprise. Quelle mesure le bloque ?",
-    "explanation": "Le commutateur connaît le port du vrai serveur. Il jette les offres venues d'ailleurs.",
+    "explanation": "Le switch connaît le port du vrai serveur. Il jette les offres venues d'ailleurs.",
     "source": "RFC 7513 ; documentation Cisco IOS, DHCP Snooping",
     "level": "avance",
     "no_expand": [
       "IOS"
     ],
     "options": [
-      "N'accepter les offres DHCP que sur les ports désignés du commutateur",
+      "N'accepter les offres DHCP que sur les ports désignés du switch (commutateur)",
       "Allonger la durée des baux distribués par le vrai serveur",
       "Chiffrer les réponses du résolveur DNS avec TLS",
-      "Interdire toute diffusion sur tous les ports du commutateur"
+      "Interdire tout broadcast (diffusion) sur tous les ports du switch"
     ],
     "answers": [
       0
     ],
     "options_explanations": [
-      "Juste : c'est la surveillance DHCP (DHCP snooping).",
+      "Juste : c'est le DHCP snooping (surveillance DHCP).",
       "Faux : un nouvel arrivant peut toujours être trompé.",
       "Faux : l'attaque a lieu avant, au moment de la configuration.",
       "Faux : cela casserait DHCP et d'autres services légitimes."
@@ -103,7 +103,7 @@
     "id": "atk-05",
     "category": "securite",
     "theme": "Attaques sur TCP",
-    "question": "Un segment TCP peut porter le drapeau RST. Hors de toute attaque, à quoi sert-il ?",
+    "question": "Un segment TCP peut porter le flag (drapeau) RST. Hors de toute attaque, à quoi sert-il ?",
     "explanation": "Un RST accepté ferme la connexion aussitôt, sans attendre les données en route.",
     "source": "RFC 5961, section 1 ; RFC 9293, section 3.5.2",
     "level": "avance",
@@ -167,7 +167,7 @@
     "options_explanations": [
       "Faux : les données sont chiffrées.",
       "Faux : le navigateur affiche un avertissement.",
-      "Juste : TLS protège les données transportées, pas l'en-tête TCP, où se trouve le drapeau RST.",
+      "Juste : TLS protège les données transportées, pas l'en-tête TCP, où se trouve le flag (drapeau) RST.",
       "Faux : une donnée altérée est détectée et rejetée."
     ]
   },
@@ -199,8 +199,8 @@
     "id": "atk-09",
     "category": "securite",
     "theme": "Lien local",
-    "question": "Que cherche un attaquant qui envoie des milliers de fausses adresses MAC à un commutateur ?",
-    "explanation": "Une destination absente de la table est envoyée partout. Limiter le nombre d'adresses par port bloque l'attaque.",
+    "question": "Que cherche un attaquant qui envoie des milliers de fausses adresses MAC à un switch (commutateur) ?",
+    "explanation": "Une destination absente de la table est envoyée partout. Cette attaque s'appelle MAC flooding (inondation d'adresses MAC). La port security, qui limite le nombre d'adresses par port, bloque l'attaque.",
     "source": "IEEE 802.1D-2004, article 7.9 ; documentation Cisco IOS, Port Security",
     "level": "base",
     "no_expand": [
@@ -209,7 +209,7 @@
     "options": [
       "Remplir sa table pour que les trames partent sur tous les ports",
       "Remplacer l'adresse MAC du routeur sur chaque machine",
-      "Faire redémarrer le commutateur sans configuration",
+      "Faire redémarrer le switch sans configuration",
       "Épuiser les adresses IP du serveur DHCP"
     ],
     "answers": [
@@ -217,7 +217,7 @@
     ],
     "options_explanations": [
       "Juste : il peut alors observer le trafic des autres.",
-      "Faux : c'est l'empoisonnement ARP.",
+      "Faux : c'est l'ARP spoofing (empoisonnement ARP).",
       "Faux : la configuration n'est pas effacée par cette attaque.",
       "Faux : c'est une autre attaque, avec de fausses demandes de bail."
     ]
@@ -226,14 +226,14 @@
     "id": "atk-10",
     "category": "securite",
     "theme": "Lien local",
-    "question": "Sur un réseau local, un attaquant se fait passer pour le routeur en envoyant de fausses réponses ARP. Pourquoi cet empoisonnement ARP fonctionne-t-il ?",
-    "explanation": "Un commutateur peut comparer les réponses ARP aux baux DHCP connus, et jeter les fausses.",
+    "question": "Sur un réseau local, un attaquant se fait passer pour le routeur en envoyant de fausses réponses ARP. Pourquoi cet ARP spoofing (empoisonnement ARP) fonctionne-t-il ?",
+    "explanation": "Un switch (commutateur) peut comparer les réponses ARP aux baux DHCP connus, et jeter les fausses.",
     "source": "RFC 826 ; RFC 5227, section 5",
     "level": "base",
     "options": [
       "Une machine accepte n'importe quelle réponse du DNS",
       "Une machine garde ses réponses ARP sans limite de temps",
-      "Une machine diffuse son mot de passe à chaque requête ARP",
+      "Une machine envoie son mot de passe à chaque requête ARP",
       "Une machine croit les réponses ARP sans pouvoir les vérifier"
     ],
     "answers": [
@@ -274,47 +274,47 @@
     "id": "atk-12",
     "category": "securite",
     "theme": "VLAN",
-    "question": "Deux machines sont sur le même commutateur, mais dans des VLAN différents. Comment communiquent-elles ?",
+    "question": "Deux machines sont sur le même switch (commutateur), mais dans des VLAN différents. Comment communiquent-elles ?",
     "explanation": "Ce passage obligé permet de filtrer le trafic, par exemple entre les invités et les serveurs.",
     "source": "IEEE 802.1Q-2022 ; RFC 1812, section 2.2.3",
     "level": "base",
     "options": [
       "En passant par un routeur",
-      "Par diffusion, reçue par tous les VLAN",
+      "En broadcast, reçu par tous les VLAN",
       "Elles ne peuvent pas communiquer",
-      "Directement, car le commutateur est le même"
+      "Directement, car le switch est le même"
     ],
     "answers": [
       0
     ],
     "options_explanations": [
       "Juste : chaque VLAN se comporte comme un réseau local séparé.",
-      "Faux : une diffusion reste dans son VLAN.",
+      "Faux : un broadcast (diffusion) reste dans son VLAN.",
       "Faux : c'est possible si un routeur l'autorise.",
-      "Faux : le commutateur isole justement les VLAN."
+      "Faux : le switch isole justement les VLAN."
     ]
   },
   {
     "id": "atk-13",
     "category": "securite",
     "theme": "VLAN",
-    "question": "Un lien relie deux commutateurs et transporte plusieurs VLAN. Comment le second sait-il à quel VLAN appartient une trame ?",
+    "question": "Un lien relie deux switches (commutateurs) et transporte plusieurs VLAN. Comment le second sait-il à quel VLAN appartient une trame ?",
     "explanation": "Un tel lien est souvent appelé « trunk ». Avec 12 bits, on peut numéroter 4094 VLAN utilisables.",
     "source": "IEEE 802.1Q-2022, article 9.6",
     "level": "avance",
     "options": [
       "L'adresse IP source de la trame désigne le VLAN",
-      "Une étiquette de 4 octets, ajoutée à la trame, donne le numéro du VLAN",
-      "Chaque VLAN utilise son propre câble entre les commutateurs",
+      "Un tag de 4 octets, ajouté à la trame, donne le numéro du VLAN",
+      "Chaque VLAN utilise son propre câble entre les switches",
       "L'adresse MAC de destination contient le numéro du VLAN"
     ],
     "answers": [
       1
     ],
     "options_explanations": [
-      "Faux : un commutateur n'a pas besoin de lire l'adresse IP.",
-      "Juste : ce numéro occupe 12 bits.",
-      "Faux : l'étiquette évite justement cela.",
+      "Faux : un switch n'a pas besoin de lire l'adresse IP.",
+      "Juste : dans ce tag (étiquette), le numéro occupe 12 bits.",
+      "Faux : le tag évite justement cela.",
       "Faux : une adresse MAC désigne une carte réseau. Elle ne contient aucun numéro de VLAN."
     ]
   },
@@ -411,7 +411,7 @@
       3
     ],
     "options_explanations": [
-      "Faux : n'importe qui peut diffuser ce nom.",
+      "Faux : n'importe qui peut donner ce nom à son Wi-Fi.",
       "Faux : une copie peut être identique à l'original.",
       "Faux : il peut installer un résolveur ou une autorité malveillants.",
       "Juste : une erreur du VPN peut signaler une attaque."
@@ -475,7 +475,7 @@
     "id": "atk-20",
     "category": "securite",
     "theme": "DMZ",
-    "question": "Qu'est-ce qui distingue un pare-feu à états d'un simple filtre de paquets ?",
+    "question": "Qu'est-ce qui distingue un pare-feu stateful (à états) d'un simple filtre de paquets ?",
     "explanation": "Un simple filtre juge chaque paquet séparément, d'après ses adresses et ses ports.",
     "source": "NIST SP 800-41 rev. 1, section 2.1.2",
     "level": "base",
