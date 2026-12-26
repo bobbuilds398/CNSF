@@ -1259,6 +1259,204 @@ window.QUIZ_QUESTIONS = [
   ]
  },
  {
+  "id": "dns-23",
+  "category": "dns",
+  "theme": "Codes de réponse",
+  "question": "Un résolveur DNS répond SERVFAIL quand on lui demande l'adresse de www.exemple.fr. Que sait-on alors de ce nom ?",
+  "explanation": "Causes courantes : serveurs de la zone en panne, délégation fausse, validation DNSSEC en échec.",
+  "source": "RFC 1035, section 4.1.1 ; RFC 9520, section 2",
+  "level": "base",
+  "options": [
+   "Rien de sûr, car le résolveur n'a pas réussi à obtenir la réponse",
+   "Il existe, mais il n'a pas d'adresse du type demandé au résolveur",
+   "Il existe, mais le résolveur a pour règle de ne pas le donner",
+   "Il n'existe pas, car le serveur de la zone l'a confirmé au résolveur"
+  ],
+  "answers": [
+   0
+  ],
+  "options_explanations": [
+   "Juste : le nom existe peut-être, mais la recherche a échoué en route.",
+   "Faux : ce serait NOERROR, avec une réponse vide.",
+   "Faux : un refus voulu correspond plutôt au code REFUSED.",
+   "Faux : ce serait le code NXDOMAIN."
+  ]
+ },
+ {
+  "id": "dns-24",
+  "category": "dns",
+  "theme": "Codes de réponse",
+  "question": "Depuis chez toi, tu demandes l'adresse d'un site au résolveur DNS d'un opérateur dont tu n'es pas client. Il répond REFUSED. Quelle est l'explication la plus probable ?",
+  "explanation": "REFUSED est un choix du serveur, pas une panne. Un open resolver (résolveur ouvert) pourrait servir à des attaques.",
+  "source": "RFC 1035, section 4.1.1 ; RFC 8914, section 4.19",
+  "level": "base",
+  "options": [
+   "Ce résolveur ne sert que les clients de son opérateur",
+   "Les serveurs du site demandé sont en panne",
+   "Le nom du site n'existe pas ou n'existe plus",
+   "Ta question est arrivée abîmée jusqu'au résolveur"
+  ],
+  "answers": [
+   0
+  ],
+  "options_explanations": [
+   "Juste : il applique une règle, sans même chercher le nom.",
+   "Faux : le résolveur aurait cherché, puis répondu SERVFAIL.",
+   "Faux : le code serait NXDOMAIN.",
+   "Faux : un message incompréhensible donne plutôt FORMERR."
+  ]
+ },
+ {
+  "id": "dns-25",
+  "category": "dns",
+  "theme": "Codes de réponse",
+  "question": "Un site web ne s'affiche pas. L'outil dig interroge le DNS et montre « status: NOERROR » et une adresse IP. Que peut-on en conclure ?",
+  "explanation": "NOERROR porte sur la question DNS seule. L'adresse peut aussi être ancienne, si elle vient d'un cache.",
+  "source": "RFC 1035, section 4.1.1",
+  "level": "base",
+  "options": [
+   "La réponse est authentique, car elle a été validée par DNSSEC",
+   "Le serveur web fonctionne, la panne vient donc du navigateur",
+   "Le nom est mal écrit, mais le DNS a proposé le plus proche",
+   "La résolution du nom fonctionne, il faut chercher la panne ailleurs"
+  ],
+  "answers": [
+   3
+  ],
+  "options_explanations": [
+   "Faux : ce serait indiqué par le flag ad, pas par le code.",
+   "Faux : le DNS ne teste jamais le serveur web.",
+   "Faux : le DNS ne corrige pas les noms, il répondrait NXDOMAIN.",
+   "Juste : le DNS a fait son travail, la suite dépend du réseau et du serveur web."
+  ]
+ },
+ {
+  "id": "dns-26",
+  "category": "dns",
+  "theme": "Codes de réponse",
+  "question": "Un vieux serveur DNS reçoit un message dont il ne comprend pas la structure. Quel code de réponse est prévu pour ce cas ?",
+  "explanation": "FORMERR révèle souvent un logiciel ancien, ou un équipement mal réglé sur le trajet.",
+  "source": "RFC 1035, section 4.1.1 ; RFC 8906, sections 3.1.3 et 3.1.4",
+  "level": "base",
+  "options": [
+   "REFUSED",
+   "SERVFAIL",
+   "FORMERR",
+   "NOTIMP"
+  ],
+  "answers": [
+   2
+  ],
+  "options_explanations": [
+   "Faux : le serveur a compris la question, mais ses règles lui interdisent de la traiter.",
+   "Faux : la question est comprise, mais un problème empêche de la traiter.",
+   "Juste : le serveur n'arrive pas à interpréter le message.",
+   "Faux : le serveur a compris l'opération demandée, mais ne sait pas la faire."
+  ],
+  "no_expand": [
+   "FORMERR",
+   "NOTIMP",
+   "REFUSED",
+   "SERVFAIL"
+  ]
+ },
+ {
+  "id": "dns-27",
+  "category": "dns",
+  "theme": "Codes de réponse",
+  "question": "L'outil dig interroge un serveur DNS, attend quelques secondes, puis affiche qu'aucun serveur n'a pu être joint. Quel code de réponse le serveur a-t-il donné ?",
+  "explanation": "On vérifie d'abord l'adresse du serveur, la connexion et le pare-feu.",
+  "source": "RFC 1035, section 4.1.1 ; manuel de dig (BIND 9)",
+  "level": "base",
+  "options": [
+   "Aucun, car un code n'existe que dans une réponse reçue",
+   "SERVFAIL, car le serveur a échoué à traiter la question",
+   "REFUSED, car le serveur a ignoré volontairement la question",
+   "NXDOMAIN, car le nom demandé n'a été trouvé nulle part"
+  ],
+  "answers": [
+   0
+  ],
+  "options_explanations": [
+   "Juste : rien n'est revenu, donc il n'y a rien à lire.",
+   "Faux : ce code arrive dans une réponse, il faut donc un serveur joignable.",
+   "Faux : un serveur qui refuse avec ce code envoie une réponse.",
+   "Faux : ce code suppose une réponse claire : « ce nom n'existe pas »."
+  ]
+ },
+ {
+  "id": "dns-28",
+  "category": "dns",
+  "theme": "Codes de réponse",
+  "question": "La zone .fr renvoie vers d'anciens serveurs, qui ne gèrent plus exemple.fr. Interrogés par un résolveur, ils répondent tous REFUSED. Quel code le résolveur donne-t-il normalement à son client ?",
+  "explanation": "Pour voir le REFUSED d'origine, on interroge les serveurs de la zone avec « dig @serveur nom ».",
+  "source": "RFC 9520, section 2.2 ; RFC 8914, section 4.21",
+  "level": "avance",
+  "options": [
+   "NXDOMAIN, car aucun serveur ne connaît le nom",
+   "REFUSED, car il recopie le code des serveurs",
+   "NOERROR, car la zone .fr a répondu sans erreur",
+   "SERVFAIL, car il n'a obtenu aucune donnée utile"
+  ],
+  "answers": [
+   3
+  ],
+  "options_explanations": [
+   "Faux : ne pas gérer une zone ne prouve pas que le nom n'existe pas.",
+   "Faux : ce refus visait le résolveur, pas le client.",
+   "Faux : ce renvoi n'était qu'une étape de la recherche.",
+   "Juste : il signale son propre échec, sans se prononcer sur le nom."
+  ]
+ },
+ {
+  "id": "dns-29",
+  "category": "dns",
+  "theme": "Codes de réponse",
+  "question": "À 10 h 00, un résolveur reçoit NXDOMAIN pour blog.exemple.fr. Le SOA joint à la réponse a un TTL de 3600 secondes et un champ Minimum de 900. Le nom est créé à 10 h 05. Jusqu'à quand ce résolveur peut-il encore répondre NXDOMAIN ?",
+  "explanation": "Une réponse négative se garde en cache comme une autre. Mieux vaut créer un nom avant de le donner aux visiteurs.",
+  "source": "RFC 2308, sections 3 et 5",
+  "level": "avance",
+  "options": [
+   "Jusqu'à 10 h 05",
+   "Jusqu'à 11 h 00",
+   "Jusqu'à 10 h 20",
+   "Jusqu'à 10 h 15"
+  ],
+  "answers": [
+   3
+  ],
+  "options_explanations": [
+   "Faux : la création du nom ne prévient pas les caches.",
+   "Faux : 3600 secondes est la plus grande des deux valeurs, on retient la plus petite.",
+   "Faux : la durée est comptée depuis la réponse, pas depuis la création du nom.",
+   "Juste : la plus petite des deux valeurs, 900 secondes, est comptée depuis 10 h 00."
+  ]
+ },
+ {
+  "id": "dns-30",
+  "category": "dns",
+  "theme": "Codes de réponse",
+  "question": "Un résolveur DNS répond SERVFAIL et ajoute une information EDE qui porte le numéro 7, « signature expirée ». À quoi sert cette information ?",
+  "explanation": "Une telle information peut accompagner n'importe quel code, même NOERROR.",
+  "source": "RFC 8914, sections 2 et 3",
+  "level": "avance",
+  "options": [
+   "À prouver au client que la réponse est authentique",
+   "À préciser la cause, en complément du code SERVFAIL",
+   "À remplacer le code SERVFAIL par un code plus récent",
+   "À demander au client de recommencer sans validation"
+  ],
+  "answers": [
+   1
+  ],
+  "options_explanations": [
+   "Faux : elle n'est pas signée, elle aide seulement au diagnostic.",
+   "Juste : le client garde le même code, mais l'administrateur sait où chercher.",
+   "Faux : l'information s'ajoute, le code reste dans l'en-tête.",
+   "Faux : elle décrit la cause, sans donner d'ordre au client."
+  ]
+ },
+ {
   "id": "sec-01",
   "category": "dnssec",
   "theme": "Objectifs",

@@ -2,7 +2,7 @@
 
 **Ouvrir le site : https://bobbuilds398.github.io/CNSF/**
 
-Site de révision en français, pensé pour le téléphone : 58 fiches (dont la liste des acronymes et celle des termes anglais et français) et 253 questions en 9 catégories, sur deux niveaux, bases et avancé. HTML, CSS et JavaScript, sans dépendance. `index.html` s'ouvre aussi directement.
+Site de révision en français, pensé pour le téléphone : 59 fiches (dont la liste des acronymes et celle des termes anglais et français) et 261 questions en 9 catégories, sur deux niveaux, bases et avancé. HTML, CSS et JavaScript, sans dépendance. `index.html` s'ouvre aussi directement.
 
 - **Réviser** : une fiche par sujet, construite pour l'apprentissage visuel. Une situation concrète, les mots à connaître, le mécanisme en schémas (250 environ, dont la plupart se lisent étape par étape), un exemple déroulé, le piège fréquent, l'essentiel à retenir et des questions types.
 - **Se tester** : choix du niveau, des catégories et du nombre de questions. 4 propositions, une ou plusieurs justes, chaque proposition est justifiée. Une question ratée revient 3 à 5 questions plus tard, puis selon des délais de 1, 3, 7, 14 et 30 jours.
@@ -11,7 +11,7 @@ Site de révision en français, pensé pour le téléphone : 58 fiches (dont la 
 | Catégorie | Sujets | Bases | Avancé |
 | --- | --- | --- | --- |
 | Communication et couches | pile, sablier, multiplexage, HTTP, observation du trafic, citer ses sources | 24 | 6 |
-| DNS | espace de noms, résolution, cache, faiblesses, spoofing, dig | 13 | 9 |
+| DNS | espace de noms, résolution, cache, faiblesses, spoofing, dig, codes de réponse | 18 | 12 |
 | DNSSEC | cryptographie asymétrique, chaîne de confiance, zone signée, résolveur validant | 10 | 13 |
 | Couche transport | alternating bit, sliding window, états de TCP, congestion, Tahoe, Reno, Vegas | 15 | 18 |
 | Couche réseau | virtual circuits, datagrammes, longest prefix match, adresses, NAT | 12 | 13 |

@@ -24,7 +24,7 @@ REQUIRED = {"id", "category", "theme", "question", "options", "answers",
 # Le contenu parle du sujet, jamais du support dont il vient.
 FORBIDDEN = re.compile(r"\b(cours|slides?|diapos?|diapositives?|vidéos?|polycopié|chapitre|professeur|support de|PDF)\b", re.I)
 # Sigles compris sans développé : codes, types à une lettre, noms propres.
-KNOWN = {"A", "AAAA", "NODATA", "NOERROR", "TXT", "IN", "N", "S", "G", "U", "F", "K", "M", "B", "C", "R", "P", "T",
+KNOWN = {"A", "AAAA", "NODATA", "NOERROR", "REFUSED", "AUTHORITY", "TXT", "IN", "N", "S", "G", "U", "F", "K", "M", "B", "C", "R", "P", "T",
          "D", "I", "II", "J", "L", "W", "V", "Y", "ALOHA", "ALOHANET", "Q", "H",
          "CA", "ISO",  # ISO est un nom (du grec isos), pas un sigle
          "HELLO", "HELO", "NOTIFY", "GET", "POST", "CLOSING", "CUBIC", "OK", "ANSWER", "WAIT", "CLOSE", "TIME", "LAST", "LISTEN", "SENT", "RCVD", "ESTABLISHED", "CLOSED",

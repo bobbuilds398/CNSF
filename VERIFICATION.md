@@ -30,9 +30,13 @@ Restent les plus difficiles pour un débutant : la traversée de NAT, les probab
 
 Ajouts non confirmés à la source : libération anticipée du jeton à 16 Mbit/s, préambule et silence entre trames d'Ethernet, estimation de 2014 sur Heartbleed.
 
+## Ajout du 26 décembre 2026
+
+La fiche sur les codes de réponse DNS et ses 8 questions (dns-23 à dns-30) ont été comparées aux RFC citées et au registre des codes de l'IANA. Elles n'ont pas eu de relecture indépendante, contrairement au reste. La fréquence des codes vient d'une observation publiée par Cloudflare en février 2025.
+
 ## Comparé au texte des documents, par extraits
 
-- **RFC** : 768, 791, 826, 894, 896, 1034, 1035, 1122, 1662, 1812, 1912, 1918, 1930, 1958, 2026, 2131, 2181, 2308, 2317, 2453, 2637, 2663, 2764, 2993, 3022, 3031, 3168, 3222, 3225, 3550, 3552, 3596, 3710, 3833, 4033, 4034, 4035, 4274, 4291, 4632, 4787, 4861, 4903, 5011, 5155, 5227, 5452, 5681, 5961, 6056, 6298, 6520, 6598, 6781, 6888, 7020, 7208, 7282, 7513, 7766, 8200, 8201, 8445, 8489, 8656, 8767, 9110, 9112, 9276, 9293, 9364, 9499.
+- **RFC** : 768, 791, 826, 894, 896, 1034, 1035, 1122, 1662, 1812, 1912, 1918, 1930, 1958, 2026, 2131, 2181, 2308, 2317, 2453, 2637, 2663, 2764, 2993, 3022, 3031, 3168, 3222, 3225, 3550, 3552, 3596, 3710, 3833, 4033, 4034, 4035, 4274, 4291, 4632, 4787, 4861, 4903, 5011, 5155, 5227, 5452, 5681, 5961, 6056, 6298, 6520, 6598, 6781, 6888, 7020, 7208, 7282, 7513, 7766, 8200, 8201, 8445, 8489, 8656, 8767, 8906, 8914, 9110, 9112, 9276, 9293, 9364, 9499, 9520.
 - **Articles et livres** : Abramson, 1970 ; Bartlett et al., 1969 ; Brakmo et Peterson, 1995 ; Fall et Floyd, 1996 ; Joncheray, 1995 ; Khanna et Zinky, 1989 ; Kleinrock et Tobagi, 1975 ; McQuillan et al., 1980 ; Peterson et Davie, section 2.5 ; Roberts, 1975 ; Saltzer et al., 1984.
 - **Guides** : ANSSI, interconnexion à Internet, 2020 ; NIST SP 800-41, sections 2.1.2 et 3.1 ; IESG, procédure de vote ; ancres de confiance de l'IANA.
 - **Tables des matières ou extraits publics** : IEEE 802, articles 5 et 8 ; IEEE 802.1D, articles 7.7 à 7.9 ; IEEE 802.1X, article 6 ; IEEE 802.3, article 4.2.3.2.5 ; ISO 7498-1, articles 6 et 7 ; ISO 9314-2, titre.
