@@ -1,5 +1,7 @@
 # Révision réseau
 
+**Ouvrir le site : https://bobbuilds398.github.io/CNSF/**
+
 Site de révision en français, pensé pour le téléphone : 58 fiches (dont la liste des acronymes et celle des termes anglais et français) et 253 questions en 9 catégories, sur deux niveaux, bases et avancé. HTML, CSS et JavaScript, sans dépendance. `index.html` s'ouvre aussi directement.
 
 - **Réviser** : une fiche par sujet, construite pour l'apprentissage visuel. Une situation concrète, les mots à connaître, le mécanisme en schémas (250 environ, dont la plupart se lisent étape par étape), un exemple déroulé, le piège fréquent, l'essentiel à retenir et des questions types.
@@ -9,11 +11,11 @@ Site de révision en français, pensé pour le téléphone : 58 fiches (dont la 
 | Catégorie | Sujets | Bases | Avancé |
 | --- | --- | --- | --- |
 | Communication et couches | pile, sablier, multiplexage, HTTP, observation du trafic, citer ses sources | 24 | 6 |
-| DNS | espace de noms, résolution, cache, faiblesses, usurpation, dig | 13 | 9 |
+| DNS | espace de noms, résolution, cache, faiblesses, spoofing, dig | 13 | 9 |
 | DNSSEC | cryptographie asymétrique, chaîne de confiance, zone signée, résolveur validant | 10 | 13 |
-| Couche transport | bit alterné, fenêtre glissante, états de TCP, congestion, Tahoe, Reno, Vegas | 15 | 18 |
-| Couche réseau | circuits virtuels, datagrammes, plus long préfixe, adresses, NAT | 12 | 13 |
-| Routage | histoire, vecteur de distances, vecteur de chemins, état de liens | 11 | 13 |
+| Couche transport | alternating bit, sliding window, états de TCP, congestion, Tahoe, Reno, Vegas | 15 | 18 |
+| Couche réseau | virtual circuits, datagrammes, longest prefix match, adresses, NAT | 12 | 13 |
+| Routage | histoire, distance vector, path vector, link state | 11 | 13 |
 | Couche liaison | trames, MTU, erreurs, accès au canal, ALOHA, CSMA, Ethernet, Wi-Fi | 13 | 16 |
 | Sécurité du réseau | configuration, attaques sur TCP, lien local, VLAN, DMZ, VPN | 12 | 13 |
 | Acronymes | sens des sigles | 42 | 0 |
