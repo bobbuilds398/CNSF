@@ -1,0 +1,733 @@
+{
+ "ABR": [
+  "routage--01-principe-et-histoire"
+ ],
+ "ACK": [
+  "transport--02-bit-alterne"
+ ],
+ "AD": [
+  "dnssec--04-exploitation-et-pannes"
+ ],
+ "ALG": [
+  "ip--08-traverser-un-nat"
+ ],
+ "ANSSI": [
+  "securite--06-pare-feu-et-dmz"
+ ],
+ "ARP": [
+  "securite--03-proteger-le-lien-local"
+ ],
+ "ARPANET": [
+  "routage--01-principe-et-histoire"
+ ],
+ "AS": [
+  "routage--04-vecteur-de-chemins"
+ ],
+ "BGP": [
+  "routage--04-vecteur-de-chemins"
+ ],
+ "ccTLD": [
+  "dns--01-espace-de-noms"
+ ],
+ "CD": [
+  "dnssec--04-exploitation-et-pannes"
+ ],
+ "CGN": [
+  "ip--07-nat"
+ ],
+ "CIDR": [
+  "ip--04-prefixes"
+ ],
+ "CNAME": [
+  "dns--02-enregistrements"
+ ],
+ "CRC": [
+  "acces--02-trames-mtu-erreurs"
+ ],
+ "CSMA": [
+  "acces--06-csma"
+ ],
+ "CSMA/CA": [
+  "acces--08-wifi"
+ ],
+ "CSMA/CD": [
+  "acces--06-csma"
+ ],
+ "CTS": [
+  "acces--08-wifi"
+ ],
+ "CW": [
+  "acces--05-stabilisation"
+ ],
+ "DCF": [
+  "acces--08-wifi"
+ ],
+ "DHCP": [
+  "securite--01-configuration-du-reseau"
+ ],
+ "DIFS": [
+  "acces--08-wifi"
+ ],
+ "DMARC": [
+  "dns--02-enregistrements"
+ ],
+ "DMZ": [
+  "securite--06-pare-feu-et-dmz"
+ ],
+ "DNS": [
+  "dns--01-espace-de-noms"
+ ],
+ "DNSKEY": [
+  "dnssec--02-chaine-de-confiance"
+ ],
+ "DNSSEC": [
+  "dnssec--02-chaine-de-confiance"
+ ],
+ "DO": [
+  "dnssec--04-exploitation-et-pannes"
+ ],
+ "DoS": [
+  "dns--04-inverse-et-attaques"
+ ],
+ "DS": [
+  "dnssec--02-chaine-de-confiance"
+ ],
+ "ECN": [
+  "transport--05-congestion"
+ ],
+ "EDE": [
+  "dns--07-codes-de-reponse"
+ ],
+ "EDNS": [
+  "dns--05-place-dans-la-pile"
+ ],
+ "FCrDNS": [
+  "dns--04-inverse-et-attaques"
+ ],
+ "FDDI": [
+  "acces--09-anneau-a-jeton"
+ ],
+ "FDMA": [
+  "acces--03-partager-un-medium"
+ ],
+ "FEC": [
+  "ip--02-circuits-virtuels"
+ ],
+ "FIB": [
+  "ip--01-role"
+ ],
+ "FIN": [
+  "transport--04-etats-de-tcp"
+ ],
+ "FORMERR": [
+  "dns--07-codes-de-reponse"
+ ],
+ "FQDN": [
+  "dns--01-espace-de-noms"
+ ],
+ "FTP": [
+  "ip--08-traverser-un-nat"
+ ],
+ "gTLD": [
+  "dns--01-espace-de-noms"
+ ],
+ "HSTS": [
+  "securite--05-anatomie-d-une-attaque"
+ ],
+ "HTTP": [
+  "couches--05-http"
+ ],
+ "HTTPS": [
+  "securite--01-configuration-du-reseau"
+ ],
+ "IANA": [
+  "ip--06-attribution-des-adresses"
+ ],
+ "ICANN": [
+  "dns--01-espace-de-noms"
+ ],
+ "ICE": [
+  "ip--08-traverser-un-nat"
+ ],
+ "ICMP": [
+  "ip--03-datagrammes-et-en-tete"
+ ],
+ "ICMPv6": [
+  "acces--02-trames-mtu-erreurs"
+ ],
+ "IEEE": [
+  "acces--07-ethernet"
+ ],
+ "IESG": [
+  "couches--04-sablier-et-bout-en-bout"
+ ],
+ "IETF": [
+  "couches--04-sablier-et-bout-en-bout"
+ ],
+ "IGP": [
+  "routage--04-vecteur-de-chemins"
+ ],
+ "IKE": [
+  "securite--07-vpn"
+ ],
+ "IKEv2": [
+  "securite--07-vpn"
+ ],
+ "IP": [
+  "ip--01-role"
+ ],
+ "IPsec": [
+  "securite--07-vpn"
+ ],
+ "IPv4": [
+  "ip--03-datagrammes-et-en-tete"
+ ],
+ "IPv6": [
+  "ip--03-datagrammes-et-en-tete"
+ ],
+ "ISP": [
+  "routage--04-vecteur-de-chemins"
+ ],
+ "ITU": [
+  "couches--01-modele-en-couches"
+ ],
+ "KSK": [
+  "dnssec--02-chaine-de-confiance"
+ ],
+ "LER": [
+  "ip--02-circuits-virtuels"
+ ],
+ "LIR": [
+  "ip--06-attribution-des-adresses"
+ ],
+ "LSA": [
+  "routage--05-etat-de-liens"
+ ],
+ "LSP": [
+  "ip--02-circuits-virtuels"
+ ],
+ "LSR": [
+  "ip--02-circuits-virtuels"
+ ],
+ "MAC": [
+  "acces--01-situer-la-couche-liaison"
+ ],
+ "MIT": [
+  "couches--07-citer-ses-sources"
+ ],
+ "MPLS": [
+  "ip--02-circuits-virtuels"
+ ],
+ "MSL": [
+  "transport--04-etats-de-tcp"
+ ],
+ "MSS": [
+  "transport--08-tcp-en-resume"
+ ],
+ "MTA": [
+  "dns--04-inverse-et-attaques"
+ ],
+ "MTU": [
+  "acces--02-trames-mtu-erreurs"
+ ],
+ "MX": [
+  "dns--02-enregistrements"
+ ],
+ "NACK": [
+  "transport--03-fenetre-glissante"
+ ],
+ "NAPT": [
+  "ip--07-nat"
+ ],
+ "NAT": [
+  "ip--07-nat"
+ ],
+ "NAV": [
+  "acces--08-wifi"
+ ],
+ "NIST": [
+  "securite--06-pare-feu-et-dmz"
+ ],
+ "NOTIMP": [
+  "dns--07-codes-de-reponse"
+ ],
+ "NS": [
+  "dns--02-enregistrements"
+ ],
+ "NSEC": [
+  "dnssec--03-prouver-l-absence"
+ ],
+ "NSEC3": [
+  "dnssec--03-prouver-l-absence"
+ ],
+ "NXDOMAIN": [
+  "dns--07-codes-de-reponse"
+ ],
+ "OSI": [
+  "couches--01-modele-en-couches"
+ ],
+ "OSPF": [
+  "routage--05-etat-de-liens"
+ ],
+ "PPTP": [
+  "securite--07-vpn"
+ ],
+ "PTR": [
+  "dns--04-inverse-et-attaques"
+ ],
+ "RCODE": [
+  "dns--07-codes-de-reponse"
+ ],
+ "RFC": [
+  "ip--06-attribution-des-adresses"
+ ],
+ "RIB": [
+  "ip--01-role"
+ ],
+ "RIP": [
+  "routage--02-vecteur-de-distances"
+ ],
+ "RIR": [
+  "ip--06-attribution-des-adresses"
+ ],
+ "RRset": [
+  "dnssec--02-chaine-de-confiance"
+ ],
+ "RRSIG": [
+  "dnssec--02-chaine-de-confiance"
+ ],
+ "RST": [
+  "transport--04-etats-de-tcp"
+ ],
+ "RTO": [
+  "transport--02-bit-alterne"
+ ],
+ "RTS": [
+  "acces--08-wifi"
+ ],
+ "RTS/CTS": [
+  "acces--08-wifi"
+ ],
+ "RTT": [
+  "transport--02-bit-alterne"
+ ],
+ "SERVFAIL": [
+  "dns--07-codes-de-reponse"
+ ],
+ "SI": [
+  "securite--06-pare-feu-et-dmz"
+ ],
+ "SIFS": [
+  "acces--08-wifi"
+ ],
+ "SIP": [
+  "ip--08-traverser-un-nat"
+ ],
+ "SMTP": [
+  "couches--04-sablier-et-bout-en-bout"
+ ],
+ "SOA": [
+  "dns--02-enregistrements"
+ ],
+ "SPF": [
+  "dns--02-enregistrements"
+ ],
+ "SRI": [
+  "dns--01-espace-de-noms"
+ ],
+ "SSH": [
+  "securite--06-pare-feu-et-dmz"
+ ],
+ "STUN": [
+  "ip--08-traverser-un-nat"
+ ],
+ "SYN": [
+  "transport--04-etats-de-tcp"
+ ],
+ "TAP": [
+  "securite--07-vpn"
+ ],
+ "TC": [
+  "dns--05-place-dans-la-pile"
+ ],
+ "TCP": [
+  "transport--01-role"
+ ],
+ "TCP/IP": [
+  "couches--01-modele-en-couches"
+ ],
+ "TDMA": [
+  "acces--03-partager-un-medium"
+ ],
+ "TLD": [
+  "dns--01-espace-de-noms"
+ ],
+ "TLS": [
+  "securite--01-configuration-du-reseau"
+ ],
+ "TTL": [
+  "dns--03-resolution-et-cache",
+  "ip--03-datagrammes-et-en-tete"
+ ],
+ "TUN": [
+  "securite--07-vpn"
+ ],
+ "TURN": [
+  "ip--08-traverser-un-nat"
+ ],
+ "UDP": [
+  "transport--01-role"
+ ],
+ "UHF": [
+  "acces--04-aloha"
+ ],
+ "VCID": [
+  "ip--02-circuits-virtuels"
+ ],
+ "VLAN": [
+  "securite--04-vlan"
+ ],
+ "VPN": [
+  "securite--07-vpn"
+ ],
+ "XOR": [
+  "acces--02-trames-mtu-erreurs"
+ ],
+ "ZSK": [
+  "dnssec--02-chaine-de-confiance"
+ ],
+ "RIPE NCC": [
+  "ip--06-attribution-des-adresses"
+ ],
+ "distance vector": [
+  "routage--02-vecteur-de-distances"
+ ],
+ "link state": [
+  "routage--05-etat-de-liens"
+ ],
+ "path vector": [
+  "routage--04-vecteur-de-chemins"
+ ],
+ "virtual circuit": [
+  "ip--02-circuits-virtuels"
+ ],
+ "circuit switching": [
+  "ip--03-datagrammes-et-en-tete"
+ ],
+ "packet switching": [
+  "ip--03-datagrammes-et-en-tete"
+ ],
+ "count to infinity": [
+  "routage--03-comptage-a-l-infini"
+ ],
+ "split horizon": [
+  "routage--03-comptage-a-l-infini"
+ ],
+ "poison reverse": [
+  "routage--03-comptage-a-l-infini"
+ ],
+ "triggered updates": [
+  "routage--03-comptage-a-l-infini"
+ ],
+ "longest prefix match": [
+  "ip--05-plus-long-prefixe"
+ ],
+ "next hop": [
+  "routage--01-principe-et-histoire"
+ ],
+ "forwarding": [
+  "ip--01-role"
+ ],
+ "flooding": [
+  "routage--05-etat-de-liens",
+  "securite--03-proteger-le-lien-local"
+ ],
+ "peering": [
+  "routage--04-vecteur-de-chemins"
+ ],
+ "best effort": [
+  "ip--01-role"
+ ],
+ "end-to-end": [
+  "couches--04-sablier-et-bout-en-bout"
+ ],
+ "label": [
+  "ip--02-circuits-virtuels",
+  "dns--01-espace-de-noms"
+ ],
+ "tag": [
+  "securite--04-vlan"
+ ],
+ "switch": [
+  "acces--01-situer-la-couche-liaison"
+ ],
+ "port mirroring": [
+  "couches--06-observer-le-trafic"
+ ],
+ "broadcast": [
+  "securite--01-configuration-du-reseau"
+ ],
+ "multicast": [
+  "couches--06-observer-le-trafic"
+ ],
+ "flag": [
+  "dns--06-outil-dig",
+  "transport--04-etats-de-tcp"
+ ],
+ "checksum": [
+  "ip--03-datagrammes-et-en-tete"
+ ],
+ "payload": [
+  "couches--02-encapsulation"
+ ],
+ "buffer": [
+  "transport--03-fenetre-glissante"
+ ],
+ "timer": [
+  "transport--02-bit-alterne"
+ ],
+ "timeout": [
+  "transport--02-bit-alterne"
+ ],
+ "alternating bit": [
+  "transport--02-bit-alterne"
+ ],
+ "sliding window": [
+  "transport--03-fenetre-glissante"
+ ],
+ "flow control": [
+  "transport--03-fenetre-glissante"
+ ],
+ "congestion control": [
+  "transport--05-congestion"
+ ],
+ "congestion window": [
+  "transport--05-congestion"
+ ],
+ "slow start": [
+  "transport--06-tahoe-et-reno"
+ ],
+ "congestion avoidance": [
+  "transport--06-tahoe-et-reno"
+ ],
+ "fast retransmit": [
+  "transport--06-tahoe-et-reno"
+ ],
+ "fast recovery": [
+  "transport--06-tahoe-et-reno"
+ ],
+ "selective repeat": [
+  "transport--03-fenetre-glissante"
+ ],
+ "duplicate ACK": [
+  "transport--06-tahoe-et-reno"
+ ],
+ "hole punching": [
+  "ip--08-traverser-un-nat"
+ ],
+ "hairpinning": [
+  "ip--08-traverser-un-nat"
+ ],
+ "byte stuffing": [
+  "acces--02-trames-mtu-erreurs"
+ ],
+ "padding": [
+  "acces--07-ethernet"
+ ],
+ "jam": [
+  "acces--06-csma"
+ ],
+ "backoff": [
+  "acces--05-stabilisation"
+ ],
+ "pure ALOHA": [
+  "acces--04-aloha"
+ ],
+ "slotted ALOHA": [
+  "acces--04-aloha"
+ ],
+ "slot": [
+  "acces--03-partager-un-medium"
+ ],
+ "Token Ring": [
+  "acces--09-anneau-a-jeton"
+ ],
+ "hidden station": [
+  "acces--08-wifi"
+ ],
+ "exposed station": [
+  "acces--08-wifi"
+ ],
+ "capture effect": [
+  "acces--05-stabilisation"
+ ],
+ "cache poisoning": [
+  "dns--04-inverse-et-attaques"
+ ],
+ "spoofing": [
+  "dns--04-inverse-et-attaques",
+  "securite--03-proteger-le-lien-local"
+ ],
+ "hijacking": [
+  "securite--02-attaques-sur-tcp"
+ ],
+ "stateful": [
+  "securite--06-pare-feu-et-dmz"
+ ],
+ "wildcard": [
+  "dnssec--03-prouver-l-absence"
+ ],
+ "three-way handshake": [
+  "transport--04-etats-de-tcp"
+ ],
+ "burst": [
+  "acces--03-partager-un-medium"
+ ],
+ "full duplex": [
+  "acces--07-ethernet"
+ ],
+ "binary exponential backoff": [
+  "acces--05-stabilisation"
+ ],
+ "carrier sense": [
+  "acces--06-csma"
+ ],
+ "path MTU discovery": [
+  "acces--02-trames-mtu-erreurs"
+ ],
+ "MAC flooding": [
+  "securite--03-proteger-le-lien-local"
+ ],
+ "ARP spoofing": [
+  "securite--03-proteger-le-lien-local"
+ ],
+ "DHCP snooping": [
+  "securite--03-proteger-le-lien-local"
+ ],
+ "Router Advertisement": [
+  "securite--01-configuration-du-reseau"
+ ],
+ "trunk": [
+  "securite--04-vlan"
+ ],
+ "stateless": [
+  "couches--05-http"
+ ],
+ "congestion collapse": [
+  "transport--05-congestion"
+ ],
+ "open resolver": [
+  "dns--04-inverse-et-attaques"
+ ],
+ "keep-alive": [
+  "transport--01-role"
+ ],
+ "glue record": [
+  "dns--01-espace-de-noms"
+ ],
+ "trame": [
+  "acces--02-trames-mtu-erreurs"
+ ],
+ "paquet": [
+  "ip--01-role"
+ ],
+ "en-tête": [
+  "couches--02-encapsulation"
+ ],
+ "routeur": [
+  "ip--01-role"
+ ],
+ "couche": [
+  "couches--01-modele-en-couches"
+ ],
+ "pare-feu": [
+  "securite--06-pare-feu-et-dmz"
+ ],
+ "table de routage": [
+  "routage--01-principe-et-histoire"
+ ],
+ "sous-réseau": [
+  "ip--04-prefixes"
+ ],
+ "préfixe": [
+  "ip--04-prefixes"
+ ],
+ "enregistrement": [
+  "dns--02-enregistrements"
+ ],
+ "résolveur": [
+  "dns--03-resolution-et-cache"
+ ],
+ "serveur faisant autorité": [
+  "dns--03-resolution-et-cache"
+ ],
+ "délégation": [
+  "dns--01-espace-de-noms"
+ ],
+ "chaîne de confiance": [
+  "dnssec--02-chaine-de-confiance"
+ ],
+ "ancre de confiance": [
+  "dnssec--02-chaine-de-confiance"
+ ],
+ "empreinte": [
+  "dnssec--01-cryptographie"
+ ],
+ "chiffrement": [
+  "securite--07-vpn"
+ ],
+ "clé publique, clé privée": [
+  "dnssec--01-cryptographie"
+ ],
+ "file d'attente": [
+  "transport--05-congestion"
+ ],
+ "fenêtre": [
+  "transport--03-fenetre-glissante"
+ ],
+ "seuil": [
+  "transport--06-tahoe-et-reno"
+ ],
+ "aller-retour": [
+  "transport--02-bit-alterne"
+ ],
+ "jeton": [
+  "acces--09-anneau-a-jeton"
+ ],
+ "déni de service": [
+  "dns--04-inverse-et-attaques"
+ ],
+ "sablier": [
+  "couches--04-sablier-et-bout-en-bout"
+ ],
+ "routage": [
+  "ip--01-role"
+ ],
+ "équité": [
+  "acces--03-partager-un-medium"
+ ],
+ "redirection de port": [
+  "ip--08-traverser-un-nat"
+ ],
+ "seau percé": [
+  "transport--05-congestion"
+ ],
+ "rang 1": [
+  "routage--04-vecteur-de-chemins"
+ ],
+ "horodatage": [
+  "transport--02-bit-alterne"
+ ],
+ "transfert de zone": [
+  "dns--05-place-dans-la-pile"
+ ],
+ "passerelle par défaut": [
+  "securite--01-configuration-du-reseau"
+ ],
+ "multiplexage": [
+  "couches--02-encapsulation"
+ ],
+ "médium": [
+  "acces--01-situer-la-couche-liaison"
+ ]
+}

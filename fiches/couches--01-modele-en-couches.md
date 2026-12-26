@@ -81,7 +81,7 @@ Deux personnes se parlent, puis passent par un interprète en langue des signes.
 | Réseau | Choisir le chemin d'un bout à l'autre, en passant par des routeurs | IP |
 | Liaison | Franchir une seule étape de ce chemin, entre deux machines directement reliées | Ethernet, Wi-Fi |
 
-Un autre modèle, OSI, compte 7 couches. Il sert surtout de vocabulaire commun.
+Un autre modèle, OSI, compte 7 couches. Il sert surtout de vocabulaire commun. Il a été publié par deux organismes de normalisation : l'ISO, et l'ITU, l'agence des Nations unies pour les télécommunications.
 
 ```reseau
 titre: Les 7 couches d'OSI, rangées dans les 4 de TCP/IP

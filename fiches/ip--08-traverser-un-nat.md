@@ -120,6 +120,7 @@ Avec maintien : 0-10 ouverte! :: L'application envoie un petit message bien avan
 ## Deux cas particuliers
 
 - **Le hairpinning** (retour en épingle). Deux machines du même réseau peuvent se joindre par leur adresse **publique**. Le paquet va jusqu'à la box, qui doit le renvoyer vers l'intérieur. La RFC 4787 exige que le NAT sache le faire.
+- **Les adresses écrites dans les messages**. Certains protocoles, comme SIP pour les appels ou FTP pour les fichiers, écrivent une adresse dans le contenu lui-même. Le NAT de base ne traduit que les en-têtes. Certaines box ajoutent un ALG, un programme qui lit ces messages et corrige l'adresse. Si le contenu est chiffré, il ne peut plus le faire.
 - **Le CGN**. L'opérateur ajoute son propre NAT, que l'abonné ne contrôle pas.
 
 :::piege

@@ -50,7 +50,7 @@ acteurs: Source | Routeur | Destination
 Source > Routeur : 1500 octets :: Un paquet de 1500 octets part. La source utilise la MTU de son propre lien. Elle ignore celle des liens suivants.
 Routeur = lien suivant : 1400 au plus :: Le paquet ne passe pas. Le routeur le jette.
 Routeur > Source : trop grand, / MTU 1400 :: Un message ICMPv6 explique le refus et donne la taille acceptée.
-Source > Routeur : 1400 octets :: La source réduit ses paquets. C'est la **path MTU discovery** (découverte de la MTU du chemin).
+Source > Routeur : 1400 octets :: La source réduit ses paquets. C'est la **path MTU discovery** (découverte de la taille maximale).
 Routeur > Destination : 1400 octets :: Cette fois, le paquet passe entier.
 ```
 
@@ -90,7 +90,7 @@ Avec une distance `d`, on détecte `d − 1` erreurs, **ou bien** on en corrige 
 Un **burst** (rafale) est un groupe de bits faux proches les uns des autres. Le **code de Hamming** place plusieurs bits de parité dans le message : ensemble, ils désignent la position du bit faux.
 
 :::exemple
-Le bit de parité rend pair le nombre de 1. Le message 1011001 contient quatre 1, donc on ajoute **0** et on envoie 10110010.
+Le bit de parité rend pair le nombre de 1. Le message 1011001 contient quatre 1, donc on ajoute **0** et on envoie 10110010. Ce calcul s'appelle un XOR : le résultat vaut 1 si le nombre de 1 est impair, 0 sinon.
 
 - Un bit s'inverse : 10**0**10010 contient trois 1. C'est impair, l'erreur est **détectée**, mais on ignore quel bit est faux.
 - Deux bits s'inversent : 10**00**0010 contient deux 1. C'est pair, l'erreur **passe inaperçue**.

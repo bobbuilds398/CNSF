@@ -285,3 +285,12 @@ button:focus-visible, .option:focus-visible, summary:focus-visible, a:focus-visi
 .note.piege { border-color: var(--miss); background: var(--miss-bg); }
 .note.piege .note-t { color: var(--miss); }
 .note.analogie { border-left-style: dotted; }
+
+/* Liens de la liste des acronymes vers les fiches */
+.vers { display: block; width: fit-content; padding: 8px 0 4px; font-size: .95em; }
+.cible { scroll-margin-top: 80px; background: var(--miss-bg); box-shadow: 0 0 0 4px var(--miss-bg); border-radius: 4px; }
+.retour {
+  flex: 1; min-height: 32px; padding: 0 6px; border: 0; background: none; color: var(--accent);
+  font: inherit; font-weight: 600; text-align: left; cursor: pointer;
+}
+.retour[hidden] { display: none; }

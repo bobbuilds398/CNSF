@@ -6,12 +6,13 @@
   <meta name="theme-color" content="#0a6470">
   <title>Révision réseau</title>
   <meta name="claude:search" content="Application de révision sur les réseaux, en français. On lit des fiches avec schémas et questions types, puis on se teste avec un quiz à répétition espacée, dans le style d'Anki. Niveaux bases et avancé. Sujets : couches, HTTP, DNS, DNSSEC, TCP et congestion, IP, NAT, routage, Ethernet, Wi-Fi, VLAN, attaques, DMZ et VPN. Présentation sobre, adaptée au téléphone.">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=b2ba8032">
 </head>
 <body>
   <header class="top">
     <button id="btn-home" class="icon-btn" aria-label="Accueil" hidden>&#8592;</button>
-    <h1>Révision réseau</h1>
+    <button id="btn-retour" class="retour" hidden>&#8592; Retour aux acronymes</button>
+    <h1 id="app-title">Révision réseau</h1>
     <span id="progress-label" class="progress-label"></span>
   </header>
   <div class="progress"><div id="progress-bar"></div></div>
@@ -96,10 +97,10 @@
     </section>
   </main>
 
-  <script src="data/categories.js"></script>
-  <script src="data/glossaire.js"></script>
-  <script src="data/questions.js"></script>
-  <script src="data/fiches.js"></script>
-  <script src="app.js"></script>
+  <script src="data/categories.js?v=b2ba8032"></script>
+  <script src="data/glossaire.js?v=b2ba8032"></script>
+  <script src="data/questions.js?v=b2ba8032"></script>
+  <script src="data/fiches.js?v=b2ba8032"></script>
+  <script src="app.js?v=b2ba8032"></script>
 </body>
 </html>

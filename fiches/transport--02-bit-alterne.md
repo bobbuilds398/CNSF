@@ -70,7 +70,7 @@ acteurs: Émetteur | Récepteur
 Récepteur > Émetteur : ACK, arrivé à 110 ms :: Répond-il à l'original ou à la copie ? Le RTT vaut 110 ms dans le premier cas, 10 ms dans le second. Rien ne permet de trancher.
 ```
 
-TCP écarte donc les mesures faites sur un segment retransmis : c'est la **règle de Karn**. Une autre solution lève le doute. L'émetteur écrit l'heure d'envoi dans son message, et le récepteur renvoie cette date telle quelle. L'émetteur compare avec sa propre horloge : **une seule horloge** suffit, les deux machines n'ont pas besoin d'être à la même heure.
+TCP écarte donc les mesures faites sur un segment retransmis : c'est la **règle de Karn**. Une autre solution, l'**horodatage** (timestamp), lève le doute. L'émetteur écrit l'heure d'envoi dans son message, et le récepteur renvoie cette date telle quelle. L'émetteur compare avec sa propre horloge : **une seule horloge** suffit, les deux machines n'ont pas besoin d'être à la même heure.
 
 À chaque timeout, TCP **double** aussi le délai avant l'essai suivant : 1 s, 2 s, 4 s, 8 s. Si le réseau est saturé, les copies s'espacent au lieu de l'encombrer davantage.
 

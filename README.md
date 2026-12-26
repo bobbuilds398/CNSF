@@ -30,7 +30,8 @@ Settings > Pages > Deploy from a branch > `main`, dossier `/ (root)`.
 2. Niveau : champ `level` d'une question (`base` ou `avance`). Une fiche avancée commence par `<!-- avancé -->`.
 3. Sigles : uniquement dans `data/glossaire.js`. Le développé s'affiche tout seul. `no_expand` le masque dans l'énoncé et les propositions, `glossary` donne un sens propre à une question.
 4. Termes techniques : `data/termes.json` fixe ceux qui se disent en anglais et ceux qui restent en français. À la première mention d'une fiche ou d'une question, écrire l'anglais puis le français entre parenthèses. Le script refuse la forme française ailleurs qu'entre parenthèses.
-5. Lancer `python3 tools/build.py` (nécessite `pip install markdown`).
+5. Liens : `data/liens.json` associe chaque sigle et chaque terme à la fiche qui l'explique. Les listes de la catégorie Acronymes y mènent directement, à l'endroit de l'explication. Le script refuse un sigle sans fiche, et une fiche qui ne contient pas le terme.
+6. Lancer `python3 tools/build.py` (nécessite `pip install markdown`).
 
 Garder les identifiants des questions : la progression enregistrée s'appuie dessus.
 

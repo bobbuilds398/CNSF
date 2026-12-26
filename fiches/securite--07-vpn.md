@@ -8,6 +8,8 @@ Inès travaille chez elle. Elle doit ouvrir un fichier sur le serveur 10.0.0.20 
 
 ## Les mots à connaître
 
+- **VPN** : une liaison privée construite à travers un réseau public, comme Internet.
+- **Chiffrement** : la transformation d'un message, qui le rend illisible pour qui n'a pas la clé.
 - **Tunnel** : le trajet où un paquet voyage à l'intérieur d'un autre.
 - **Interface** : le point par lequel un ordinateur envoie ses paquets, comme une carte Wi-Fi. Elle peut aussi être un simple logiciel.
 - **Clé symétrique** : un secret commun, qui sert à chiffrer et à déchiffrer.
@@ -64,7 +66,7 @@ Client > Serveur VPN : données chiffrées :: On passe aux clés **symétriques*
 Serveur VPN = renouvelle les clés :: Le client fait de même, à intervalles réguliers. Une clé découverte ne révèle alors qu'une petite partie du trafic.
 ```
 
-L'ordre exact des messages dépend du protocole, mais l'idée est toujours la même.
+L'ordre exact des messages dépend du protocole, mais l'idée est toujours la même. Avec IPsec, cet échange est confié à un protocole à part, IKE, dont IKEv2 est la version actuelle.
 
 ## La table de routage, et son piège
 

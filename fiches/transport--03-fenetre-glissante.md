@@ -62,7 +62,7 @@ Récepteur > Émetteur : il manque le 3 :: Le récepteur indique ce qu'il a, et 
 Récepteur > Émetteur : ACK 7 :: Le trou est comblé : 3, 4, 5 et 6 sont livrés d'un coup.
 ```
 
-Go-Back-N demande un récepteur très simple, mais gaspille du débit. Le **selective repeat** (retransmission sélective) économise le lien, mais demande de la mémoire au récepteur.
+Go-Back-N demande un récepteur très simple, mais gaspille du débit. Le **selective repeat** (retransmission sélective) économise le lien, mais demande de la mémoire au récepteur. Le message « il manque le 3 » peut prendre la forme d'un NACK, l'inverse d'un ACK : il signale ce qui n'est **pas** arrivé.
 
 Les numéros finissent par resservir. Avec N numéros différents, la fenêtre peut aller jusqu'à N − 1 avec Go-Back-N, mais seulement N / 2 avec le selective repeat. Avec 8 numéros, cela fait 7 ou 4. Au-delà, une copie pourrait passer pour un nouveau message.
 

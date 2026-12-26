@@ -21,6 +21,8 @@ Le Wi-Fi fait donc autrement. Il **évite** les collisions autant que possible, 
 
 ## CSMA/CA pas à pas
 
+Dans la norme du Wi-Fi, cette méthode de base porte le nom de DCF : chaque station décide seule, sans chef d'orchestre.
+
 ```flux
 titre: Envoyer une trame en Wi-Fi
 Écouter pendant un DIFS :: Si le canal reste libre tout ce temps, émettre.

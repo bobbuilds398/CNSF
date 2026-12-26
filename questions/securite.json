@@ -69,7 +69,7 @@
       0
     ],
     "options_explanations": [
-      "Juste : c'est le DHCP snooping (surveillance DHCP).",
+      "Juste : c'est le DHCP snooping (surveillance des baux).",
       "Faux : un nouvel arrivant peut toujours être trompé.",
       "Faux : l'attaque a lieu avant, au moment de la configuration.",
       "Faux : cela casserait DHCP et d'autres services légitimes."
@@ -200,7 +200,7 @@
     "category": "securite",
     "theme": "Lien local",
     "question": "Que cherche un attaquant qui envoie des milliers de fausses adresses MAC à un switch (commutateur) ?",
-    "explanation": "Une destination absente de la table est envoyée partout. Cette attaque s'appelle MAC flooding (inondation d'adresses MAC). La port security, qui limite le nombre d'adresses par port, bloque l'attaque.",
+    "explanation": "Une destination absente de la table est envoyée partout. Cette attaque s'appelle MAC flooding (inondation d'adresses). La port security, qui limite le nombre d'adresses par port, bloque l'attaque.",
     "source": "IEEE 802.1D-2004, article 7.9 ; documentation Cisco IOS, Port Security",
     "level": "base",
     "no_expand": [
@@ -217,7 +217,7 @@
     ],
     "options_explanations": [
       "Juste : il peut alors observer le trafic des autres.",
-      "Faux : c'est l'ARP spoofing (empoisonnement ARP).",
+      "Faux : c'est l'ARP spoofing (empoisonnement).",
       "Faux : la configuration n'est pas effacée par cette attaque.",
       "Faux : c'est une autre attaque, avec de fausses demandes de bail."
     ]
@@ -226,7 +226,7 @@
     "id": "atk-10",
     "category": "securite",
     "theme": "Lien local",
-    "question": "Sur un réseau local, un attaquant se fait passer pour le routeur en envoyant de fausses réponses ARP. Pourquoi cet ARP spoofing (empoisonnement ARP) fonctionne-t-il ?",
+    "question": "Sur un réseau local, un attaquant se fait passer pour le routeur en envoyant de fausses réponses ARP. Pourquoi cet ARP spoofing (empoisonnement) fonctionne-t-il ?",
     "explanation": "Un switch (commutateur) peut comparer les réponses ARP aux baux DHCP connus, et jeter les fausses.",
     "source": "RFC 826 ; RFC 5227, section 5",
     "level": "base",

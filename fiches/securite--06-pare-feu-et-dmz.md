@@ -106,7 +106,9 @@ Un pirate trouverait donc au plus 2 commandes stockées, et chiffrées, au lieu 
 
 ## Surveiller ce qui sort
 
-Un serveur web **répond** à des demandes. Il a peu de raisons d'ouvrir lui-même des connexions. S'il commence à contacter des machines inconnues, il est peut-être compromis. On filtre donc aussi le trafic sortant de la DMZ, et on déclenche une alerte s'il est inhabituel.
+Un serveur web **répond** à des demandes. Il a peu de raisons d'ouvrir lui-même des connexions. S'il commence à contacter des machines inconnues, il est peut-être compromis. On filtre donc aussi le trafic sortant de la DMZ, et on déclenche une alerte s'il est inhabituel. De même, l'administration du serveur, par exemple avec SSH, un accès chiffré à la ligne de commande, ne doit pas être ouverte à tout Internet.
+
+Des organismes publics donnent des conseils détaillés : le NIST aux États-Unis, et l'ANSSI en France, qui a publié des recommandations pour relier un SI à Internet.
 
 :::piege
 « J'ai activé la DMZ de ma box, je suis protégé. » C'est souvent l'inverse. Sur une box, ce mot désigne en général une simple redirection : tout ce qui arrive d'Internet est envoyé vers **une** machine, qui reste sur ton réseau local. Il n'y a pas de seconde barrière.

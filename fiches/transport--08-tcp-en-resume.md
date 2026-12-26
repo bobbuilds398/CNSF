@@ -29,7 +29,7 @@ Une lecture rend ce qui est disponible à cet instant. L'application doit donc m
 
 ## L'en-tête
 
-Il n'existe **qu'un seul format** de segment. Les flags disent s'il ouvre, confirme, ferme ou interrompt.
+Il n'existe **qu'un seul format** de segment. Les flags disent s'il ouvre, confirme, ferme ou interrompt. À l'ouverture, chaque côté peut aussi annoncer sa MSS, la quantité de données qu'il accepte au plus dans un segment. Sur Ethernet, c'est souvent 1460 octets : 1500, moins 20 pour l'en-tête IPv4 et 20 pour celui de TCP.
 
 ```champs
 titre: L'en-tête TCP, par lignes de 32 bits

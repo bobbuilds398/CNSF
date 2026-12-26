@@ -23,7 +23,7 @@ Au départ, l'ordinateur de Lina ne connaît personne. Il n'a même pas d'adress
 titre: Une machine obtient ses réglages avec DHCP
 acteurs: Ordinateur | Serveur / DHCP
 Ordinateur > Serveur DHCP : Discover, en broadcast :: « Y a-t-il un serveur ici ? » Le client ne sait pas à qui parler, donc il s'adresse à toutes les machines.
-Serveur DHCP > Ordinateur : Offer : 192.168.1.42 :: Le serveur propose une adresse, un routeur de sortie, un résolveur DNS et une durée de bail.
+Serveur DHCP > Ordinateur : Offer : 192.168.1.42 :: Le serveur propose une adresse, un routeur de sortie (aussi appelé passerelle par défaut), un résolveur DNS et une durée de bail.
 Ordinateur > Serveur DHCP : Request : je prends celle-ci :: Le client choisit une offre. Il répond aussi en broadcast : les autres serveurs apprennent ainsi que leur offre n'est pas retenue.
 Serveur DHCP > Ordinateur : Acknowledge, bail de 8 h :: Le serveur confirme. L'ordinateur peut utiliser ces réglages pendant la durée du bail.
 ```
@@ -70,7 +70,7 @@ Il faut donc aussi reconnecter chaque machine touchée, pour qu'elle demande un 
 
 ## Se défendre sur son propre réseau
 
-La machine ne peut pas reconnaître le vrai serveur. Le **switch**, lui, sait par quelle prise chaque message arrive. Le **DHCP snooping** (surveillance DHCP) utilise cette information.
+La machine ne peut pas reconnaître le vrai serveur. Le **switch**, lui, sait par quelle prise chaque message arrive. Le **DHCP snooping** (surveillance des baux) utilise cette information.
 
 ```reseau
 titre: Le switch n'accepte les offres que d'un seul port

@@ -3,7 +3,7 @@
 **Chaque routeur décrit ses liens à tous les autres. Tous obtiennent la même carte, puis chacun calcule ses propres routes.**
 
 :::situation
-Cinq routeurs, de A à E, sont reliés par sept liens. A veut envoyer un paquet à B. Il existe un lien direct, qui coûte 5. En regardant une carte du réseau, tu verrais vite un détour moins cher. L'idée du link state (état de liens) est là : donner cette **carte complète** à chaque routeur.
+Cinq routeurs, de A à E, sont reliés par sept liens. A veut envoyer un paquet à B. Il existe un lien direct, qui coûte 5. En regardant une carte du réseau, tu verrais vite un détour moins cher. L'idée du **link state** (état de liens) est là : donner cette **carte complète** à chaque routeur.
 :::
 
 ## Les mots à connaître

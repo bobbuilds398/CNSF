@@ -60,6 +60,8 @@ repere 200,500 attente de 40 ms :: La grande file ne perd encore rien, mais 500 
 
 Avec une file immense, rien n'est perdu, mais les paquets arrivent si tard que les émetteurs les croient perdus. Ils envoient alors des copies inutiles.
 
+On peut aussi lisser un trafic en bursts (rafales) avant qu'il entre dans le réseau. L'image du **seau percé** (leaky bucket) décrit cette méthode : l'eau arrive par à-coups, mais sort par le trou à un débit régulier.
+
 ## Le congestion collapse (effondrement)
 
 Si personne ne ralentit, la congestion s'aggrave toute seule.

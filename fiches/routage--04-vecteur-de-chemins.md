@@ -57,6 +57,8 @@ Il y a un prix à payer : chaque annonce, et chaque ligne gardée en mémoire, c
 
 ## BGP relie les opérateurs
 
+Un opérateur qui vend l'accès à Internet s'appelle aussi un ISP.
+
 BGP est le protocole de routage **entre AS**. Le chemin y est une liste de numéros d'AS. Ses messages passent par TCP, sur le port 179.
 
 À l'intérieur d'un AS, l'opérateur utilise un autre protocole, comme OSPF. On parle alors d'IGP.

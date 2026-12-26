@@ -4674,7 +4674,7 @@ window.QUIZ_QUESTIONS = [
   "category": "acces",
   "theme": "MTU et fragmentation",
   "question": "Un paquet IPv6 est trop grand pour le lien suivant. Que fait le routeur ?",
-  "explanation": "C'est la base de la path MTU discovery (découverte de la MTU du chemin). Bloquer ces messages provoque des pannes difficiles à comprendre.",
+  "explanation": "C'est la base de la path MTU discovery (découverte de la taille maximale). Bloquer ces messages provoque des pannes difficiles à comprendre.",
   "source": "RFC 8200, sections 4.5 et 5 ; RFC 8201",
   "level": "avance",
   "options": [
@@ -4787,7 +4787,7 @@ window.QUIZ_QUESTIONS = [
    0
   ],
   "options_explanations": [
-   "Juste : c'est le DHCP snooping (surveillance DHCP).",
+   "Juste : c'est le DHCP snooping (surveillance des baux).",
    "Faux : un nouvel arrivant peut toujours être trompé.",
    "Faux : l'attaque a lieu avant, au moment de la configuration.",
    "Faux : cela casserait DHCP et d'autres services légitimes."
@@ -4918,7 +4918,7 @@ window.QUIZ_QUESTIONS = [
   "category": "securite",
   "theme": "Lien local",
   "question": "Que cherche un attaquant qui envoie des milliers de fausses adresses MAC à un switch (commutateur) ?",
-  "explanation": "Une destination absente de la table est envoyée partout. Cette attaque s'appelle MAC flooding (inondation d'adresses MAC). La port security, qui limite le nombre d'adresses par port, bloque l'attaque.",
+  "explanation": "Une destination absente de la table est envoyée partout. Cette attaque s'appelle MAC flooding (inondation d'adresses). La port security, qui limite le nombre d'adresses par port, bloque l'attaque.",
   "source": "IEEE 802.1D-2004, article 7.9 ; documentation Cisco IOS, Port Security",
   "level": "base",
   "no_expand": [
@@ -4935,7 +4935,7 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Juste : il peut alors observer le trafic des autres.",
-   "Faux : c'est l'ARP spoofing (empoisonnement ARP).",
+   "Faux : c'est l'ARP spoofing (empoisonnement).",
    "Faux : la configuration n'est pas effacée par cette attaque.",
    "Faux : c'est une autre attaque, avec de fausses demandes de bail."
   ]
@@ -4944,7 +4944,7 @@ window.QUIZ_QUESTIONS = [
   "id": "atk-10",
   "category": "securite",
   "theme": "Lien local",
-  "question": "Sur un réseau local, un attaquant se fait passer pour le routeur en envoyant de fausses réponses ARP. Pourquoi cet ARP spoofing (empoisonnement ARP) fonctionne-t-il ?",
+  "question": "Sur un réseau local, un attaquant se fait passer pour le routeur en envoyant de fausses réponses ARP. Pourquoi cet ARP spoofing (empoisonnement) fonctionne-t-il ?",
   "explanation": "Un switch (commutateur) peut comparer les réponses ARP aux baux DHCP connus, et jeter les fausses.",
   "source": "RFC 826 ; RFC 5227, section 5",
   "level": "base",

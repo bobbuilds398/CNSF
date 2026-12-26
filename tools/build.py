@@ -7,9 +7,12 @@ Usage : python3 tools/build.py   (nécessite : pip install markdown)
   figures/nom.svg. Une fiche avancée commence par « <!-- avancé --> ». Dans « Questions types », « ? » ouvre une question, « ! » sa réponse.
 - data/termes.json : termes à dire en anglais ou en français, avec leur traduction. Le contrôle
   refuse la forme française d'un terme anglais, sauf entre parenthèses.
+- data/liens.json : la ou les fiches qui expliquent chaque sigle et chaque terme. Le contrôle
+  refuse un sigle sans fiche, et une fiche qui ne contient pas le sigle.
 - data/glossaire.js : seule source des développés. La fiche des acronymes en est tirée.
 Le script s'arrête à la première série d'erreurs, sans rien écrire.
 """
+import hashlib
 import html
 import json
 import pathlib
@@ -64,6 +67,24 @@ def french_terms(text):
     text = re.sub(r"(?m)^(\* \S+) commutateur ", r"\1 ", text)  # type d'icône des schémas
     text = re.sub(r"`[^`\n]*`|\([^()]*\)", " ", text)
     return [f"« {m[0]} » (dire « {english} »)" for english, rx in FRENCH for m in rx.finditer(text)]
+
+
+LINKS = json.loads((ROOT / "data" / "liens.json").read_text(encoding="utf-8"))
+
+
+def check_links(glossary, texts):
+    """Chaque sigle et chaque terme mène à une fiche existante, qui en parle vraiment."""
+    names = set(glossary) | {t["terme"] for t in TERMS["anglais"] + TERMS["francais"]}
+    errors = [f"liens.json : « {n} » n'a pas de fiche" for n in sorted(names - {k for k, v in LINKS.items() if v})]
+    errors += [f"liens.json : « {n} » est inconnu" for n in sorted(LINKS.keys() - names)]
+    for name, ids in LINKS.items():
+        rx = re.compile(r"(?<!\w)" + re.escape(name.split(",")[0]) + r"(?:s|es)?(?!\w)", 0 if name in glossary else re.I)
+        for i in ids:
+            if i not in texts:
+                errors.append(f"liens.json : fiche « {i} » introuvable pour « {name} »")
+            elif not rx.search(texts[i]):
+                errors.append(f"liens.json : « {name} » n'apparaît pas dans {i}")
+    return errors
 
 
 def check_questions(questions, glossary, cats):
@@ -173,23 +194,31 @@ def load_fiches(glossary, cats, pattern="*.md"):
         if drawn < 2:
             errors.append(f"{path.name} : {drawn} schéma, il en faut au moins 2")
         fiches.append({"id": path.stem, "section": section, "title": title, "level": level, "html": page})
-    rows = "".join(f"<tr><td><strong>{html.escape(k)}</strong></td><td>{html.escape(v)}</td></tr>"
+    if pattern == "*.md":
+        errors += check_links(glossary, {f["id"]: (ROOT / "fiches" / f"{f['id']}.md").read_text(encoding="utf-8") for f in fiches})
+    titles = {f["id"]: f["title"] for f in fiches}
+
+    def links(term):
+        """Liens vers les fiches qui expliquent ce terme. Le script de la page ouvre la fiche au bon endroit."""
+        return "".join(f'<a class="vers" href="#{i}" data-terme="{html.escape(term)}">{html.escape(titles.get(i, i))}</a>'
+                       for i in LINKS.get(term, []))
+    rows = "".join(f"<tr><td><strong>{html.escape(k)}</strong></td><td>{html.escape(v)}{links(k)}</td></tr>"
                    for k, v in sorted(glossary.items(), key=lambda kv: kv[0].lower()))
     fiches.append({
         "id": "acronymes--01-liste", "section": "acronymes", "title": "Liste des acronymes", "level": "base",
         "html": "<h1>Liste des acronymes</h1><p>Chaque sigle, avec son sens dans sa langue d'origine. "
-                "Les majuscules correspondent aux lettres du sigle.</p>"
+                "Les majuscules correspondent aux lettres du sigle. Le lien ouvre la fiche à l'endroit où le sigle est expliqué.</p>"
                 f"<table class=\"no-acr\"><thead><tr><th>Sigle</th><th>Sens</th></tr></thead><tbody>{rows}</tbody></table>",
     })
     def table(head, lines):
-        cells = lambda tag, row: "".join(f"<{tag}>{html.escape(c)}</{tag}>" for c in row)
+        cells = lambda tag, row: "".join(f"<{tag}>{html.escape(c)}{links(row[0]) if n and tag == 'td' else ''}</{tag}>" for n, c in enumerate(row))
         return (f"<table class=\"no-acr\"><thead><tr>{cells('th', head)}</tr></thead><tbody>"
                 + "".join(f"<tr>{cells('td', row)}</tr>" for row in lines) + "</tbody></table>")
     by_name = lambda t: t["terme"].lower()
     fiches.append({
         "id": "acronymes--02-termes", "section": "acronymes", "title": "Termes anglais et français", "level": "base",
         "html": "<h1>Termes anglais et français</h1><p>Les normes, les outils et les commandes sont en anglais. "
-                "Un terme reste donc en anglais quand c'est le nom exact à retenir. Il reste en français quand le mot est courant et sans ambiguïté.</p>"
+                "Un terme reste donc en anglais quand c'est le nom exact à retenir. Il reste en français quand le mot est courant et sans ambiguïté. Le lien ouvre la fiche qui explique le terme.</p>"
                 "<h2>À connaître en anglais</h2>"
                 + table(("Terme", "En français"), [(f"{t['terme']}", t["traduction"]) for t in sorted(TERMS["anglais"], key=by_name)])
                 + "<h2>Se disent bien en français</h2>"
@@ -203,6 +232,15 @@ def write_js(name, variable, value):
     out.write_text("// Fichier généré par tools/build.py. Ne pas éditer.\n"
                    f"window.{variable} = {json.dumps(value, ensure_ascii=False, indent=1)};\n", encoding="utf-8")
     print(f"{len(value)} éléments -> data/{name}")
+
+
+def stamp_index():
+    """Marque les fichiers du site dans index.html, pour qu'un navigateur ne mélange pas deux versions."""
+    page = ROOT / "index.html"
+    text = page.read_text(encoding="utf-8")
+    names = re.findall(r'(?:src|href)="([a-z/]+\.(?:js|css))(?:\?v=\w+)?"', text)
+    mark = hashlib.sha256(b"".join((ROOT / n).read_bytes() for n in names)).hexdigest()[:8]
+    page.write_text(re.sub(r'((?:src|href)="[a-z/]+\.(?:js|css))(?:\?v=\w+)?"', rf'\1?v={mark}"', text), encoding="utf-8")
 
 
 def inline_figures(questions):
@@ -230,6 +268,7 @@ def main():
         sys.exit("\n".join(errors) + f"\n{len(errors)} erreur(s), rien n'a été écrit.")
     write_js("questions.js", "QUIZ_QUESTIONS", inline_figures(questions))
     write_js("fiches.js", "QUIZ_FICHES", fiches)
+    stamp_index()
 
 
 if __name__ == "__main__":

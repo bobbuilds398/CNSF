@@ -32,7 +32,7 @@ Paris > Marseille : données :: A et B relaient vite : ils lisent un numéro de 
 Paris > Marseille : fermer :: A et B effacent leur ligne. La place redevient disponible.
 ```
 
-Le circuit du téléphone est **physique**, avec une capacité fixe. Un **virtual circuit** n'est qu'une ligne de table. Il peut aussi réserver de la capacité, mais ce n'est pas obligatoire.
+Le circuit du téléphone est **physique**, avec une capacité fixe. Un **virtual circuit** n'est qu'une ligne de table. Il peut aussi réserver de la capacité, mais ce n'est pas obligatoire. Le numéro du virtual circuit peut porter le nom de VCID.
 
 ```duel
 titre: Réserver un circuit, est-ce une bonne affaire ?

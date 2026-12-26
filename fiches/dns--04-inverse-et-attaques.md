@@ -110,7 +110,7 @@ Tout change si l'attaquant est sur le **même Wi-Fi ouvert** que la victime. Il 
 
 ## L'open resolver (résolveur ouvert)
 
-Un résolveur est un **open resolver** s'il accepte de chercher pour tout Internet. Il s'expose au **déni de service** : quelqu'un l'inonde de demandes pour qu'il ne puisse plus répondre aux autres. Il devient surtout une arme contre d'autres.
+Un résolveur est un **open resolver** s'il accepte de chercher pour tout Internet. Il s'expose au **déni de service**, ou DoS : quelqu'un l'inonde de demandes pour qu'il ne puisse plus répondre aux autres. Il devient surtout une arme contre d'autres.
 
 ```reseau
 titre: L'amplification

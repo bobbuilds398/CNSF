@@ -153,7 +153,8 @@
     });
     var isMenu = name === "home" || name === "revise";
     $("mode-tabs").hidden = !isMenu;
-    $("btn-home").hidden = isMenu;
+    $("btn-home").hidden = isMenu || !!retour;
+    if (name !== "fiche") { retour = null; showRetour(); }
     $("tab-revise").classList.toggle("active", name === "revise");
     $("tab-test").classList.toggle("active", name === "home");
     if (isMenu) {
@@ -326,9 +327,56 @@
     fig.classList.add("guide");
     fig.querySelector(".pas-txt").setAttribute("aria-live", "polite");
     fig.appendChild(nav);
+    fig.goTo = go;
     go(1);
   }
-  function openFiche(i) {
+  // Endroit d'une fiche où un terme est expliqué : sa définition d'abord, sinon sa première mention.
+  function findTerm(root, term) {
+    var name = term.split(",")[0];
+    var re = new RegExp("(^|[^\\wÀ-ÿ])" + escapeRe(name) + "(s|es)?(?![\\wÀ-ÿ])", GLOSSARY[term] ? "" : "i");
+    var start = new RegExp("^(le |la |les |l')?" + escapeRe(name) + "(s|es)?(?![\\wÀ-ÿ/])", "i");
+    var best = null, bestScore = 0;
+    var textOf = function (el) { // un espace entre deux blocs voisins, pour ne pas coller leurs mots
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), s = [];
+      while (w.nextNode()) s.push(w.currentNode.nodeValue);
+      return s.join(" ").trim();
+    };
+    Array.prototype.forEach.call(root.querySelectorAll("h2, h3, li, p, tr, figcaption"), function (el) {
+      if (el.closest("details") || !re.test(textOf(el))) return;
+      var head = el.querySelector(el.tagName === "TR" ? "td" : "strong");
+      var defined = Array.prototype.some.call(el.querySelectorAll("strong"), function (s) { return start.test(s.textContent); });
+      var keySentence = el.previousElementSibling && el.previousElementSibling.tagName === "H1";
+      var score = 1;
+      if (/^H[23]$/.test(el.tagName)) score = start.test(el.textContent) ? 3 : 1.5;
+      else if (head && start.test(head.textContent) && (el.tagName === "TR" || el.tagName === "LI" && el.textContent.indexOf(head.textContent) === 0)) score = 5;
+      else if (keySentence) score = 2;
+      else if (defined) score = 4;
+      if (score > bestScore) { best = el; bestScore = score; }
+    });
+    return best || Array.prototype.filter.call(root.querySelectorAll("figure"), function (f) { return re.test(f.textContent); })[0] || null;
+  }
+  var retour = null; // liste d'où l'on vient par un lien : { id, y }
+  function showRetour() {
+    $("btn-retour").hidden = !retour;
+    $("app-title").hidden = !!retour;
+  }
+  function followLink(id, term) {
+    var ids = FICHES.map(function (f) { return f.id; });
+    var i = ids.indexOf(id);
+    if (i === -1) return;
+    retour = { id: FICHES[currentFiche].id, y: window.scrollY || 0 };
+    openFiche(i, term);
+    showRetour();
+  }
+  function goBack() {
+    var r = retour;
+    var i = FICHES.map(function (f) { return f.id; }).indexOf(r.id);
+    openFiche(i);
+    window.scrollTo(0, r.y);
+  }
+  function openFiche(i, term) {
+    retour = term ? retour : null;
+    showRetour();
     currentFiche = i;
     var f = FICHES[i];
     fill($("f-section"), sectionTitle(f.section) + (f.level === "avance" ? " · Avancé" : ""));
@@ -342,6 +390,13 @@
     Array.prototype.forEach.call($("f-body").querySelectorAll("a[href^='http']"), function (a) {
       a.target = "_blank"; a.rel = "noopener";
     });
+    Array.prototype.forEach.call($("f-body").querySelectorAll("a.vers"), function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        followLink(a.getAttribute("href").slice(1), a.dataset.terme);
+      });
+    });
+    var target = term ? findTerm($("f-body"), term) : null;
     expandIn($("f-body"));
     Array.prototype.forEach.call($("f-body").querySelectorAll(".pas"), guide);
     $("btn-fiche-prev").disabled = i === 0;
@@ -349,6 +404,12 @@
     show("fiche");
     $("progress-label").textContent = (i + 1) + " / " + FICHES.length;
     setBar((i + 1) / FICHES.length);
+    if (target) {
+      var fig = target.closest(".pas");
+      if (fig && target.dataset.s) fig.goTo(Number(target.dataset.s));
+      target.classList.add("cible");
+      target.scrollIntoView({ block: "center" });
+    }
   }
 
   // ---------- Score de complétion ----------
@@ -696,6 +757,7 @@
   $("tab-test").addEventListener("click", function () { renderHome(); show("home"); });
   $("btn-fiche-prev").addEventListener("click", function () { if (currentFiche > 0) openFiche(currentFiche - 1); });
   $("btn-fiche-next").addEventListener("click", function () { if (currentFiche < FICHES.length - 1) openFiche(currentFiche + 1); });
+  $("btn-retour").addEventListener("click", goBack);
   $("btn-reset").addEventListener("click", resetCompletion);
   $("btn-restart").addEventListener("click", function () { renderHome(); show("home"); });
   $("btn-retry-wrong").addEventListener("click", function () {

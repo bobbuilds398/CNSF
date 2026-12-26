@@ -17,7 +17,7 @@ Une entreprise a 40 bureaux et une prise réseau libre dans le couloir. Un visit
 
 Le switch apprend tout seul. Quand une trame arrive, il note l'adresse MAC de l'expéditeur et le port d'entrée dans une table. Si une destination est absente de la table, il envoie la trame **partout**, pour être sûr qu'elle arrive. C'est le **flooding** (inondation).
 
-L'attaque nommée **MAC flooding** (inondation d'adresses MAC) exploite ce comportement : l'attaquant envoie des milliers de fausses adresses pour remplir la table.
+L'attaque nommée **MAC flooding** (inondation d'adresses) exploite ce comportement : l'attaquant envoie des milliers de fausses adresses pour remplir la table.
 
 ```reseau
 titre: Quand la table est pleine, tout le monde reçoit tout
@@ -45,7 +45,7 @@ L'administrateur active la **port security** (limite d'adresses par port) et aut
 
 Pour sortir du réseau, Alice doit connaître l'adresse MAC du routeur. Elle la demande avec ARP, et croit la réponse. Elle accepte même parfois une réponse qu'elle n'a pas demandée.
 
-L'**ARP spoofing** (empoisonnement ARP) consiste à annoncer : « l'adresse du routeur, c'est moi ».
+L'**ARP spoofing** (empoisonnement) consiste à annoncer : « l'adresse du routeur, c'est moi ».
 
 ```echange
 titre: Le trafic d'Alice passe par l'attaquant
@@ -77,8 +77,8 @@ Dans un immeuble, quelqu'un colle le nom du gardien sur sa propre boîte aux let
 | Protection | Ce qu'elle fait |
 | --- | --- |
 | Port security | Elle limite les adresses par port et bloque le MAC flooding. |
-| DHCP snooping (surveillance DHCP) | Il n'accepte les offres que du bon port. |
-| ARP inspection (contrôle ARP) | Elle compare les réponses ARP aux baux connus. |
+| DHCP snooping (surveillance des baux) | Il n'accepte les offres que du bon port. |
+| ARP inspection (contrôle) | Elle compare les réponses ARP aux baux connus. |
 | 802.1X | Il ouvre le port après authentification. |
 | Ports inutilisés coupés | Ils suppriment l'accès facile. |
 

@@ -104,7 +104,7 @@ titre: Quelques repères
 
 Les protocoles ont été utilisés pendant leur mise au point. Certains choix provisoires sont donc restés, faute de pouvoir tout arrêter pour les remplacer.
 
-Un **standard** est un document public qui fixe les règles d'un protocole, pour que toutes les machines se comprennent. Ceux d'Internet sont écrits à l'IETF, une organisation ouverte d'ingénieurs. Chacun y participe à titre individuel, et on n'y vote pas. Les textes publiés s'appellent des RFC : chacun porte un numéro, qui sert à le citer.
+Un **standard** est un document public qui fixe les règles d'un protocole, pour que toutes les machines se comprennent. Ceux d'Internet sont écrits à l'**IETF**, une organisation ouverte d'ingénieurs. Chacun y participe à titre individuel, et on n'y vote pas. Les textes publiés s'appellent des RFC : chacun porte un numéro, qui sert à le citer.
 
 ```flux
 titre: Comment un standard est approuvé

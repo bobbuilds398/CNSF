@@ -18,7 +18,7 @@ Les noms et les adresses sont inventés. Ils peuvent changer d'une fiche à l'au
 
 ## Un échange complet
 
-HTTP ne transporte rien lui-même. Il s'appuie sur TCP, qui livre les octets dans l'ordre et sans perte.
+**HTTP** ne transporte rien lui-même. Il s'appuie sur TCP, qui livre les octets dans l'ordre et sans perte.
 
 ```echange
 titre: Ton navigateur demande une page

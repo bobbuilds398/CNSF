@@ -660,7 +660,7 @@
     "category": "acces",
     "theme": "MTU et fragmentation",
     "question": "Un paquet IPv6 est trop grand pour le lien suivant. Que fait le routeur ?",
-    "explanation": "C'est la base de la path MTU discovery (découverte de la MTU du chemin). Bloquer ces messages provoque des pannes difficiles à comprendre.",
+    "explanation": "C'est la base de la path MTU discovery (découverte de la taille maximale). Bloquer ces messages provoque des pannes difficiles à comprendre.",
     "source": "RFC 8200, sections 4.5 et 5 ; RFC 8201",
     "level": "avance",
     "options": [
