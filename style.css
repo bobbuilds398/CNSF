@@ -295,3 +295,4 @@ button:focus-visible, .option:focus-visible, summary:focus-visible, a:focus-visi
   font: inherit; font-weight: 600; text-align: left; cursor: pointer;
 }
 .retour[hidden] { display: none; }
+#resume-box h2 { margin-top: 0; }
