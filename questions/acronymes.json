@@ -4,7 +4,7 @@
     "category": "acronymes",
     "theme": "Accès au médium",
     "question": "Dans un réseau local, que signifie MAC ?",
-    "explanation": "Les adresses MAC tirent leur nom de cette sous-couche.",
+    "explanation": "Quand plusieurs machines partagent un même canal, il faut décider qui parle et quand : c'est le contrôle de l'accès au médium. Les adresses des cartes réseau sont décrites dans cette même partie des normes, d'où leur nom courant d'adresses MAC.",
     "source": "IEEE 802-2014",
     "level": "base",
     "options": [
@@ -33,7 +33,7 @@
     "category": "acronymes",
     "theme": "Accès au médium",
     "question": "Que signifient les lettres CD dans CSMA/CD ?",
-    "explanation": "La méthode a été conçue pour Ethernet sur câble partagé.",
+    "explanation": "La station écoute aussi pendant qu'elle parle. Si elle entend autre chose que sa propre trame, il y a une collision : elle s'arrête tout de suite, puis réessaie après une attente au hasard. La méthode a été conçue pour Ethernet sur câble partagé. Avec les switches actuels, chaque machine a son propre câble et ces collisions ont disparu.",
     "source": "IEEE 802.3-2022, article 4",
     "level": "base",
     "options": [
@@ -49,7 +49,7 @@
       "Faux : il ne s'agit pas d'un délai.",
       "Juste : la station écoute pendant qu'elle émet.",
       "Faux : le partage du canal en parts fixes est une autre famille de méthodes.",
-      "Faux : attendre que le canal soit libre fait déjà partie de CSMA."
+      "Faux : attendre que le canal soit libre fait déjà partie de CSMA, la première moitié du sigle."
     ],
     "fiche": "acces--06-csma",
     "fiche_terme": "CSMA/CD",
@@ -62,7 +62,7 @@
     "category": "acronymes",
     "theme": "Accès au médium",
     "question": "Que signifient les lettres CA dans CSMA/CA ?",
-    "explanation": "C'est la méthode d'accès de base du Wi-Fi.",
+    "explanation": "En Wi-Fi, une station qui émet n'entend presque que son propre signal. Elle ne peut donc pas remarquer une collision. Elle essaie de l'éviter avant : elle attend un silence, puis un temps tiré au hasard, puis elle émet. Un ACK lui confirme ensuite que la trame est arrivée. Compare avec CSMA/CD : là, on détecte la collision ; ici, on cherche à l'éviter.",
     "source": "IEEE 802.11-2020, article 10.3",
     "level": "base",
     "options": [
@@ -91,7 +91,7 @@
     "category": "acronymes",
     "theme": "Accès au médium",
     "question": "Que signifie TDMA ?",
-    "explanation": "FDMA applique la même idée aux fréquences.",
+    "explanation": "Le temps est découpé en tranches, et chaque station a la sienne, qui revient régulièrement. Avec 4 stations, la station 1 parle dans les tranches 1, 5, 9, et ainsi de suite. Il n'y a jamais de collision, mais une tranche inutilisée est perdue. FDMA applique la même idée aux fréquences : chacun a son canal, comme les stations de radio.",
     "source": "A. Tanenbaum et D. Wetherall, Computer Networks, 5e éd., section 2.5",
     "level": "base",
     "options": [
@@ -120,7 +120,7 @@
     "category": "acronymes",
     "theme": "Wi-Fi",
     "question": "Que signifie NAV en Wi-Fi ?",
-    "explanation": "Il permet l'écoute virtuelle : la station se tait sans même écouter le signal.",
+    "explanation": "Quand une station entend « je réserve le canal pour 2 ms », elle met son NAV à 2 ms et compte à rebours. Tant qu'il n'est pas à zéro, elle se tait, sans même écouter le signal. C'est l'écoute virtuelle. Elle protège aussi des stations trop lointaines pour être entendues.",
     "source": "IEEE 802.11-2020, article 10.3",
     "level": "base",
     "options": [
@@ -149,7 +149,7 @@
     "category": "acronymes",
     "theme": "Wi-Fi",
     "question": "Quel sigle désigne le silence le plus court, qui précède un ACK en Wi-Fi ?",
-    "explanation": "Le SIFS est plus court que le DIFS, ce qui donne la priorité à l'acquittement.",
+    "explanation": "Après une trame, le récepteur attend un SIFS et envoie son ACK. Les autres stations attendent un DIFS, plus long. Quand leur attente se termine, l'ACK occupe déjà le canal : elles doivent patienter. L'acquittement passe donc toujours en premier, sans que personne ait besoin de donner un ordre.",
     "source": "IEEE 802.11-2020, article 10.3.2.3",
     "level": "base",
     "no_expand": [
@@ -181,7 +181,7 @@
     "category": "acronymes",
     "theme": "Wi-Fi",
     "question": "Que signifie l'échange RTS/CTS ?",
-    "explanation": "Les deux messages annoncent la durée de l'échange aux stations voisines.",
+    "explanation": "« Puis-je émettre ? », demande la station. « La voie est libre pour toi », répond le point d'accès. L'intérêt est dans la réponse : même une station qui n'entend pas la première entend le point d'accès. Elle apprend ainsi la durée de l'échange, et se tait pendant ce temps.",
     "source": "IEEE 802.11-2020, article 10.3",
     "level": "base",
     "options": [
@@ -212,7 +212,7 @@
     "category": "acronymes",
     "theme": "Accès au médium",
     "question": "Que signifie FDDI ?",
-    "explanation": "Il fonctionnait à 100 Mbit/s. Il servait surtout de dorsale, c'est-à-dire de liaison centrale entre plusieurs réseaux locaux.",
+    "explanation": "Un seul jeton circule sur l'anneau, et seule la station qui le tient peut émettre. L'anneau est double : si une fibre est coupée, le trafic repasse par l'autre. FDDI fonctionnait à 100 Mbit/s. Il servait surtout de dorsale, c'est-à-dire de liaison centrale entre plusieurs réseaux locaux. Ethernet, plus rapide et moins cher, l'a remplacé.",
     "source": "ISO 9314-2:1989",
     "level": "base",
     "options": [
@@ -241,7 +241,7 @@
     "category": "acronymes",
     "theme": "Architecture",
     "question": "Que signifie OSI ?",
-    "explanation": "Ce modèle de référence compte 7 couches.",
+    "explanation": "« Ouvert » veut dire que des machines de marques différentes peuvent communiquer si elles suivent les mêmes règles. Ce modèle de référence compte 7 couches, de la couche physique à l'application. Internet utilise le modèle TCP/IP, en 4 couches, mais on emploie encore les numéros d'OSI : un « switch de niveau 2 » travaille à la couche liaison.",
     "source": "ISO 7498-1:1994",
     "level": "base",
     "options": [
@@ -270,7 +270,7 @@
     "category": "acronymes",
     "theme": "Transport",
     "question": "Que signifie UDP ?",
-    "explanation": "Il ajoute à IP des ports et un checksum (somme de contrôle), et presque rien d'autre.",
+    "explanation": "Datagramme est le mot important : un message envoyé seul, comme une carte postale, sans connexion ni suivi. UDP ajoute à IP des ports, pour désigner le programme, et un checksum (somme de contrôle), pour repérer un message abîmé. Il n'ajoute presque rien d'autre. Le DNS et les appels vocaux l'utilisent souvent.",
     "source": "RFC 768",
     "level": "base",
     "options": [
@@ -299,7 +299,7 @@
     "category": "acronymes",
     "theme": "Transport",
     "question": "Que signifie TCP ?",
-    "explanation": "Il fournit un flux fiable et ordonné au-dessus d'IP.",
+    "explanation": "Contrôle est le mot important : TCP numérote les octets, vérifie leur arrivée, renvoie ce qui manque et ajuste sa vitesse. Le programme reçoit donc un flux complet et dans l'ordre, même si IP, en dessous, perd ou mélange des paquets. Le web et le courrier l'utilisent.",
     "source": "RFC 9293",
     "level": "base",
     "options": [
@@ -328,7 +328,7 @@
     "category": "acronymes",
     "theme": "Résolution d'adresses",
     "question": "Quel protocole trouve l'adresse MAC qui correspond à une adresse IPv4 sur un lien ?",
-    "explanation": "En IPv6, ce rôle revient à la découverte de voisins, portée par ICMP version 6.",
+    "explanation": "Ta machine demande à tout le réseau local : « qui a 192.168.1.20 ? » La machine concernée répond : « moi, voici mon adresse MAC ». Ta machine peut alors adresser sa trame. Ne confonds pas avec le DNS, qui part d'un nom pour trouver une adresse IP. En IPv6, ce rôle revient à la découverte de voisins, portée par ICMP version 6.",
     "source": "RFC 826",
     "level": "base",
     "no_expand": [
@@ -360,7 +360,7 @@
     "category": "acronymes",
     "theme": "NAT",
     "question": "Que signifie le P de NAPT ?",
-    "explanation": "La traduction des ports permet à plusieurs machines de partager une seule adresse.",
+    "explanation": "Un NAT simple change seulement les adresses. Il faudrait alors une adresse publique par machine active. En changeant aussi le port, le routeur sépare les machines par un numéro : le port 40001 pour l'une, 40002 pour l'autre. Toute une maison peut ainsi partager une seule adresse publique.",
     "source": "RFC 3022",
     "level": "base",
     "options": [
@@ -389,7 +389,7 @@
     "category": "acronymes",
     "theme": "NAT",
     "question": "Que signifie CGN ?",
-    "explanation": "L'abonné n'a alors plus d'adresse IPv4 publique à lui seul.",
+    "explanation": "C'est un NAT à l'échelle d'un opérateur : plusieurs abonnés partagent la même adresse IPv4 publique, faute d'adresses en nombre suffisant. L'abonné n'a donc plus d'adresse à lui seul. Il ne peut plus être joint directement depuis Internet, par exemple pour héberger un serveur chez lui.",
     "source": "RFC 6888",
     "level": "base",
     "options": [
@@ -417,8 +417,8 @@
     "id": "acr-15",
     "category": "acronymes",
     "theme": "NAT",
-    "question": "Que fait un serveur STUN ?",
-    "explanation": "STUN aide à établir un chemin direct entre deux machines placées derrière des NAT.",
+    "question": "Un appel en ligne doit relier deux machines, chacune derrière un NAT. L'une d'elles contacte un serveur STUN. Que fait ce serveur ?",
+    "explanation": "Derrière un NAT, ta machine ne connaît que son adresse privée, par exemple 192.168.1.10. Elle demande au serveur STUN : « de quelle adresse me vois-tu ? » Il répond : « 203.0.113.5, port 40001 ». Elle transmet ce renseignement à son correspondant, qui peut essayer de la joindre directement. Le serveur STUN ne participe pas à la suite de l'échange.",
     "source": "RFC 8489 ; RFC 8656 ; RFC 8445",
     "level": "base",
     "options": [
@@ -444,7 +444,7 @@
     "category": "acronymes",
     "theme": "Adressage",
     "question": "Que signifie CIDR ?",
-    "explanation": "Cette méthode a introduit la notation avec barre oblique, comme 10.0.0.0/8.",
+    "explanation": "Avant, une adresse appartenait à une classe de taille fixe : 256 adresses, ou environ 65 000, ou 16 millions. Une entreprise de 500 machines recevait donc trop peu ou beaucoup trop. Sans classes, on choisit la taille exacte avec un nombre après la barre : un /23 donne 512 adresses. C'est de là que vient la notation 10.0.0.0/8.",
     "source": "RFC 4632",
     "level": "base",
     "options": [
@@ -502,7 +502,7 @@
     "category": "acronymes",
     "theme": "DNS",
     "question": "Que signifie DNS dans les normes de l'Internet ?",
-    "explanation": "On trouve aussi Domain Name Server, qui désigne seulement un serveur de ce système.",
+    "explanation": "Le mot système est important : il s'agit d'un ensemble. Il comprend l'arbre des noms, les serveurs qui en gèrent chacun une partie, et les résolveurs qui les interrogent pour toi. On trouve aussi Domain Name Server, mais cette expression désigne un seul serveur de ce système.",
     "source": "RFC 1034",
     "level": "base",
     "options": [
@@ -531,7 +531,7 @@
     "category": "acronymes",
     "theme": "DNS",
     "question": "Que signifie FQDN ?",
-    "explanation": "Son point final, souvent omis, représente la racine.",
+    "explanation": "« www » tout seul est ambigu : www de quel domaine ? « www.exemple.fr. » est complet, il donne tout le chemin jusqu'à la racine. C'est la différence entre « 3, rue des Lilas » et l'adresse entière avec la ville et le pays. Le point final, souvent omis, représente la racine.",
     "source": "RFC 9499, section 2",
     "level": "base",
     "options": [
@@ -560,7 +560,7 @@
     "category": "acronymes",
     "theme": "DNS",
     "question": "Que signifient les lettres cc dans ccTLD ?",
-    "explanation": "Les domaines génériques, comme .com et .org, forment l'autre grande famille.",
+    "explanation": "Un TLD est la dernière partie d'un nom. Un code de pays compte deux lettres : .fr pour la France, .dk pour le Danemark. Les domaines génériques, comme .com et .org, forment l'autre grande famille, appelée gTLD. Certains codes de pays sont utilisés pour leur sens, comme .tv, qui appartient à Tuvalu.",
     "source": "RFC 9499, section 2",
     "level": "base",
     "options": [
@@ -591,7 +591,7 @@
     "category": "acronymes",
     "theme": "DNS",
     "question": "Dans le DNS, que signifie SOA ?",
-    "explanation": "Il contient le numéro de version de la zone et ses durées de synchronisation.",
+    "explanation": "Chaque zone en contient un seul, à son sommet. Il dit : « ici commence la zone dont ce serveur est responsable ». Il donne le numéro de version, que les serveurs secondaires comparent au leur pour savoir s'ils doivent copier la zone. Il donne aussi plusieurs durées, dont celle qui sert à garder en cache l'absence d'un nom.",
     "source": "RFC 1035, section 3.3.13",
     "level": "base",
     "options": [
@@ -619,8 +619,8 @@
     "id": "acr-22",
     "category": "acronymes",
     "theme": "DNS",
-    "question": "Quel type d'enregistrement permet de trouver un nom à partir d'une adresse IP ?",
-    "explanation": "C'est le sens inverse des enregistrements A et AAAA.",
+    "question": "Tu as une adresse IP, par exemple 192.0.2.17, et tu veux savoir quel nom lui correspond. Quel type d'enregistrement DNS faut-il demander ?",
+    "explanation": "C'est le sens inverse des enregistrements A et AAAA, qui vont du nom vers l'adresse. On retourne l'adresse et on demande le PTR de 17.2.0.192.in-addr.arpa. La réponse peut être www.exemple.fr. Attention : ce nom est déclaré par celui qui gère le bloc d'adresses. Il peut donc manquer ou ne pas correspondre au site hébergé.",
     "source": "RFC 1035, section 3.2.2 ; RFC 3596",
     "level": "base",
     "no_expand": [
@@ -652,7 +652,7 @@
     "category": "acronymes",
     "theme": "DNS",
     "question": "Que signifie SPF dans le domaine du courrier ?",
-    "explanation": "En routage, le même sigle signifie Shortest Path First.",
+    "explanation": "Un domaine y publie la liste des serveurs autorisés à envoyer du courrier en son nom. Celui qui reçoit un message de contact@exemple.fr vérifie si le serveur d'envoi est dans la liste. Sinon, il se méfie. Le même sigle existe en routage, avec un tout autre sens : Shortest Path First, le plus court chemin d'abord.",
     "source": "RFC 7208",
     "level": "base",
     "options": [
@@ -680,8 +680,8 @@
     "id": "acr-24",
     "category": "acronymes",
     "theme": "DNS",
-    "question": "Que signifie TTL ?",
-    "explanation": "Dans l'en-tête IPv4, le même sigle compte en pratique les sauts restants.",
+    "question": "Le sigle TTL apparaît dans le DNS et dans l'en-tête des paquets IPv4. Que signifie-t-il ?",
+    "explanation": "Dans les deux cas, il s'agit d'une fin prévue. Dans le DNS, un TTL de 3600 veut dire : « garde cette réponse une heure, puis redemande ». Dans IPv4, un TTL de 64 veut dire en pratique : « ce paquet peut traverser 64 routeurs, puis il est jeté ». Le premier se compte en secondes, le second en sauts.",
     "source": "RFC 1034, section 3.6",
     "level": "base",
     "options": [
@@ -710,7 +710,7 @@
     "category": "acronymes",
     "theme": "DNSSEC",
     "question": "En DNSSEC, quel sigle désigne l'enregistrement du parent qui contient l'empreinte de la clé de la zone fille ?",
-    "explanation": "Sans cet enregistrement, la zone fille est traitée comme non signée.",
+    "explanation": "Le parent publie l'empreinte de la clé de sa fille et la signe : « voici la clé à croire ». Le résolveur calcule l'empreinte de la clé reçue et compare. Si elles sont égales, il fait confiance à la fille et continue. Sans DS chez le parent, la zone fille est traitée comme non signée, même si elle contient des signatures.",
     "source": "RFC 4034, section 5",
     "level": "base",
     "no_expand": [
@@ -742,7 +742,7 @@
     "category": "acronymes",
     "theme": "DNSSEC",
     "question": "Que signifie KSK ?",
-    "explanation": "Les données de la zone, elles, sont signées par la ZSK.",
+    "explanation": "C'est une clé qui signe des clés, et non des données. La KSK signe la liste des clés de la zone, dont la ZSK. La ZSK signe ensuite les adresses et les autres enregistrements. Le parent ne connaît que l'empreinte de la KSK. On peut donc changer la ZSK sans rien lui demander.",
     "source": "RFC 9499, section 10",
     "level": "base",
     "options": [
@@ -771,7 +771,7 @@
     "category": "acronymes",
     "theme": "DNSSEC",
     "question": "Que signifie RRSIG ?",
-    "explanation": "Il contient aussi une date de début et une date de fin de validité.",
+    "explanation": "Un RRSIG accompagne chaque ensemble d'enregistrements : par exemple, toutes les adresses de www, et leur signature. Le résolveur la vérifie avec la clé publique de la zone. Elle contient aussi une date de début et une date de fin. Une zone que l'on oublie de signer de nouveau devient donc invalide, même si rien n'y a changé.",
     "source": "RFC 4034, section 3",
     "level": "base",
     "options": [
@@ -800,7 +800,7 @@
     "category": "acronymes",
     "theme": "DNSSEC",
     "question": "Une requête DNS peut demander que les signatures DNSSEC soient jointes à la réponse. Quel flag (drapeau) l'indique ?",
-    "explanation": "La commande « dig +dnssec » place ce flag.",
+    "explanation": "Un ancien client ne saurait pas quoi faire de signatures, et recevrait pour rien des réponses plus grosses. Il faut donc les demander. DO dit : « envoie-moi aussi les signatures ». AD, dans la réponse, dit : « je les ai vérifiées ». CD dit : « ne bloque pas la réponse, même si la vérification échoue ». La commande « dig +dnssec » place le flag DO.",
     "source": "RFC 3225 ; RFC 4035, section 3.2",
     "level": "base",
     "no_expand": [
@@ -831,7 +831,7 @@
     "category": "acronymes",
     "theme": "DNS",
     "question": "Quelle organisation coordonne la racine du DNS et les TLD ?",
-    "explanation": "Elle assure aussi les fonctions de l'IANA, dont la gestion du contenu de la zone racine.",
+    "explanation": "Il faut un seul responsable au sommet : si deux organisations géraient chacune un .com différent, le même nom mènerait à deux sites. L'ICANN décide par exemple de créer un nouveau TLD. Elle assure aussi les fonctions de l'IANA, dont la gestion du contenu de la zone racine. Elle ne rédige pas les protocoles : c'est le travail de l'IETF.",
     "source": "ICANN, Bylaws, article 1",
     "level": "base",
     "no_expand": [
@@ -863,7 +863,7 @@
     "category": "acronymes",
     "theme": "DNS",
     "question": "Que signifie NXDOMAIN ?",
-    "explanation": "Un échec du serveur ou de la validation donne un autre code : SERVFAIL.",
+    "explanation": "C'est une réponse sûre : un serveur a cherché et affirme que ce nom n'existe pas, ni avec une adresse, ni avec un autre type. Une faute de frappe est la cause la plus courante. Ne le confonds pas avec SERVFAIL, qui veut dire : « je n'ai pas réussi à savoir ». Le premier parle du nom, le second parle de la recherche.",
     "source": "RFC 2308, section 2.1 ; RFC 1035, section 4.1.1",
     "level": "base",
     "options": [
@@ -893,7 +893,7 @@
     "category": "acronymes",
     "theme": "Liaison",
     "question": "Que signifie MTU ?",
-    "explanation": "On lit aussi « Maximum Transfer Unit », avec le même sens.",
+    "explanation": "Sur Ethernet ordinaire, elle vaut 1500 octets. Un paquet de 4000 octets doit donc être coupé, ou envoyé plus petit dès le départ. Sur un chemin de plusieurs liens, c'est la plus petite MTU qui décide. On lit aussi « Maximum Transfer Unit », avec le même sens.",
     "source": "RFC 791, section 3.2",
     "level": "base",
     "options": [
@@ -922,7 +922,7 @@
     "category": "acronymes",
     "theme": "Transport",
     "question": "En TCP, que signifient RTT et RTO ?",
-    "explanation": "Le second se calcule à partir du premier, avec une marge.",
+    "explanation": "Le RTT est une mesure : un segment part, son ACK revient 80 ms plus tard, le RTT vaut 80 ms. Le RTO est une décision : si rien n'est revenu après ce délai, on renvoie. Il doit être plus long que le RTT, sinon on renverrait des segments bien arrivés. TCP le calcule donc à partir du RTT, avec une marge.",
     "source": "RFC 6298",
     "level": "base",
     "options": [
@@ -952,7 +952,7 @@
     "category": "acronymes",
     "theme": "Transport",
     "question": "Que signifie MSL en TCP ?",
-    "explanation": "L'état TIME-WAIT dure deux fois cette valeur.",
+    "explanation": "Un segment peut traîner dans le réseau, par exemple dans une longue file d'attente. On admet qu'après cette durée il a disparu. Une machine qui ferme une connexion attend deux fois cette valeur dans l'état TIME-WAIT : une fois pour son dernier message, une fois pour une réponse éventuelle. Un vieux segment ne risque donc plus de se mêler à une nouvelle connexion.",
     "source": "RFC 9293, section 3.4.2",
     "level": "base",
     "no_expand": [
@@ -982,7 +982,7 @@
     "category": "acronymes",
     "theme": "Routage",
     "question": "Que signifient OSPF et LSA ?",
-    "explanation": "« Open » indique que la spécification est publique.",
+    "explanation": "Chaque routeur décrit ses propres liens dans un LSA, envoyé à tous. Avec tous les LSA, chacun dessine la même carte, puis calcule le plus court chemin. Le nom du protocole décrit donc sa méthode. « Open » indique que la spécification est publique : tout fabricant peut l'utiliser.",
     "source": "RFC 2328",
     "level": "base",
     "options": [
@@ -1012,7 +1012,7 @@
     "category": "acronymes",
     "theme": "Routage",
     "question": "Que signifient BGP et AS ?",
-    "explanation": "Chaque AS a un numéro unique, attribué par un registre régional.",
+    "explanation": "Internet est un ensemble de réseaux indépendants : opérateurs, grandes entreprises, universités. Chacun est un AS, avec un numéro unique attribué par un registre régional. BGP est la langue qu'ils parlent à leurs frontières, pour s'annoncer : « je peux joindre telles adresses, par tel chemin d'AS ».",
     "source": "RFC 4271",
     "level": "base",
     "options": [
@@ -1042,7 +1042,7 @@
     "category": "acronymes",
     "theme": "Routage",
     "question": "Que signifient RIB et FIB ?",
-    "explanation": "La seconde est tirée de la première.",
+    "explanation": "La RIB est le dossier complet : toutes les routes apprises, même les moins bonnes. La FIB est la fiche de travail : seulement la meilleure route pour chaque destination, organisée pour être lue très vite à chaque paquet. La seconde est tirée de la première. Si un lien tombe, le routeur cherche une autre route dans la RIB, puis met la FIB à jour.",
     "source": "RFC 3222, section 5.3",
     "level": "base",
     "options": [
@@ -1072,7 +1072,7 @@
     "category": "acronymes",
     "theme": "Virtual circuit",
     "question": "Que signifient MPLS et LSR ?",
-    "explanation": "« Multiprotocole » car il peut transporter autre chose qu'IP.",
+    "explanation": "Un label est un petit numéro placé devant le paquet. Au lieu d'analyser l'adresse IP, chaque LSR lit ce numéro, le remplace par un autre et envoie vers la bonne sortie. « Multiprotocole », car il ne regarde pas ce qu'il transporte : cela peut être autre chose qu'IP.",
     "source": "RFC 3031, section 2",
     "level": "base",
     "options": [
@@ -1103,7 +1103,7 @@
     "category": "acronymes",
     "theme": "Configuration",
     "question": "Que signifie DHCP ?",
-    "explanation": "L'adresse est prêtée pour une durée limitée, appelée bail.",
+    "explanation": "Sans lui, il faudrait écrire à la main l'adresse, le routeur de sortie et les résolveurs DNS sur chaque machine. DHCP les fournit en une seconde quand tu te connectes à un Wi-Fi. « Dynamique », car l'adresse est prêtée pour une durée limitée, appelée bail. Quand tu pars, elle peut servir à quelqu'un d'autre.",
     "source": "RFC 2131",
     "level": "base",
     "options": [
@@ -1132,7 +1132,7 @@
     "category": "acronymes",
     "theme": "Sécurité",
     "question": "Que signifie DMZ ?",
-    "explanation": "L'image vient de la zone neutre qui sépare deux territoires.",
+    "explanation": "L'image vient de la zone neutre qui sépare deux territoires. En réseau, on y place les serveurs que le public doit joindre, comme un site web. Internet peut y entrer, mais une seconde barrière protège le réseau interne. Si le serveur web est piraté, le pirate n'est donc pas encore dans l'entreprise.",
     "source": "NIST SP 800-41 rev. 1",
     "level": "base",
     "no_expand": [
@@ -1162,7 +1162,7 @@
     "category": "acronymes",
     "theme": "Sécurité",
     "question": "Que signifient VPN et VLAN ?",
-    "explanation": "Virtuel veut dire que la séparation est logique, pas physique.",
+    "explanation": "Virtuel veut dire que la séparation est faite par logiciel, pas par des câbles. Un VPN relie des machines éloignées comme si elles étaient dans le même réseau. Un VLAN fait l'inverse : il sépare des machines branchées sur le même switch, comme si elles étaient dans des réseaux différents.",
     "source": "RFC 2764 ; IEEE 802.1Q-2022",
     "level": "base",
     "options": [
@@ -1192,7 +1192,7 @@
     "category": "acronymes",
     "theme": "Sécurité",
     "question": "Que signifient IPsec et IKE ?",
-    "explanation": "Les deux fonctionnent ensemble dans beaucoup de VPN.",
+    "explanation": "IPsec chiffre et protège chaque paquet, mais il lui faut des clés connues des deux côtés. IKE s'en occupe : il vérifie l'identité des deux machines, fabrique les clés, puis les renouvelle. L'un prépare les clés, l'autre s'en sert. Les deux fonctionnent ensemble dans beaucoup de VPN.",
     "source": "RFC 4301 ; RFC 7296",
     "level": "base",
     "options": [
@@ -1222,7 +1222,7 @@
     "category": "acronymes",
     "theme": "Normalisation",
     "question": "Que signifient IETF et IESG ?",
-    "explanation": "Leurs documents publics s'appellent des RFC.",
+    "explanation": "Des volontaires rédigent un texte dans un groupe de travail de l'IETF. Ils en discutent jusqu'à un accord large. L'IESG relit ensuite le texte et décide s'il peut devenir un standard. Les documents publiés s'appellent des RFC. Par exemple, TCP est décrit dans la RFC 9293.",
     "source": "RFC 2026 ; RFC 3710",
     "level": "base",
     "options": [

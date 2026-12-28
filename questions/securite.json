@@ -4,7 +4,7 @@
     "category": "securite",
     "theme": "Configuration du réseau",
     "question": "Une machine se branche sur un réseau et demande une adresse IP avec DHCP. Dans quel ordre les messages sont-ils échangés ?",
-    "explanation": "Le client reçoit aussi l'adresse du routeur de sortie et celle des résolveurs DNS.",
+    "explanation": "La machine arrive sans adresse. Discover : « y a-t-il un serveur DHCP ici ? », crié à tout le monde. Offer : « oui, je te propose 192.168.1.20 ». Request : « d'accord, je prends 192.168.1.20 ». Acknowledge : « c'est noté, elle est à toi pour 24 heures ». Pourquoi confirmer un choix ? Plusieurs serveurs ont pu proposer une adresse. En répondant à tous, le client dit laquelle il prend, et les autres serveurs reprennent la leur. Le client reçoit aussi l'adresse du routeur de sortie et celle des résolveurs DNS.",
     "source": "RFC 2131, section 3.1",
     "level": "base",
     "options": [
@@ -17,10 +17,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : le client doit d'abord découvrir les serveurs.",
-      "Faux : le client ne peut pas choisir avant d'avoir reçu une offre.",
-      "Juste : le client cherche, le serveur propose, le client choisit, le serveur confirme.",
-      "Faux : le serveur ne propose rien sans avoir été sollicité."
+      "Faux : le client ne connaît encore aucun serveur. Il ne peut pas commencer par demander une adresse précise.",
+      "Faux : le client ne peut pas choisir une adresse avant que quelqu'un lui en ait proposé une.",
+      "Juste : chacun parle à son tour : le client cherche, le serveur propose, le client choisit, le serveur confirme.",
+      "Faux : un serveur ne parle pas le premier. Il ne sait pas qu'une machine vient d'arriver."
     ],
     "fiche": "securite--01-configuration-du-reseau"
   },
@@ -29,7 +29,7 @@
     "category": "securite",
     "theme": "Configuration du réseau",
     "question": "Un attaquant installe un faux serveur DHCP sur un réseau local. Que peut-il imposer aux victimes ?",
-    "explanation": "Le client n'a aucun moyen simple de reconnaître le vrai serveur. Il accepte souvent la première offre reçue.",
+    "explanation": "Une machine qui arrive demande : « comment dois-je me régler ? » et croit la première réponse. Or rien ne prouve que cette réponse vient du vrai serveur. L'attaquant répond plus vite : « ton routeur est 192.168.1.66 », c'est-à-dire lui. La navigation fonctionne normalement, donc la victime ne remarque rien. Les sites en HTTPS résistent mieux : une copie n'a pas de certificat valable, et le navigateur affiche un avertissement.",
     "source": "RFC 2131, sections 3.1 et 7",
     "level": "base",
     "options": [
@@ -43,10 +43,10 @@
       3
     ],
     "options_explanations": [
-      "Juste : il choisit alors les adresses rendues pour chaque nom.",
-      "Faux : DHCP ne modifie pas cette liste.",
-      "Faux : DHCP configure IP, pas l'adresse de la carte.",
-      "Juste : tout le trafic vers l'extérieur passe alors par lui."
+      "Juste : la victime lui demande l'adresse de chaque site. Il peut répondre avec celle d'une copie.",
+      "Faux : la liste des autorités est dans le système ou le navigateur. DHCP n'y touche pas.",
+      "Faux : l'adresse MAC appartient à la carte réseau. DHCP donne une adresse IP et des réglages.",
+      "Juste : la victime envoie tout ce qui sort du réseau à ce routeur. L'attaquant voit donc passer son trafic."
     ],
     "fiche": "securite--01-configuration-du-reseau"
   },
@@ -55,7 +55,7 @@
     "category": "securite",
     "theme": "Configuration du réseau",
     "question": "Un attaquant branche un faux serveur DHCP sur une prise du réseau de l'entreprise. Quelle mesure le bloque ?",
-    "explanation": "Le switch connaît le port du vrai serveur. Il jette les offres venues d'ailleurs.",
+    "explanation": "Le switch est bien placé, car toutes les trames passent par lui. L'administrateur lui indique : « le serveur DHCP est sur le port 1 ». Un visiteur branche un faux serveur sur le port 12. Une machine demande une adresse, le faux serveur répond : « voici ton adresse et ton routeur ». Le switch voit une offre venir du port 12 et la jette. La machine ne reçoit que la vraie. Le switch note aussi quelles adresses ont été données à qui, ce qui sert ensuite contre d'autres attaques.",
     "source": "RFC 7513 ; documentation Cisco IOS, DHCP Snooping",
     "level": "avance",
     "no_expand": [
@@ -71,10 +71,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : c'est le DHCP snooping (surveillance des baux).",
-      "Faux : un nouvel arrivant peut toujours être trompé.",
-      "Faux : l'attaque a lieu avant, au moment de la configuration.",
-      "Faux : cela casserait DHCP et d'autres services légitimes."
+      "Juste : le switch sait sur quel port se trouve le vrai serveur. Une offre qui arrive d'une autre prise est jetée. C'est le DHCP snooping (surveillance des baux).",
+      "Faux : les machines déjà réglées demanderaient moins souvent. Mais chaque nouvelle arrivée pourrait encore être trompée.",
+      "Faux : le faux serveur agit avant : il donne l'adresse du résolveur. Protéger les réponses DNS vient trop tard.",
+      "Faux : un client DHCP commence justement par un broadcast. Plus aucune machine ne pourrait obtenir d'adresse."
     ],
     "fiche": "securite--01-configuration-du-reseau"
   },
@@ -83,7 +83,7 @@
     "category": "securite",
     "theme": "Attaques sur le chemin",
     "question": "Deux machines échangent des données sans chiffrement. Où doit se trouver un attaquant pour lire et modifier le plus facilement leurs échanges ?",
-    "explanation": "Un Wi-Fi ouvert place facilement un attaquant dans cette position.",
+    "explanation": "Pense à une lettre sans enveloppe. Le facteur peut la lire et la modifier, un voisin de rue ne le peut pas. Ce qui compte n'est pas la puissance, mais la position. Sur le chemin, l'attaquant voit les adresses, les ports et les numéros de séquence : il peut donc fabriquer un message crédible au bon moment. Un faux point d'accès Wi-Fi ou un faux serveur DHCP servent justement à prendre cette place. La défense est de chiffrer et d'authentifier, comme avec TLS.",
     "source": "RFC 3552, section 3",
     "level": "base",
     "options": [
@@ -96,10 +96,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : il peut lire les numéros de séquence et répondre au bon moment.",
-      "Faux : ce site peut tromper un visiteur distrait, mais il ne voit pas passer le trafic du vrai serveur.",
-      "Faux : une adresse proche ne montre pas le trafic.",
-      "Faux : il doit deviner ce qu'il ne voit pas."
+      "Juste : tout passe par lui. Il lit les données et peut les remplacer avant de les transmettre.",
+      "Faux : il peut tromper un visiteur distrait, mais il ne voit pas l'échange avec le vrai serveur.",
+      "Faux : deux adresses proches ne partagent pas forcément un chemin. Le trafic ne passe pas par lui.",
+      "Faux : la vitesse ne donne pas la vue. Il devrait deviner les numéros de séquence, sans rien voir de l'échange."
     ],
     "fiche": "securite--02-attaques-sur-tcp"
   },
@@ -108,7 +108,7 @@
     "category": "securite",
     "theme": "Attaques sur TCP",
     "question": "Un segment TCP peut porter le flag (drapeau) RST. Hors de toute attaque, à quoi sert-il ?",
-    "explanation": "Un RST accepté ferme la connexion aussitôt, sans attendre les données en route.",
+    "explanation": "Un serveur redémarre pendant que tu consultes son site. Il a tout oublié. Ton ordinateur, lui, croit la connexion toujours ouverte et envoie la suite. Le serveur répond RST : « cette connexion n'existe pas ». Ton ordinateur l'efface aussitôt, et ton navigateur peut en ouvrir une autre au lieu d'attendre longtemps. On reçoit aussi un RST en frappant à un port où aucun programme n'écoute. FIN est un au revoir poli, RST est un téléphone raccroché.",
     "source": "RFC 5961, section 1 ; RFC 9293, section 3.5.2",
     "level": "avance",
     "options": [
@@ -121,10 +121,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : une nouvelle ouverture commence par un SYN.",
-      "Faux : c'est le rôle du FIN.",
-      "Faux : TCP le fait avec ses ACK et ses délais.",
-      "Juste : par exemple après le redémarrage d'une machine."
+      "Faux : on n'efface pas les numéros d'une connexion ouverte. Il faut en ouvrir une nouvelle, avec un SYN.",
+      "Faux : c'est le rôle de FIN, qui laisse les dernières données arriver.",
+      "Faux : pour des données perdues, TCP renvoie simplement les segments sans ACK.",
+      "Juste : la machine reçoit un segment pour une connexion qu'elle ne connaît pas. RST répond : « je n'ai rien de tel ici »."
     ],
     "fiche": "securite--02-attaques-sur-tcp"
   },
@@ -133,7 +133,7 @@
     "category": "securite",
     "theme": "Attaques sur TCP",
     "question": "Deux machines ont une connexion TCP ouverte. Que doit connaître un attaquant pour la couper avec un faux segment RST ?",
-    "explanation": "Un RST dont le numéro est seulement proche déclenche une vérification dans les versions récentes de TCP. Cela gêne surtout les attaquants hors du chemin.",
+    "explanation": "Pour couper une conversation, il faut d'abord la désigner : quelles machines, quels ports ? Ensuite, il faut donner le numéro de séquence attendu. S'il est sur le chemin, l'attaquant lit tout cela dans un paquet. S'il est ailleurs, il doit deviner un numéro parmi 4 milliards. Les versions récentes de TCP compliquent encore la tâche : si le numéro est proche sans être exact, elles ne coupent pas. Elles demandent une confirmation à l'autre machine, que l'attaquant éloigné ne verra pas.",
     "source": "RFC 5961, section 3.2",
     "level": "avance",
     "options": [
@@ -146,10 +146,10 @@
       1
     ],
     "options_explanations": [
-      "Faux : TCP ne connaît pas les utilisateurs.",
-      "Juste : il les lit facilement s'il est sur le chemin.",
-      "Faux : le RST est traité par TCP, sous le chiffrement.",
-      "Faux : elle n'intervient pas dans l'acceptation d'un RST."
+      "Faux : TCP relie deux programmes. Il ne sait pas quel utilisateur est derrière.",
+      "Juste : il doit imiter un segment de cette connexion précise. Avec ces valeurs, la machine ne voit pas la différence.",
+      "Faux : cette clé protège les données. TCP décide de fermer sans regarder ce qui est chiffré.",
+      "Faux : la machine n'examine que le segment reçu. Elle ne sait pas par où il est passé."
     ],
     "fiche": "securite--02-attaques-sur-tcp"
   },
@@ -158,7 +158,7 @@
     "category": "securite",
     "theme": "Attaques sur TCP",
     "question": "Une connexion HTTPS, transportée par TCP, traverse un réseau hostile. Contre quoi TLS ne protège-t-il pas ?",
-    "explanation": "L'en-tête TCP n'est pas protégé. Un attaquant peut donc interrompre l'échange, sans pouvoir le lire ni le modifier.",
+    "explanation": "TLS travaille au-dessus de TCP : il chiffre les données, puis les confie à TCP. TCP ajoute son propre en-tête, en clair, avec les ports, les numéros et les flags. Un attaquant sur le chemin peut donc fabriquer un segment RST avec les bons numéros, et TCP coupe. Il n'a rien lu ni modifié, mais il empêche l'échange. QUIC, un transport plus récent, protège presque tout son en-tête et résiste mieux à cette coupure.",
     "source": "RFC 3552, section 4.5.2 ; RFC 5961, section 1",
     "level": "avance",
     "options": [
@@ -171,10 +171,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : les données sont chiffrées.",
-      "Faux : le navigateur affiche un avertissement.",
-      "Juste : TLS protège les données transportées, pas l'en-tête TCP, où se trouve le flag (drapeau) RST.",
-      "Faux : une donnée altérée est détectée et rejetée."
+      "Faux : le contenu est chiffré. L'attaquant ne voit que des octets illisibles.",
+      "Faux : le serveur doit présenter un certificat valable pour ce nom. Sinon, le navigateur affiche un avertissement.",
+      "Juste : TLS protège ce qui est dans l'enveloppe. RST est écrit sur l'enveloppe, dans l'en-tête TCP.",
+      "Faux : chaque bloc porte un contrôle. Une donnée modifiée est repérée, et la connexion est arrêtée."
     ],
     "fiche": "securite--02-attaques-sur-tcp"
   },
@@ -183,7 +183,7 @@
     "category": "securite",
     "theme": "Attaques sur TCP",
     "question": "Un attaquant sur le chemin injecte une fausse réponse HTTP, de même longueur que la vraie, avant celle du serveur. Que devient la vraie réponse ?",
-    "explanation": "Pour TCP, seuls les numéros comptent. Seules des données authentifiées, par exemple avec TLS, révèlent la fraude.",
+    "explanation": "Le client attend les octets 1001 à 1500. L'attaquant, plus proche, envoie une fausse page numérotée 1001 à 1500. TCP l'accepte et la donne au navigateur. La vraie page arrive ensuite, avec les mêmes numéros. TCP se dit : « déjà reçu », et la jette. L'utilisateur voit donc la fausse page, sans aucune alerte. La même longueur est importante : la suite de l'échange reste ainsi dans le bon ordre. Avec TLS, la fausse page n'aurait pas été chiffrée avec la bonne clé, et elle aurait été rejetée.",
     "source": "RFC 9293, section 3.10.7.4 ; L. Joncheray, A Simple Active Attack Against TCP, USENIX Security, 1995",
     "level": "avance",
     "options": [
@@ -196,10 +196,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : rien ne lui permet de distinguer les deux.",
-      "Faux : la situation ressemble à une retransmission ordinaire.",
-      "Juste : ses numéros de séquence sont déjà considérés comme reçus.",
-      "Faux : un même numéro de séquence n'est livré qu'une fois."
+      "Faux : TCP ne sait pas qui a écrit les données. Les deux réponses ont la même adresse et les mêmes numéros.",
+      "Faux : recevoir deux fois les mêmes numéros est banal : cela arrive à chaque retransmission.",
+      "Juste : la vraie réponse porte les mêmes numéros de séquence. Pour TCP, ces octets sont déjà arrivés : c'est une copie.",
+      "Faux : chaque numéro n'est livré qu'une fois au programme. Le premier arrivé a gagné."
     ],
     "fiche": "securite--02-attaques-sur-tcp"
   },
@@ -208,7 +208,7 @@
     "category": "securite",
     "theme": "Lien local",
     "question": "Que cherche un attaquant qui envoie des milliers de fausses adresses MAC à un switch (commutateur) ?",
-    "explanation": "Une destination absente de la table est envoyée partout. Cette attaque s'appelle MAC flooding (inondation d'adresses). La port security, qui limite le nombre d'adresses par port, bloque l'attaque.",
+    "explanation": "Un switch note sur quel port se trouve chaque adresse, dans une table de taille limitée. L'attaquant envoie des trames avec des milliers de fausses adresses source. La table se remplit. Quand une trame arrive pour une machine absente de la table, le switch l'envoie sur tous les ports, y compris celui de l'attaquant, qui peut la lire. Cette attaque s'appelle MAC flooding (inondation d'adresses). La parade est la port security : elle limite le nombre d'adresses par port, par exemple à 2.",
     "source": "IEEE 802.1D-2004, article 7.9 ; documentation Cisco IOS, Port Security",
     "level": "base",
     "no_expand": [
@@ -224,10 +224,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : il peut alors observer le trafic des autres.",
-      "Faux : c'est l'ARP spoofing (empoisonnement).",
-      "Faux : la configuration n'est pas effacée par cette attaque.",
-      "Faux : c'est une autre attaque, avec de fausses demandes de bail."
+      "Juste : quand la table est pleine, le switch ne peut plus apprendre où sont les machines. Il envoie alors leurs trames partout.",
+      "Faux : c'est l'ARP spoofing (empoisonnement), qui trompe les machines. Ici, c'est le switch qui est visé.",
+      "Faux : le switch continue de fonctionner avec sa configuration. Seule sa table d'adresses est remplie.",
+      "Faux : cette attaque existe aussi, mais elle consiste à demander de très nombreux baux au serveur DHCP."
     ],
     "fiche": "securite--03-proteger-le-lien-local"
   },
@@ -236,7 +236,7 @@
     "category": "securite",
     "theme": "Lien local",
     "question": "Sur un réseau local, un attaquant se fait passer pour le routeur en envoyant de fausses réponses ARP. Pourquoi cet ARP spoofing (empoisonnement) fonctionne-t-il ?",
-    "explanation": "Un switch (commutateur) peut comparer les réponses ARP aux baux DHCP connus, et jeter les fausses.",
+    "explanation": "L'attaquant annonce à ta machine : « 192.168.1.1, c'est moi ». Ta machine note cette adresse MAC et lui envoie tout ce qui doit sortir vers Internet. Il fait de même auprès du routeur : « 192.168.1.20, c'est moi ». Il se retrouve au milieu, transmet les paquets et lit au passage ce qui n'est pas chiffré. Pour s'en protéger, un switch (commutateur) peut comparer chaque réponse ARP à la liste des baux DHCP, et jeter celles qui mentent.",
     "source": "RFC 826 ; RFC 5227, section 5",
     "level": "base",
     "options": [
@@ -249,10 +249,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : ARP n'utilise pas le DNS.",
-      "Faux : elles expirent, mais l'attaquant les renouvelle.",
-      "Faux : ARP ne transporte aucun secret.",
-      "Juste : l'attaquant associe sa propre adresse MAC à l'adresse IP du routeur."
+      "Faux : le DNS relie des noms à des adresses IP. ARP relie des adresses IP à des adresses MAC, sans passer par lui.",
+      "Faux : elles expirent au bout de quelques minutes. L'attaquant répète donc sa fausse réponse régulièrement.",
+      "Faux : une requête ARP contient seulement des adresses. Aucun mot de passe n'y figure.",
+      "Juste : ARP n'a ni signature ni mot de passe. L'attaquant affirme que l'adresse IP du routeur correspond à sa propre adresse MAC, et on le croit."
     ],
     "fiche": "securite--03-proteger-le-lien-local"
   },
@@ -260,8 +260,8 @@
     "id": "atk-11",
     "category": "securite",
     "theme": "Lien local",
-    "question": "Que fait l'authentification 802.1X sur une prise réseau ?",
-    "explanation": "Le même principe sert en Wi-Fi d'entreprise. Il évite qu'une prise oubliée dans un couloir donne accès au réseau.",
+    "question": "Une entreprise veut éviter qu'un inconnu se branche sur une prise réseau de ses locaux. Elle active l'authentification 802.1X. Que fait ce mécanisme ?",
+    "explanation": "C'est un portier devant chaque prise. La machine se branche. Le switch lui demande qui elle est et transmet la réponse, un certificat ou un mot de passe, au serveur central. Le serveur dit oui, et le switch ouvre le port. Il dit non, et rien d'autre ne passe. Il peut aussi placer la machine dans un réseau pour invités. Le même principe sert en Wi-Fi d'entreprise, où chacun se connecte avec son propre compte plutôt qu'avec un mot de passe commun.",
     "source": "IEEE 802.1X-2020, article 6",
     "level": "avance",
     "options": [
@@ -274,10 +274,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : le chiffrement relève d'un autre mécanisme.",
-      "Faux : c'est une limitation de débit.",
-      "Juste : un serveur central vérifie l'identité.",
-      "Faux : c'est le filtrage par adresse, facile à contourner."
+      "Faux : il contrôle qui entre. Chiffrer les trames ensuite est le travail d'un autre mécanisme.",
+      "Faux : limiter le débit est un autre réglage du switch, sans rapport avec l'identité.",
+      "Juste : tant que la machine n'a pas prouvé son identité, la prise ne laisse passer que cet échange. Un serveur central vérifie.",
+      "Faux : ce filtrage est facile à contourner : il suffit de copier une adresse MAC autorisée."
     ],
     "fiche": "securite--03-proteger-le-lien-local"
   },
@@ -286,7 +286,7 @@
     "category": "securite",
     "theme": "VLAN",
     "question": "Deux machines sont sur le même switch (commutateur), mais dans des VLAN différents. Comment communiquent-elles ?",
-    "explanation": "Ce passage obligé permet de filtrer le trafic, par exemple entre les invités et les serveurs.",
+    "explanation": "Un VLAN découpe un switch en plusieurs switches imaginaires. Exemple : les ports 1 à 10 sont pour les employés, les ports 11 à 20 pour les invités. Un invité qui écrit à un employé doit passer par le routeur. C'est le but recherché : à ce passage obligé, on peut placer des règles, comme « les invités vont sur Internet, mais pas sur les serveurs ». Sans VLAN, il faudrait deux switches et deux câblages.",
     "source": "IEEE 802.1Q-2022 ; RFC 1812, section 2.2.3",
     "level": "base",
     "options": [
@@ -299,10 +299,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : chaque VLAN se comporte comme un réseau local séparé.",
-      "Faux : un broadcast (diffusion) reste dans son VLAN.",
-      "Faux : c'est possible si un routeur l'autorise.",
-      "Faux : le switch isole justement les VLAN."
+      "Juste : deux VLAN sont deux réseaux séparés. Pour passer de l'un à l'autre, il faut un routeur, comme entre deux bâtiments.",
+      "Faux : un broadcast (diffusion) n'atteint que les machines de son propre VLAN.",
+      "Faux : elles le peuvent, si un routeur les relie et que ses règles l'autorisent.",
+      "Faux : partager le même boîtier ne suffit pas. Le switch refuse de passer une trame d'un VLAN à l'autre."
     ],
     "fiche": "securite--04-vlan"
   },
@@ -311,7 +311,7 @@
     "category": "securite",
     "theme": "VLAN",
     "question": "Un lien relie deux switches (commutateurs) et transporte plusieurs VLAN. Comment le second sait-il à quel VLAN appartient une trame ?",
-    "explanation": "Un tel lien est souvent appelé « trunk ». Avec 12 bits, on peut numéroter 4094 VLAN utilisables.",
+    "explanation": "À l'intérieur d'un switch, tout est clair : le port d'arrivée indique le VLAN. Mais sur le câble entre deux switches, les trames de tous les VLAN se mélangent. Il faut donc une marque. Le premier switch écrit « VLAN 20 » dans un tag (étiquette). Le second le lit, le retire, et ne livre la trame qu'aux ports du VLAN 20. Un tel lien s'appelle souvent un trunk. Avec 12 bits, on peut compter 4096 numéros, dont 4094 utilisables.",
     "source": "IEEE 802.1Q-2022, article 9.6",
     "level": "avance",
     "options": [
@@ -324,10 +324,10 @@
       1
     ],
     "options_explanations": [
-      "Faux : un switch n'a pas besoin de lire l'adresse IP.",
-      "Juste : dans ce tag (étiquette), le numéro occupe 12 bits.",
-      "Faux : le tag évite justement cela.",
-      "Faux : une adresse MAC désigne une carte réseau. Elle ne contient aucun numéro de VLAN."
+      "Faux : un switch ordinaire ne lit pas l'adresse IP. De plus, une trame peut transporter autre chose qu'IP.",
+      "Juste : le premier switch ajoute cette étiquette, le second la lit. Le numéro du VLAN y occupe 12 bits.",
+      "Faux : il faudrait un câble par VLAN. Le tag sert justement à n'en utiliser qu'un.",
+      "Faux : une adresse MAC désigne une carte réseau. Elle reste la même si la machine change de VLAN."
     ],
     "fiche": "securite--04-vlan"
   },
@@ -336,7 +336,7 @@
     "category": "securite",
     "theme": "Failles",
     "question": "En 2014, la faille Heartbleed d'OpenSSL permettait de lire la mémoire de serveurs web à distance. Quelle erreur l'a rendue possible ?",
-    "explanation": "Des clés privées pouvaient fuiter, sans trace visible. La faille touchait OpenSSL, très répandu.",
+    "explanation": "La fonction visée est un simple test : « es-tu là ? Répète ce mot ». Demande normale : « répète chat, 4 lettres ». Réponse : « chat ». Demande piégée : « répète chat, 64 000 lettres ». Le serveur ne comptait pas. Il renvoyait « chat », puis tout ce qui suivait dans sa mémoire : des mots de passe, des pages, parfois sa clé privée. L'attaque ne laissait en général aucune trace. La leçon : ne jamais croire une longueur annoncée par quelqu'un d'autre, toujours la comparer à ce qui est arrivé.",
     "source": "RFC 6520, section 4 ; CVE-2014-0160",
     "level": "base",
     "no_expand": [
@@ -352,10 +352,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : les données fuyaient depuis la mémoire.",
-      "Faux : le chiffrement n'était pas en cause.",
-      "Juste : il renvoyait alors aussi le contenu voisin de sa mémoire.",
-      "Faux : les certificats n'étaient pas en cause."
+      "Faux : aucun fichier n'était exposé. Les données sortaient directement de la mémoire du serveur.",
+      "Faux : le chiffrement était solide. L'erreur était dans une fonction annexe, qui vérifie si la connexion est encore vivante.",
+      "Juste : le client disait « voici 64 000 octets, renvoie-les », mais n'en envoyait que quelques-uns. Le serveur complétait avec sa propre mémoire.",
+      "Faux : les certificats fonctionnaient normalement. Mais leurs clés privées pouvaient fuiter à cause de la faille."
     ],
     "fiche": "securite--05-anatomie-d-une-attaque"
   },
@@ -364,7 +364,7 @@
     "category": "securite",
     "theme": "Failles",
     "question": "Une entreprise installe le même logiciel sur toutes ses machines : c'est une monoculture. Quel est le risque pour la sécurité ?",
-    "explanation": "Heartbleed l'a montré : une seule erreur dans OpenSSL a rendu vulnérables beaucoup de serveurs web en même temps.",
+    "explanation": "En agriculture, un champ planté d'une seule variété peut être détruit par une seule maladie. Avec plusieurs variétés, une partie résiste. En informatique, c'est pareil. Heartbleed l'a montré : une seule erreur dans OpenSSL a rendu vulnérables beaucoup de serveurs web en même temps. La diversité limite ce risque, mais elle a un prix : plus de logiciels à connaître, à surveiller et à mettre à jour. C'est donc un choix à peser, pas une règle absolue.",
     "source": "D. Geer et al., CyberInsecurity: The Cost of Monopoly, 2003",
     "level": "avance",
     "options": [
@@ -377,10 +377,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : tous utilisent le même code.",
-      "Faux : les mises à jour se font machine par machine.",
-      "Faux : elles ont le même logiciel, mais fonctionnent chacune de leur côté.",
-      "Faux : c'est un risque commercial, pas une faille."
+      "Juste : tous les systèmes ont la même porte, avec le même défaut. La méthode qui marche sur l'un marche sur tous.",
+      "Faux : chaque machine peut être mise à jour séparément. Avoir un seul logiciel rend même la tâche plus simple.",
+      "Faux : les machines partagent un logiciel, pas une alimentation. L'arrêt de l'une n'arrête pas les autres.",
+      "Faux : c'est un vrai inconvénient, mais il est commercial. La question porte sur la sécurité."
     ],
     "fiche": "securite--05-anatomie-d-une-attaque"
   },
@@ -389,7 +389,7 @@
     "category": "securite",
     "theme": "Anatomie d'une attaque",
     "question": "Sur un Wi-Fi d'hôtel, un attaquant coupe sans cesse le VPN de sa cible. Quel est son but le plus probable ?",
-    "explanation": "Une attaque réussie enchaîne souvent des étapes simples et compte sur la fatigue ou la hâte de la personne visée.",
+    "explanation": "L'attaquant ne sait pas casser le VPN. Il s'attaque donc à la patience de la personne. Première coupure : elle se reconnecte. Cinquième coupure : elle a un rapport à rendre dans une heure et se dit « tant pis, juste pour cette fois ». C'est tout ce qu'il attendait. Il est ensuite sur le chemin d'un trafic moins protégé. La bonne réaction est de s'arrêter, ou de changer de réseau, par exemple en utilisant le partage de connexion de son téléphone.",
     "source": "RFC 3552, sections 3 et 4",
     "level": "avance",
     "options": [
@@ -402,10 +402,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : la coupure vise une seule victime.",
-      "Faux : une coupure ne révèle pas la clé.",
-      "Juste : son trafic devient alors exploitable.",
-      "Faux : le certificat ne dépend pas des coupures."
+      "Faux : seule la cible est coupée. Les autres clients ne sont pas gênés, ce qui rend l'attaque discrète.",
+      "Faux : couper une connexion ne révèle rien de la clé. Une nouvelle est même négociée à chaque reprise.",
+      "Juste : après plusieurs coupures, la personne se lasse et travaille sans protection. L'attaquant voit alors son trafic.",
+      "Faux : le certificat appartient au serveur VPN de l'entreprise. Une coupure n'y change rien."
     ],
     "fiche": "securite--05-anatomie-d-une-attaque"
   },
@@ -414,7 +414,7 @@
     "category": "securite",
     "theme": "Anatomie d'une attaque",
     "question": "Quelle habitude protège le mieux sur un Wi-Fi public ?",
-    "explanation": "Il faut aussi que les requêtes DNS passent dans le VPN. Si le Wi-Fi impose d'abord une page de connexion, n'y saisis aucun mot de passe et n'ouvre rien d'autre avant le VPN.",
+    "explanation": "Sur un Wi-Fi public, tu ne sais pas qui tient le réseau. Le plus sûr est de le traiter comme hostile, et de n'y faire passer qu'un tunnel chiffré. L'ordre compte : le VPN d'abord, le reste ensuite. Il faut aussi que les requêtes DNS passent dans le VPN, sinon le réseau voit quels sites tu visites. Si le Wi-Fi impose d'abord une page de connexion, n'y saisis aucun mot de passe et n'ouvre rien d'autre avant le VPN.",
     "source": "RFC 3552, section 3 ; ANSSI, Recommandations sur le nomadisme numérique, version 2.0, 2023, sections 3.4.3 et 3.4.4",
     "level": "base",
     "options": [
@@ -427,10 +427,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : n'importe qui peut donner ce nom à son Wi-Fi.",
-      "Faux : une copie peut être identique à l'original.",
-      "Faux : il peut installer un résolveur ou une autorité malveillants.",
-      "Juste : une erreur du VPN peut signaler une attaque."
+      "Faux : le nom d'un Wi-Fi n'est pas protégé. N'importe qui peut créer un réseau appelé « Hôtel ».",
+      "Faux : une copie peut être identique à l'original. L'avertissement est justement le seul signe visible.",
+      "Faux : ce profil peut ajouter une fausse autorité de certification. L'attaquant pourrait alors imiter n'importe quel site.",
+      "Juste : le VPN protège tout ce qui passe ensuite. S'il échoue, on ne sait pas si c'est une panne ou une attaque : on s'arrête."
     ],
     "fiche": "securite--05-anatomie-d-une-attaque"
   },
@@ -439,7 +439,7 @@
     "category": "securite",
     "theme": "DMZ",
     "question": "Une entreprise isole certains serveurs dans une DMZ, entre Internet et son réseau interne. Lesquels ?",
-    "explanation": "Si un serveur de la DMZ est compromis, le réseau interne reste derrière une seconde barrière.",
+    "explanation": "Pense à l'accueil d'une entreprise. Les visiteurs y entrent librement, mais une porte fermée les sépare des bureaux. La DMZ est cet accueil. Internet peut parler au serveur web qui s'y trouve. Le serveur web, lui, ne peut pas se promener dans le réseau interne. Si un pirate en prend le contrôle, il est dans l'accueil, pas dans les bureaux. Il lui reste une seconde barrière à franchir, et l'on a une chance de le remarquer.",
     "source": "NIST SP 800-41 rev. 1, section 3.1 ; ANSSI, Recommandations relatives à l'interconnexion d'un SI à Internet, 2020, section 2.1",
     "level": "base",
     "no_expand": [
@@ -455,10 +455,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : par exemple un site web public ou un relais de messagerie.",
-      "Faux : une DMZ héberge des services actifs.",
-      "Faux : ils sont au contraire protégés et surveillés.",
-      "Faux : ils restent à l'intérieur, hors d'atteinte directe."
+      "Juste : le public doit pouvoir les atteindre. On les place donc à part, par exemple le site web ou le relais de messagerie.",
+      "Faux : une DMZ héberge des services qui fonctionnent. Une machine en panne se met simplement hors du réseau.",
+      "Faux : ils sont les plus exposés de tous. Il faut donc les protéger et les surveiller de près.",
+      "Faux : les données sensibles restent à l'intérieur, derrière une barrière de plus. Internet ne doit pas pouvoir les joindre."
     ],
     "fiche": "securite--06-pare-feu-et-dmz"
   },
@@ -467,7 +467,7 @@
     "category": "securite",
     "theme": "DMZ",
     "question": "Un serveur web public, placé dans une DMZ, enregistre les commandes des clients. Quel est le moyen le plus sûr de les transmettre au réseau interne ?",
-    "explanation": "On peut aussi chiffrer les commandes avec une clé publique. Le serveur exposé ne garde alors aucun moyen de les relire.",
+    "explanation": "Suppose que le serveur web est déjà piraté, et demande-toi ce que l'attaquant peut faire. Si le serveur peut écrire à l'intérieur, l'attaquant le peut aussi. S'il attend seulement qu'on vienne prendre les commandes, l'attaquant reste enfermé dans la DMZ. C'est comme relever une boîte aux lettres : on sort la vider, on ne donne pas les clés de la maison au facteur. On peut aussi chiffrer les commandes avec une clé publique : le serveur exposé ne peut alors plus les relire.",
     "source": "NIST SP 800-41 rev. 1, section 3.1 ; ANSSI, Recommandations relatives à l'interconnexion d'un SI à Internet, 2020, section 2.2.2",
     "level": "avance",
     "no_expand": [
@@ -483,10 +483,10 @@
       1
     ],
     "options_explanations": [
-      "Faux : l'attaquant utiliserait le même accès.",
-      "Juste : aucune connexion ne part de la DMZ vers l'intérieur.",
-      "Faux : s'il est compromis, il atteint directement cette base.",
-      "Faux : cela ouvre une porte dans le mauvais sens."
+      "Faux : un accès à distance est encore plus puissant. L'attaquant s'en servirait pour entrer.",
+      "Juste : c'est toujours l'intérieur qui appelle. Aucune connexion ne part de la DMZ vers l'intérieur : la porte reste fermée dans ce sens.",
+      "Faux : il lui faut un accès permanent à cette base. Un pirate qui prend le serveur prend aussi cet accès.",
+      "Faux : le serveur exposé pourrait lire ou déposer des fichiers sur une machine interne. La porte est ouverte dans le mauvais sens."
     ],
     "fiche": "securite--06-pare-feu-et-dmz"
   },
@@ -495,7 +495,7 @@
     "category": "securite",
     "theme": "DMZ",
     "question": "Qu'est-ce qui distingue un pare-feu stateful (à états) d'un simple filtre de paquets ?",
-    "explanation": "Un simple filtre juge chaque paquet séparément, d'après ses adresses et ses ports.",
+    "explanation": "Un simple filtre juge chaque paquet séparément, d'après ses adresses et ses ports. Pour laisser entrer les pages web, il doit accepter tout ce qui vient d'un port 443, même un paquet que personne n'a demandé. Le pare-feu stateful tient une liste : « 192.168.1.10 a appelé 203.0.113.80 ». La réponse de ce serveur est dans la liste, elle entre. Un paquet du même type venu d'ailleurs n'y est pas, il est bloqué.",
     "source": "NIST SP 800-41 rev. 1, section 2.1.2",
     "level": "base",
     "no_expand": [
@@ -511,10 +511,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : une réponse n'est admise que si une demande est partie.",
-      "Faux : c'est une fonction de capture.",
-      "Faux : c'est la fonction d'un NAT.",
-      "Faux : c'est une fonction de filtrage applicatif."
+      "Juste : il se souvient des demandes parties. Une réponse n'entre que si quelqu'un, à l'intérieur, l'attendait.",
+      "Faux : garder tous les paquets est de la capture. Un pare-feu retient seulement les connexions ouvertes.",
+      "Faux : remplacer l'adresse source est le travail d'un NAT. Les deux fonctions sont souvent dans le même boîtier.",
+      "Faux : lire le contenu des pages est un filtrage applicatif. Il demande de monter jusqu'à la couche application."
     ],
     "fiche": "securite--06-pare-feu-et-dmz"
   },
@@ -523,7 +523,7 @@
     "category": "securite",
     "theme": "VPN",
     "question": "Une personne en télétravail accède au réseau de son entreprise par un VPN. Comment le VPN transporte-t-il ses paquets IP ?",
-    "explanation": "À l'arrivée, le serveur déchiffre, extrait le paquet d'origine et le remet sur le réseau interne.",
+    "explanation": "Tu veux joindre 10.0.0.5, un serveur interne de l'entreprise. Cette adresse privée ne circule pas sur Internet. Ton ordinateur prépare donc ce paquet, le chiffre, et le glisse dans un autre paquet, adressé au serveur VPN. Les routeurs d'Internet ne lisent que l'enveloppe extérieure. Le serveur VPN l'ouvre, déchiffre, trouve « pour 10.0.0.5 », et remet le paquet sur le réseau interne. Pour ce serveur, tu sembles être assis au bureau.",
     "source": "RFC 4301, sections 3 et 4 ; RFC 2764",
     "level": "base",
     "options": [
@@ -536,10 +536,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : le paquet extérieur suit le routage ordinaire.",
-      "Faux : le but est justement d'utiliser Internet.",
-      "Faux : la destination d'origine serait perdue.",
-      "Juste : le contenu est en général chiffré avant l'envoi."
+      "Faux : les routeurs d'Internet ne réservent rien. Ils voient un paquet ordinaire, adressé au serveur VPN.",
+      "Faux : une ligne louée est l'ancienne solution, chère. Le VPN permet justement d'utiliser Internet.",
+      "Faux : si l'on remplaçait la destination, le serveur VPN ne saurait plus où envoyer le paquet.",
+      "Juste : un paquet dans un paquet : l'extérieur va au serveur VPN, l'intérieur, en général chiffré, garde la vraie destination."
     ],
     "fiche": "securite--07-vpn"
   },
@@ -548,7 +548,7 @@
     "category": "securite",
     "theme": "VPN",
     "question": "Pourquoi un VPN utilise-t-il des clés symétriques pour chiffrer les données, après une authentification à clé publique ?",
-    "explanation": "Le renouvellement régulier des clés limite les dégâts si l'une d'elles est découverte.",
+    "explanation": "Chaque méthode a sa force. La clé publique permet à deux machines qui ne partagent aucun secret de se reconnaître, mais ses calculs sont lents. La clé symétrique est très rapide, mais il faut déjà la partager. On combine donc les deux : quelques calculs lents au départ, pour fabriquer une clé symétrique, puis cette clé pour des gigaoctets de données. Elle est renouvelée régulièrement. Si un jour elle est découverte, l'attaquant ne lit qu'une petite partie du trafic.",
     "source": "RFC 7296, sections 1.2 et 2.8",
     "level": "avance",
     "options": [
@@ -561,10 +561,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : les signatures à clé publique servent justement à cela.",
-      "Faux : il ne dépend pas des adresses.",
-      "Juste : les clés sont négociées au début, puis renouvelées.",
-      "Faux : il repose au contraire sur une clé partagée."
+      "Faux : les signatures à clé publique servent justement à vérifier une identité. C'est même leur rôle au début du VPN.",
+      "Faux : une clé ne dépend pas d'une adresse. Un téléphone peut changer de réseau et garder les siennes.",
+      "Juste : la clé publique sert au début, pour se reconnaître et créer un secret commun. Ce secret chiffre ensuite tout le trafic, beaucoup plus vite.",
+      "Faux : c'est l'inverse : les deux côtés doivent posséder la même clé. Toute la difficulté est de la créer sans qu'on la voie."
     ],
     "fiche": "securite--07-vpn"
   },
@@ -573,7 +573,7 @@
     "category": "securite",
     "theme": "VPN",
     "question": "Un logiciel VPN crée sur l'ordinateur une interface réseau virtuelle, de type TUN ou TAP. Quelle est la différence ?",
-    "explanation": "Ce sont des interfaces logicielles : ce qu'on y envoie est remis à un programme, comme un client VPN.",
+    "explanation": "Une interface virtuelle ressemble à une carte réseau, mais sans câble : ce qu'on y envoie arrive dans un programme. Avec TUN, le programme reçoit des paquets IP. C'est le choix habituel d'un VPN, car il suffit pour joindre un réseau distant, et il transporte moins de données. Avec TAP, il reçoit des trames entières, avec les broadcasts. Ta machine semble alors branchée sur le même switch que les autres. C'est utile si un programme a besoin de ces broadcasts pour trouver ses voisins.",
     "source": "documentation du noyau Linux, pilote universel TUN et TAP",
     "level": "avance",
     "options": [
@@ -586,10 +586,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : TUN est au niveau réseau, TAP au niveau liaison.",
-      "Faux : chacun peut utiliser l'une ou l'autre.",
-      "Faux : les rôles sont inversés.",
-      "Faux : le chiffrement est fait par le programme VPN."
+      "Juste : TUN imite un lien où circulent des paquets IP. TAP imite une carte Ethernet, avec des adresses MAC.",
+      "Faux : un client ou un serveur peut utiliser l'une ou l'autre. Il faut seulement que les deux côtés soient d'accord.",
+      "Faux : les rôles sont inversés. Pour t'en souvenir : TUN comme tunnel IP, TAP au niveau Ethernet.",
+      "Faux : aucune des deux ne chiffre. Elles remettent les données au programme VPN, qui s'en charge."
     ],
     "fiche": "securite--07-vpn"
   },
@@ -598,7 +598,7 @@
     "category": "securite",
     "theme": "VPN",
     "question": "PPTP est un ancien protocole de VPN. Pourquoi ne faut-il plus l'utiliser ?",
-    "explanation": "Des solutions plus sûres existent, comme IPsec avec IKEv2, OpenVPN ou WireGuard.",
+    "explanation": "Un attaquant enregistre le début d'une connexion PPTP. Il l'emporte chez lui et essaie toutes les possibilités, sans que personne le voie. La méthode d'authentification est si faible qu'il finit par retrouver le secret. Il peut alors lire le trafic, ou se connecter à la place de l'utilisateur. Changer de mot de passe ne suffit pas, car le défaut est dans le protocole. Il faut en changer : IPsec avec IKEv2, OpenVPN ou WireGuard sont des solutions plus sûres.",
     "source": "B. Schneier et Mudge, Cryptanalysis of Microsoft's Point-to-Point Tunneling Protocol, 1998 ; RFC 2637",
     "level": "base",
     "options": [
@@ -611,10 +611,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : il passe par Internet, comme les autres VPN.",
-      "Faux : c'est un ancien protocole, conçu pour IPv4.",
-      "Juste : un attaquant peut retrouver les secrets et entrer sur le réseau.",
-      "Faux : il était au contraire très utilisé pour cela."
+      "Faux : il passe par Internet, comme les autres VPN. C'était même son intérêt.",
+      "Faux : il a été conçu dans les années 1990, pour IPv4.",
+      "Juste : sa méthode pour vérifier le mot de passe est trop faible. Un attaquant qui capture la connexion peut retrouver le secret.",
+      "Faux : le télétravail était au contraire un de ses usages principaux."
     ],
     "fiche": "securite--07-vpn"
   },
@@ -623,7 +623,7 @@
     "category": "securite",
     "theme": "VPN",
     "question": "Un ordinateur est relié au réseau interne par un VPN. Pourquoi reste-t-il un risque pour ce réseau ?",
-    "explanation": "Il faut donc surveiller ces machines et limiter ce qu'elles peuvent atteindre.",
+    "explanation": "Un tunnel sous une rivière protège des vagues, pas d'un voleur entré par l'une de ses portes. Exemple : l'ordinateur est utilisé à la maison, quelqu'un ouvre une pièce jointe piégée, et un pirate en prend le contrôle. Dès que le VPN est actif, il est dans le réseau de l'entreprise. Il faut donc garder ces machines à jour, les surveiller, et limiter ce qu'elles peuvent atteindre : les outils nécessaires, pas tout le réseau.",
     "source": "RFC 4301, section 4.4.1 ; RFC 3552, section 3",
     "level": "avance",
     "options": [
@@ -636,10 +636,10 @@
       1
     ],
     "options_explanations": [
-      "Faux : le chiffrement ne dépend pas de l'adresse.",
-      "Juste : le VPN protège le transport, pas la machine.",
-      "Faux : les autres machines ne dépendent pas de lui.",
-      "Faux : le tunnel est chiffré, même sur un Wi-Fi public."
+      "Faux : le chiffrement dépend des clés. Changer d'adresse IP ne les révèle pas.",
+      "Juste : le VPN protège le trajet, pas les deux bouts. Un pirate installé sur l'ordinateur utilise le tunnel comme toi.",
+      "Faux : les autres machines ont leurs propres accès. L'arrêt d'un ordinateur ne les gêne pas.",
+      "Faux : c'est justement le cas où le tunnel est utile. Les voisins ne voient que des octets chiffrés."
     ],
     "fiche": "securite--07-vpn"
   }

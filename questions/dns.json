@@ -28,8 +28,8 @@
     "id": "dns-02",
     "category": "dns",
     "theme": "Espace de noms",
-    "question": "Dans le fichier de la zone exemple.fr., on écrit « www.exemple.fr » sans point final. Quel nom obtient-on ?",
-    "explanation": "Un nom sans point final est relatif à l'origine de la zone. On écrit donc « www », ou le nom complet avec son point.",
+    "question": "Tu gères la zone exemple.fr. Dans son fichier, tu ajoutes une ligne pour ton site et tu écris « www.exemple.fr », sans point final. Quel nom as-tu réellement créé ?",
+    "explanation": "Dans un fichier de zone, un nom sans point final est relatif, comme un chemin de fichier : il est complété par le nom de la zone, l'origine. « www » devient www.exemple.fr. et c'est pratique. Mais « www.exemple.fr » devient www.exemple.fr.exemple.fr. et les visiteurs de www.exemple.fr ne trouvent rien. Il faut écrire « www », ou bien « www.exemple.fr. » avec le point.",
     "source": "RFC 1035, section 5.1",
     "level": "base",
     "options": [
@@ -42,10 +42,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : un nom sans point final est complété par l'origine.",
-      "Faux : il fallait écrire le point final pour obtenir ce nom.",
-      "Faux : la syntaxe est valide, d'où un piège difficile à repérer.",
-      "Faux : l'origine s'ajoute au nom, elle ne le raccourcit pas."
+      "Juste : sans point final, le serveur croit que le nom est incomplet. Il ajoute donc le nom de la zone derrière, même s'il y est déjà.",
+      "Faux : tu aurais obtenu ce nom en écrivant le point final, qui signifie « ce nom est complet, n'ajoute rien ».",
+      "Faux : rien n'est interdit dans cette ligne. Le fichier se charge sans erreur, et c'est ce qui rend ce piège difficile à repérer.",
+      "Faux : le serveur ajoute le nom de la zone, il n'enlève jamais ce qui dépasse."
     ],
     "fiche": "dns--01-espace-de-noms"
   },
@@ -54,7 +54,7 @@
     "category": "dns",
     "theme": "Délégation",
     "question": "Dans le DNS, la zone .fr confie la gestion de exemple.fr à d'autres serveurs de noms : c'est une délégation. Dans quel cas la zone .fr doit-elle aussi donner l'adresse IP de ces serveurs, dans un glue record (enregistrement de rattachement) ?",
-    "explanation": "Pour joindre ns1.exemple.fr, il faut demander son adresse à la zone exemple.fr, donc à ns1.exemple.fr. Le glue record, placé dans la zone .fr, donne cette adresse et rompt le cercle.",
+    "explanation": "Suivons un résolveur. Il demande www.exemple.fr à .fr, qui répond : « demande à ns1.exemple.fr ». Quelle est l'adresse de ns1.exemple.fr ? Seule la zone exemple.fr le sait, et c'est ns1.exemple.fr qui la sert. Le cercle est fermé. Pour l'ouvrir, .fr joint l'adresse IP à sa réponse : c'est le glue record.",
     "source": "RFC 9499, section 7 ; RFC 1034, section 4.2.1",
     "level": "base",
     "options": [
@@ -67,10 +67,10 @@
       1
     ],
     "options_explanations": [
-      "Faux : s'il porte un nom hors de la zone, on peut le résoudre normalement.",
-      "Juste : sans son adresse, la résolution tournerait en rond.",
-      "Faux : leur nombre ne crée pas de dépendance circulaire.",
-      "Faux : c'est le DS qui est alors nécessaire."
+      "Faux : c'est le nom du serveur qui compte, pas son propriétaire. S'il s'appelle ns1.hebergeur.com, on trouve son adresse en passant par .com.",
+      "Juste : pour joindre ns1.exemple.fr, il faudrait déjà interroger exemple.fr, donc ns1.exemple.fr lui-même. Sans l'adresse, la résolution tournerait en rond.",
+      "Faux : avec deux ou trois serveurs, chacun est examiné séparément. Leur nombre ne crée pas de cercle.",
+      "Faux : une zone signée a besoin d'un DS chez son parent. C'est une autre donnée, qui ne dit pas où joindre le serveur."
     ],
     "fiche": "dns--01-espace-de-noms"
   },
@@ -79,7 +79,7 @@
     "category": "dns",
     "theme": "Enregistrements",
     "question": "Dans le DNS, un CNAME fait d'un nom l'alias d'un autre nom. Pourquoi ne peut-on pas en placer un sur exemple.fr lui-même, le sommet de la zone ?",
-    "explanation": "Certains hébergeurs proposent un pseudo-type d'alias qui publie en réalité des enregistrements A et AAAA calculés.",
+    "explanation": "Un CNAME dit : « pour tout ce qui concerne ce nom, va voir l'autre nom ». Si exemple.fr portait à la fois un CNAME et ses propres NS, un résolveur ne saurait pas laquelle des deux indications suivre. En revanche, www.exemple.fr n'a ni SOA ni NS : il peut être un alias. Pour le sommet, certains hébergeurs proposent un faux type d'alias. Ils calculent eux-mêmes l'adresse de la cible et publient de simples enregistrements A et AAAA.",
     "source": "RFC 1034, section 3.6.2 ; RFC 1912, section 2.4",
     "level": "base",
     "options": [
@@ -92,10 +92,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : il peut désigner un nom de n'importe quelle zone.",
-      "Faux : il a un TTL, comme les autres enregistrements.",
-      "Faux : aucun enregistrement A n'est obligatoire au sommet.",
-      "Juste : un alias ne doit porter aucune autre donnée."
+      "Faux : un alias peut viser un nom de n'importe quelle zone, par exemple www.exemple.fr vers un nom chez un hébergeur.",
+      "Faux : il est gardé en cache pendant son TTL, comme les autres enregistrements.",
+      "Faux : rien n'oblige à mettre une adresse au sommet. Une zone sans aucun enregistrement A reste valable.",
+      "Juste : un nom qui porte un CNAME ne doit porter aucune autre donnée. Or le sommet d'une zone porte toujours un SOA et des NS."
     ],
     "fiche": "dns--02-enregistrements"
   },
@@ -104,7 +104,7 @@
     "category": "dns",
     "theme": "Enregistrements",
     "question": "Un domaine publie deux enregistrements MX, qui désignent ses serveurs de courrier : « 10 mx1 » et « 20 mx2 ». Que fait un serveur qui veut lui envoyer un message ?",
-    "explanation": "À préférence égale, l'expéditeur choisit au hasard, ce qui répartit la charge.",
+    "explanation": "Le serveur qui envoie trie les MX du plus petit nombre au plus grand, puis essaie dans cet ordre. Il tente mx1. Si mx1 est en panne, il tente mx2, qui garde le courrier ou le traite. Pour répartir la charge entre deux serveurs, on leur donne le même nombre : l'expéditeur choisit alors au hasard.",
     "source": "RFC 5321, section 5.1",
     "level": "base",
     "options": [
@@ -117,10 +117,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : la préférence n'est pas une note, la plus basse l'emporte.",
-      "Faux : les valeurs ne sont pas des poids.",
-      "Faux : une seule remise réussie suffit.",
-      "Juste : la valeur la plus basse est prioritaire."
+      "Faux : un plus grand nombre n'est pas une meilleure note. C'est comme un classement : le plus petit passe en premier.",
+      "Faux : les nombres donnent un ordre d'essai, pas une proportion. Tant que mx1 répond, mx2 ne reçoit rien.",
+      "Faux : une seule remise réussie suffit. Envoyer aux deux donnerait le même message en double.",
+      "Juste : le nombre est un rang : 10 passe avant 20. mx2 ne sert que de secours."
     ],
     "fiche": "dns--02-enregistrements"
   },
@@ -129,7 +129,7 @@
     "category": "dns",
     "theme": "Enregistrements",
     "question": "Une zone DNS est copiée d'un serveur primaire vers des serveurs secondaires. L'administrateur la modifie sur le primaire, mais oublie de changer le Serial du SOA. Que se passe-t-il ?",
-    "explanation": "Les réponses deviennent alors différentes selon le serveur interrogé, une panne déroutante à diagnostiquer.",
+    "explanation": "Le Serial est le numéro de version de la zone. Exemple : le primaire et les secondaires sont en version 42. Tu changes l'adresse de www, mais tu laisses 42. Les secondaires demandent « quelle version ? », lisent 42 et gardent l'ancienne adresse. Les visiteurs reçoivent alors l'ancienne ou la nouvelle adresse, selon le serveur interrogé. Il fallait passer à 43.",
     "source": "RFC 1034, section 4.3.5 ; RFC 1035, section 3.3.13",
     "level": "avance",
     "options": [
@@ -142,10 +142,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : il sert la nouvelle version normalement.",
-      "Faux : le parent ne surveille pas ce numéro.",
-      "Faux : ils n'utilisent pas ce numéro pour gérer leur cache.",
-      "Juste : ils comparent les numéros et ne voient aucun changement."
+      "Faux : il a bien chargé la nouvelle version et la sert normalement. Le problème est chez les autres serveurs.",
+      "Faux : le parent connaît seulement les noms des serveurs de la zone. Il n'en suit pas les versions.",
+      "Faux : un résolveur vide son cache selon le TTL de chaque donnée. Il ne regarde pas ce numéro.",
+      "Juste : chaque secondaire compare son Serial à celui du primaire. Les deux numéros sont égaux, il en déduit que rien n'a changé et ne copie rien."
     ],
     "fiche": "dns--02-enregistrements"
   },
@@ -154,7 +154,7 @@
     "category": "dns",
     "theme": "Enregistrements",
     "question": "Un domaine publie en DNS un enregistrement SPF, la liste des serveurs autorisés à envoyer son courrier. Que signifie « ~all » à la fin ?",
-    "explanation": "Le destinataire accepte souvent le message, mais le considère avec méfiance.",
+    "explanation": "Un SPF se lit de gauche à droite : d'abord les serveurs autorisés, puis « all », qui veut dire « tous les autres ». Le signe placé devant all donne le verdict pour ces autres serveurs. Avec « ~all », un message venu d'un serveur inconnu est souvent accepté, mais marqué comme suspect ou placé dans les indésirables. C'est un réglage prudent, quand on n'est pas sûr d'avoir listé tous ses serveurs.",
     "source": "RFC 7208, sections 2.6 et 5.1",
     "level": "avance",
     "options": [
@@ -167,10 +167,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : c'est l'échec modéré.",
-      "Faux : c'est le sens de « ?all ».",
-      "Faux : c'est le sens de « -all ».",
-      "Faux : c'est le sens de « +all »."
+      "Juste : le signe ~ exprime un doute, un échec modéré : « ce serveur n'est sans doute pas à nous ».",
+      "Faux : ce serait « ?all ». Le domaine ne donne alors aucun avis, ni bon ni mauvais.",
+      "Faux : ce serait « -all ». Le signe moins exprime un échec net : le message peut être rejeté.",
+      "Faux : ce serait « +all ». La liste ne servirait alors plus à rien, puisque tout le monde serait accepté."
     ],
     "fiche": "dns--02-enregistrements"
   },
@@ -178,8 +178,8 @@
     "id": "dns-08",
     "category": "dns",
     "theme": "Résolution",
-    "question": "Un résolveur interroge un serveur racine pour www.exemple.fr. Que reçoit-il ?",
-    "explanation": "Le résolveur suit ensuite les renvois : .fr, puis exemple.fr, qui donne la réponse finale.",
+    "question": "Un résolveur ne connaît encore rien de .fr. Il demande l'adresse de www.exemple.fr à un serveur racine. Que reçoit-il ?",
+    "explanation": "Chaque niveau connaît seulement le niveau du dessous. Le résolveur demande donc trois fois. À la racine : « va voir les serveurs de .fr ». À .fr : « va voir les serveurs de exemple.fr ». À exemple.fr : « voici l'adresse ». Il garde ces réponses en cache. La prochaine fois, il pourra s'adresser directement à .fr ou à exemple.fr.",
     "source": "RFC 1034, section 4.3.1 ; RFC 9499, section 6",
     "level": "base",
     "options": [
@@ -192,10 +192,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : c'est une réponse itérative, aussi appelée renvoi.",
-      "Faux : la racine ne connaît que les TLD.",
-      "Faux : elle répond normalement, par un renvoi.",
-      "Faux : les serveurs racine ne font pas de récursion."
+      "Juste : la racine ne connaît pas la réponse, mais elle sait qui peut avancer. Cette réponse s'appelle un renvoi.",
+      "Faux : la racine connaît seulement les TLD, comme .fr ou .com. Elle ignore si exemple.fr existe.",
+      "Faux : la question est normale pour elle. Elle y répond par un renvoi, pas par une erreur.",
+      "Faux : la racine ne cherche jamais à la place des autres : elle ne fait pas de récursion."
     ],
     "fiche": "dns--03-resolution-et-cache"
   },
@@ -204,7 +204,7 @@
     "category": "dns",
     "theme": "Résolution",
     "question": "Pour trouver l'adresse d'un site, un ordinateur, son résolveur et des serveurs de noms s'échangent des requêtes DNS. Qui fait habituellement une requête récursive, et à qui ?",
-    "explanation": "La machine délègue tout le travail. Le résolveur, lui, avance de renvoi en renvoi.",
+    "explanation": "Récursive veut dire : « donne-moi le résultat ». Itérative veut dire : « donne-moi au moins l'étape suivante ». Ton ordinateur pose une seule question à son résolveur et attend. Le résolveur fait alors le travail : il interroge la racine, puis .fr, puis exemple.fr, et te rend l'adresse. C'est comme confier une recherche à un bibliothécaire, qui va lui-même de rayon en rayon.",
     "source": "RFC 9499, section 6",
     "level": "base",
     "options": [
@@ -217,10 +217,10 @@
       1
     ],
     "options_explanations": [
-      "Faux : cette requête reçoit une réponse itérative.",
-      "Juste : elle attend une réponse complète.",
-      "Faux : un serveur racine n'interroge personne.",
-      "Faux : ils échangent par transferts de zone."
+      "Faux : la racine lui répond par un renvoi vers .fr, par exemple. C'est une étape itérative : au résolveur de continuer.",
+      "Juste : elle demande une réponse finale : « trouve-moi l'adresse, je ne veux pas chercher moi-même ».",
+      "Faux : un serveur racine répond à partir de ses propres données. Il ne pose pas de question à d'autres.",
+      "Faux : entre eux, ils copient la zone entière par un transfert. Ils ne cherchent pas un nom pour un client."
     ],
     "fiche": "dns--03-resolution-et-cache"
   },
@@ -229,7 +229,7 @@
     "category": "dns",
     "theme": "Cache",
     "question": "L'adresse IP d'un site doit changer dans trois jours. Les résolveurs gardent l'ancienne en cache 24 heures (son TTL). Comment réduire la durée pendant laquelle certains visiteurs iront encore à l'ancienne adresse ?",
-    "explanation": "Un cache applique le TTL reçu avec la donnée. La baisse n'agit donc qu'après l'expiration des anciennes copies.",
+    "explanation": "Un cache applique le TTL reçu avec sa copie. Il n'apprend une baisse qu'à la copie suivante. Exemple : lundi, tu passes le TTL de 24 heures à 5 minutes. Mardi, toutes les anciennes copies ont expiré et chaque résolveur a repris une copie valable 5 minutes. Jeudi, tu changes l'adresse : au bout de 5 minutes environ, tout le monde a la nouvelle. Tu peux ensuite remonter le TTL.",
     "source": "RFC 1034, section 3.6 ; RFC 2181, section 8",
     "level": "base",
     "options": [
@@ -242,10 +242,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : les copies à long TTL auront disparu au moment de la bascule.",
-      "Faux : la racine n'a aucun contrôle sur les caches des résolveurs.",
-      "Faux : les caches gardent l'ancienne valeur avec l'ancien TTL.",
-      "Faux : l'ancienne adresse resterait encore plus longtemps en cache."
+      "Juste : au moment du changement, toutes les copies gardées 24 heures auront déjà été remplacées par des copies de courte durée.",
+      "Faux : chaque cache appartient à son résolveur. La racine ne peut pas les vider, et personne ne le peut à distance.",
+      "Faux : c'est trop tard : une copie prise une heure avant porte encore l'ancien TTL et reste en cache 23 heures.",
+      "Faux : les caches garderaient l'ancienne adresse encore plus longtemps, c'est l'effet inverse."
     ],
     "fiche": "dns--03-resolution-et-cache"
   },
@@ -254,7 +254,7 @@
     "category": "dns",
     "theme": "Cache",
     "question": "Le nom exemple.fr a une adresse IPv4, mais pas d'adresse IPv6. Que répond le serveur à une requête AAAA ?",
-    "explanation": "La réponse contient aussi le SOA de la zone, ce qui permet de garder l'absence en cache.",
+    "explanation": "Il faut distinguer deux absences. « Ce nom n'existe pas » donne NXDOMAIN. « Ce nom existe, mais pas avec ce type » donne NOERROR et zéro réponse. La différence compte : après un NXDOMAIN, le résolveur considère que le nom n'a rien, même pas d'adresse IPv4, et le site deviendrait inaccessible. La réponse contient aussi le SOA de la zone, qui dit combien de temps garder cette absence en cache.",
     "source": "RFC 2308, sections 2 et 5",
     "level": "avance",
     "options": [
@@ -267,9 +267,9 @@
       3
     ],
     "options_explanations": [
-      "Faux : ce code signale un échec du serveur.",
-      "Faux : ce code signifie que le nom n'existe pour aucun type.",
-      "Faux : le serveur ne remplace pas un type par un autre.",
+      "Faux : SERVFAIL signale que la recherche a échoué. Ici, elle a réussi : la réponse est « il n'y en a pas ».",
+      "Faux : NXDOMAIN voudrait dire que exemple.fr n'existe pas du tout. C'est faux, puisqu'il a une adresse IPv4.",
+      "Faux : le client a demandé un AAAA. S'il veut l'adresse IPv4, il pose une autre question, de type A.",
       "Juste : le nom existe, mais pas avec ce type. On appelle ce cas NODATA, mais ce n'est pas un code : le serveur répond NOERROR, sans aucune ligne de réponse."
     ],
     "fiche": "dns--07-codes-de-reponse"
@@ -279,7 +279,7 @@
     "category": "dns",
     "theme": "DNS inverse",
     "question": "Le DNS inverse sert à trouver un nom à partir d'une adresse IP. Quel nom interroge-t-on pour trouver le PTR de 192.0.2.17 ?",
-    "explanation": "Un nom de domaine s'écrit du particulier au général, une adresse IP dans l'autre sens. L'inversion permet de déléguer par préfixe.",
+    "explanation": "Un nom de domaine va du particulier au général : www, puis exemple, puis fr. Une adresse IP va dans l'autre sens : 192 désigne un grand bloc, 17 désigne une seule machine. On la retourne donc pour l'écrire comme un nom. L'avantage : celui qui possède le bloc 192.0.2 reçoit la zone 2.0.192.in-addr.arpa. par délégation, et gère lui-même les noms de toutes ses machines.",
     "source": "RFC 1035, section 3.5",
     "level": "avance",
     "options": [
@@ -292,10 +292,10 @@
       1
     ],
     "options_explanations": [
-      "Faux : il manque le domaine in-addr, et l'ordre est faux.",
-      "Juste : les octets sont inversés.",
-      "Faux : les octets doivent aller du plus précis au plus général.",
-      "Faux : ce domaine est réservé à IPv6."
+      "Faux : il manque in-addr, et les nombres sont dans le mauvais ordre.",
+      "Juste : on inverse les quatre nombres, puis on ajoute in-addr.arpa, le domaine réservé aux adresses IPv4.",
+      "Faux : les nombres doivent être inversés, car un nom DNS commence par la partie la plus précise.",
+      "Faux : ip6.arpa est le domaine des adresses IPv6. Une adresse IPv4 n'y figure pas."
     ],
     "fiche": "dns--04-inverse-et-attaques"
   },
@@ -304,7 +304,7 @@
     "category": "dns",
     "theme": "DNS inverse",
     "question": "Tu loues un serveur chez un hébergeur et tu possèdes le domaine exemple.fr. Un enregistrement PTR associe un nom à l'adresse IP du serveur. Qui peut le créer ?",
-    "explanation": "Beaucoup d'hébergeurs proposent ce réglage dans leur interface. Il est important pour un serveur de courrier.",
+    "explanation": "Il y a deux sens, donc deux zones et deux propriétaires. Du nom vers l'adresse : la zone exemple.fr, qui est à toi. De l'adresse vers le nom : la zone inverse, qui est à l'hébergeur. Tu lui demandes donc de créer le PTR, souvent par un réglage de son interface. C'est important pour un serveur de courrier : beaucoup de destinataires se méfient d'une adresse sans nom.",
     "source": "RFC 1035, section 3.5 ; RFC 2317",
     "level": "avance",
     "options": [
@@ -317,10 +317,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : il gère les noms, pas les adresses.",
-      "Faux : la zone inverse ne dépend pas de .fr.",
-      "Faux : un PTR placé là ne serait jamais consulté pour cette adresse.",
-      "Juste : la zone inverse suit la délégation des adresses."
+      "Faux : il t'a vendu un nom. Il n'a aucun droit sur l'adresse IP de ton serveur.",
+      "Faux : .fr gère des noms en .fr. Or le nom interrogé se termine par in-addr.arpa.",
+      "Faux : personne n'irait le lire là. Pour l'adresse 192.0.2.17, un résolveur interroge 17.2.0.192.in-addr.arpa., pas exemple.fr.",
+      "Juste : le nom interrogé est construit avec l'adresse IP. La zone inverse appartient donc à celui qui détient les adresses."
     ],
     "fiche": "dns--04-inverse-et-attaques"
   },
@@ -329,7 +329,7 @@
     "category": "dns",
     "theme": "Attaques",
     "question": "Un attaquant tente de faire garder une fausse adresse à un résolveur DNS, en lui envoyant de fausses réponses. Quelles mesures rendent ce cache poisoning (empoisonnement de cache) plus difficile ?",
-    "explanation": "L'identifiant ne compte que 16 bits. Le port ajoute une grande partie de l'aléa. DNSSEC apporte une protection de fond.",
+    "explanation": "Le résolveur accepte la première réponse qui a la bonne question, le bon identifiant et le bon port. L'attaquant doit donc deviner, avant l'arrivée de la vraie réponse. L'identifiant seul n'offre que 65 536 possibilités, ce qui est peu. Un port tiré au hasard multiplie ce nombre par plusieurs dizaines de milliers. DNSSEC va plus loin : même bien devinée, une fausse réponse n'a pas la bonne signature.",
     "source": "RFC 5452, sections 3, 6 et 9.2",
     "level": "avance",
     "options": [
@@ -343,10 +343,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : une fausse réponse resterait plus longtemps, et c'est contraire à la norme.",
-      "Faux : un attaquant pourrait déclencher des requêtes à volonté.",
-      "Juste : un serveur ne peut pas parler au nom d'une autre zone.",
-      "Juste : l'attaquant doit le deviner en plus de l'identifiant."
+      "Faux : une fausse réponse déjà en cache y resterait plus longtemps. De plus, la norme demande de respecter le TTL.",
+      "Faux : l'attaquant pourrait alors déclencher lui-même autant de recherches qu'il veut, et tenter sa chance à chaque fois.",
+      "Juste : une réponse sur exemple.fr pourrait ajouter en passant « et voici l'adresse de banque.fr ». Le résolveur doit jeter cet ajout.",
+      "Juste : la fausse réponse doit arriver sur le bon port. S'il change à chaque requête, l'attaquant doit le deviner en plus de l'identifiant."
     ],
     "fiche": "dns--04-inverse-et-attaques"
   },
@@ -355,7 +355,7 @@
     "category": "dns",
     "theme": "Origine",
     "question": "Avant le DNS, un fichier central, hosts.txt, associait les noms et les adresses de toutes les machines. Quels défauts ont conduit à le remplacer ?",
-    "explanation": "Le DNS répartit les données : chaque organisation gère sa partie, et tout le monde peut la lire.",
+    "explanation": "Imagine un annuaire papier unique, que chaque habitant recopie en entier à chaque déménagement. Cela marche pour un village, pas pour un pays. Le DNS supprime la copie complète : chaque organisation tient à jour sa propre partie, et on lui pose une question seulement quand on en a besoin.",
     "source": "RFC 1034, section 2.1",
     "level": "base",
     "options": [
@@ -369,10 +369,10 @@
       1
     ],
     "options_explanations": [
-      "Juste : les noms changeaient plus vite que la distribution du fichier.",
-      "Juste : chaque machine téléchargeait le fichier entier.",
-      "Faux : le fichier acceptait plusieurs noms pour une machine.",
-      "Faux : une copie locale marchait au contraire hors connexion."
+      "Juste : pendant qu'on distribuait une version, des machines avaient déjà changé de nom ou d'adresse.",
+      "Juste : chaque nouvelle machine allongeait le fichier, et augmentait aussi le nombre de copies à envoyer. Le trafic grandissait donc deux fois.",
+      "Faux : une machine pouvait avoir plusieurs noms, il suffisait de les écrire sur sa ligne.",
+      "Faux : au contraire, chacun gardait une copie du fichier. On pouvait donc y chercher un nom sans connexion."
     ],
     "fiche": "dns--05-place-dans-la-pile"
   },
@@ -380,8 +380,8 @@
     "id": "dns-16",
     "category": "dns",
     "theme": "Place dans la pile",
-    "question": "À quelle couche appartient le DNS, et pourquoi ?",
-    "explanation": "Un protocole se place selon les services qu'il utilise, pas selon l'usage qu'on fait de ses réponses.",
+    "question": "Dans la pile de protocoles TCP/IP, à quelle couche appartient le DNS, et pourquoi ?",
+    "explanation": "Pour classer un protocole, demande-toi sur quoi il s'appuie. Une requête DNS est transportée par UDP, lui-même transporté par IP, lui-même transporté par Ethernet ou par le Wi-Fi. Le DNS est donc tout en haut. Ce qui trompe, c'est qu'il aide le réseau. Mais c'est un service ordinaire, rendu par des programmes sur des serveurs ; les routeurs relaient les paquets sans lui.",
     "source": "RFC 1034, section 2.4 ; RFC 1035, section 4.2",
     "level": "base",
     "options": [
@@ -394,10 +394,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : une requête DNS traverse elle-même toute la pile.",
-      "Faux : un numéro de port sert justement à désigner une application.",
-      "Faux : donner des adresses ne suffit pas, il n'achemine aucun paquet.",
-      "Juste : il utilise les services de la couche transport."
+      "Faux : l'ordre dans le temps ne donne pas la couche. La requête DNS doit elle-même traverser transport, réseau et liaison.",
+      "Faux : le port 53 désigne justement un programme placé au-dessus du transport. Un protocole de transport n'a pas de port à lui.",
+      "Faux : il fournit des adresses, mais il n'achemine aucun paquet. C'est ce travail qui définit la couche réseau.",
+      "Juste : il confie ses questions à UDP ou à TCP, comme le fait un navigateur. Il est donc au-dessus de la couche transport."
     ],
     "fiche": "dns--05-place-dans-la-pile"
   },
@@ -406,7 +406,7 @@
     "category": "dns",
     "theme": "Place dans la pile",
     "question": "Dans quels cas une requête DNS passe-t-elle par TCP ?",
-    "explanation": "UDP évite l'ouverture d'une connexion avant chaque résolution. TCP reste obligatoire pour les serveurs.",
+    "explanation": "Par défaut, le DNS choisit UDP : une question, une réponse, sans ouvrir de connexion. C'est rapide. Mais un message UDP a une taille limitée. Si la réponse dépasse, le serveur envoie ce qui tient, avec le bit TC (réponse tronquée). Le client ouvre alors une connexion TCP et repose la même question. Un serveur doit donc accepter TCP, et un pare-feu qui bloque le port 53 en TCP provoque des pannes étranges.",
     "source": "RFC 7766, sections 1, 4 et 5",
     "level": "avance",
     "options": [
@@ -420,10 +420,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : UDP reste possible tant que la réponse n'est pas tronquée.",
-      "Faux : une réponse négative n'impose pas TCP, sauf si elle est tronquée.",
-      "Juste : ce transfert peut être volumineux et doit être complet.",
-      "Juste : le bit TC invite à recommencer avec TCP."
+      "Faux : une signature allonge la réponse, mais elle tient souvent encore dans UDP. Seule une réponse tronquée impose TCP.",
+      "Faux : « ce nom n'existe pas » est une réponse courte. Elle tient en général dans UDP.",
+      "Juste : copier une zone, c'est transférer des milliers de lignes sans en perdre une seule. TCP le garantit, pas UDP.",
+      "Juste : UDP n'a pas pu tout transporter. Le bit TC de la réponse le signale, et le client recommence avec TCP."
     ],
     "fiche": "dns--05-place-dans-la-pile"
   },
@@ -432,7 +432,7 @@
     "category": "dns",
     "theme": "Résolution",
     "question": "L'outil dig interroge un serveur DNS. Sa réponse affiche « flags: qr rd », mais pas « ra ». Que peut-on en conclure sur ce serveur ?",
-    "explanation": "C'est la réponse typique d'un serveur racine ou de premier niveau.",
+    "explanation": "Les flags se lisent comme un court dialogue. qr : ce message est une réponse. rd : le client voulait que le serveur cherche à sa place. ra absent : le serveur ne propose pas ce service. Il donne donc seulement ce qu'il sait, en général un renvoi vers d'autres serveurs. C'est ce que tu vois en interrogeant un serveur racine ou un serveur de .fr. Ton résolveur habituel, lui, affiche ra.",
     "source": "RFC 1035, section 4.1.1 ; RFC 9499, section 6",
     "level": "avance",
     "options": [
@@ -445,10 +445,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : aucun de ces bits ne compte les envois.",
-      "Faux : c'est l'inverse, rd signale la demande du client.",
-      "Faux : l'autorité est indiquée par aa, absent ici.",
-      "Juste : rd est recopié de la requête, ra serait posé par le serveur."
+      "Faux : ces lettres ne comptent rien. qr signifie seulement « ceci est une réponse ».",
+      "Faux : c'est l'inverse : rd est la demande du client, et elle est bien présente.",
+      "Faux : l'autorité est signalée par aa. Ce flag n'est pas affiché, on ne peut donc pas conclure cela.",
+      "Juste : rd vient de la question : « cherche pour moi ». ra viendrait du serveur : « je sais le faire ». Il est absent."
     ],
     "fiche": "dns--06-outil-dig"
   },
@@ -457,7 +457,7 @@
     "category": "dns",
     "theme": "Attaques",
     "question": "Un attaquant est sur le même Wi-Fi ouvert que sa victime. Pourquoi peut-il facilement falsifier une réponse DNS ?",
-    "explanation": "Le client garde la première réponse qui correspond à sa question. La vraie, arrivée trop tard, est ignorée.",
+    "explanation": "Voici la scène. La victime demande l'adresse de banque.fr. L'attaquant voit passer la question et répond aussitôt avec sa propre adresse, en recopiant l'identifiant et le port. La victime accepte la première réponse qui correspond à sa question. La vraie arrive quelques millisecondes plus tard et elle est ignorée. À distance, l'attaquant devrait deviner ces valeurs. Ici, il les lit.",
     "source": "RFC 3833, sections 2.1 et 2.2",
     "level": "avance",
     "options": [
@@ -470,10 +470,10 @@
       1
     ],
     "options_explanations": [
-      "Faux : être sur le même Wi-Fi n'y donne aucun accès.",
-      "Juste : il connaît l'identifiant et le port, et il est plus proche.",
-      "Faux : il ne modifie pas cette réponse, il en envoie une autre avant elle.",
-      "Faux : une réponse DNS classique n'est ni signée ni chiffrée."
+      "Faux : la vraie zone est sur un serveur lointain. Partager le Wi-Fi de la victime ne donne aucun accès à ce serveur.",
+      "Juste : il lit dans la requête l'identifiant et le port à imiter. Il est aussi tout proche, donc sa réponse arrive la première.",
+      "Faux : il ne touche pas à la vraie réponse. Il en fabrique une autre, qui arrive avant.",
+      "Faux : il n'y a pas de clé à connaître : une réponse DNS classique n'est ni signée ni chiffrée."
     ],
     "fiche": "dns--04-inverse-et-attaques"
   },
@@ -482,7 +482,7 @@
     "category": "dns",
     "theme": "Outil dig",
     "question": "L'outil dig interroge un serveur DNS et affiche les flags (drapeaux) de la réponse. Que signale le flag « aa » ?",
-    "explanation": "Pour voir ce flag, on interroge directement un serveur de la zone, avec « dig @serveur nom ».",
+    "explanation": "aa veut dire authoritative answer (réponse faisant autorité). Si tu interroges ton résolveur habituel, tu ne le vois presque jamais : il te donne une copie, peut-être ancienne. Pour connaître la valeur actuelle, demande-la à la source : « dig @ns1.exemple.fr www.exemple.fr ». Si aa apparaît, la réponse vient bien d'un serveur responsable de la zone. C'est utile pour vérifier un changement tout récent.",
     "source": "RFC 1035, section 4.1.1 ; manuel de dig (BIND 9)",
     "level": "base",
     "options": [
@@ -495,10 +495,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : le nombre de réponses figure sur la ligne ANSWER.",
-      "Faux : ce serait le flag ra.",
-      "Faux : ce serait le flag ad.",
-      "Juste : la réponse vient de sa zone, pas d'un cache."
+      "Faux : aucun flag ne l'indique. dig affiche ce nombre à côté, après le mot ANSWER.",
+      "Faux : ce serait le flag ra, comme recursion available (récursion disponible).",
+      "Faux : ce serait le flag ad, posé par un résolveur qui a validé les signatures.",
+      "Juste : il répond à partir du fichier de la zone, dont il est responsable. Ce n'est pas une copie gardée en cache."
     ],
     "fiche": "dns--06-outil-dig"
   },
@@ -507,7 +507,7 @@
     "category": "dns",
     "theme": "Outil dig",
     "question": "Un nom de domaine ne répond plus. Quelle commande permet de suivre les délégations DNS une à une, depuis la racine ?",
-    "explanation": "Cette commande montre à quel niveau une délégation est cassée.",
+    "explanation": "L'affichage montre la chaîne : la racine renvoie vers .fr, .fr renvoie vers les serveurs de exemple.fr, qui donnent l'adresse. Si la chaîne s'arrête, on sait où chercher. Exemple : .fr renvoie vers ns1.ancien-hebergeur.com, qui ne répond plus. La panne est donc dans la délégation, à corriger auprès du bureau d'enregistrement, et non dans la zone elle-même.",
     "source": "manuel de dig (BIND 9) ; RFC 1034, section 5.3.3",
     "level": "base",
     "options": [
@@ -520,10 +520,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : dig interroge lui-même chaque niveau.",
-      "Faux : cette option réduit l'affichage à la réponse.",
-      "Faux : elle pose la question à un seul résolveur, ici celui de Google, à l'adresse 8.8.8.8.",
-      "Faux : cette option attend une adresse, pour une recherche inverse."
+      "Juste : dig interroge lui-même la racine, puis .fr, puis exemple.fr, et affiche chaque réponse.",
+      "Faux : cette option raccourcit l'affichage : seule la réponse finale est montrée, sans les étapes.",
+      "Faux : cette commande pose la question à un seul résolveur, ici celui de Google. On voit son résultat, pas son chemin.",
+      "Faux : cette option attend une adresse IP et cherche le nom qui lui correspond."
     ],
     "fiche": "dns--06-outil-dig"
   },
@@ -532,7 +532,7 @@
     "category": "dns",
     "theme": "Rôle",
     "question": "Quelle description du DNS est la plus juste ?",
-    "explanation": "Chaque enregistrement a un nom, un type, une valeur et un TTL.",
+    "explanation": "Une base de données : on pose une question précise, un nom et un type, et on reçoit une valeur. Répartie : la racine connaît les TLD, .fr connaît ses domaines, exemple.fr connaît ses machines. Chaque enregistrement a un nom, un type, une valeur et un TTL, par exemple : www.exemple.fr, type A, 192.0.2.17, à garder 3600 secondes.",
     "source": "RFC 1034, sections 2.2 et 3.6",
     "level": "base",
     "options": [
@@ -545,10 +545,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : cela décrit un registre d'adresses.",
-      "Faux : les données sont réparties entre de nombreux serveurs.",
-      "Juste : les adresses IP ne sont qu'un type parmi d'autres.",
-      "Faux : le DNS ne connaît pas les chemins."
+      "Faux : c'est le rôle d'un registre d'adresses. Le DNS part en général d'un nom, pas d'un abonné.",
+      "Faux : aucun serveur ne contient tout. Chaque organisation garde ses propres données sur ses serveurs.",
+      "Juste : pour un même nom, on trouve par exemple une adresse avec le type A, ou un serveur de courrier avec le type MX.",
+      "Faux : le DNS donne l'adresse d'arrivée. Trouver le chemin jusqu'à elle est le travail des routeurs."
     ],
     "fiche": "dns--01-espace-de-noms"
   },
@@ -557,7 +557,7 @@
     "category": "dns",
     "theme": "Codes de réponse",
     "question": "Un résolveur DNS répond SERVFAIL quand on lui demande l'adresse de www.exemple.fr. Que sait-on alors de ce nom ?",
-    "explanation": "Causes courantes : serveurs de la zone en panne, délégation fausse, validation DNSSEC en échec.",
+    "explanation": "Compare avec un appel à un standard. NXDOMAIN : « cette personne ne travaille pas ici ». SERVFAIL : « le service ne décroche pas, je ne peux rien vous dire ». Les causes courantes sont des serveurs de la zone en panne, une délégation vers de mauvais serveurs, ou une signature DNSSEC invalide. Le nom peut donc très bien exister et fonctionner de nouveau plus tard.",
     "source": "RFC 1035, section 4.1.1 ; RFC 9520, section 2",
     "level": "base",
     "options": [
@@ -570,10 +570,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : le nom existe peut-être, mais la recherche a échoué en route.",
-      "Faux : ce serait NOERROR, avec une réponse vide.",
-      "Faux : un refus voulu correspond plutôt au code REFUSED.",
-      "Faux : ce serait le code NXDOMAIN."
+      "Juste : SERVFAIL parle de la recherche, pas du nom. Le résolveur dit seulement : « je n'ai pas réussi ».",
+      "Faux : ce serait NOERROR sans aucune réponse. Là aussi, il aurait fallu joindre la zone.",
+      "Faux : un refus volontaire donne plutôt REFUSED.",
+      "Faux : ce serait NXDOMAIN. Il faut pour cela une réponse claire d'un serveur de la zone."
     ],
     "fiche": "dns--07-codes-de-reponse"
   },
@@ -582,7 +582,7 @@
     "category": "dns",
     "theme": "Codes de réponse",
     "question": "Depuis chez toi, tu demandes l'adresse d'un site au résolveur DNS d'un opérateur dont tu n'es pas client. Il répond REFUSED. Quelle est l'explication la plus probable ?",
-    "explanation": "REFUSED est un choix du serveur, pas une panne. Un open resolver (résolveur ouvert) pourrait servir à des attaques.",
+    "explanation": "REFUSED est une décision, pas une panne. Le résolveur fonctionne, mais il réserve son service à ses clients. Il a une bonne raison : un open resolver (résolveur ouvert), accessible à tout Internet, peut servir dans une attaque. L'attaquant lui envoie de petites questions au nom de sa victime, qui reçoit de grosses réponses. Pour toi, la solution est simple : utilise le résolveur de ton propre opérateur, ou un résolveur public.",
     "source": "RFC 1035, section 4.1.1 ; RFC 8914, section 4.19",
     "level": "base",
     "options": [
@@ -595,10 +595,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : il applique une règle, sans même chercher le nom.",
-      "Faux : le résolveur aurait cherché, puis répondu SERVFAIL.",
-      "Faux : le code serait NXDOMAIN.",
-      "Faux : un message incompréhensible donne plutôt FORMERR."
+      "Juste : il reconnaît que ton adresse ne vient pas de son réseau et refuse aussitôt, sans chercher le nom.",
+      "Faux : il aurait cherché, puis constaté l'échec : le code serait SERVFAIL.",
+      "Faux : pour répondre NXDOMAIN, il aurait dû faire la recherche. Ici, il ne l'a même pas commencée.",
+      "Faux : pour un message illisible, le code prévu est FORMERR."
     ],
     "fiche": "dns--07-codes-de-reponse"
   },
@@ -607,7 +607,7 @@
     "category": "dns",
     "theme": "Codes de réponse",
     "question": "Un site web ne s'affiche pas. L'outil dig interroge le DNS et montre « status: NOERROR » et une adresse IP. Que peut-on en conclure ?",
-    "explanation": "NOERROR porte sur la question DNS seule. L'adresse peut aussi être ancienne, si elle vient d'un cache.",
+    "explanation": "Pour afficher un site, il faut trouver son adresse, puis joindre le serveur, puis recevoir la page. NOERROR avec une adresse valide la première étape seulement. On vérifie donc la suite : l'adresse est-elle la bonne ? Elle peut être ancienne si elle vient d'un cache. Le serveur répond-il ? Le port 443 est-il ouvert ? C'est comme avoir le bon numéro de téléphone : cela ne prouve pas que quelqu'un va décrocher.",
     "source": "RFC 1035, section 4.1.1",
     "level": "base",
     "options": [
@@ -620,10 +620,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : ce serait indiqué par le flag ad, pas par le code.",
-      "Faux : le DNS ne teste jamais le serveur web.",
-      "Faux : le DNS ne corrige pas les noms, il répondrait NXDOMAIN.",
-      "Juste : le DNS a fait son travail, la suite dépend du réseau et du serveur web."
+      "Faux : NOERROR ne dit rien de l'authenticité. Une validation DNSSEC se voit au flag ad.",
+      "Faux : le DNS donne l'adresse du serveur web sans jamais le contacter. Le serveur peut être éteint.",
+      "Faux : le DNS ne corrige pas les fautes. Un nom mal écrit donne en général NXDOMAIN.",
+      "Juste : dig a reçu une adresse : le DNS a fait son travail. La suite dépend du réseau et du serveur web."
     ],
     "fiche": "dns--07-codes-de-reponse"
   },
@@ -632,7 +632,7 @@
     "category": "dns",
     "theme": "Codes de réponse",
     "question": "Un vieux serveur DNS reçoit un message dont il ne comprend pas la structure. Quel code de réponse est prévu pour ce cas ?",
-    "explanation": "FORMERR révèle souvent un logiciel ancien, ou un équipement mal réglé sur le trajet.",
+    "explanation": "Classe ces codes selon le moment du blocage. Je n'arrive pas à lire : FORMERR. J'ai lu, mais je ne sais pas faire cette opération : NOTIMP. Je sais faire, mais je ne veux pas : REFUSED. Je veux bien, mais j'ai échoué : SERVFAIL. Un FORMERR révèle souvent un logiciel ancien, qui ne comprend pas une extension récente du DNS, ou un équipement qui abîme les messages en route.",
     "source": "RFC 1035, section 4.1.1 ; RFC 8906, sections 3.1.3 et 3.1.4",
     "level": "base",
     "options": [
@@ -645,10 +645,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : le serveur a compris la question, mais ses règles lui interdisent de la traiter.",
-      "Faux : la question est comprise, mais un problème empêche de la traiter.",
-      "Juste : le serveur n'arrive pas à interpréter le message.",
-      "Faux : le serveur a compris l'opération demandée, mais ne sait pas la faire."
+      "Faux : le serveur a compris la question, mais ses règles lui interdisent d'y répondre.",
+      "Faux : le serveur a compris la question, mais un problème l'empêche de trouver la réponse.",
+      "Juste : ce code annonce une erreur de format : le serveur n'arrive pas à découper le message pour le lire.",
+      "Faux : le serveur a compris le message, mais l'opération demandée n'existe pas chez lui."
     ],
     "fiche": "dns--07-codes-de-reponse",
     "no_expand": [
@@ -663,7 +663,7 @@
     "category": "dns",
     "theme": "Codes de réponse",
     "question": "L'outil dig interroge un serveur DNS, attend quelques secondes, puis affiche qu'aucun serveur n'a pu être joint. Quel code de réponse le serveur a-t-il donné ?",
-    "explanation": "On vérifie d'abord l'adresse du serveur, la connexion et le pare-feu.",
+    "explanation": "Il faut séparer deux situations. Le serveur répond, même mal : le problème est dans le DNS, et le code aide à le trouver. Rien ne répond : le problème est avant le DNS. On vérifie alors l'adresse du serveur, la connexion, et le pare-feu qui bloque peut-être le port 53. Dans le premier cas dig affiche « status: », dans le second il affiche seulement qu'aucun serveur n'a pu être joint.",
     "source": "RFC 1035, section 4.1.1 ; manuel de dig (BIND 9)",
     "level": "base",
     "options": [
@@ -676,10 +676,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : rien n'est revenu, donc il n'y a rien à lire.",
-      "Faux : ce code arrive dans une réponse, il faut donc un serveur joignable.",
-      "Faux : un serveur qui refuse avec ce code envoie une réponse.",
-      "Faux : ce code suppose une réponse claire : « ce nom n'existe pas »."
+      "Juste : un code est écrit dans l'en-tête d'une réponse. Aucune réponse n'est arrivée, il n'y a donc aucun code.",
+      "Faux : pour annoncer son échec, le serveur doit envoyer une réponse. Ici, il n'a rien envoyé, ou rien n'est arrivé.",
+      "Faux : un serveur qui refuse avec ce code le dit dans une réponse. Le silence est autre chose.",
+      "Faux : il faut qu'un serveur ait cherché, puis répondu : « ce nom n'existe pas »."
     ],
     "fiche": "dns--07-codes-de-reponse"
   },
@@ -688,7 +688,7 @@
     "category": "dns",
     "theme": "Codes de réponse",
     "question": "La zone .fr renvoie vers d'anciens serveurs, qui ne gèrent plus exemple.fr. Interrogés par un résolveur, ils répondent tous REFUSED. Quel code le résolveur donne-t-il normalement à son client ?",
-    "explanation": "Pour voir le REFUSED d'origine, on interroge les serveurs de la zone avec « dig @serveur nom ».",
+    "explanation": "Cette panne arrive souvent après un changement d'hébergeur : la zone a déménagé, mais .fr indique toujours les anciens serveurs. On parle de délégation cassée. Le client voit SERVFAIL, qui ne dit pas pourquoi. Pour trouver la cause, on interroge soi-même un des serveurs indiqués, avec « dig @serveur exemple.fr ». On voit alors le REFUSED d'origine. Il faut faire corriger la liste des serveurs chez le bureau d'enregistrement.",
     "source": "RFC 9520, section 2.2 ; RFC 8914, section 4.21",
     "level": "avance",
     "options": [
@@ -701,10 +701,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : ne pas gérer une zone ne prouve pas que le nom n'existe pas.",
-      "Faux : ce refus visait le résolveur, pas le client.",
-      "Faux : ce renvoi n'était qu'une étape de la recherche.",
-      "Juste : il signale son propre échec, sans se prononcer sur le nom."
+      "Faux : ces serveurs disent « je ne m'occupe pas de cette zone », et non « ce nom n'existe pas ».",
+      "Faux : le refus lui était adressé, à lui. Le client, lui, a le droit d'utiliser ce résolveur : REFUSED serait trompeur.",
+      "Faux : .fr a seulement dit où chercher. La question du client reste sans réponse.",
+      "Juste : il a frappé à toutes les portes sans obtenir de donnée. Il annonce donc son propre échec."
     ],
     "fiche": "dns--07-codes-de-reponse"
   },
@@ -713,7 +713,7 @@
     "category": "dns",
     "theme": "Codes de réponse",
     "question": "À 10 h 00, un résolveur reçoit NXDOMAIN pour blog.exemple.fr. Le SOA joint à la réponse a un TTL de 3600 secondes et un champ Minimum de 900. Le nom est créé à 10 h 05. Jusqu'à quand ce résolveur peut-il encore répondre NXDOMAIN ?",
-    "explanation": "Une réponse négative se garde en cache comme une autre. Mieux vaut créer un nom avant de le donner aux visiteurs.",
+    "explanation": "Une absence se garde en cache, elle aussi. Déroulons l'heure. 10 h 00 : « ce nom n'existe pas », gardé 15 minutes. 10 h 05 : tu crées le nom, mais le résolveur ne le sait pas. Jusqu'à 10 h 15, il répète sa réponse de 10 h 00. Ensuite, il repose la question et trouve le nom. Conseil pratique : crée un nom avant de l'essayer ou de le donner, sinon tu mets toi-même son absence en cache.",
     "source": "RFC 2308, sections 3 et 5",
     "level": "avance",
     "options": [
@@ -726,10 +726,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : la création du nom ne prévient pas les caches.",
-      "Faux : 3600 secondes est la plus grande des deux valeurs, on retient la plus petite.",
-      "Faux : la durée est comptée depuis la réponse, pas depuis la création du nom.",
-      "Juste : la plus petite des deux valeurs, 900 secondes, est comptée depuis 10 h 00."
+      "Faux : personne ne prévient les caches quand un nom est créé. Le résolveur ignore ce changement.",
+      "Faux : ce serait avec 3600 secondes. On retient la plus petite des deux valeurs, pas la plus grande.",
+      "Faux : ce serait 15 minutes après la création. Or le compte part du moment où la réponse a été reçue, à 10 h 00.",
+      "Juste : la durée de garde est la plus petite des deux valeurs : 900 secondes, soit 15 minutes, comptées depuis 10 h 00."
     ],
     "fiche": "dns--07-codes-de-reponse"
   },
@@ -738,7 +738,7 @@
     "category": "dns",
     "theme": "Codes de réponse",
     "question": "Un résolveur DNS répond SERVFAIL et ajoute une information EDE qui porte le numéro 7, « signature expirée ». À quoi sert cette information ?",
-    "explanation": "Une telle information peut accompagner n'importe quel code, même NOERROR.",
+    "explanation": "Beaucoup de pannes différentes donnent le même SERVFAIL : serveurs éteints, délégation fausse, signature expirée. L'EDE ajoute un numéro qui précise la cause. Avec le numéro 7, l'administrateur sait tout de suite qu'il doit refaire signer sa zone, au lieu de vérifier le réseau et les serveurs. L'information peut accompagner n'importe quel code, même NOERROR, par exemple pour signaler une réponse ancienne servie depuis un cache.",
     "source": "RFC 8914, sections 2 et 3",
     "level": "avance",
     "options": [
@@ -751,10 +751,10 @@
       1
     ],
     "options_explanations": [
-      "Faux : elle n'est pas signée, elle aide seulement au diagnostic.",
-      "Juste : le client garde le même code, mais l'administrateur sait où chercher.",
-      "Faux : l'information s'ajoute, le code reste dans l'en-tête.",
-      "Faux : elle décrit la cause, sans donner d'ordre au client."
+      "Faux : cette information n'est pas signée. Il ne faut pas s'y fier comme à une preuve, seulement comme à un indice.",
+      "Juste : SERVFAIL seul ne dit pas pourquoi. Le numéro 7 ajoute : la signature DNSSEC a expiré.",
+      "Faux : le code reste SERVFAIL dans l'en-tête. L'information voyage à part, dans une option de la réponse.",
+      "Faux : elle explique ce qui s'est passé. Elle ne dit pas au client ce qu'il doit faire."
     ],
     "fiche": "dns--07-codes-de-reponse"
   }

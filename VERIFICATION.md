@@ -34,6 +34,8 @@ Ajouts non confirmés à la source : libération anticipée du jeton à 16 Mbit/
 
 La fiche sur les codes de réponse DNS et ses 8 questions (dns-23 à dns-30) ont été comparées aux RFC citées et au registre des codes de l'IANA. Elles n'ont pas eu de relecture indépendante, contrairement au reste. La fréquence des codes vient d'une observation publiée par Cloudflare en février 2025.
 
+Le 28 décembre 2026, les explications des 261 questions ont été réécrites, plus longues, avec un exemple et la raison de chaque réponse. Les bonnes réponses n'ont pas changé. Leur auteur, une IA, a refait les calculs, mais ces nouveaux textes n'ont pas eu de relecture indépendante.
+
 ## Comparé au texte des documents, par extraits
 
 - **RFC** : 768, 791, 826, 894, 896, 1034, 1035, 1122, 1662, 1812, 1912, 1918, 1930, 1958, 2026, 2131, 2181, 2308, 2317, 2453, 2637, 2663, 2764, 2993, 3022, 3031, 3168, 3222, 3225, 3550, 3552, 3596, 3710, 3833, 4033, 4034, 4035, 4274, 4291, 4632, 4787, 4861, 4903, 5011, 5155, 5227, 5452, 5681, 5961, 6056, 6298, 6520, 6598, 6781, 6888, 7020, 7208, 7282, 7513, 7766, 8200, 8201, 8445, 8489, 8656, 8767, 8906, 8914, 9110, 9112, 9276, 9293, 9364, 9499, 9520.

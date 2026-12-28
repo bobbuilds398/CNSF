@@ -3,8 +3,8 @@
     "id": "ip-01",
     "category": "ip",
     "theme": "Adresses privées",
-    "question": "Quelle adresse appartient à un bloc d'adresses privées ?",
-    "explanation": "Les trois blocs privés sont 10.0.0.0/8, 172.16.0.0/12 et 192.168.0.0/16.",
+    "question": "Certaines adresses IPv4 sont réservées aux réseaux internes, comme celui d'une maison ou d'une entreprise. On les appelle adresses privées. Laquelle de ces adresses en fait partie ?",
+    "explanation": "Il faut retenir trois blocs. 10.0.0.0/8 : tout ce qui commence par 10. 172.16.0.0/12 : de 172.16 à 172.31. 192.168.0.0/16 : tout ce qui commence par 192.168. Ces adresses ne circulent pas sur Internet, donc des millions de maisons peuvent utiliser la même, par exemple 192.168.1.10. Pour sortir, un NAT les remplace par une adresse publique.",
     "source": "RFC 1918, section 3",
     "level": "base",
     "options": [
@@ -17,10 +17,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : le bloc 172.16.0.0/12 va de 172.16 à 172.31.",
-      "Faux : le bloc privé s'arrête à 10.255.255.255.",
-      "Faux : elle se trouve juste après la fin du bloc privé.",
-      "Faux : le bloc privé est 192.168.0.0/16, les chiffres sont inversés ici."
+      "Juste : le deuxième bloc privé va de 172.16.0.0 à 172.31.255.255. 20 est bien entre 16 et 31.",
+      "Faux : le bloc privé comprend tout ce qui commence par 10. Avec 11, on est déjà dehors.",
+      "Faux : le bloc s'arrête à 172.31. L'adresse 172.32 est donc publique, juste après la limite.",
+      "Faux : attention aux chiffres : le bloc privé commence par 192.168, et non par 192.186."
     ],
     "fiche": "ip--07-nat"
   },
@@ -29,7 +29,7 @@
     "category": "ip",
     "theme": "Adresses privées",
     "question": "Un opérateur attribue à la box d'un abonné une adresse du bloc 100.64.0.0/10. À quoi sert ce bloc ?",
-    "explanation": "Si l'opérateur utilisait des adresses privées, elles pourraient être les mêmes que celles du réseau de l'abonné. Un bloc distinct évite ce conflit.",
+    "explanation": "Les adresses publiques manquent, l'opérateur ne peut donc pas en donner une à chaque box. Il en partage une entre plusieurs abonnés. Mais quelle adresse donner aux box ? S'il choisissait 192.168.1.5, ce serait peut-être aussi une adresse utilisée dans la maison, et la box ne saurait plus de quel côté envoyer. Un bloc à part, 100.64.0.0/10, évite ce conflit. Si ta box a une telle adresse, tu ne peux pas être joint directement depuis Internet.",
     "source": "RFC 6598, sections 1 et 7",
     "level": "avance",
     "options": [
@@ -42,10 +42,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : c'est le multicast (multidiffusion), avec le bloc 224.0.0.0/4.",
-      "Faux : les blocs privés de la RFC 1918 suffisent pour cela.",
-      "Faux : d'autres blocs sont réservés à cet usage, comme 192.0.2.0/24.",
-      "Juste : ce bloc évite les conflits avec les adresses privées des abonnés."
+      "Faux : c'est le multicast (multidiffusion), qui utilise le bloc 224.0.0.0/4.",
+      "Faux : pour la maison, les blocs privés de la RFC 1918 suffisent. Ce bloc est de l'autre côté de la box.",
+      "Faux : pour les exemples, d'autres blocs sont réservés, comme 192.0.2.0/24.",
+      "Juste : l'opérateur place un grand NAT, le CGN, entre ses abonnés et Internet. Ce bloc sert entre lui et les box."
     ],
     "fiche": "ip--07-nat"
   },
@@ -53,8 +53,8 @@
     "id": "ip-03",
     "category": "ip",
     "theme": "IPv6",
-    "question": "Un particulier reçoit un préfixe IPv6 en /56. Combien de sous-réseaux /64 peut-il créer ?",
-    "explanation": "Chaque sous-réseau /64 garde 64 bits pour désigner les machines.",
+    "question": "Un particulier reçoit de son opérateur un préfixe IPv6 en /56. Il veut le découper en sous-réseaux /64, par exemple un pour la maison et un pour les invités. Combien peut-il en créer ?",
+    "explanation": "Le nombre après la barre dit combien de bits sont fixés. L'opérateur fixe les 56 premiers. Un sous-réseau /64 en fixe 64. Les 8 bits entre les deux sont à toi : 00000000 pour le premier sous-réseau, 00000001 pour le deuxième, jusqu'à 11111111. Cela fait 256 sous-réseaux. Les 64 derniers bits désignent les machines dans chacun d'eux.",
     "source": "RFC 4291, section 2.5.4",
     "level": "base",
     "options": [
@@ -67,10 +67,10 @@
       1
     ],
     "options_explanations": [
-      "Faux : on ne retire pas de sous-réseau en IPv6.",
-      "Juste : 64 − 56 = 8 bits, donc 2⁸ sous-réseaux.",
-      "Faux : ce serait le cas avec un préfixe en /48.",
-      "Faux : c'est le nombre de bits disponibles, pas le nombre de sous-réseaux."
+      "Faux : retirer deux vient d'une habitude d'IPv4, pour les adresses de machines. Ici, tous les sous-réseaux sont utilisables.",
+      "Juste : de 56 à 64, il reste 8 bits à choisir. Chaque bit double le nombre de possibilités : 2⁸ = 256.",
+      "Faux : ce serait avec un /48 : 64 − 48 = 16 bits, donc 2¹⁶ sous-réseaux.",
+      "Faux : 8 est le nombre de bits libres. Il faut calculer 2 puissance 8."
     ],
     "fiche": "ip--07-nat"
   },
@@ -79,7 +79,7 @@
     "category": "ip",
     "theme": "NAPT",
     "question": "Dans un réseau privé, deux machines contactent le même serveur d'Internet avec le même port source. Le routeur de sortie utilise un NAPT. Que fait-il ?",
-    "explanation": "Le port source est remplacé en sortie. Au retour, le port de destination désigne la bonne ligne de la table.",
+    "explanation": "Les machines .10 et .11 utilisent toutes deux le port 50001. Le routeur remplace le premier par 203.0.113.5, port 40001, et le second par 203.0.113.5, port 40002. Le serveur voit deux clients différents. Il répond au port 40002 : le routeur lit sa table et remet la réponse à .11, sur son port 50001. L'adresse publique est l'adresse de l'immeuble, le port public est le numéro de boîte aux lettres.",
     "source": "RFC 3022, section 2.2",
     "level": "base",
     "options": [
@@ -92,10 +92,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : il lit sa table pour choisir la bonne.",
-      "Faux : NAPT sert justement à partager une seule adresse.",
-      "Juste : le port distingue les deux flux au retour.",
-      "Faux : les deux flux coexistent sans difficulté."
+      "Faux : chaque réponse arrive sur un port public précis. La table indique une seule machine.",
+      "Faux : NAPT existe justement parce qu'il n'y a qu'une adresse publique pour tout le monde.",
+      "Juste : le routeur note dans sa table : tel port public correspond à telle machine et à tel port. Les deux flux restent donc séparés.",
+      "Faux : aucun flux n'attend. Il suffit de changer un numéro de port."
     ],
     "fiche": "ip--07-nat"
   },
@@ -104,7 +104,7 @@
     "category": "ip",
     "theme": "NAPT",
     "question": "Une machine d'un réseau privé a contacté un serveur d'Internet à travers un routeur NAPT. La réponse arrive sur le routeur. Quels champs remplace-t-il ?",
-    "explanation": "À l'aller, on traduit la source. Au retour, on traduit la destination. Les checksums (sommes de contrôle) sont recalculés à chaque fois.",
+    "explanation": "À l'aller, la machine 192.168.1.10, port 50001, écrit au serveur. Le routeur remplace la source par 203.0.113.5, port 40001. Au retour, le serveur écrit à 203.0.113.5, port 40001. Le routeur lit sa table et remplace la destination par 192.168.1.10, port 50001. On traduit donc toujours le côté interne : la source en sortant, la destination en entrant. Les checksums (sommes de contrôle) dépendent des adresses, ils sont donc recalculés à chaque fois.",
     "source": "RFC 3022, sections 2.2 et 4.1",
     "level": "avance",
     "options": [
@@ -117,10 +117,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : ils désignent le routeur et doivent désigner la machine interne.",
-      "Faux : l'adresse source est celle du serveur et doit rester visible.",
-      "Faux : le port public choisi à l'aller doit aussi être rétabli.",
-      "Faux : ce sont ceux du serveur. Ils sont remplacés à l'aller seulement, quand la source est interne."
+      "Juste : la réponse est adressée au routeur. Il remplace cette destination par l'adresse et le port de la machine interne.",
+      "Faux : si l'adresse source changeait, la machine interne ne reconnaîtrait plus le serveur qu'elle a contacté.",
+      "Faux : le port a aussi été changé à l'aller. Il faut donc rétablir les deux.",
+      "Faux : la source est le serveur, et la machine interne doit le reconnaître. On ne traduit la source qu'à l'aller."
     ],
     "fiche": "ip--07-nat"
   },
@@ -129,7 +129,7 @@
     "category": "ip",
     "theme": "NAPT",
     "question": "Un réseau privé accède à Internet à travers un NAPT, avec une seule adresse publique. Quelles en sont des conséquences directes ?",
-    "explanation": "Le NAPT introduit un état dans le réseau et rompt l'adressage end-to-end (de bout en bout).",
+    "explanation": "Sans NAPT, un routeur oublie chaque paquet dès qu'il l'a relayé. S'il redémarre, les échanges reprennent. Avec un NAPT, le routeur devient indispensable : lui seul sait que le port 40001 correspond à ta machine. On dit qu'il garde un état. Il rompt aussi l'adressage end-to-end (de bout en bout), car les deux machines ne se voient plus directement. Exemple gênant : un téléphone écrit « rappelle-moi à 192.168.1.10 » dans son message, et l'autre ne peut rien en faire.",
     "source": "RFC 2993, sections 6 et 7.1",
     "level": "avance",
     "options": [
@@ -143,10 +143,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : la traduction ne change pas le routage.",
-      "Juste : en général, seuls les en-têtes sont traduits.",
-      "Juste : la table des correspondances est perdue.",
-      "Faux : le NAPT ne chiffre rien."
+      "Faux : le trajet entre les routeurs d'Internet reste le même. Seules les adresses écrites sur le paquet changent.",
+      "Juste : le routeur traduit les en-têtes, pas les adresses écrites dans les données. L'autre machine reçoit alors une adresse privée, inutilisable pour elle.",
+      "Juste : la table n'existe que dans la mémoire du routeur. Après un redémarrage, il ne sait plus à qui remettre les réponses.",
+      "Faux : le NAPT change des adresses et des ports. Il ne cache pas le contenu."
     ],
     "fiche": "ip--07-nat"
   },
@@ -155,7 +155,7 @@
     "category": "ip",
     "theme": "Traversée de NAT",
     "question": "Deux machines, chacune derrière un NAT, veulent se parler. Aucun chemin direct ne fonctionne. Quelle solution reste possible ?",
-    "explanation": "STUN permet de découvrir son adresse publique, TURN relaie les données. ICE essaie les différentes possibilités et garde celle qui marche.",
+    "explanation": "Un NAT laisse sortir, mais refuse ce qui arrive sans avoir été demandé. Si aucune des deux machines ne peut recevoir, elles se donnent rendez-vous chez un tiers que toutes deux peuvent appeler : le relais TURN. Son défaut est de porter tout le trafic, ce qui coûte du débit et ajoute du délai. On l'utilise donc en dernier recours. ICE organise ces essais : d'abord le chemin direct, avec l'aide de STUN, puis le relais.",
     "source": "RFC 8489 ; RFC 8656",
     "level": "avance",
     "options": [
@@ -168,10 +168,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : il aide à établir un chemin direct, or ce chemin échoue ici.",
-      "Faux : il ne crée aucune correspondance dans le NAT.",
-      "Juste : les deux machines ouvrent une connexion sortante vers lui.",
-      "Faux : elle donne un nom, pas un accès."
+      "Faux : STUN aide à trouver un chemin direct. Or on vient de voir qu'aucun chemin direct ne marche.",
+      "Faux : un TTL plus grand permet de traverser plus de routeurs. Le NAT, lui, rejetterait toujours le paquet.",
+      "Juste : chacune ouvre une connexion vers le relais, ce que son NAT accepte. Le relais fait passer les données de l'une à l'autre.",
+      "Faux : on obtiendrait un nom. Cela n'ouvre aucune porte dans le NAT du correspondant."
     ],
     "fiche": "ip--08-traverser-un-nat"
   },
@@ -204,8 +204,8 @@
     "id": "ip-15",
     "category": "ip",
     "theme": "Rôle de la couche réseau",
-    "question": "Quelle fonction relève de la couche réseau ?",
-    "explanation": "La couche réseau répond à deux questions : ce paquet est-il pour moi, et sinon, par où l'envoyer ?",
+    "question": "Chaque couche de la pile TCP/IP a son propre travail. Laquelle de ces fonctions revient à la couche réseau ?",
+    "explanation": "Pour chaque paquet reçu, la couche réseau se pose deux questions. « Est-ce pour moi ? » Si oui, elle remet le contenu au transport. « Sinon, par où l'envoyer ? » Elle cherche alors dans sa table de routage. Un ordinateur relaie rarement pour les autres. Un routeur ne fait presque que cela. L'ordre, la vitesse et la fiabilité sont l'affaire de la couche du dessus.",
     "source": "RFC 1812, sections 2.2.1 et 2.2.3",
     "level": "base",
     "options": [
@@ -218,10 +218,10 @@
       1
     ],
     "options_explanations": [
-      "Faux : c'est le contrôle d'accès au médium.",
-      "Juste : c'est sa raison d'être.",
-      "Faux : c'est le congestion control (contrôle de congestion), assuré par le transport.",
-      "Faux : TCP s'en charge, dans la machine de destination."
+      "Faux : c'est le contrôle d'accès au médium, dans la couche liaison.",
+      "Juste : c'est sa raison d'être : faire avancer un paquet d'un lien à l'autre, jusqu'à la bonne machine.",
+      "Faux : c'est le congestion control (contrôle de congestion), assuré par TCP dans la machine qui envoie.",
+      "Faux : c'est TCP, dans la machine d'arrivée, qui range les données dans l'ordre."
     ],
     "fiche": "ip--01-role"
   },
@@ -230,7 +230,7 @@
     "category": "ip",
     "theme": "Service best effort",
     "question": "Le service d'IP est dit « best effort » (au mieux). Qu'est-ce que cela autorise ?",
-    "explanation": "Une application qui a besoin de fiabilité utilise un transport qui la fournit, comme TCP.",
+    "explanation": "« Au mieux » veut dire : j'essaie, sans garantie. Un paquet peut être perdu, arriver en double ou en retard. Ce n'est pas un défaut, mais un choix. Un réseau sans promesse est simple, et chaque programme ajoute seulement ce dont il a besoin. Un téléchargement utilise TCP pour tout recevoir dans l'ordre. Un appel vocal accepte quelques pertes.",
     "source": "RFC 1812, sections 2.2.1 et 5.3.6",
     "level": "base",
     "options": [
@@ -244,10 +244,10 @@
       3
     ],
     "options_explanations": [
-      "Juste : ils peuvent suivre des chemins différents.",
-      "Faux : le TTL borne le nombre de sauts.",
-      "Faux : le payload (charge utile) n'est pas à lui.",
-      "Juste : IP ne promet pas la livraison."
+      "Juste : si une route change entre deux envois, le second paquet peut prendre un chemin plus court et arriver en premier.",
+      "Faux : le TTL baisse de 1 à chaque routeur. À zéro, le paquet est jeté, donc il ne tourne pas sans fin.",
+      "Faux : le routeur modifie quelques champs de l'en-tête, comme le TTL. Le payload (charge utile) doit rester intact.",
+      "Juste : quand trop de paquets arrivent, le routeur manque de place et jette. IP n'a rien promis."
     ],
     "fiche": "ip--01-role"
   },
@@ -256,7 +256,7 @@
     "category": "ip",
     "theme": "Adresses",
     "question": "Combien de bits compte une adresse IPv6, et comment l'écrit-on ?",
-    "explanation": "IPv4 offre environ 4,3 milliards d'adresses. IPv6 en offre 2 puissance 128.",
+    "explanation": "Une adresse IPv6 compte 8 groupes de 4 chiffres. Chaque chiffre hexadécimal vaut 4 bits : 8 × 4 × 4 = 128. En entier, l'exemple s'écrit 2001:0db8:0000:0000:0000:0000:0000:0001. On retire les zéros au début de chaque groupe, puis on remplace une seule suite de groupes nuls par « :: ». Pourquoi si long ? IPv4 offre environ 4,3 milliards d'adresses, moins qu'il n'y a d'humains. IPv6 en offre 2 puissance 128.",
     "source": "RFC 791, section 3.2 ; RFC 4291, sections 2 et 2.2",
     "level": "base",
     "options": [
@@ -269,10 +269,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : 64 est la taille habituelle du préfixe, pas de l'adresse.",
-      "Faux : chaque groupe est en hexadécimal, de 0 à ffff.",
-      "Juste : par exemple 2001:db8::1, où :: remplace des groupes de zéros.",
-      "Faux : c'est la description d'une adresse IPv4."
+      "Faux : 64 bits est la taille habituelle du préfixe, la partie qui désigne le réseau. L'adresse entière en compte le double.",
+      "Faux : la taille est bonne, mais chaque groupe s'écrit en hexadécimal, de 0 à ffff.",
+      "Juste : par exemple 2001:db8::1. Le signe :: remplace une suite de groupes remplis de zéros.",
+      "Faux : c'est la description d'une adresse IPv4, comme 192.0.2.17."
     ],
     "fiche": "ip--03-datagrammes-et-en-tete"
   },
@@ -281,7 +281,7 @@
     "category": "ip",
     "theme": "En-tête IP",
     "question": "À quoi sert le champ TTL d'un paquet IPv4 ?",
-    "explanation": "En IPv6, ce champ porte un nom plus clair : limite de sauts (Hop Limit).",
+    "explanation": "Imagine deux routeurs mal réglés : A envoie vers B, et B renvoie vers A. Sans limite, le paquet ferait des allers-retours sans fin, et d'autres s'ajouteraient jusqu'à saturer le lien. Avec un TTL de 64, il est détruit après 64 routeurs au plus. Le routeur qui le jette prévient l'émetteur avec un message ICMP. En IPv6, le champ porte un nom plus clair : Hop Limit (limite de sauts).",
     "source": "RFC 791, section 3.1 ; RFC 8200, section 3",
     "level": "base",
     "options": [
@@ -294,10 +294,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : un autre champ sert à cela.",
-      "Faux : il compte des sauts et ne revient pas à l'émetteur.",
-      "Faux : c'est le TTL du DNS, qui porte le même nom.",
-      "Juste : chaque routeur le diminue de 1, et le paquet est jeté à 0."
+      "Faux : un autre champ de l'en-tête sert à demander un traitement prioritaire.",
+      "Faux : il compte des routeurs, pas des secondes. L'émetteur ne reçoit pas la valeur finale.",
+      "Faux : le TTL du DNS porte le même nom, mais il s'agit d'autre chose : une durée en secondes.",
+      "Juste : chaque routeur retire 1. À 0, le paquet est jeté : il ne peut donc pas tourner pour toujours."
     ],
     "fiche": "ip--03-datagrammes-et-en-tete"
   },
@@ -306,7 +306,7 @@
     "category": "ip",
     "theme": "En-tête IP",
     "question": "L'en-tête d'un paquet IPv4 contient un checksum (somme de contrôle). Que protège-t-il ?",
-    "explanation": "Un en-tête corrompu fait jeter le paquet. IPv6 a supprimé ce champ pour alléger le travail des routeurs.",
+    "explanation": "Pourquoi protéger l'en-tête en particulier ? Si un bit de l'adresse est abîmé, le paquet part vers la mauvaise machine. Le routeur vérifie donc, et jette le paquet si le calcul est faux. Des données abîmées, elles, seront repérées à l'arrivée par TCP ou UDP. IPv6 a supprimé ce champ : les liens et le transport vérifient déjà, et les routeurs évitent un calcul à chaque saut.",
     "source": "RFC 791, section 3.1 ; RFC 1812, section 5.2.2",
     "level": "avance",
     "options": [
@@ -319,10 +319,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : la protection des données est laissée aux autres couches.",
-      "Faux : IP ne contrôle pas ce qu'il transporte.",
-      "Juste : il est recalculé à chaque saut, car le TTL change.",
-      "Faux : tous les champs de l'en-tête sont couverts."
+      "Faux : si les données étaient comprises, chaque routeur devrait relire tout le paquet. TCP et UDP ont leur propre contrôle.",
+      "Faux : c'est l'inverse. IP ne vérifie pas ce qu'il transporte.",
+      "Juste : il couvre l'en-tête. Comme le TTL change à chaque routeur, chacun doit le recalculer.",
+      "Faux : tout l'en-tête est couvert, y compris la longueur, le TTL et le champ Protocole."
     ],
     "fiche": "ip--03-datagrammes-et-en-tete"
   },
@@ -331,7 +331,7 @@
     "category": "ip",
     "theme": "Préfixes",
     "question": "Quelles adresses couvre le préfixe 192.168.2.128/25 ?",
-    "explanation": "Un /25 fixe les 25 premiers bits. Le 25e bit vaut ici 1, donc le dernier nombre est au moins 128.",
+    "explanation": "Une adresse IPv4 compte 32 bits, soit 4 nombres de 8 bits. Un /24 fixe les trois premiers nombres et laisse le dernier libre, de 0 à 255. Un /25 fixe un bit de plus et coupe donc ce bloc en deux moitiés. Si ce bit vaut 0, on obtient 0 à 127. S'il vaut 1, on obtient 128 à 255. Ici, l'adresse commence à 128 : c'est la seconde moitié.",
     "source": "RFC 4632, section 3.1",
     "level": "base",
     "options": [
@@ -344,10 +344,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : il reste 7 bits libres, donc 128 adresses.",
-      "Faux : ce serait 192.168.2.0/24.",
-      "Faux : 25 est un nombre de bits, pas un nombre d'adresses.",
-      "Faux : c'est l'autre moitié, 192.168.2.0/25."
+      "Juste : avec 25 bits fixés sur 32, il en reste 7 de libres : 2⁷ = 128 adresses, à partir de 128.",
+      "Faux : 256 adresses demandent 8 bits libres, donc un /24.",
+      "Faux : 25 est un nombre de bits fixés. Ce n'est pas un nombre d'adresses à ajouter.",
+      "Faux : c'est la première moitié, 192.168.2.0/25. Le préfixe donné commence à 128."
     ],
     "fiche": "ip--04-prefixes"
   },
@@ -356,7 +356,7 @@
     "category": "ip",
     "theme": "Préfixes",
     "question": "Une machine a l'adresse 10.0.5.70/26. À quelle destination peut-elle écrire sans passer par un routeur ?",
-    "explanation": "Un /26 contient 64 adresses. Les blocs commencent donc à 0, 64, 128 et 192.",
+    "explanation": "La machine compare le début des deux adresses. S'il est identique, la destination est voisine et elle écrit directement. Sinon, elle passe par son routeur. Un /26 laisse 32 − 26 = 6 bits libres, donc 64 adresses par bloc. Les blocs commencent à 0, 64, 128 et 192. L'adresse 70 tombe dans le bloc 64 à 127. Il suffit de regarder quelle destination tombe dans le même.",
     "source": "RFC 1122, section 3.3.1.1 ; RFC 4632, section 3.1",
     "level": "avance",
     "options": [
@@ -369,10 +369,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : elle est dans le bloc précédent, de 10.0.5.0 à 10.0.5.63.",
-      "Faux : elle est dans le bloc suivant, qui commence à 10.0.5.128.",
-      "Juste : elle est dans le même bloc, de 10.0.5.64 à 10.0.5.127.",
-      "Faux : le troisième nombre diffère, et il fait partie du préfixe."
+      "Faux : 60 est dans le bloc précédent, de 0 à 63. Il est proche de 70, mais de l'autre côté de la limite.",
+      "Faux : 130 est dans le bloc suivant, qui commence à 128.",
+      "Juste : un /26 contient 64 adresses. 70 et 100 sont dans le même bloc, de 64 à 127.",
+      "Faux : le troisième nombre fait partie du préfixe. 5 et 6 désignent donc deux réseaux différents."
     ],
     "fiche": "ip--04-prefixes"
   },
@@ -381,7 +381,7 @@
     "category": "ip",
     "theme": "Longest prefix match",
     "question": "Un ordinateur possède cette table de routage. La passerelle est le next hop (prochain saut). L'interface est la sortie utilisée : eth0 est la carte réseau, tun0 est un tunnel. Quelle ligne sert pour un paquet envoyé à 8.8.8.8 ?",
-    "explanation": "Quand plusieurs lignes correspondent, la plus précise l'emporte : c'est le longest prefix match (plus long préfixe). L'ordre des lignes ne compte pas.",
+    "explanation": "Procède en deux temps. D'abord, quelles lignes correspondent à 8.8.8.8 ? La 1 et la 2. Ensuite, laquelle est la plus précise ? La 2, avec un préfixe de 1 bit au lieu de 0. C'est le longest prefix match (plus long préfixe). L'ordre des lignes ne compte pas. Ici, le paquet part donc dans le tunnel tun0. C'est une astuce des VPN : deux lignes en /1 couvrent tout Internet et passent devant la route par défaut, sans l'effacer.",
     "source": "RFC 1812, section 5.2.4.3",
     "level": "base",
     "code": "Ligne Destination     Passerelle   Interface\n1     0.0.0.0/0       192.168.1.1  eth0\n2     0.0.0.0/1       10.8.0.1     tun0\n3     128.0.0.0/1     10.8.0.1     tun0\n4     192.168.1.0/24  directe      eth0\n5     203.0.113.9/32  192.168.1.1  eth0",
@@ -395,10 +395,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : elle couvre de 128.0.0.0 à 255.255.255.255.",
-      "Faux : elle couvre seulement 192.168.1.0 à 192.168.1.255.",
-      "Faux : elle correspond aussi, mais son préfixe est plus court.",
-      "Juste : 0.0.0.0/1 couvre de 0.0.0.0 à 127.255.255.255, et elle est plus précise que la ligne 1."
+      "Faux : elle couvre de 128.0.0.0 à 255.255.255.255. 8 est trop petit.",
+      "Faux : elle couvre seulement les adresses qui commencent par 192.168.1.",
+      "Faux : elle correspond aussi, car /0 accepte tout. Mais elle est moins précise que la ligne 2.",
+      "Juste : 0.0.0.0/1 couvre de 0.0.0.0 à 127.255.255.255, donc aussi 8.8.8.8. Son préfixe est plus long que celui de la ligne 1."
     ],
     "fiche": "ip--05-plus-long-prefixe"
   },
@@ -407,7 +407,7 @@
     "category": "ip",
     "theme": "Longest prefix match",
     "question": "Un ordinateur connecté à un VPN possède cette table de routage. La passerelle est le next hop (prochain saut). eth0 est la carte réseau, tun0 est le tunnel VPN, et 203.0.113.9 est l'adresse du serveur VPN. À quoi sert la ligne 5 ?",
-    "explanation": "Un /32 désigne une seule adresse et l'emporte sur toutes les autres lignes.",
+    "explanation": "Suivons un paquet. Tu ouvres un site : le paquet entre dans tun0. Le logiciel VPN le chiffre et le place dans un nouveau paquet, adressé à 203.0.113.9. Par où sort ce nouveau paquet ? Sans la ligne 5, c'est la ligne 3 qui s'applique, donc tun0 : il rentrerait dans le tunnel, serait chiffré de nouveau, et ainsi de suite. La ligne 5, en /32, désigne cette seule adresse. Elle est la plus précise et l'envoie par eth0.",
     "source": "RFC 1812, section 5.2.4.3",
     "level": "avance",
     "code": "Ligne  Destination      Passerelle   Interface\n1      0.0.0.0/0        192.168.1.1  eth0\n2      0.0.0.0/1        10.8.0.1     tun0\n3      128.0.0.0/1      10.8.0.1     tun0\n4      192.168.1.0/24   directe      eth0\n5      203.0.113.9/32   192.168.1.1  eth0",
@@ -421,10 +421,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : sans elle, ils y rentreraient sans fin.",
-      "Faux : il doit au contraire le recevoir.",
-      "Faux : une route ne chiffre rien.",
-      "Faux : elle ne concerne qu'une seule adresse."
+      "Juste : les paquets du tunnel sont adressés au serveur VPN. Ils doivent sortir par la vraie carte réseau, eth0.",
+      "Faux : c'est l'inverse : cette ligne permet au trafic du tunnel d'atteindre le serveur.",
+      "Faux : une route choisit une sortie. Elle ne chiffre rien.",
+      "Faux : elle ne concerne que l'adresse du serveur VPN. Elle ne remplace pas une route par défaut."
     ],
     "fiche": "ip--05-plus-long-prefixe"
   },
@@ -433,7 +433,7 @@
     "category": "ip",
     "theme": "RIB et FIB",
     "question": "Un routeur garde ses routes dans deux tables, la RIB et la FIB. Quelle est la différence entre elles ?",
-    "explanation": "Le protocole de routage remplit la RIB. Les meilleures routes sont copiées dans la FIB, faite pour le forwarding (acheminement), donc pour une lecture rapide.",
+    "explanation": "Un routeur peut apprendre trois routes vers la même destination, par trois voisins. La RIB les garde toutes. Il choisit la meilleure et n'écrit que celle-là dans la FIB. Pourquoi deux tables ? Des millions de paquets passent chaque seconde, et chacun demande une recherche. La FIB est donc petite et organisée pour être lue très vite : c'est le forwarding (acheminement). Si un lien tombe, le routeur retrouve dans la RIB une autre route déjà connue.",
     "source": "RFC 3222, section 5.3",
     "level": "avance",
     "options": [
@@ -446,10 +446,10 @@
       1
     ],
     "options_explanations": [
-      "Faux : les deux existent pour chaque version d'IP.",
-      "Juste : la FIB est tirée de la RIB.",
-      "Faux : les rôles sont inversés.",
-      "Faux : une route manuelle entre aussi dans la RIB."
+      "Faux : un routeur a une RIB et une FIB pour IPv4, et les mêmes pour IPv6.",
+      "Juste : la RIB sert à réfléchir, la FIB sert à agir. On choisit les meilleures routes de la RIB et on les copie dans la FIB.",
+      "Faux : les rôles sont inversés. La table lue à chaque paquet est la FIB.",
+      "Faux : une route écrite à la main entre d'abord dans la RIB, comme les autres."
     ],
     "fiche": "ip--01-role"
   },
@@ -458,7 +458,7 @@
     "category": "ip",
     "theme": "Circuit switching et packet switching",
     "question": "Le téléphone classique utilise le circuit switching (commutation de circuits) : il ouvre un circuit pour chaque appel. IP utilise le packet switching (commutation de paquets) : il envoie des datagrammes. Qu'est-ce qui caractérise la méthode d'IP ?",
-    "explanation": "Un circuit garantit une capacité, mais il faut l'établir et elle est perdue pendant les silences.",
+    "explanation": "Un circuit ressemble à une voie de train réservée : elle est à toi, même quand aucun train ne passe. Le débit est garanti, mais il est perdu pendant les silences. Les paquets ressemblent à des voitures sur une route partagée. Rien n'est réservé et la route sert à tous, mais il peut y avoir des embouteillages. Le trafic d'Internet arrive par à-coups, avec de longs silences. Le partage est donc bien plus économique.",
     "source": "RFC 1812, section 2.2 ; P. Baran, On Distributed Communications: I. Introduction to Distributed Communications Networks, RAND, mémorandum 3420, 1964",
     "level": "base",
     "options": [
@@ -472,10 +472,10 @@
       3
     ],
     "options_explanations": [
-      "Juste : chaque paquet est relayé grâce à son adresse de destination.",
-      "Faux : un routeur ordinaire ne garde pas d'état par échange.",
-      "Faux : c'est le propre d'un circuit.",
-      "Juste : une capacité inutilisée par l'un sert aux autres."
+      "Juste : on envoie tout de suite. Chaque routeur lit l'adresse de destination et choisit la suite.",
+      "Faux : un routeur ordinaire relaie chaque paquet, puis l'oublie. C'est un central téléphonique qui suit les appels.",
+      "Faux : c'est le propre d'un circuit. Avec IP, deux paquets peuvent prendre des chemins différents.",
+      "Juste : quand tu lis une page sans rien télécharger, d'autres utilisent la place libre."
     ],
     "fiche": "ip--03-datagrammes-et-en-tete"
   },
@@ -484,7 +484,7 @@
     "category": "ip",
     "theme": "MPLS",
     "question": "Dans un réseau MPLS, à l'intérieur du domaine, que lit un routeur pour relayer un paquet ?",
-    "explanation": "À l'entrée, un LER classe le paquet et pose le label. À l'intérieur, les LSR suivent les labels.",
+    "explanation": "Suivons un paquet. À l'entrée, un LER lit l'adresse IP, choisit un chemin et pose le label 17. Le premier LSR lit sa table : « 17 devient 42, sortie 3 ». Le suivant lit : « 42 devient 8, sortie 1 ». À la fin du réseau, le label est retiré et le paquet IP continue normalement. L'adresse IP est donc analysée à l'entrée, et l'opérateur décide lui-même du chemin suivi.",
     "source": "RFC 3031, sections 2.1 et 3.13",
     "level": "avance",
     "options": [
@@ -497,10 +497,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : il n'est pas consulté par ces routeurs.",
-      "Faux : la machine émettrice ne connaît pas ces routeurs. C'est l'opérateur qui prépare le chemin.",
-      "Faux : MPLS évite cette recherche à chaque saut.",
-      "Juste : c'est l'échange de labels."
+      "Faux : ces routeurs ne regardent pas le port. Ils s'arrêtent au label.",
+      "Faux : la machine qui envoie ne connaît pas ces routeurs. C'est l'opérateur qui a préparé le chemin.",
+      "Faux : l'intérêt de MPLS est justement d'éviter cette recherche à chaque routeur.",
+      "Juste : il lit un numéro court, le cherche dans une petite table, écrit le nouveau numéro et envoie."
     ],
     "fiche": "ip--02-circuits-virtuels"
   },
@@ -509,7 +509,7 @@
     "category": "ip",
     "theme": "MPLS",
     "question": "Dans un réseau MPLS, chaque paquet porte un label (étiquette) que les routeurs lisent. Pourquoi ce label n'a-t-il de sens qu'entre deux routeurs voisins ?",
-    "explanation": "Un label unique dans tout le réseau demanderait une vue globale et un champ plus long.",
+    "explanation": "Si le label 17 devait avoir le même sens partout, tous les routeurs du réseau devraient se mettre d'accord avant de l'utiliser. Avec un sens local, il suffit que deux voisins s'entendent : « entre nous, 17 veut dire ce chemin ». Plus loin, un autre couple peut utiliser 17 pour tout autre chose. C'est pourquoi chaque routeur remplace le label avant de transmettre : il écrit le numéro que le suivant comprend.",
     "source": "RFC 3031, sections 3.1 et 3.14",
     "level": "avance",
     "options": [
@@ -522,10 +522,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : le même numéro peut resservir ailleurs.",
-      "Faux : MPLS ne chiffre rien.",
-      "Faux : il est remplacé à chaque saut, par principe.",
-      "Faux : un label est un simple numéro."
+      "Juste : chaque paire de voisins s'entend sur ses propres numéros. Le même numéro peut donc resservir ailleurs.",
+      "Faux : MPLS ne chiffre rien. Tout routeur du chemin peut lire le label.",
+      "Faux : un label ne s'use pas. Il est remplacé à chaque routeur parce que c'est le principe de la méthode.",
+      "Faux : un label est un simple numéro. Il ne contient aucune adresse."
     ],
     "fiche": "ip--02-circuits-virtuels"
   },
@@ -534,7 +534,7 @@
     "category": "ip",
     "theme": "MPLS",
     "question": "Qu'est-ce qu'une FEC dans un réseau MPLS ?",
-    "explanation": "L'opérateur choisit les critères, par exemple la destination ou le type de trafic, comme la voix. Il peut ainsi répartir le trafic à sa guise.",
+    "explanation": "Pense à un aéroport. Tous les voyageurs du vol pour Rome suivent le même couloir, quelle que soit leur adresse à Rome. Leur groupe est la FEC, et le numéro de vol est le label. L'opérateur choisit ses critères : la destination, ou le type de trafic. Il peut par exemple créer une FEC pour la voix, sur un chemin court, et une autre pour les sauvegardes, sur un chemin plus long mais peu chargé.",
     "source": "RFC 3031, section 2.2",
     "level": "avance",
     "no_expand": [
@@ -550,10 +550,10 @@
       1
     ],
     "options_explanations": [
-      "Faux : ce routeur s'appelle un LER.",
-      "Juste : ils suivent le même chemin et reçoivent le même label (étiquette).",
-      "Faux : une FEC décrit un trafic, pas un chemin de secours.",
-      "Faux : c'est l'autre sens du sigle, en théorie des codes."
+      "Faux : le routeur de bordure s'appelle un LER. C'est lui qui décide à quelle FEC un paquet appartient.",
+      "Juste : ces paquets suivent le même chemin et reçoivent le même label (étiquette), même si leurs adresses diffèrent.",
+      "Faux : une FEC dit quels paquets vont ensemble. Le chemin qu'ils suivent est une autre notion.",
+      "Faux : le même sigle existe pour la correction d'erreurs, mais dans un autre domaine."
     ],
     "fiche": "ip--02-circuits-virtuels"
   },
@@ -562,7 +562,7 @@
     "category": "ip",
     "theme": "Attribution des adresses",
     "question": "Dans quel ordre les adresses IP publiques sont-elles distribuées ?",
-    "explanation": "Il existe cinq registres régionaux. Le RIPE NCC couvre l'Europe, le Moyen-Orient et une partie de l'Asie centrale.",
+    "explanation": "L'IANA a réparti les adresses du monde entre cinq registres régionaux. Pour l'Europe, le Moyen-Orient et une partie de l'Asie centrale, c'est le RIPE NCC. Il donne des blocs aux opérateurs, qui en donnent une partie à leurs abonnés. Cette distribution en cascade a deux avantages. Personne ne reçoit la même adresse qu'un autre. Et les adresses d'un même opérateur se suivent, ce qui permet de les annoncer en une seule ligne.",
     "source": "RFC 7020, section 3",
     "level": "base",
     "options": [
@@ -575,10 +575,10 @@
       1
     ],
     "options_explanations": [
-      "Faux : les États ne sont pas dans la chaîne.",
-      "Juste : chaque niveau délègue une partie de ses blocs.",
-      "Faux : l'IANA est au sommet.",
-      "Faux : c'est la logique des noms, pas des adresses."
+      "Faux : les États n'interviennent pas dans cette chaîne.",
+      "Juste : chaque niveau reçoit un grand bloc et en distribue des morceaux au niveau suivant.",
+      "Faux : l'IANA est au sommet : c'est elle qui a donné ses blocs à chaque registre régional.",
+      "Faux : cette chaîne ressemble à celle des noms de domaine. Les adresses suivent un autre circuit."
     ],
     "fiche": "ip--06-attribution-des-adresses"
   },
@@ -587,7 +587,7 @@
     "category": "ip",
     "theme": "Attribution des adresses",
     "question": "Une nouvelle entreprise européenne veut son propre bloc d'adresses IPv4. Quelle voie est aujourd'hui la plus réaliste ?",
-    "explanation": "Il existe une liste d'attente pour de très petits blocs récupérés. Les adresses IPv6, elles, restent faciles à obtenir.",
+    "explanation": "IPv4 ne compte qu'environ 4,3 milliards d'adresses, et toutes les grandes réserves sont distribuées. Les adresses sont donc devenues un bien qui se rachète ou se loue. Il existe aussi une liste d'attente au RIPE NCC pour de très petits blocs récupérés, mais il faut être patient. Beaucoup d'entreprises n'ont pas besoin de leur propre bloc : quelques adresses de leur opérateur suffisent, avec un NAT. Les adresses IPv6, elles, restent faciles à obtenir.",
     "source": "RIPE NCC, The RIPE NCC has run out of IPv4 Addresses, 25 novembre 2019",
     "level": "avance",
     "options": [
@@ -600,10 +600,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : une adresse publique doit être attribuée pour être routée.",
-      "Faux : il gère des noms, pas des adresses.",
-      "Faux : elle a distribué ses derniers grands blocs en 2011.",
-      "Juste : la réserve libre du registre européen est épuisée depuis 2019."
+      "Faux : si personne ne t'a attribué l'adresse, les autres réseaux n'accepteront pas ta route, et tu ne recevras rien.",
+      "Faux : ce bureau vend des noms, comme exemple.fr. Il n'a pas d'adresses à distribuer.",
+      "Faux : l'IANA a distribué ses derniers grands blocs en 2011. Elle ne donne d'ailleurs rien directement aux entreprises.",
+      "Juste : la réserve libre du registre européen est épuisée depuis 2019. Il faut donc s'adresser à ceux qui ont déjà des adresses."
     ],
     "fiche": "ip--06-attribution-des-adresses"
   },
@@ -612,7 +612,7 @@
     "category": "ip",
     "theme": "NAPT",
     "question": "Un appel arrive d'Internet vers un téléphone placé derrière un NAPT, sans échange préalable. Que se passe-t-il ?",
-    "explanation": "On peut ajouter une ligne fixe, la redirection de port (port forwarding). Cette protection apparente ne remplace pas un pare-feu.",
+    "explanation": "Le téléphone a l'adresse 192.168.1.20, invisible d'Internet. L'appelant ne voit que l'adresse publique du routeur, commune à toute la maison. Le paquet arrive au routeur, qui se demande : « pour qui ? » Rien ne l'indique, il le jette. On peut ajouter une ligne à la main : « ce qui arrive sur tel port va au téléphone ». C'est le port forwarding (redirection de port). Ce rejet ressemble à une protection, mais il ne remplace pas un pare-feu.",
     "source": "RFC 2663, section 9 ; RFC 4787, section 5",
     "level": "base",
     "options": [
@@ -625,10 +625,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : il n'envoie pas en broadcast (diffusion) ce qu'il ne sait pas placer.",
-      "Faux : aucun mécanisme de ce type n'existe.",
-      "Faux : il se fie à sa table, pas à l'activité récente.",
-      "Juste : les lignes de la table sont créées par le trafic sortant."
+      "Faux : il ne diffuse pas au hasard. Sans correspondance, il ne sait pas à qui donner le paquet.",
+      "Faux : le routeur ne pose pas de question aux machines. Il consulte seulement sa table.",
+      "Faux : il cherche une ligne exacte. La dernière machine active n'a aucun privilège.",
+      "Juste : une ligne de la table est créée quand une machine interne écrit la première. Ici, personne n'a écrit, il n'y a donc pas de ligne."
     ],
     "fiche": "ip--08-traverser-un-nat"
   }

@@ -3,8 +3,8 @@
     "id": "cou-01",
     "category": "couches",
     "theme": "Principe des couches",
-    "question": "Dans une pile de communication, qu'appelle-t-on un protocole ?",
-    "explanation": "Un protocole relie deux entités de même niveau. Une couche utilise ensuite le service de la couche du dessous pour transporter ses messages.",
+    "question": "Un navigateur et un serveur web échangent des messages. Sur chacune des deux machines, une pile de couches est au travail. Dans ce modèle, qu'appelle-t-on un protocole ?",
+    "explanation": "Pense à deux directeurs qui s'écrivent, chacun avec son secrétaire. Les règles communes aux deux directeurs, comme la langue et les formules, sont le protocole. La façon dont un directeur confie sa lettre à son secrétaire est le service. TCP dialogue avec TCP, IP avec IP. Mais aucun message ne passe directement de l'un à l'autre : il descend toute la pile d'un côté et la remonte de l'autre.",
     "source": "RFC 1122, section 1.1.3",
     "level": "base",
     "options": [
@@ -17,10 +17,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : c'est l'interaction horizontale, par exemple TCP avec TCP.",
-      "Faux : il s'agit de la pile elle-même, qui met en œuvre plusieurs protocoles.",
-      "Faux : cette interaction verticale est l'interface de service, pas le protocole.",
-      "Faux : ce n'est qu'un aspect de la couche la plus basse."
+      "Juste : c'est l'interaction horizontale : par exemple, TCP sur ta machine dialogue avec TCP sur le serveur.",
+      "Faux : il s'agit de la pile elle-même. Elle met en œuvre plusieurs protocoles, un ou plusieurs par couche.",
+      "Faux : c'est l'interaction verticale, appelée interface de service. Par exemple, le navigateur demande à TCP d'envoyer des données.",
+      "Faux : le signal ne concerne que la couche la plus basse. Un protocole existe à chaque niveau."
     ],
     "fiche": "couches--01-modele-en-couches"
   },
@@ -29,7 +29,7 @@
     "category": "couches",
     "theme": "Principe des couches",
     "question": "Un ordinateur portable passe d'un câble Ethernet au Wi-Fi. Pourquoi le navigateur n'a-t-il pas besoin d'être modifié ?",
-    "explanation": "Chaque couche ne connaît que le service de la couche du dessous. On peut donc remplacer une technologie de liaison sans toucher à l'application.",
+    "explanation": "Le navigateur parle à TCP, TCP parle à IP, et IP parle à la couche liaison. Quand tu débranches le câble, seule cette dernière change. Elle fait autrement, mais rend toujours le même service. Tout ce qui est au-dessus peut donc rester identique. C'est comme changer de transporteur : si le colis arrive de la même façon, le contenu du colis n'a pas à changer. En pratique, l'adresse IP peut changer et des connexions être rouvertes, mais le programme reste le même.",
     "source": "RFC 1122, section 1.1.3",
     "level": "base",
     "options": [
@@ -42,10 +42,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : une application ignore la technologie de liaison.",
-      "Faux : leurs règles pour partager le canal sont différentes. De toute façon, le navigateur ne les voit pas.",
-      "Faux : elle ne manipule pas de trames et ignore le type de lien.",
-      "Juste : l'indépendance des couches repose sur la stabilité du service."
+      "Faux : le pilote de la carte réseau est dans le système. Une application ne sait pas quelle carte est utilisée.",
+      "Faux : leurs règles pour partager le canal sont différentes. Mais le navigateur ne les voit pas, donc cela ne le gêne pas.",
+      "Faux : la couche transport ne manipule pas de trames. Elle ignore aussi si le lien est un câble ou une onde.",
+      "Juste : dans les deux cas, cette couche rend le même service à IP : porter un paquet jusqu'à la machine voisine."
     ],
     "fiche": "couches--01-modele-en-couches"
   },
@@ -54,7 +54,7 @@
     "category": "couches",
     "theme": "Modèle TCP/IP",
     "question": "Quel service la couche réseau d'Internet rend-elle à la couche transport ?",
-    "explanation": "IP est un service best effort : des paquets peuvent se perdre, se dupliquer ou se doubler. Les extrémités corrigent si l'application en a besoin.",
+    "explanation": "Exemple : tu envoies les paquets 1, 2 et 3. Le 2 est jeté par un routeur saturé, et le 3 arrive avant le 1. IP n'a commis aucune faute, car il n'avait rien promis. Si le programme a besoin de tout recevoir dans l'ordre, il utilise TCP, qui remarque le trou et fait renvoyer le 2. Si un petit manque est acceptable, comme dans un appel vocal, il utilise UDP.",
     "source": "RFC 1122, section 1.1.3",
     "level": "base",
     "options": [
@@ -67,10 +67,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : c'est ce que TCP construit au-dessus.",
-      "Faux : IP traite chaque paquet séparément, sans réservation.",
-      "Faux : c'est le rôle de la couche liaison.",
-      "Juste : c'est le service best effort (au mieux)."
+      "Faux : IP ne garde pas de copie et ne renvoie rien. C'est TCP, au-dessus, qui ajoute l'ordre et la retransmission.",
+      "Faux : IP ne réserve rien. Chaque paquet est relayé séparément, comme une lettre dans une boîte.",
+      "Faux : le service réseau relie des machines éloignées, à travers des routeurs. Le même câble concerne la couche liaison.",
+      "Juste : IP fait de son mieux pour chaque paquet, sans rien promettre. C'est le service best effort (au mieux)."
     ],
     "fiche": "couches--01-modele-en-couches"
   },
@@ -79,7 +79,7 @@
     "category": "couches",
     "theme": "Modèle TCP/IP",
     "question": "Quelles fonctions TCP assure-t-il, contrairement à UDP ?",
-    "explanation": "TCP fournit un flux fiable et ordonné. UDP se limite au multiplexage par ports et à un checksum (somme de contrôle).",
+    "explanation": "Imagine un fichier envoyé en trois morceaux, dont le deuxième se perd. Avec TCP, le récepteur signale ce qu'il attend, l'émetteur renvoie le morceau, et le fichier est livré complet et dans l'ordre. Avec UDP, le programme reçoit les morceaux 1 et 3, et rien ne lui signale le trou. UDP apporte seulement les ports et un checksum (somme de contrôle), qui permet de jeter un message abîmé.",
     "source": "RFC 9293, section 2.2",
     "level": "base",
     "options": [
@@ -93,10 +93,10 @@
       3
     ],
     "options_explanations": [
-      "Juste : chaque octet est numéroté.",
-      "Faux : UDP utilise aussi des ports.",
-      "Faux : c'est la couche réseau qui s'en charge.",
-      "Juste : l'absence d'acquittement déclenche une nouvelle émission."
+      "Juste : TCP numérote chaque octet. À l'arrivée, il remet les données dans l'ordre des numéros avant de les livrer.",
+      "Faux : UDP utilise aussi des ports. Ce n'est donc pas une différence entre eux.",
+      "Faux : TCP et UDP ne choisissent pas la route. Les routeurs s'en chargent, avec l'adresse IP de destination.",
+      "Juste : l'émetteur garde une copie. Si aucun acquittement n'arrive, il la renvoie."
     ],
     "fiche": "transport--01-role"
   },
@@ -105,7 +105,7 @@
     "category": "couches",
     "theme": "Modèle TCP/IP",
     "question": "Quelles couches un routeur doit-il mettre en œuvre pour relayer un paquet IP ordinaire ?",
-    "explanation": "Le relais se fait au niveau réseau. Un NAT fait exception : il lit et modifie aussi l'en-tête de transport.",
+    "explanation": "Un routeur ressemble à un centre de tri postal : il lit l'adresse sur l'enveloppe, choisit la prochaine étape, mais n'ouvre pas la lettre. Il monte donc jusqu'à la couche réseau, puis redescend. Un NAT fait exception : pour partager une adresse publique, il doit aussi lire et modifier les ports, dans l'en-tête de transport.",
     "source": "RFC 1812, section 2.2",
     "level": "base",
     "options": [
@@ -118,10 +118,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : il a besoin de la couche liaison pour recevoir et émettre, et peut ignorer le transport.",
-      "Faux : c'est le cas d'un switch (commutateur), qui ne lit pas les adresses IP.",
-      "Faux : seules les extrémités ont besoin de toute la pile pour cet échange.",
-      "Juste : il reçoit une trame, lit la destination IP, puis émet une nouvelle trame."
+      "Faux : il a besoin de la couche liaison pour recevoir et émettre. Il peut en revanche ignorer le transport.",
+      "Faux : c'est le cas d'un switch (commutateur), qui utilise l'adresse MAC. Le routeur doit lire l'adresse IP.",
+      "Faux : le routeur transmet le contenu sans le lire. Seules les deux extrémités ont besoin du transport et de l'application.",
+      "Juste : il reçoit une trame, l'ouvre, lit l'adresse IP de destination, puis fabrique une trame pour le lien suivant."
     ],
     "fiche": "couches--01-modele-en-couches"
   },
@@ -129,8 +129,8 @@
     "id": "cou-06",
     "category": "couches",
     "theme": "Encapsulation",
-    "question": "Un paquet IP traverse deux routeurs, sans NAT. Que deviennent les adresses de ses en-têtes ?",
-    "explanation": "L'en-tête de liaison est retiré puis recréé à chaque saut. L'en-tête IP traverse le réseau, avec seulement quelques champs modifiés comme la durée de vie.",
+    "question": "Un paquet IP part de ton ordinateur et traverse deux routeurs avant d'arriver au serveur. Il n'y a pas de NAT. Que deviennent les adresses inscrites dans ses en-têtes ?",
+    "explanation": "Suivons-le. Lien 1 : de ta carte à celle du routeur 1. Lien 2 : du routeur 1 au routeur 2. Lien 3 : du routeur 2 au serveur. À chaque étape, le routeur jette l'ancien en-tête de trame et en écrit un nouveau. L'en-tête IP, lui, dit toujours « de toi au serveur ». Seuls quelques champs évoluent, comme la durée de vie, qui baisse de 1 à chaque routeur.",
     "source": "RFC 1812, section 5.2.1 ; RFC 826",
     "level": "base",
     "options": [
@@ -143,10 +143,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : c'est l'inverse.",
-      "Faux : les adresses IP désignent les extrémités et ne bougent pas.",
-      "Juste : chaque lien a sa propre trame, alors que le paquet garde ses extrémités.",
-      "Faux : une adresse MAC n'a de sens que sur un lien."
+      "Faux : c'est l'inverse. Les adresses IP désignent le départ et l'arrivée du voyage, qui ne changent pas.",
+      "Faux : les adresses MAC changent bien, mais pas les adresses IP : le serveur a besoin de la tienne pour te répondre.",
+      "Juste : il y a trois liens, donc trois trames avec chacune ses adresses MAC. Le paquet transporté reste le même.",
+      "Faux : une adresse MAC ne sert que sur un lien. Au lien suivant, il faut écrire celles des deux nouveaux voisins."
     ],
     "fiche": "couches--02-encapsulation"
   },
@@ -180,7 +180,7 @@
     "category": "couches",
     "theme": "Démultiplexage",
     "question": "Un paquet IPv4 arrive à destination. Comment la couche réseau sait-elle s'il faut le remettre à TCP ou à UDP ?",
-    "explanation": "Chaque en-tête contient un identifiant qui désigne le protocole ou le programme à qui remettre la suite. C'est le démultiplexage.",
+    "explanation": "À chaque étage, l'en-tête porte une étiquette qui dit à qui remettre la suite. La trame dit « ceci est de l'IPv4 ». Le paquet IPv4 dit « ceci est du TCP », avec le numéro 6. Le segment TCP dit « ceci est pour le port 443 ». C'est le démultiplexage. Sans ces numéros, chaque couche devrait deviner à qui donner le contenu.",
     "source": "RFC 791, section 3.1 ; registre IANA « Protocol Numbers »",
     "level": "base",
     "options": [
@@ -193,10 +193,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : il vaut 6 pour TCP et 17 pour UDP.",
-      "Faux : le port sert ensuite, à l'intérieur de TCP ou d'UDP.",
-      "Faux : il indique le protocole réseau, par exemple IPv4 ou IPv6.",
-      "Faux : aucun essai n'est nécessaire, l'en-tête est explicite."
+      "Juste : ce champ contient un numéro : 6 pour TCP, 17 pour UDP. Il suffit de le lire.",
+      "Faux : le port est dans l'en-tête de TCP ou d'UDP. Il faut donc déjà savoir lequel des deux ouvrir.",
+      "Faux : l'EtherType a servi juste avant, pour choisir entre IPv4 et IPv6. Il ne dit rien du transport.",
+      "Faux : aucun essai n'est nécessaire : l'en-tête indique clairement le protocole."
     ],
     "fiche": "couches--02-encapsulation"
   },
@@ -204,8 +204,8 @@
     "id": "cou-09",
     "category": "couches",
     "theme": "Démultiplexage",
-    "question": "Deux navigateurs tournent sur la même machine. Qu'est-ce qui permet de remettre chaque réponse au bon programme ?",
-    "explanation": "L'adresse IP désigne la machine, le port désigne le programme. TCP utilise en fait le quadruplet complet : adresses et ports des deux côtés.",
+    "question": "Tu ouvres le même site dans deux navigateurs, sur le même ordinateur. Les deux réponses arrivent presque ensemble. Qu'est-ce qui permet de remettre chacune au bon navigateur ?",
+    "explanation": "Cherche ce qui diffère entre les deux réponses. L'adresse IP ? La même. L'adresse MAC ? La même. Le port du serveur ? 443 dans les deux cas. Seul le port de destination change : 50001 ou 50002. L'adresse IP est l'immeuble, le port est l'appartement. Pour être précis, TCP compare quatre valeurs : les deux adresses et les deux ports.",
     "source": "RFC 9293, section 3.1 ; RFC 768",
     "level": "base",
     "options": [
@@ -218,10 +218,10 @@
       1
     ],
     "options_explanations": [
-      "Faux : il vaut TCP dans les deux cas.",
-      "Juste : chaque connexion utilise un port local différent.",
-      "Faux : elle est la même pour les deux programmes.",
-      "Faux : elle désigne la carte réseau, commune aux deux."
+      "Faux : il indique TCP dans les deux réponses. Il ne permet donc pas de les séparer.",
+      "Juste : le système a donné à chaque connexion un port local différent, par exemple 50001 et 50002. La réponse porte ce numéro.",
+      "Faux : les deux navigateurs sont sur la même machine. L'adresse IP est donc la même dans les deux réponses.",
+      "Faux : elle désigne la carte réseau, commune aux deux navigateurs."
     ],
     "fiche": "couches--03-de-l-interface-a-l-application"
   },
@@ -230,7 +230,7 @@
     "category": "couches",
     "theme": "Résolution d'adresses",
     "question": "Une machine veut envoyer un paquet IPv4 à une voisine du même réseau local. Elle connaît son adresse IP. Que doit-elle encore découvrir ?",
-    "explanation": "En passant d'une couche à l'autre, il faut résoudre l'adresse. ARP fait correspondre une adresse IPv4 et une adresse MAC sur un même lien.",
+    "explanation": "L'adresse IP dit à qui le paquet est destiné. Mais la carte réseau de la voisine ne réagit qu'aux trames qui portent son adresse MAC. Il faut donc traduire. Ta machine crie à tous : « qui a 192.168.1.20 ? » La voisine répond : « moi, voici mon adresse MAC ». Ta machine garde la réponse en mémoire pour les paquets suivants.",
     "source": "RFC 826",
     "level": "base",
     "options": [
@@ -243,10 +243,10 @@
       1
     ],
     "options_explanations": [
-      "Faux : le port dépend de l'application visée, pas de la livraison sur le lien.",
-      "Juste : la trame Ethernet a besoin d'une destination de niveau liaison.",
-      "Faux : aucun routeur n'intervient entre deux voisines. RIP est un protocole que les routeurs utilisent entre eux.",
-      "Faux : le nom ne sert à rien une fois l'adresse IP connue."
+      "Faux : le port est choisi par le programme. Il n'aide pas à livrer la trame sur le câble.",
+      "Juste : la trame doit porter l'adresse MAC de la voisine. ARP demande à tout le réseau local : « qui a cette adresse IP ? »",
+      "Faux : deux voisines se parlent directement, sans routeur. RIP sert aux routeurs entre eux.",
+      "Faux : le DNS sert à trouver une adresse IP à partir d'un nom. Ici, l'adresse IP est déjà connue."
     ],
     "fiche": "couches--02-encapsulation"
   },
@@ -254,8 +254,8 @@
     "id": "cou-11",
     "category": "couches",
     "theme": "Résolution d'adresses",
-    "question": "Une machine envoie un paquet à une destination située hors de son réseau local. Quelle adresse MAC de destination met-elle dans la trame ?",
-    "explanation": "La question est toujours celle du next hop. Si la destination n'est pas voisine, le next hop est le routeur, alors que l'adresse IP reste celle de la destination finale.",
+    "question": "Ton ordinateur envoie un paquet à un serveur situé à l'autre bout d'Internet. Il doit d'abord placer ce paquet dans une trame. Quelle adresse MAC de destination y écrit-il ?",
+    "explanation": "Il y a deux adresses, avec deux portées. L'adresse IP de destination reste celle du serveur, du début à la fin. L'adresse MAC désigne seulement l'étape suivante. C'est comme un voyage en train : ta destination est Marseille, mais ton premier geste est d'aller à la gare du quartier. Le routeur ouvre la trame, lit l'adresse IP, puis fait la même chose pour l'étape d'après.",
     "source": "RFC 1122, section 3.3.1.1",
     "level": "base",
     "options": [
@@ -268,10 +268,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : c'est le next hop (prochain saut).",
-      "Faux : toutes les machines recevraient le paquet sans devoir le relayer.",
-      "Faux : elle n'est pas joignable directement et son adresse MAC reste inconnue.",
-      "Faux : il ne sert qu'à résoudre les noms."
+      "Juste : la trame ne voyage que jusqu'au premier voisin utile, le next hop (prochain saut). Ici, c'est le routeur.",
+      "Faux : toutes les machines voisines seraient dérangées, et aucune n'est chargée de relayer un tel paquet.",
+      "Faux : le serveur n'est pas sur ton lien. Son adresse MAC est inconnue, et aucun voisin ne réagirait à cette trame.",
+      "Faux : le DNS a déjà servi à trouver l'adresse IP du serveur. Il ne transporte pas tes paquets."
     ],
     "fiche": "couches--02-encapsulation"
   },
@@ -279,8 +279,8 @@
     "id": "cou-12",
     "category": "couches",
     "theme": "Architecture d'Internet",
-    "question": "Selon le principe end-to-end (de bout en bout), où placer le contrôle final de la bonne réception des données ?",
-    "explanation": "Des contrôles à chaque saut améliorent les performances, mais ne remplacent pas la vérification aux extrémités.",
+    "question": "Une application envoie un fichier à une autre machine, à travers plusieurs routeurs. Selon le principe end-to-end (de bout en bout), où placer la vérification finale que tout est bien arrivé ?",
+    "explanation": "Supposons que chaque lien soit vérifié. Le fichier peut encore être abîmé dans la mémoire d'un routeur, ou perdu quand il redémarre. Il faut donc de toute façon vérifier à l'arrivée. Et si l'on vérifie à l'arrivée, les contrôles intermédiaires ne sont plus indispensables. Ils restent utiles pour aller plus vite, par exemple en Wi-Fi, où l'on renvoie tout de suite une trame perdue.",
     "source": "RFC 1958, section 2.3",
     "level": "avance",
     "options": [
@@ -293,10 +293,10 @@
       1
     ],
     "options_explanations": [
-      "Faux : il ne sait pas ce qui se passe plus loin.",
-      "Juste : elles seules savent si l'application a tout reçu.",
-      "Faux : un routeur peut tomber après avoir confirmé un paquet.",
-      "Faux : ils ne voient qu'une partie du trajet."
+      "Faux : il voit partir les paquets, mais ne sait pas ce qui leur arrive plus loin.",
+      "Juste : seule la machine d'arrivée sait si le fichier est complet et correct une fois remis au programme.",
+      "Faux : un routeur peut confirmer un paquet, puis tomber en panne avant de l'avoir transmis. Sa confirmation ne prouve rien.",
+      "Faux : ils ne voient que le réseau local, soit une petite partie du trajet."
     ],
     "fiche": "couches--04-sablier-et-bout-en-bout"
   },
@@ -304,8 +304,8 @@
     "id": "cou-13",
     "category": "couches",
     "theme": "Architecture d'Internet",
-    "question": "Quel est le principal bénéfice d'une attribution hiérarchique des adresses IP ?",
-    "explanation": "C'est l'agrégation : plus on est loin, plus l'annonce est générale. Une seule route suffit alors pour des centaines de machines.",
+    "question": "Les adresses IP sont distribuées par blocs : un opérateur reçoit un grand bloc, puis en donne des morceaux à ses clients. Quel est le principal bénéfice de cette attribution hiérarchique ?",
+    "explanation": "C'est l'agrégation. Une école possède 200 machines, toutes dans le bloc 203.0.113.0/24. Un routeur lointain n'a pas besoin de 200 lignes. Une seule suffit : « tout ce qui commence par 203.0.113 est par là ». C'est comme le tri du courrier : à Marseille, on lit « Paris » et on envoie vers Paris. Le nom de la rue n'intéresse que le facteur parisien.",
     "source": "RFC 4632, sections 3 et 4.1",
     "level": "avance",
     "options": [
@@ -318,10 +318,10 @@
       1
     ],
     "options_explanations": [
-      "Faux : elles restent nécessaires pour livrer les trames.",
-      "Juste : ils n'ont pas à connaître chaque machine, et leurs tables restent petites.",
-      "Faux : au contraire, l'adresse dépend du point d'attache.",
-      "Faux : l'adressage n'a aucun effet sur la confidentialité."
+      "Faux : sur le réseau local, il faut toujours une adresse MAC pour livrer chaque trame.",
+      "Juste : de loin, une seule ligne suffit pour tout un site. Les tables des routeurs restent donc petites.",
+      "Faux : c'est l'inverse : l'adresse dépend de l'endroit où l'on se branche. En changeant de réseau, on change d'adresse.",
+      "Faux : une adresse sert à acheminer un paquet. Elle ne cache pas son contenu."
     ],
     "fiche": "ip--06-attribution-des-adresses"
   },
@@ -329,8 +329,8 @@
     "id": "cou-14",
     "category": "couches",
     "theme": "Modèle OSI",
-    "question": "Quelles couches du modèle OSI n'ont pas de couche propre dans le modèle TCP/IP ?",
-    "explanation": "OSI compte 7 couches, TCP/IP en compte 4. L'application de TCP/IP couvre l'application, la présentation et la session. Sa couche liaison couvre la liaison et la couche physique.",
+    "question": "Le modèle OSI compte 7 couches, le modèle TCP/IP en compte 4. Quelles couches d'OSI n'ont pas de couche à elles dans TCP/IP ?",
+    "explanation": "Pose les deux piles côte à côte. En haut, l'application de TCP/IP couvre trois couches d'OSI : application, présentation et session. Au milieu, transport et réseau se correspondent directement. En bas, la couche liaison de TCP/IP couvre la liaison et la couche physique. Le compte est bon : 3 + 1 + 1 + 2 = 7.",
     "source": "ISO 7498-1:1994, section 6",
     "level": "base",
     "options": [
@@ -344,10 +344,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : elle existe dans les deux modèles, avec IP.",
-      "Juste : ses fonctions sont laissées à l'application.",
-      "Faux : elle existe dans les deux modèles, avec TCP et UDP.",
-      "Juste : ses fonctions sont laissées à l'application."
+      "Faux : elle existe dans les deux modèles. IP en est le cœur.",
+      "Juste : ouvrir et suivre une session, par exemple rester connecté à un site, est aussi laissé à l'application.",
+      "Faux : elle existe dans les deux modèles. TCP et UDP en font partie.",
+      "Juste : traduire ou coder les données, par exemple choisir l'écriture des caractères, est laissé à chaque application."
     ],
     "fiche": "couches--01-modele-en-couches"
   },
@@ -356,7 +356,7 @@
     "category": "couches",
     "theme": "Architecture d'Internet",
     "question": "On compare souvent l'architecture d'Internet à un sablier (hourglass). Que désigne sa partie la plus étroite ?",
-    "explanation": "Beaucoup de technologies de liaison en bas, beaucoup d'applications en haut, et un seul protocole au milieu. On peut donc innover en haut et en bas sans toucher au centre.",
+    "explanation": "Le sablier est large en haut, large en bas, étroit au milieu. L'intérêt est d'éviter les combinaisons. Avec 20 applications et 10 types de liens, il faudrait sinon 200 adaptations. Ici, chaque application apprend à passer par IP, et chaque lien apprend à porter IP. Un nouveau type de lien marche donc tout de suite avec toutes les applications. L'inconvénient est que le centre, lui, est très difficile à changer.",
     "source": "S. Deering, Watching the Waist of the Protocol Hourglass, IETF 51, 2001",
     "level": "base",
     "options": [
@@ -369,10 +369,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : c'est le point de convergence de la pile.",
-      "Faux : la couche application est au contraire très large.",
-      "Faux : la couche liaison compte de nombreuses technologies différentes.",
-      "Faux : le transport offre plusieurs choix, comme TCP et UDP."
+      "Juste : on passe par lui dans presque tous les échanges, quels que soient le programme en haut et le lien en bas.",
+      "Faux : en haut, les applications sont nombreuses : web, courrier, jeux, appels. C'est l'autre partie large.",
+      "Faux : en bas, les technologies sont nombreuses : Ethernet, Wi-Fi, fibre, réseau mobile. C'est la base large du sablier.",
+      "Faux : le transport offre plusieurs choix, comme TCP et UDP. Le passage n'est donc pas unique à cet endroit."
     ],
     "fiche": "couches--04-sablier-et-bout-en-bout"
   },
@@ -381,7 +381,7 @@
     "category": "couches",
     "theme": "Architecture d'Internet",
     "question": "Dans Internet, le transport est assuré par les machines d'extrémité, pas par les routeurs. Quels arguments justifient ce choix ?",
-    "explanation": "Seules les extrémités savent ce dont l'application a besoin. Les routeurs restent simples et rapides.",
+    "explanation": "Compare deux programmes. Un téléchargement veut tout recevoir, même avec un peu de retard. Un appel vocal veut du son tout de suite, même avec un petit trou. Si le réseau imposait la fiabilité à tous, l'appel en souffrirait. En laissant ce choix aux extrémités, chacune prend ce qui lui convient, et les routeurs restent simples et rapides.",
     "source": "J. Saltzer, D. Reed et D. Clark, End-to-End Arguments in System Design, ACM TOCS, 1984",
     "level": "avance",
     "options": [
@@ -395,10 +395,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : elles ne connaissent en général que leur premier routeur. Chaque routeur, lui, choisit seulement le next hop (prochain saut).",
-      "Juste : une retransmission arrive souvent trop tard pour la voix.",
-      "Juste : les routeurs n'ont pas à le connaître.",
-      "Faux : ils le peuvent, c'est le principe du service best effort (au mieux)."
+      "Faux : une machine d'extrémité ne connaît en général que son premier routeur. Et chaque routeur choisit seulement le next hop (prochain saut).",
+      "Juste : dans un appel, un son renvoyé une seconde plus tard ne sert à rien. Il vaut mieux passer au suivant.",
+      "Juste : un routeur ne lit pas l'en-tête de transport. Il relaie le nouveau protocole comme les autres.",
+      "Faux : ils peuvent le faire, par exemple quand leur file est pleine. C'est le principe du service best effort (au mieux)."
     ],
     "fiche": "couches--04-sablier-et-bout-en-bout"
   },
@@ -406,8 +406,8 @@
     "id": "cou-17",
     "category": "couches",
     "theme": "Démultiplexage",
-    "question": "Une trame Ethernet contient une page web. Quels champs guident le contenu, de la carte réseau jusqu'au navigateur ?",
-    "explanation": "EtherType 0x0800 désigne IPv4. Protocole 6 désigne TCP. Le port désigne le programme.",
+    "question": "Une trame Ethernet contient un morceau de page web. Sur ta machine, trois champs disent, l'un après l'autre, à qui remettre le contenu, de la carte réseau jusqu'au navigateur. Lesquels, et dans quel ordre ?",
+    "explanation": "Suivons la trame. L'EtherType vaut 0x0800 : c'est de l'IPv4, on donne le contenu à IP. Le champ Protocole vaut 6 : c'est du TCP, on donne le contenu à TCP. Le port de destination vaut 50001 : c'est la connexion du navigateur. L'ordre suit l'encapsulation, car on ne peut lire un en-tête qu'après avoir retiré celui qui l'entoure.",
     "source": "RFC 894 ; RFC 791, section 3.1 ; RFC 9293, section 3.1",
     "level": "base",
     "options": [
@@ -420,10 +420,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : le champ Protocole est dans l'en-tête IP, lu avant celui de TCP.",
-      "Faux : ces champs disent à qui est le message ou quel est son rang, pas à quel composant le remettre.",
-      "Juste : chaque en-tête désigne la couche du dessus.",
-      "Faux : l'ordre est inversé, on commence par l'en-tête le plus externe."
+      "Faux : le champ Protocole est dans l'en-tête IP, que l'on ouvre avant celui de TCP, où se trouve le port.",
+      "Faux : les adresses répondent à « est-ce pour moi ? », et le numéro de séquence à « où ranger ces octets ? ». Aucun ne dit à quel composant remettre la suite.",
+      "Juste : la trame désigne IP, le paquet IP désigne TCP, et le segment TCP désigne le programme.",
+      "Faux : l'ordre est inversé. On ouvre d'abord l'enveloppe la plus externe, celle d'Ethernet."
     ],
     "fiche": "couches--03-de-l-interface-a-l-application"
   },
@@ -432,7 +432,7 @@
     "category": "couches",
     "theme": "Principe des couches",
     "question": "Quels équipements traitent les messages jusqu'à la couche application pour faire leur travail ?",
-    "explanation": "Un équipement n'a besoin que des couches utiles à sa fonction. Moins il en traite, plus il est simple et rapide.",
+    "explanation": "Demande-toi ce que l'équipement doit comprendre. Pour livrer sur un réseau local, une adresse MAC suffit. Pour choisir une route, une adresse IP suffit. Pour répondre à « donne-moi cette page » ou « garde ce message pour Marc », il faut lire le contenu, donc monter jusqu'à l'application. Moins un équipement monte, plus il est simple et rapide.",
     "source": "RFC 1812, section 2.2 ; RFC 9110, section 3.7",
     "level": "base",
     "options": [
@@ -446,10 +446,10 @@
       1
     ],
     "options_explanations": [
-      "Juste : il lit la requête web et en émet une autre.",
-      "Juste : il comprend le protocole d'échange de courrier.",
-      "Faux : il s'arrête à l'en-tête IP.",
-      "Faux : il se contente de l'adresse MAC, en couche liaison."
+      "Juste : il lit la requête web du client, puis en émet une autre à sa place vers le vrai serveur.",
+      "Juste : il doit comprendre à qui un courrier est destiné pour le ranger ou le faire suivre.",
+      "Faux : il lui suffit de lire l'adresse IP de destination. Il s'arrête donc à la couche réseau.",
+      "Faux : il choisit la prise de sortie avec l'adresse MAC. Il s'arrête donc à la couche liaison."
     ],
     "fiche": "couches--03-de-l-interface-a-l-application"
   },
@@ -458,7 +458,7 @@
     "category": "couches",
     "theme": "Principe des couches",
     "question": "TCP calcule son checksum (somme de contrôle) en y incluant les adresses IP. Pourquoi est-ce une entorse au modèle en couches ?",
-    "explanation": "Ce calcul utilise un pseudo-en-tête. C'est une des raisons pour lesquelles un NAT doit aussi corriger l'en-tête TCP ou UDP.",
+    "explanation": "En théorie, TCP ne devrait connaître que son propre en-tête et ses données. Il ajoute pourtant à son calcul les adresses IP, pour repérer un segment livré à la mauvaise machine. Le prix se voit avec un NAT : il remplace 192.168.1.10 par une adresse publique, dans l'en-tête IP. S'il ne corrigeait pas aussi le checksum de TCP, le serveur croirait le segment abîmé et le jetterait. Les deux couches sont donc liées.",
     "source": "RFC 9293, section 3.1 ; RFC 768",
     "level": "avance",
     "options": [
@@ -471,10 +471,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : les routeurs ne vérifient pas celui de TCP.",
-      "Faux : TCP lit ces adresses, il ne les modifie pas.",
-      "Juste : changer d'adresses oblige alors à recalculer un champ de TCP.",
-      "Faux : la route dépend de l'adresse de destination."
+      "Faux : un routeur ne vérifie pas le checksum de TCP. Seule la machine de destination le fait.",
+      "Faux : TCP lit ces adresses pour son calcul, mais il ne les modifie pas.",
+      "Juste : si une adresse IP change en route, le checksum de TCP devient faux, alors que rien n'a changé dans le segment.",
+      "Faux : la route dépend de l'adresse IP de destination. L'en-tête de TCP n'intervient pas."
     ],
     "fiche": "couches--03-de-l-interface-a-l-application"
   },
@@ -482,8 +482,8 @@
     "id": "cou-20",
     "category": "couches",
     "theme": "Vocabulaire",
-    "question": "Quelle association entre une couche et le nom de son unité de données est exacte ?",
-    "explanation": "Trame en liaison, datagramme pour IP et UDP, segment pour TCP, car TCP transporte un flux d'octets.",
+    "question": "Le même bloc de données change de nom selon la couche qui le traite. Quelle association entre une couche et ce nom est exacte ?",
+    "explanation": "Retiens l'emboîtement : une trame contient un paquet, qui contient un segment ou un datagramme UDP. Le bon mot évite les malentendus. « J'ai perdu une trame » parle d'un seul lien, par exemple ton Wi-Fi. « J'ai perdu un segment » parle d'une connexion complète, et TCP va le renvoyer.",
     "source": "RFC 1122, section 1.1.3 ; RFC 9293, section 2.2",
     "level": "base",
     "options": [
@@ -496,10 +496,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : UDP envoie des datagrammes.",
-      "Faux : TCP découpe un flux en segments.",
-      "Faux : IP transporte des datagrammes, ou paquets.",
-      "Juste : c'est le terme utilisé pour Ethernet ou le Wi-Fi."
+      "Faux : UDP envoie des messages entiers et séparés, appelés datagrammes.",
+      "Faux : TCP découpe un flux d'octets : il en obtient des segments, comme on coupe un ruban.",
+      "Faux : IP transporte des datagrammes, appelés aussi paquets. Le segment appartient à TCP.",
+      "Juste : une trame va d'une machine à sa voisine, sur Ethernet ou en Wi-Fi."
     ],
     "fiche": "couches--03-de-l-interface-a-l-application"
   },
@@ -508,7 +508,7 @@
     "category": "couches",
     "theme": "HTTP",
     "question": "Une requête HTTP version 1.1 arrive sans en-tête Host. Que doit répondre le serveur ?",
-    "explanation": "Une même adresse IP peut héberger plusieurs sites. Host dit lequel est demandé.",
+    "explanation": "Un même serveur, avec une seule adresse IP, héberge souvent des dizaines de sites. La requête « donne-moi la page /contact » est ambiguë : le contact de quel site ? L'en-tête « Host: www.exemple.fr » lève le doute. C'est comme écrire le nom sur une enveloppe, en plus de l'adresse de l'immeuble.",
     "source": "RFC 9112, section 3.2",
     "level": "base",
     "options": [
@@ -521,10 +521,10 @@
       1
     ],
     "options_explanations": [
-      "Faux : le serveur ne cherche même pas la page.",
-      "Juste : l'en-tête Host est obligatoire en version 1.1.",
-      "Faux : la faute vient du client, donc le code commence par 4.",
-      "Faux : aucune redirection n'est prévue dans ce cas."
+      "Faux : 404 veut dire que le serveur a cherché la page sans la trouver. Ici, il ne sait même pas sur quel site chercher.",
+      "Juste : Host est obligatoire en version 1.1. Sans lui, la requête est mal formée, et la faute vient du client.",
+      "Faux : les codes qui commencent par 5 signalent une faute du serveur. Ici, c'est la requête qui est incomplète.",
+      "Faux : le serveur ne doit pas deviner le site voulu. La norme demande de signaler l'erreur."
     ],
     "fiche": "couches--05-http"
   },
@@ -533,7 +533,7 @@
     "category": "couches",
     "theme": "HTTP",
     "question": "Un navigateur demande une page web, et le serveur répond avec le code HTTP 302. Que fait en général le navigateur ?",
-    "explanation": "2xx signale un succès, 3xx une redirection, 4xx une erreur du client, 5xx une erreur du serveur.",
+    "explanation": "Exemple : tu ouvres /mon-compte sans être connecté. Le serveur répond « 302, Location: /connexion ». Le navigateur demande aussitôt /connexion, et tu vois la page d'identification sans avoir rien cliqué. Le premier chiffre donne toujours le sens général : 2 succès, 3 redirection ou copie encore valable, 4 erreur du client, 5 erreur du serveur.",
     "source": "RFC 9110, sections 15.4.3 et 10.2.2",
     "level": "base",
     "options": [
@@ -546,10 +546,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : redemander la même adresse donnerait la même réponse.",
-      "Faux : c'est ce que provoque 304, pas 302.",
-      "Juste : 302 est une redirection temporaire.",
-      "Faux : les erreurs commencent par 4 ou 5."
+      "Faux : la même question donnerait la même réponse. Il faut suivre la nouvelle adresse.",
+      "Faux : c'est le code 304 qui dit « ta copie est encore bonne ».",
+      "Juste : 302 veut dire « ce que tu cherches est pour l'instant à une autre adresse ». Location donne cette adresse.",
+      "Faux : 302 n'est pas une erreur. Les erreurs commencent par 4 ou par 5."
     ],
     "fiche": "couches--05-http"
   },
@@ -558,7 +558,7 @@
     "category": "couches",
     "theme": "Normalisation",
     "question": "À l'IETF, comment l'approbation d'un standard est-elle décidée ?",
-    "explanation": "L'IETF travaille par rough consensus (consensus approximatif) : les objections sérieuses doivent avoir été examinées. Avant la décision de l'IESG, un Last Call (dernier appel) permet à toute la communauté de réagir. Une position « Discuss » bloque le document tant que le point soulevé n'est pas résolu.",
+    "explanation": "L'IETF travaille par rough consensus (consensus approximatif). L'unanimité n'est pas exigée, mais chaque objection sérieuse doit être examinée. Exemple : 50 personnes sont d'accord et une seule signale une faille réelle. On ne passe pas outre parce qu'elle est seule, on répond à sa remarque. Avant la décision de l'IESG, un Last Call (dernier appel) laisse toute la communauté réagir. Une position « Discuss » bloque le texte jusqu'à ce que le point soit réglé.",
     "source": "RFC 2026, section 6.1.2 ; RFC 7282 ; IESG, Ballot Procedures for Documents, 2025",
     "level": "avance",
     "options": [
@@ -571,10 +571,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : on participe à titre individuel, sans adhésion.",
-      "Faux : l'ICANN coordonne les noms et les numéros, pas les protocoles.",
-      "Juste : chaque membre de l'IESG exprime ensuite une position, par exemple Yes, No Objection ou Discuss.",
-      "Faux : l'IETF ne vote pas et ne dépend pas des États."
+      "Faux : on y participe à titre personnel, sans adhésion ni cotisation d'entreprise. Il n'y a pas de voix à acheter.",
+      "Faux : l'ICANN coordonne les noms et les numéros. Elle n'approuve pas les protocoles.",
+      "Juste : le groupe de travail cherche d'abord un accord. Ensuite, chaque membre de l'IESG prend position, par exemple Yes, No Objection ou Discuss.",
+      "Faux : l'IETF ne compte pas les voix, et les États n'ont pas à valider ses textes."
     ],
     "fiche": "couches--04-sablier-et-bout-en-bout"
   },
@@ -583,7 +583,7 @@
     "category": "couches",
     "theme": "Communication",
     "question": "Une personne parle à une autre par l'intermédiaire d'un interprète en langue des signes. Dans une lecture en couches, que change l'interprète ?",
-    "explanation": "C'est l'intérêt des couches : on remplace l'une d'elles sans toucher aux autres, si le service rendu reste le même.",
+    "explanation": "Découpons la conversation. En haut, les idées. En dessous, la langue. En bas, le moyen physique : la voix ou les gestes. L'interprète agit sur les niveaux du bas et laisse les idées intactes. C'est l'intérêt des couches : en réseau, on passe de la même façon d'un câble au Wi-Fi sans toucher à la page web transportée.",
     "source": "RFC 1122, section 1.1.3",
     "level": "base",
     "options": [
@@ -596,10 +596,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : chacune garde la même pile, avec un autre support.",
-      "Faux : chaque couche garde sa responsabilité.",
-      "Juste : les sons deviennent des gestes, la couche du dessus reste la même.",
-      "Faux : un bon interprète conserve le sens."
+      "Faux : chaque personne a toujours une idée, une langue et un moyen de l'exprimer. Le nombre de niveaux ne change pas.",
+      "Faux : la personne qui parle garde ses idées, et le support reste en bas. Aucun rôle ne s'échange.",
+      "Juste : la voix devient des gestes : le support change, mais l'idée transmise reste la même.",
+      "Faux : un interprète qui change les idées travaille mal. Son rôle est de garder le sens."
     ],
     "fiche": "couches--01-modele-en-couches"
   },
@@ -607,8 +607,8 @@
     "id": "cou-25",
     "category": "couches",
     "theme": "Encapsulation",
-    "question": "À l'envoi, comment une couche traite-t-elle ce qu'elle reçoit de la couche du dessus ?",
-    "explanation": "À la réception, chaque couche retire et lit l'en-tête ajouté par la couche de même niveau.",
+    "question": "Sur ta machine, TCP confie un segment à IP pour qu'il l'envoie. De façon générale, comment une couche traite-t-elle ce qu'elle reçoit de la couche du dessus ?",
+    "explanation": "À l'envoi, les enveloppes s'ajoutent : HTTP, puis TCP autour, puis IP autour, puis Ethernet autour. À la réception, on les ouvre dans l'autre sens, et chaque couche lit seulement l'en-tête écrit par son équivalent sur l'autre machine. Comme le contenu est opaque, on peut inventer une nouvelle application sans rien changer à IP.",
     "source": "RFC 1122, section 1.1.3",
     "level": "base",
     "options": [
@@ -621,10 +621,10 @@
       1
     ],
     "options_explanations": [
-      "Faux : elle ajoute son en-tête sans enlever les autres.",
-      "Juste : elle n'a pas à lire ce contenu.",
-      "Faux : le chiffrement n'est pas une étape imposée à chaque couche.",
-      "Faux : ce serait une entorse au modèle en couches."
+      "Faux : l'en-tête du dessus est nécessaire à l'arrivée. Chaque couche ajoute le sien et garde les autres.",
+      "Juste : elle met le tout dans son enveloppe, sans regarder à l'intérieur. IP ne sait pas s'il transporte une page web ou un appel.",
+      "Faux : le chiffrement est possible à certains niveaux, par exemple avec TLS. Il n'est pas imposé à chaque couche.",
+      "Faux : si IP devait comprendre chaque application, il faudrait le modifier à chaque nouveauté."
     ],
     "fiche": "couches--02-encapsulation"
   },
@@ -633,7 +633,7 @@
     "category": "couches",
     "theme": "Démultiplexage",
     "question": "Une machine reçoit des paquets destinés à plusieurs protocoles et programmes. Qu'appelle-t-on le démultiplexage ?",
-    "explanation": "À l'envoi, plusieurs programmes partagent une même couche : c'est le multiplexage. Un identifiant dans l'en-tête permet l'opération inverse.",
+    "explanation": "À l'envoi, le navigateur, la messagerie et un jeu partagent la même carte réseau : c'est le multiplexage, plusieurs flux dans un seul. À l'arrivée, il faut faire l'inverse et rendre à chacun ce qui lui revient : c'est le démultiplexage. Il n'est possible que si une étiquette a été écrite au départ, comme le numéro de port.",
     "source": "RFC 1122, section 3.1 ; RFC 791, section 3.1",
     "level": "base",
     "options": [
@@ -646,10 +646,10 @@
       3
     ],
     "options_explanations": [
-      "Faux : c'est la segmentation ou la fragmentation.",
-      "Faux : c'est l'accès au médium.",
-      "Faux : c'est la remise en ordre.",
-      "Juste : par exemple TCP ou UDP au-dessus d'IP."
+      "Faux : c'est la segmentation ou la fragmentation : un seul message devient plusieurs morceaux.",
+      "Faux : c'est l'accès au médium : décider qui a le droit d'émettre à un moment donné.",
+      "Faux : c'est la remise en ordre, faite par TCP grâce aux numéros de séquence.",
+      "Juste : exemple : IP reçoit un paquet et doit choisir entre TCP et UDP. TCP choisit ensuite entre plusieurs programmes."
     ],
     "fiche": "couches--02-encapsulation"
   },
@@ -658,7 +658,7 @@
     "category": "couches",
     "theme": "HTTP",
     "question": "Dans une réponse HTTP version 1.1, qu'est-ce qui sépare les en-têtes du corps du message ?",
-    "explanation": "La version 1.1 se lit comme du texte. Les versions 2 et 3 transportent les mêmes informations sous forme binaire.",
+    "explanation": "Lis la réponse comme une lettre. Première ligne : la version et le code, par exemple 200. Puis les en-têtes, un par ligne : « Content-Type: text/html », « Content-Length: 1200 ». Puis une ligne vide. Puis les 1200 octets de la page. Le navigateur lit donc ligne après ligne jusqu'à la ligne vide, et sait que la suite est le contenu. Les versions 2 et 3 transportent les mêmes informations, mais sous forme binaire.",
     "source": "RFC 9112, sections 2.1 et 6",
     "level": "base",
     "options": [
@@ -671,10 +671,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : elle peut marquer la fin du corps, pas son début.",
-      "Faux : il se trouve sur la toute première ligne.",
-      "Juste : les en-têtes sont des lignes de texte, et la ligne vide marque leur fin.",
-      "Faux : il donne la taille du corps, pas l'endroit où il commence."
+      "Faux : elle peut indiquer où le corps se termine. Elle n'indique pas où il commence.",
+      "Faux : le code, par exemple 200, est sur la toute première ligne, avant les en-têtes.",
+      "Juste : chaque en-tête occupe une ligne de texte. Une ligne sans rien veut dire « les en-têtes sont finis, voici le contenu ».",
+      "Faux : cet en-tête dit combien d'octets lire, par exemple 1200. Il ne dit pas où commencer à les compter."
     ],
     "fiche": "couches--05-http"
   },
@@ -683,7 +683,7 @@
     "category": "couches",
     "theme": "Citer ses sources",
     "question": "Dans un travail, on réutilise une fonction trouvée sur un site, après l'avoir un peu modifiée. Que faut-il faire ?",
-    "explanation": "Le plagiat consiste à présenter comme sien le travail d'un autre. En cas de doute, mieux vaut citer.",
+    "explanation": "Le plagiat consiste à présenter comme sien le travail d'un autre. Le problème n'est donc pas de réutiliser, mais de le cacher. En pratique, un commentaire suffit souvent : l'adresse de la page, le nom de l'auteur, la licence, et ce que tu as changé. Sans licence indiquée, le code n'est pas libre pour autant : il vaut mieux demander l'autorisation. En cas de doute, cite.",
     "source": "Code de la propriété intellectuelle, articles L. 122-4 et L. 122-5",
     "level": "base",
     "options": [
@@ -696,10 +696,10 @@
       2
     ],
     "options_explanations": [
-      "Faux : une modification n'efface pas l'origine.",
-      "Faux : elle est permise si la source est citée et la licence respectée.",
-      "Juste : réutiliser est admis, cacher l'origine ne l'est pas.",
-      "Faux : accessible à tous ne veut pas dire sans auteur."
+      "Faux : changer quelques lignes ou des noms de variables ne fait pas de toi l'auteur du reste.",
+      "Faux : réutiliser est souvent permis. Il faut simplement respecter la licence et citer la source.",
+      "Juste : la licence dit ce qui est permis. La citation dit d'où vient le code, et ce qui vient de toi.",
+      "Faux : une page visible par tous a quand même un auteur, qui garde ses droits."
     ],
     "fiche": "couches--07-citer-ses-sources"
   },
@@ -707,8 +707,8 @@
     "id": "cou-29",
     "category": "couches",
     "theme": "Observer le trafic",
-    "question": "Dans Wireshark, quel filtre d'affichage montre seulement les échanges DNS ?",
-    "explanation": "Le filtre d'affichage masque des paquets déjà capturés. Le filtre de capture, écrit autrement (« port 53 »), décide de ce qui est enregistré.",
+    "question": "Tu as capturé une minute de trafic avec Wireshark. Des milliers de paquets sont affichés. Quel filtre d'affichage montre seulement les échanges DNS ?",
+    "explanation": "Il existe deux filtres, à deux moments. Le filtre de capture agit avant : il décide de ce qui est enregistré, par exemple « port 53 ». Ce qui est écarté est perdu. Le filtre d'affichage agit après : il cache des paquets sans les supprimer. En effaçant « dns », tu retrouves tout. Pour débuter, capture large et filtre ensuite à l'affichage.",
     "source": "Wireshark User's Guide, parties 4 et 6",
     "level": "base",
     "no_expand": [
@@ -724,10 +724,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : un filtre d'affichage s'écrit avec le nom du protocole.",
-      "Faux : ce n'est pas une syntaxe valide pour un filtre d'affichage.",
-      "Faux : Wireshark n'utilise pas de commande de ce type.",
-      "Faux : une adresse seule n'est pas un filtre, il faut écrire ip.addr == 192.168.1.53."
+      "Juste : un filtre d'affichage peut être simplement le nom du protocole, écrit en minuscules.",
+      "Faux : cette écriture mélange deux syntaxes. On pourrait écrire udp.port == 53, avec deux signes égal.",
+      "Faux : Wireshark n'attend pas une commande, mais une condition que chaque paquet remplit ou non.",
+      "Faux : une adresse seule n'est pas un filtre. Il faut dire quel champ comparer : ip.addr == 192.168.1.53."
     ],
     "fiche": "couches--06-observer-le-trafic"
   },
@@ -736,7 +736,7 @@
     "category": "couches",
     "theme": "Observer le trafic",
     "question": "Un ordinateur branché sur un switch (commutateur) lance Wireshark. Pourquoi ne voit-il pas les échanges de ses voisins entre eux ?",
-    "explanation": "Pour observer ce trafic légitimement, l'administrateur configure sur le switch une prise qui reçoit une copie des trames. C'est le port mirroring (recopie de port).",
+    "explanation": "Ton ordinateur reçoit trois choses : ses propres échanges, les messages adressés à tous, comme une question ARP, et ceux d'un groupe. Une conversation entre deux voisins passe directement d'une prise à l'autre. Pour l'observer légitimement, l'administrateur configure sur le switch une prise qui reçoit une copie des trames. C'est le port mirroring (recopie de port).",
     "source": "Wireshark User's Guide, partie 4 ; IEEE 802.1D-2004, article 7.7",
     "level": "avance",
     "options": [
@@ -749,10 +749,10 @@
       0
     ],
     "options_explanations": [
-      "Juste : l'ordinateur ne reçoit que ses propres trames et celles adressées à tous ou à un groupe. Seule exception, passagère : si le switch ne sait pas encore où est le destinataire, il envoie la trame partout.",
-      "Faux : Ethernet ne chiffre rien par défaut.",
-      "Faux : il affiche tout ce que la carte reçoit.",
-      "Faux : ces trames n'arrivent même pas jusqu'à elle."
+      "Juste : le switch sait sur quelle prise se trouve chaque machine. Il n'envoie donc pas à ton ordinateur ce qui concerne deux autres. Seule exception, passagère : tant qu'il ignore où est le destinataire, il envoie la trame partout.",
+      "Faux : Ethernet ne chiffre rien par défaut. Si les trames arrivaient, on pourrait les lire.",
+      "Faux : Wireshark montre tout ce que la carte lui donne. Le tri a eu lieu avant, dans le switch.",
+      "Faux : ces trames n'arrivent même pas jusqu'à la carte. Elle n'a rien à effacer."
     ],
     "fiche": "couches--06-observer-le-trafic"
   }
