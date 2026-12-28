@@ -172,24 +172,24 @@
     "id": "ip-08",
     "category": "ip",
     "theme": "Traversée de NAT",
-    "question": "Deux machines placées derrière des NAT veulent communiquer directement en UDP, par hole punching (perçage). Quel comportement des NAT leur facilite la tâche ?",
-    "explanation": "La RFC 4787 exige une correspondance indépendante de la destination. Sans elle, il faut souvent un relais.",
-    "source": "RFC 4787, section 4.1, première exigence",
+    "question": "Lina et Marc, chacun derrière un NAT, veulent s'appeler directement en UDP, par hole punching (perçage). Un serveur STUN indique à Lina que son NAT lui a donné le port public 40001, et Marc reçoit cette information. Quel comportement du NAT de Lina rend ce port utilisable par Marc ?",
+    "explanation": "La RFC 4787 impose ce comportement aux NAT. Il ne suffit pas toujours : beaucoup de NAT rejettent aussi les paquets d'un expéditeur à qui l'on n'a pas encore écrit. Lina et Marc doivent donc s'envoyer chacun un premier paquet, presque en même temps. Si le port change selon le destinataire, il faut souvent passer par un relais TURN.",
+    "source": "RFC 4787, sections 4.1 et 5",
     "level": "avance",
     "options": [
-      "Choisir un port public différent pour chaque correspondant",
-      "Réutiliser le même port public, quel que soit le correspondant",
-      "Supprimer la correspondance dès la première réponse reçue",
-      "Attribuer les ports publics dans un ordre aléatoire"
+      "Choisir un port public différent pour chaque destinataire",
+      "Garder le même port public, quel que soit le destinataire",
+      "Libérer le port public dès la première réponse reçue",
+      "Tirer le port public au hasard parmi les ports libres"
     ],
     "answers": [
       1
     ],
     "options_explanations": [
-      "Faux : le port découvert avec STUN ne sert alors à rien.",
-      "Juste : le port découvert avec STUN reste alors valable pour le correspondant.",
-      "Faux : le canal se refermerait aussitôt.",
-      "Faux : le hasard n'aide pas le correspondant à connaître le port."
+      "Faux : 40001 ne servirait qu'avec le serveur STUN. Pour écrire à Marc, le NAT prendrait un autre port, par exemple 40002. Marc, qui ne connaît que 40001, écrirait au mauvais port.",
+      "Juste : quand Lina écrit à Marc, son NAT utilise encore 40001. Marc écrit donc au bon port, et ses paquets peuvent arriver jusqu'à Lina.",
+      "Faux : cette première réponse est celle du serveur STUN. Le port 40001 serait donc déjà fermé quand Marc l'utiliserait.",
+      "Faux : le hasard ne change rien ici. Ce qui compte, c'est que le port reste le même ensuite, pour tous les destinataires."
     ]
   },
   {
