@@ -231,7 +231,7 @@ window.QUIZ_QUESTIONS = [
   "category": "couches",
   "theme": "Résolution d'adresses",
   "question": "Une machine veut envoyer un paquet IPv4 à une voisine du même réseau local. Elle connaît son adresse IP. Que doit-elle encore découvrir ?",
-  "explanation": "L'adresse IP dit à qui le paquet est destiné. Mais la carte réseau de la voisine ne réagit qu'aux trames qui portent son adresse MAC. Il faut donc traduire. Ta machine crie à tous : « qui a 192.168.1.20 ? » La voisine répond : « moi, voici mon adresse MAC ». Ta machine garde la réponse en mémoire pour les paquets suivants.",
+  "explanation": "L'adresse IP dit à qui le paquet est destiné. Mais la carte réseau de la voisine ne garde que les trames qui portent son adresse MAC, ou l'adresse spéciale qui veut dire « à tous ». Il faut donc traduire. Ta machine demande à tous, avec cette adresse spéciale : « qui a 192.168.1.20 ? » La voisine répond : « moi, voici mon adresse MAC ». Ta machine garde la réponse en mémoire pour les paquets suivants.",
   "source": "RFC 826",
   "level": "base",
   "options": [
@@ -346,7 +346,7 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Faux : elle existe dans les deux modèles. IP en est le cœur.",
-   "Juste : ouvrir et suivre une session, par exemple rester connecté à un site, est aussi laissé à l'application.",
+   "Juste : organiser un long dialogue, par exemple reprendre un échange là où il s'est arrêté, est aussi laissé à l'application.",
    "Faux : elle existe dans les deux modèles. TCP et UDP en font partie.",
    "Juste : traduire ou coder les données, par exemple choisir l'écriture des caractères, est laissé à chaque application."
   ],
@@ -584,14 +584,14 @@ window.QUIZ_QUESTIONS = [
   "category": "couches",
   "theme": "Communication",
   "question": "Une personne parle à une autre par l'intermédiaire d'un interprète en langue des signes. Dans une lecture en couches, que change l'interprète ?",
-  "explanation": "Découpons la conversation. En haut, les idées. En dessous, la langue. En bas, le moyen physique : la voix ou les gestes. L'interprète agit sur les niveaux du bas et laisse les idées intactes. C'est l'intérêt des couches : en réseau, on passe de la même façon d'un câble au Wi-Fi sans toucher à la page web transportée.",
+  "explanation": "Découpons la conversation. En haut, les idées. En dessous, la langue. En bas, le moyen physique : la voix ou les gestes. L'interprète agit sur les deux niveaux du bas, la langue et le moyen physique, et laisse les idées intactes. C'est l'intérêt des couches : en réseau, on passe de la même façon d'un câble au Wi-Fi sans toucher à la page web transportée.",
   "source": "RFC 1122, section 1.1.3",
   "level": "base",
   "options": [
    "Le nombre de couches nécessaires chez chaque personne",
    "Le rôle des couches, qui s'échangent entre les personnes",
-   "Le moyen de transmission, sans changer les idées",
-   "Les idées échangées, sans changer le moyen de transmission"
+   "La langue et le moyen de transmission, sans changer les idées",
+   "Les idées échangées, sans changer la langue ni le moyen de transmission"
   ],
   "answers": [
    2
@@ -599,7 +599,7 @@ window.QUIZ_QUESTIONS = [
   "options_explanations": [
    "Faux : chaque personne a toujours une idée, une langue et un moyen de l'exprimer. Le nombre de niveaux ne change pas.",
    "Faux : la personne qui parle garde ses idées, et le support reste en bas. Aucun rôle ne s'échange.",
-   "Juste : la voix devient des gestes : le support change, mais l'idée transmise reste la même.",
+   "Juste : la voix devient des gestes, et la langue change aussi. Mais l'idée transmise reste la même.",
    "Faux : un interprète qui change les idées travaille mal. Son rôle est de garder le sens."
   ],
   "fiche": "couches--01-modele-en-couches"
@@ -938,7 +938,7 @@ window.QUIZ_QUESTIONS = [
   "theme": "Résolution",
   "question": "Un résolveur ne connaît encore rien de .fr. Il demande l'adresse de www.exemple.fr à un serveur racine. Que reçoit-il ?",
   "explanation": "Chaque niveau connaît seulement le niveau du dessous. Le résolveur demande donc trois fois. À la racine : « va voir les serveurs de .fr ». À .fr : « va voir les serveurs de exemple.fr ». À exemple.fr : « voici l'adresse ». Il garde ces réponses en cache. La prochaine fois, il pourra s'adresser directement à .fr ou à exemple.fr.",
-  "source": "RFC 1034, section 4.3.1 ; RFC 9499, section 6",
+  "source": "RFC 1034, section 4.3.1 ; RFC 9499, section 4",
   "level": "base",
   "options": [
    "La liste des serveurs qui font autorité pour .fr",
@@ -1001,7 +1001,7 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Juste : au moment du changement, toutes les copies gardées 24 heures auront déjà été remplacées par des copies de courte durée.",
-   "Faux : chaque cache appartient à son résolveur. La racine ne peut pas les vider, et personne ne le peut à distance.",
+   "Faux : chaque cache appartient à son résolveur. La racine ne peut pas les vider, et tu ne peux pas vider tous ceux du monde.",
    "Faux : c'est trop tard : une copie prise une heure avant porte encore l'ancien TTL et reste en cache 23 heures.",
    "Faux : les caches garderaient l'ancienne adresse encore plus longtemps, c'est l'effet inverse."
   ],
@@ -1421,7 +1421,7 @@ window.QUIZ_QUESTIONS = [
   "category": "dns",
   "theme": "Codes de réponse",
   "question": "L'outil dig interroge un serveur DNS, attend quelques secondes, puis affiche qu'aucun serveur n'a pu être joint. Quel code de réponse le serveur a-t-il donné ?",
-  "explanation": "Il faut séparer deux situations. Le serveur répond, même mal : le problème est dans le DNS, et le code aide à le trouver. Rien ne répond : le problème est avant le DNS. On vérifie alors l'adresse du serveur, la connexion, et le pare-feu qui bloque peut-être le port 53. Dans le premier cas dig affiche « status: », dans le second il affiche seulement qu'aucun serveur n'a pu être joint.",
+  "explanation": "Il faut séparer deux situations. Le serveur répond, même mal : le problème est dans le DNS, et le code aide à le trouver. Rien ne répond : la question ou la réponse n'est pas passée, ou le serveur DNS est arrêté. On vérifie alors l'adresse du serveur, son fonctionnement, la connexion, et le pare-feu qui bloque peut-être le port 53. Dans le premier cas dig affiche « status: », dans le second il affiche seulement qu'aucun serveur n'a pu être joint.",
   "source": "RFC 1035, section 4.1.1 ; manuel de dig (BIND 9)",
   "level": "base",
   "options": [
@@ -1460,7 +1460,7 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Faux : ces serveurs disent « je ne m'occupe pas de cette zone », et non « ce nom n'existe pas ».",
-   "Faux : le refus lui était adressé, à lui. Le client, lui, a le droit d'utiliser ce résolveur : REFUSED serait trompeur.",
+   "Faux : les serveurs ont refusé la question du résolveur, pas celle du client. Le client a le droit d'utiliser ce résolveur : lui répondre REFUSED serait trompeur.",
    "Faux : .fr a seulement dit où chercher. La question du client reste sans réponse.",
    "Juste : il a frappé à toutes les portes sans obtenir de donnée. Il annonce donc son propre échec."
   ],
@@ -1587,7 +1587,7 @@ window.QUIZ_QUESTIONS = [
   "options_explanations": [
    "Faux : le parent signe le DS, dans sa propre zone. Il ne signe jamais les données de la zone fille.",
    "Juste : le parent connaît seulement la KSK. On peut donc changer la ZSK, qui signe les données, quand on veut.",
-   "Faux : les rôles séparent les clés et les données. Les enregistrements A et MX sont signés par la même ZSK.",
+   "Faux : une clé signe la liste des clés, l'autre signe toutes les données. On ne choisit pas une clé par type : A et MX sont signés par la même ZSK.",
    "Faux : une clé publique est faite pour être publiée. Ce sont les clés privées qu'il faut cacher."
   ],
   "fiche": "dnssec--02-chaine-de-confiance"
@@ -1723,7 +1723,7 @@ window.QUIZ_QUESTIONS = [
   "category": "dnssec",
   "theme": "Preuve d'absence",
   "question": "En DNSSEC, NSEC3 prouve qu'un nom n'existe pas à l'aide d'empreintes des noms. On peut répéter le calcul plusieurs fois (les itérations) et y ajouter une valeur, le sel. Quels réglages la RFC 9276 recommande-t-elle ?",
-  "explanation": "Le but espéré était de ralentir quelqu'un qui essaie de deviner les noms. Mais son ordinateur calcule des milliards d'empreintes par seconde, et les noms courants sont vite trouvés. Le résolveur, lui, paie ce calcul à chaque réponse. Le coût est réel, la protection est faible : on règle donc tout à zéro. La même RFC conseille même NSEC, plus simple, si l'on n'a pas de raison précise d'utiliser NSEC3.",
+  "explanation": "Le but espéré était de ralentir quelqu'un qui essaie de deviner les noms. Mais son ordinateur calcule des milliards d'empreintes par seconde, et les noms courants sont vite trouvés. Le résolveur, lui, paie ce calcul à chaque preuve d'absence. Le coût est réel, la protection est faible : on règle donc tout à zéro. La même RFC conseille même NSEC, plus simple, si l'on n'a pas de raison précise d'utiliser NSEC3.",
   "source": "RFC 9276, section 3.1",
   "level": "avance",
   "options": [
@@ -1823,8 +1823,8 @@ window.QUIZ_QUESTIONS = [
   "category": "dnssec",
   "theme": "Changement de clé",
   "question": "Une zone DNSSEC remplace sa KSK et fait mettre à jour le DS chez le parent. Pourquoi garder encore l'ancienne clé un certain temps ?",
-  "explanation": "Le danger est de changer la serrure alors que des gens ont encore l'ancienne clé. L'ordre sûr est celui-ci. D'abord, on publie la nouvelle KSK à côté de l'ancienne. Ensuite, le parent remplace le DS. Puis on attend le TTL de l'ancien DS, par exemple une journée, le temps que toutes les copies disparaissent. Enfin, on retire l'ancienne KSK. À chaque instant, tout résolveur trouve une clé qui correspond à son DS.",
-  "source": "RFC 6781, section 4.1.2",
+  "explanation": "Le danger est de changer la serrure alors que des gens ont encore l'ancienne clé. L'ordre sûr est celui-ci. D'abord, on publie la nouvelle KSK à côté de l'ancienne. On attend le TTL des DNSKEY, pour que tous les caches connaissent la nouvelle clé. Ensuite, le parent remplace le DS. Puis on attend le TTL de l'ancien DS, par exemple une journée, le temps que toutes les copies disparaissent. Enfin, on retire l'ancienne KSK. À chaque instant, tout résolveur trouve ainsi une clé qui correspond à son DS.",
+  "source": "RFC 6781, section 4.1.2 ; RFC 7583, section 3.3.1",
   "level": "avance",
   "options": [
    "Des résolveurs ont encore l'ancien DS en cache",
@@ -1969,7 +1969,7 @@ window.QUIZ_QUESTIONS = [
    3
   ],
   "options_explanations": [
-   "Faux : un seul bit changé donne une empreinte complètement différente. On ne peut donc pas s'approcher du but par essais.",
+   "Faux : un seul bit changé donne une empreinte complètement différente. Une empreinte presque identique ne dit donc pas qu'on est proche du bon fichier.",
    "Faux : l'empreinte a une taille fixe. SHA-256, très utilisée, donne toujours 256 bits, pour un mot comme pour un film entier.",
    "Juste : la fonction est à sens unique : facile à calculer, impossible en pratique à remonter.",
    "Juste : pour vérifier un fichier, on recalcule son empreinte et on compare. Si le résultat variait, la comparaison n'aurait aucun sens."
@@ -2044,7 +2044,7 @@ window.QUIZ_QUESTIONS = [
    2
   ],
   "options_explanations": [
-   "Faux : personne ne peut vider les caches des autres. Les anciennes copies partiront à la fin de leur TTL.",
+   "Faux : tu ne peux pas vider les caches de tous les résolveurs. Les anciennes copies partiront à la fin de leur TTL.",
    "Faux : le parent signe le DS, et rien d'autre. Il ne connaît pas le contenu de ta zone.",
    "Juste : deux choses dépendent du contenu : le numéro de version, que lisent les secondaires, et la signature de la ligne modifiée.",
    "Faux : la clé est la même, seul le contenu change. On signe de nouveau avec la clé actuelle."
@@ -2159,7 +2159,7 @@ window.QUIZ_QUESTIONS = [
   "category": "transport",
   "theme": "Ports et sockets",
   "question": "Qu'est-ce qui identifie une connexion TCP de façon unique ?",
-  "explanation": "Exemple : deux onglets ouvrent le même site. Adresse du serveur : la même. Port du serveur : 443 dans les deux cas. Ton adresse : la même. Seul ton port change, 50001 pour l'un et 50002 pour l'autre. Cela suffit à séparer les deux connexions. Une adresse et un port forment ensemble une extrémité, appelée socket. Une connexion relie deux sockets.",
+  "explanation": "Exemple : deux navigateurs, sur le même ordinateur, ouvrent le même site. Adresse du serveur : la même. Port du serveur : 443 dans les deux cas. Ton adresse : la même. Seul ton port change, 50001 pour l'un et 50002 pour l'autre. Cela suffit à séparer les deux connexions. Une adresse et un port forment ensemble une extrémité, appelée socket. Une connexion relie deux sockets.",
   "source": "RFC 9293, sections 3.1 et 4 ; RFC 6056, section 2",
   "level": "base",
   "options": [
@@ -2259,7 +2259,7 @@ window.QUIZ_QUESTIONS = [
   "category": "transport",
   "theme": "Alternating bit",
   "question": "Dans le protocole alternating bit (bit alterné), un récepteur a déjà livré le message 0 et attend le 1. Il reçoit de nouveau le message 0. Que fait-il ?",
-  "explanation": "Déroulons la scène. L'émetteur envoie 0. Le récepteur le livre et renvoie l'ACK 0, qui se perd. L'émetteur attend, puis renvoie 0. Le récepteur doit faire deux choses à la fois. Pour son application, éviter le doublon : il jette la copie. Pour l'émetteur, le débloquer : il renvoie l'ACK 0. L'émetteur peut alors envoyer le message 1.",
+  "explanation": "Déroulons la scène. L'émetteur envoie 0. Le récepteur le livre et renvoie l'ACK 0, qui se perd. L'émetteur attend, puis renvoie 0. Le récepteur doit faire deux choses à la fois. Pour son application, éviter le doublon : il jette la copie. Pour l'émetteur, le débloquer : il renvoie l'ACK 0. L'émetteur peut alors envoyer le message 1. Attention : dans ce protocole, l'ACK porte le numéro du message reçu. Dans TCP, il porte le numéro du prochain octet attendu.",
   "source": "K. Bartlett, R. Scantlebury et P. Wilkinson, A Note on Reliable Full-Duplex Transmission over Half-Duplex Links, CACM, 1969 ; L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
   "level": "avance",
   "options": [
@@ -2334,7 +2334,7 @@ window.QUIZ_QUESTIONS = [
   "category": "transport",
   "theme": "Sliding window",
   "question": "Un émetteur attend l'ACK de chaque message avant d'envoyer le suivant. L'envoi d'un message dure 1 ms et le RTT est de 19 ms. Quelle part du temps le lien est-il utilisé ?",
-  "explanation": "Imagine un livreur qui dépose un colis, puis attend chez toi la réponse de l'expéditeur avant de prendre le suivant. Le camion est presque toujours à l'arrêt. Ici, un cycle dure 1 + 19 = 20 ms, pour 1 ms d'envoi. On a supposé un ACK très court. Plus la distance est grande, pire c'est. La solution est d'envoyer d'autres messages pendant l'attente : avec 20 messages en route, le lien serait occupé en permanence. C'est l'idée de la sliding window (fenêtre glissante).",
+  "explanation": "Imagine un magasin qui t'envoie un colis, puis attend ton accusé de réception avant d'envoyer le suivant. Son camion est presque toujours à l'arrêt. Ici, un cycle dure 1 + 19 = 20 ms, pour 1 ms d'envoi. On a supposé un ACK très court. Plus la distance est grande, pire c'est. La solution est d'envoyer d'autres messages pendant l'attente : avec 20 messages en route, le lien serait occupé en permanence. C'est l'idée de la sliding window (fenêtre glissante).",
   "source": "L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
   "level": "avance",
   "options": [
@@ -2359,7 +2359,7 @@ window.QUIZ_QUESTIONS = [
   "category": "transport",
   "theme": "Sliding window",
   "question": "Avec une sliding window (fenêtre glissante), un émetteur envoie plusieurs messages sans attendre chaque ACK. Que signifie une fenêtre d'émission de 15 messages ?",
-  "explanation": "Avec une fenêtre de 15, l'émetteur envoie les messages 1 à 15 sans s'arrêter. Il doit ensuite attendre. L'ACK du message 1 arrive : une place se libère, et le 16 peut partir. L'ACK du 2 arrive : le 17 part. La fenêtre glisse donc de 1 à 15, puis de 2 à 16, et ainsi de suite. Il faut aussi garder une copie de ces 15 messages, au cas où l'un d'eux serait à renvoyer.",
+  "explanation": "Avec une fenêtre de 15, l'émetteur envoie les messages 1 à 15 sans s'arrêter. Il doit ensuite attendre. L'ACK du message 1 arrive : une place se libère, et le 16 peut partir. L'ACK du 2 arrive : le 17 part. La fenêtre couvre d'abord les messages 1 à 15, puis 2 à 16, et ainsi de suite. Il faut aussi garder une copie de ces 15 messages, au cas où l'un d'eux serait à renvoyer.",
   "source": "L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
   "level": "base",
   "options": [
@@ -2735,7 +2735,7 @@ window.QUIZ_QUESTIONS = [
   "category": "transport",
   "theme": "Tahoe et Reno",
   "question": "Au début d'une connexion, TCP est en slow start (démarrage lent). Comment évolue sa congestion window (fenêtre de congestion) tant qu'aucun segment ne se perd ?",
-  "explanation": "La fenêtre vaut 1, puis 2, puis 4, puis 8, puis 16. En 10 RTT, on dépasserait 1000 segments. Pourquoi l'appeler « lent » ? Parce qu'on part de très bas, au lieu d'envoyer toute la fenêtre du récepteur d'un seul coup. TCP ne connaît pas encore le réseau : il commence prudemment, mais accélère vite. Il s'arrête au premier signe de congestion ou quand il atteint le seuil. Les versions récentes partent de 10 segments environ au lieu de 1, mais le doublement reste le même.",
+  "explanation": "La fenêtre vaut 1, puis 2, puis 4, puis 8, puis 16. En 10 RTT, on dépasserait 1000 segments. Pourquoi l'appeler « lent » ? Parce qu'on part de très bas, au lieu d'envoyer toute la fenêtre du récepteur d'un seul coup. TCP ne connaît pas encore le réseau : il commence prudemment, mais accélère vite. Il s'arrête au premier signe de congestion, ou quand la fenêtre atteint une limite retenue par TCP, le seuil. Les versions récentes partent de 10 segments environ au lieu de 1, mais le doublement reste le même.",
   "source": "RFC 5681, section 3.1",
   "level": "avance",
   "options": [
@@ -2759,7 +2759,7 @@ window.QUIZ_QUESTIONS = [
   "id": "tra-27",
   "category": "transport",
   "theme": "Tahoe et Reno",
-  "question": "Une connexion TCP Reno a une congestion window (fenêtre de congestion) de 16 segments, tous en route. Le délai de retransmission se termine sans ACK : c'est un timeout (délai expiré). Que deviennent le seuil et la fenêtre ?",
+  "question": "Une connexion TCP Reno a une congestion window (fenêtre de congestion) de 16 segments, tous en route. Le délai de retransmission se termine sans ACK : c'est un timeout (délai expiré). Le seuil est la taille de fenêtre à partir de laquelle TCP cesse de doubler et augmente lentement. Que deviennent le seuil et la fenêtre ?",
   "explanation": "Pendant un timeout, plus aucun ACK n'arrive : TCP suppose que le réseau est très encombré. Il repart donc de zéro ou presque. Le seuil garde un souvenir : « à 16, cela n'allait plus, sois prudent à partir de 8 ». La fenêtre passe à 1, 2, 4, 8, donc vite. Ensuite, elle augmente d'un segment par RTT : 9, 10, 11. Vite en terrain connu, lentement en terrain risqué.",
   "source": "RFC 5681, section 3.1",
   "level": "avance",
@@ -2810,7 +2810,7 @@ window.QUIZ_QUESTIONS = [
   "category": "transport",
   "theme": "Tahoe et Reno",
   "question": "Lors d'un envoi TCP, un seul segment est perdu et les suivants arrivent. L'émetteur reçoit donc trois duplicate ACK, c'est-à-dire des ACK répétés. Comment réagissent Tahoe et Reno ?",
-  "explanation": "Avec une fenêtre de 16, Tahoe retombe à 1, puis doit remonter par 2, 4 et 8. Reno passe à 8 et continue presque sans ralentir. Les deux renvoient le segment perdu dès le troisième ACK répété. La différence vient après : Reno ajoute le fast recovery (récupération rapide), qui évite le nouveau slow start (démarrage lent). Après un timeout, les deux repartent de 1.",
+  "explanation": "Avec une fenêtre de 16, Tahoe retombe à 1, puis doit remonter par 2, 4 et 8. Reno passe à 8 : il ralentit de moitié environ, mais ne repart pas de 1. Les deux renvoient le segment perdu dès le troisième ACK répété. La différence vient après : Reno ajoute le fast recovery (récupération rapide), qui évite le nouveau slow start (démarrage lent). Après un timeout, les deux repartent de 1.",
   "source": "K. Fall et S. Floyd, Simulation-based Comparisons of Tahoe, Reno, and SACK TCP, 1996",
   "level": "avance",
   "no_expand": [
@@ -3072,7 +3072,7 @@ window.QUIZ_QUESTIONS = [
   "theme": "NAPT",
   "question": "Un réseau privé accède à Internet à travers un NAPT, avec une seule adresse publique. Quelles en sont des conséquences directes ?",
   "explanation": "Sans NAPT, un routeur oublie chaque paquet dès qu'il l'a relayé. S'il redémarre, les échanges reprennent. Avec un NAPT, le routeur devient indispensable : lui seul sait que le port 40001 correspond à ta machine. On dit qu'il garde un état. Il rompt aussi l'adressage end-to-end (de bout en bout), car les deux machines ne se voient plus directement. Exemple gênant : un téléphone écrit « rappelle-moi à 192.168.1.10 » dans son message, et l'autre ne peut rien en faire.",
-  "source": "RFC 2993, sections 6 et 7.1",
+  "source": "RFC 2993, sections 4, 6 et 7.1",
   "level": "avance",
   "options": [
    "Le chemin suivi par les paquets sur Internet devient plus court",
@@ -3820,7 +3820,7 @@ window.QUIZ_QUESTIONS = [
   "options_explanations": [
    "Faux : il est répété toutes les quelques secondes. Son silence permet de détecter une panne.",
    "Faux : il n'est pas chiffré par défaut. Et ce n'est pas la raison de cette règle.",
-   "Faux : HELLO est très court. Il ne contient que la liste des voisins entendus.",
+   "Faux : HELLO est très court. Il contient quelques réglages et la liste des voisins entendus, pas la carte.",
    "Juste : HELLO veut dire « es-tu là, au bout de ce câble ? ». Relayé, il ferait croire qu'un routeur lointain est juste à côté."
   ],
   "fiche": "routage--05-etat-de-liens"
@@ -3906,7 +3906,7 @@ window.QUIZ_QUESTIONS = [
   "id": "rou-08",
   "category": "routage",
   "theme": "Count to infinity",
-  "question": "Ce réseau utilise un protocole distance vector (vecteur de distances) avec poison reverse (retour empoisonné). Il a convergé, puis un routeur tombe en panne. Dans quel cas le count to infinity (comptage à l'infini) est-il impossible ?",
+  "question": "Ce réseau utilise un protocole distance vector (vecteur de distances) avec poison reverse (retour empoisonné). Tous les routeurs ont trouvé les bonnes distances, puis l'un d'eux tombe en panne. Dans quel cas le count to infinity (comptage à l'infini) est-il impossible ?",
   "explanation": "Le poison reverse règle le cas de deux routeurs qui se renvoient la même route. Pour qu'une fausse nouvelle circule encore, il lui faut une boucle d'au moins trois routeurs. La méthode est donc simple : efface le routeur en panne et ses liens, puis cherche s'il reste une boucle dans le dessin. D touche les quatre autres routeurs. Son départ casse donc toutes les boucles à la fois.",
   "source": "RFC 2453, section 3.4.3",
   "level": "avance",
@@ -3921,7 +3921,7 @@ window.QUIZ_QUESTIONS = [
    1
   ],
   "options_explanations": [
-   "Faux : sans E, il reste deux boucles : A–B–D et A–C–D.",
+   "Faux : sans E, il reste des boucles, par exemple A–B–D et A–C–D.",
    "Juste : sans D, il reste les liens C–A, A–B et B–E. Ils forment une ligne, sans aucune boucle.",
    "Faux : sans A, on peut encore tourner de B à D, puis à E, puis revenir à B.",
    "Faux : sans B, on peut encore tourner de A à C, puis à D, puis revenir à A."
@@ -3947,7 +3947,7 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Faux : cette limite de 15 sauts vient de RIP, un protocole distance vector.",
-   "Faux : c'est l'inverse : une panne est annoncée partout tout de suite, et chacun recalcule. La convergence est plus rapide.",
+   "Faux : c'est l'inverse : une panne est annoncée partout tout de suite, et chacun recalcule. La convergence, c'est-à-dire le retour de tous à des routes justes, est plus rapide.",
    "Juste : un distance vector garde une distance par destination. Un link state garde tous les liens du réseau.",
    "Faux : dans une même zone, tous les routeurs reçoivent les mêmes LSA. Ils ont donc la même carte."
   ],
@@ -4108,7 +4108,7 @@ window.QUIZ_QUESTIONS = [
   "category": "routage",
   "theme": "Forwarding et routage",
   "question": "Un routeur assure deux fonctions, le forwarding (acheminement) et le routage (routing). Quelle est la différence ?",
-  "explanation": "Pense à un carrefour. Le routage, c'est l'équipe qui étudie le plan et installe les panneaux. Le forwarding, c'est chaque voiture qui lit le panneau et tourne. Le premier est rare et demande de la réflexion. Le second a lieu des millions de fois par seconde et doit être très rapide. Si le routage s'arrête un instant, les paquets continuent de passer avec les derniers panneaux connus.",
+  "explanation": "Pense à un carrefour. Le routage, c'est l'équipe qui étudie le plan et installe les panneaux. Le forwarding, c'est chaque voiture qui lit le panneau et tourne. Le routage se fait de temps en temps et demande de la réflexion. Le forwarding a lieu des millions de fois par seconde et doit être très rapide. Si le routage s'arrête un instant, les paquets continuent de passer avec les derniers panneaux connus.",
   "source": "RFC 1812, sections 2.2.3 et 5.2",
   "level": "base",
   "options": [
@@ -4199,7 +4199,7 @@ window.QUIZ_QUESTIONS = [
    "Faux : l'indice ne descend jamais sous 1/N. Avec 4 stations, le minimum est donc 1/4.",
    "Faux : ce serait le cas si deux stations sur quatre se partageaient tout à égalité : 2/4.",
    "Faux : 1 voudrait dire que les quatre stations ont le même débit. C'est le contraire ici.",
-   "Juste : F = x² / (4·x²) = 1/4. C'est la valeur la plus basse possible avec 4 stations."
+   "Juste : avec des débits de 10, 0, 0 et 0, le calcul donne 100 / 400 = 1/4. C'est la valeur la plus basse possible avec 4 stations."
   ],
   "fiche": "acces--03-partager-un-medium"
  },
@@ -4383,7 +4383,7 @@ window.QUIZ_QUESTIONS = [
   "category": "acces",
   "theme": "Stabilisation",
   "question": "Sur un canal partagé, une station vient de réussir et garde une forte probabilité d'émission. Les autres, après des collisions, ont beaucoup réduit la leur. Comment s'appelle cette domination de la première station ?",
-  "explanation": "Exemple. A et B se heurtent. A tire 0, B tire 1 : A émet et réussit. A remet son compteur à zéro. A et B se heurtent encore. A tire entre 0 et 1, mais B en est à sa deuxième collision et tire entre 0 et 3. A a donc plus de chances de gagner, et ainsi de suite. L'écart se creuse à chaque tour. On limite cet effet en empêchant une station d'émettre trop souvent, ou les autres de trop se retenir. En radio, la même expression a un autre sens : le récepteur comprend le signal le plus fort malgré une collision.",
+  "explanation": "Exemple. A et B se heurtent. A tire 0, B tire 1 : A émet et réussit. A remet son compteur à zéro. A et B se heurtent encore. A tire entre 0 et 1, mais B en est à sa deuxième collision et tire entre 0 et 3. A a donc plus de chances de gagner, et ainsi de suite. L'écart se creuse à chaque tour. Pour limiter cet effet, on peut empêcher une station d'émettre trop souvent de suite. On peut aussi limiter l'attente des autres. En radio, la même expression a un autre sens : le récepteur comprend le signal le plus fort malgré une collision.",
   "source": "K. K. Ramakrishnan et H. Yang, The Ethernet Capture Effect: Analysis and Solution, IEEE Conference on Local Computer Networks, 1994",
   "level": "avance",
   "options": [
@@ -4534,7 +4534,7 @@ window.QUIZ_QUESTIONS = [
   "category": "acces",
   "theme": "Wi-Fi",
   "question": "En Wi-Fi, une station a trouvé le canal occupé et a tiré un décompte au hasard. Que devient ce décompte si le canal est de nouveau occupé avant la fin ?",
-  "explanation": "La station A a tiré 7. Elle compte 7, 6, 5, 4, puis quelqu'un d'autre émet. Elle s'arrête à 4. Quand le canal se libère, elle attend un DIFS, puis reprend : 4, 3, 2, 1, 0, et elle émet. Une station qui vient de tirer 6 passera donc après elle. Si le compteur repartait de zéro à chaque fois, une station malchanceuse pourrait attendre très longtemps. Seuls les slots (tranches de temps) libres sont comptés.",
+  "explanation": "La station A a tiré 7. Elle compte 7, 6, 5, 4, puis quelqu'un d'autre émet. Elle s'arrête à 4. Quand le canal se libère, elle attend un DIFS, puis reprend : 4, 3, 2, 1, 0, et elle émet. Une station qui vient de tirer 6 passera donc après elle. Si la station devait tirer un nouveau nombre à chaque interruption, elle pourrait attendre très longtemps en cas de malchance. Seuls les slots (tranches de temps) libres sont comptés.",
   "source": "IEEE 802.11-2020, article 10.3.4",
   "level": "avance",
   "options": [
@@ -4564,7 +4564,7 @@ window.QUIZ_QUESTIONS = [
   "level": "avance",
   "options": [
    "Pour laisser à l'émetteur le temps de détecter une collision",
-   "Pour doubler la fenêtre de contention de ses voisines",
+   "Pour obliger ses voisines à attendre deux fois plus",
    "Pour que les hidden stations (stations cachées) aient le temps d'émettre",
    "Pour passer avant les stations qui attendent un DIFS"
   ],
@@ -4573,7 +4573,7 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Faux : en Wi-Fi, l'émetteur ne détecte pas les collisions. Il attend l'ACK pour savoir si tout va bien.",
-   "Faux : la fenêtre de contention d'une station dépend de ses propres échecs, pas de ceux des voisines.",
+   "Faux : une station allonge son attente après ses propres échecs, pas à cause de ceux des voisines.",
    "Faux : on veut au contraire qu'elles se taisent, pour que l'ACK passe sans collision.",
    "Juste : les autres stations attendent un DIFS. Quand il se termine, l'ACK est déjà en train de passer."
   ],
@@ -4666,7 +4666,7 @@ window.QUIZ_QUESTIONS = [
   "options": [
    "Il l'envoie au routeur, qui connaît toutes les adresses",
    "Il la jette et prévient la machine émettrice",
-   "Il l'envoie sur tous les ports, sauf celui d'arrivée",
+   "Il l'envoie sur tous les ports (prises), sauf celui d'arrivée",
    "Il la garde jusqu'à ce que la destination se manifeste"
   ],
   "answers": [
@@ -4791,7 +4791,7 @@ window.QUIZ_QUESTIONS = [
   "category": "acces",
   "theme": "Trames et erreurs",
   "question": "Un lien peut corriger les erreurs à l'arrivée grâce à des bits ajoutés, ou retransmettre les trames fausses. Quand préfère-t-on la correction ?",
-  "explanation": "Compare deux cas. Entre la Terre et un satellite lointain, l'aller-retour prend environ une demi-seconde. Redemander chaque trame abîmée serait très lent : on ajoute donc assez de bits pour réparer à l'arrivée. Sur un câble de 10 mètres, l'aller-retour est presque instantané et une erreur est très rare. Ajouter 10 % de bits à chaque trame coûterait bien plus que de renvoyer une trame sur un million. L'Ethernet classique sur câble se contente donc de détecter.",
+  "explanation": "Compare deux cas. Entre deux stations au sol reliées par un satellite géostationnaire, l'aller-retour prend environ une demi-seconde. Redemander chaque trame abîmée serait très lent : on ajoute donc assez de bits pour réparer à l'arrivée. Sur un câble de 10 mètres, l'aller-retour est presque instantané et une erreur est très rare. Ajouter 10 % de bits à chaque trame coûterait bien plus que de renvoyer une trame sur un million. L'Ethernet classique sur câble se contente donc de détecter.",
   "source": "A. Tanenbaum et D. Wetherall, Computer Networks, 5e éd., section 3.2",
   "level": "avance",
   "options": [
@@ -4974,7 +4974,7 @@ window.QUIZ_QUESTIONS = [
    "IOS"
   ],
   "options": [
-   "N'accepter les offres DHCP que sur les ports désignés du switch (commutateur)",
+   "N'accepter les offres DHCP que sur les prises désignées du switch (commutateur)",
    "Allonger la durée des baux distribués par le vrai serveur",
    "Chiffrer les réponses du résolveur DNS avec TLS",
    "Interdire tout broadcast (diffusion) sur tous les ports du switch"
@@ -5045,7 +5045,7 @@ window.QUIZ_QUESTIONS = [
   "category": "securite",
   "theme": "Attaques sur TCP",
   "question": "Deux machines ont une connexion TCP ouverte. Que doit connaître un attaquant pour la couper avec un faux segment RST ?",
-  "explanation": "Pour couper une conversation, il faut d'abord la désigner : quelles machines, quels ports ? Ensuite, il faut donner le numéro de séquence attendu. S'il est sur le chemin, l'attaquant lit tout cela dans un paquet. S'il est ailleurs, il doit deviner un numéro parmi 4 milliards. Les versions récentes de TCP compliquent encore la tâche : si le numéro est proche sans être exact, elles ne coupent pas. Elles demandent une confirmation à l'autre machine, que l'attaquant éloigné ne verra pas.",
+  "explanation": "Pour couper une conversation, il faut d'abord la désigner : quelles machines, quels ports ? Ensuite, il faut donner le numéro de séquence attendu. S'il est sur le chemin, l'attaquant lit tout cela dans un paquet. S'il est ailleurs, il doit deviner. Dans les anciennes versions de TCP, un numéro proche suffisait : quelques dizaines de milliers d'essais pouvaient couper la connexion. Les versions récentes exigent le numéro exact, parmi 4 milliards. Si le numéro est proche sans être exact, elles ne coupent pas. Elles demandent une confirmation à l'autre machine, que l'attaquant éloigné ne verra pas.",
   "source": "RFC 5961, section 3.2",
   "level": "avance",
   "options": [
@@ -5127,7 +5127,7 @@ window.QUIZ_QUESTIONS = [
    "IOS"
   ],
   "options": [
-   "Remplir sa table pour que les trames partent sur tous les ports",
+   "Remplir sa table pour que les trames partent sur toutes les prises",
    "Remplacer l'adresse MAC du routeur sur chaque machine",
    "Faire redémarrer le switch sans configuration",
    "Épuiser les adresses IP du serveur DHCP"
@@ -5137,7 +5137,7 @@ window.QUIZ_QUESTIONS = [
   ],
   "options_explanations": [
    "Juste : quand la table est pleine, le switch ne peut plus apprendre où sont les machines. Il envoie alors leurs trames partout.",
-   "Faux : c'est l'ARP spoofing (empoisonnement), qui trompe les machines. Ici, c'est le switch qui est visé.",
+   "Faux : c'est l'ARP spoofing (usurpation), qui trompe les machines. Ici, c'est le switch qui est visé.",
    "Faux : le switch continue de fonctionner avec sa configuration. Seule sa table d'adresses est remplie.",
    "Faux : cette attaque existe aussi, mais elle consiste à demander de très nombreux baux au serveur DHCP."
   ],
@@ -5147,7 +5147,7 @@ window.QUIZ_QUESTIONS = [
   "id": "atk-10",
   "category": "securite",
   "theme": "Lien local",
-  "question": "Sur un réseau local, un attaquant se fait passer pour le routeur en envoyant de fausses réponses ARP. Pourquoi cet ARP spoofing (empoisonnement) fonctionne-t-il ?",
+  "question": "Sur un réseau local, un attaquant se fait passer pour le routeur en envoyant de fausses réponses ARP. Pourquoi cet ARP spoofing (usurpation) fonctionne-t-il ?",
   "explanation": "L'attaquant annonce à ta machine : « 192.168.1.1, c'est moi ». Ta machine note cette adresse MAC et lui envoie tout ce qui doit sortir vers Internet. Il fait de même auprès du routeur : « 192.168.1.20, c'est moi ». Il se retrouve au milieu, transmet les paquets et lit au passage ce qui n'est pas chiffré. Pour s'en protéger, un switch (commutateur) peut comparer chaque réponse ARP à la liste des baux DHCP, et jeter celles qui mentent.",
   "source": "RFC 826 ; RFC 5227, section 5",
   "level": "base",
@@ -5177,10 +5177,10 @@ window.QUIZ_QUESTIONS = [
   "source": "IEEE 802.1X-2020, article 6",
   "level": "avance",
   "options": [
-   "Elle chiffre toutes les trames qui passent par cette prise",
-   "Elle coupe le port quand le trafic dépasse un seuil",
-   "Elle bloque le port tant que la machine n'est pas authentifiée",
-   "Elle limite le port à une seule adresse MAC inscrite à la main"
+   "Il chiffre toutes les trames qui passent par cette prise",
+   "Il coupe le port quand le trafic dépasse un seuil",
+   "Il bloque le port (la prise) tant que la machine n'est pas authentifiée",
+   "Il limite le port à une seule adresse MAC inscrite à la main"
   ],
   "answers": [
    2
@@ -6237,7 +6237,7 @@ window.QUIZ_QUESTIONS = [
   "category": "acronymes",
   "theme": "DNS",
   "question": "Le sigle TTL apparaît dans le DNS et dans l'en-tête des paquets IPv4. Que signifie-t-il ?",
-  "explanation": "Dans les deux cas, il s'agit d'une fin prévue. Dans le DNS, un TTL de 3600 veut dire : « garde cette réponse une heure, puis redemande ». Dans IPv4, un TTL de 64 veut dire en pratique : « ce paquet peut traverser 64 routeurs, puis il est jeté ». Le premier se compte en secondes, le second en sauts.",
+  "explanation": "Dans les deux cas, il s'agit d'une fin prévue. Dans le DNS, un TTL de 3600 veut dire : « garde cette réponse une heure, puis redemande ». Dans IPv4, un TTL de 64 veut dire en pratique : « le 64e routeur rencontré jettera ce paquet ». Le premier se compte en secondes, le second en sauts.",
   "source": "RFC 1034, section 3.6",
   "level": "base",
   "options": [

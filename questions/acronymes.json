@@ -681,7 +681,7 @@
     "category": "acronymes",
     "theme": "DNS",
     "question": "Le sigle TTL apparaît dans le DNS et dans l'en-tête des paquets IPv4. Que signifie-t-il ?",
-    "explanation": "Dans les deux cas, il s'agit d'une fin prévue. Dans le DNS, un TTL de 3600 veut dire : « garde cette réponse une heure, puis redemande ». Dans IPv4, un TTL de 64 veut dire en pratique : « ce paquet peut traverser 64 routeurs, puis il est jeté ». Le premier se compte en secondes, le second en sauts.",
+    "explanation": "Dans les deux cas, il s'agit d'une fin prévue. Dans le DNS, un TTL de 3600 veut dire : « garde cette réponse une heure, puis redemande ». Dans IPv4, un TTL de 64 veut dire en pratique : « le 64e routeur rencontré jettera ce paquet ». Le premier se compte en secondes, le second en sauts.",
     "source": "RFC 1034, section 3.6",
     "level": "base",
     "options": [

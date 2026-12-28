@@ -130,7 +130,7 @@
     "theme": "NAPT",
     "question": "Un réseau privé accède à Internet à travers un NAPT, avec une seule adresse publique. Quelles en sont des conséquences directes ?",
     "explanation": "Sans NAPT, un routeur oublie chaque paquet dès qu'il l'a relayé. S'il redémarre, les échanges reprennent. Avec un NAPT, le routeur devient indispensable : lui seul sait que le port 40001 correspond à ta machine. On dit qu'il garde un état. Il rompt aussi l'adressage end-to-end (de bout en bout), car les deux machines ne se voient plus directement. Exemple gênant : un téléphone écrit « rappelle-moi à 192.168.1.10 » dans son message, et l'autre ne peut rien en faire.",
-    "source": "RFC 2993, sections 6 et 7.1",
+    "source": "RFC 2993, sections 4, 6 et 7.1",
     "level": "avance",
     "options": [
       "Le chemin suivi par les paquets sur Internet devient plus court",

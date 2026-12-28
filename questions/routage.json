@@ -245,7 +245,7 @@
     "options_explanations": [
       "Faux : il est répété toutes les quelques secondes. Son silence permet de détecter une panne.",
       "Faux : il n'est pas chiffré par défaut. Et ce n'est pas la raison de cette règle.",
-      "Faux : HELLO est très court. Il ne contient que la liste des voisins entendus.",
+      "Faux : HELLO est très court. Il contient quelques réglages et la liste des voisins entendus, pas la carte.",
       "Juste : HELLO veut dire « es-tu là, au bout de ce câble ? ». Relayé, il ferait croire qu'un routeur lointain est juste à côté."
     ],
     "fiche": "routage--05-etat-de-liens"
@@ -331,7 +331,7 @@
     "id": "rou-08",
     "category": "routage",
     "theme": "Count to infinity",
-    "question": "Ce réseau utilise un protocole distance vector (vecteur de distances) avec poison reverse (retour empoisonné). Il a convergé, puis un routeur tombe en panne. Dans quel cas le count to infinity (comptage à l'infini) est-il impossible ?",
+    "question": "Ce réseau utilise un protocole distance vector (vecteur de distances) avec poison reverse (retour empoisonné). Tous les routeurs ont trouvé les bonnes distances, puis l'un d'eux tombe en panne. Dans quel cas le count to infinity (comptage à l'infini) est-il impossible ?",
     "explanation": "Le poison reverse règle le cas de deux routeurs qui se renvoient la même route. Pour qu'une fausse nouvelle circule encore, il lui faut une boucle d'au moins trois routeurs. La méthode est donc simple : efface le routeur en panne et ses liens, puis cherche s'il reste une boucle dans le dessin. D touche les quatre autres routeurs. Son départ casse donc toutes les boucles à la fois.",
     "source": "RFC 2453, section 3.4.3",
     "level": "avance",
@@ -346,7 +346,7 @@
       1
     ],
     "options_explanations": [
-      "Faux : sans E, il reste deux boucles : A–B–D et A–C–D.",
+      "Faux : sans E, il reste des boucles, par exemple A–B–D et A–C–D.",
       "Juste : sans D, il reste les liens C–A, A–B et B–E. Ils forment une ligne, sans aucune boucle.",
       "Faux : sans A, on peut encore tourner de B à D, puis à E, puis revenir à B.",
       "Faux : sans B, on peut encore tourner de A à C, puis à D, puis revenir à A."
@@ -372,7 +372,7 @@
     ],
     "options_explanations": [
       "Faux : cette limite de 15 sauts vient de RIP, un protocole distance vector.",
-      "Faux : c'est l'inverse : une panne est annoncée partout tout de suite, et chacun recalcule. La convergence est plus rapide.",
+      "Faux : c'est l'inverse : une panne est annoncée partout tout de suite, et chacun recalcule. La convergence, c'est-à-dire le retour de tous à des routes justes, est plus rapide.",
       "Juste : un distance vector garde une distance par destination. Un link state garde tous les liens du réseau.",
       "Faux : dans une même zone, tous les routeurs reçoivent les mêmes LSA. Ils ont donc la même carte."
     ],
@@ -533,7 +533,7 @@
     "category": "routage",
     "theme": "Forwarding et routage",
     "question": "Un routeur assure deux fonctions, le forwarding (acheminement) et le routage (routing). Quelle est la différence ?",
-    "explanation": "Pense à un carrefour. Le routage, c'est l'équipe qui étudie le plan et installe les panneaux. Le forwarding, c'est chaque voiture qui lit le panneau et tourne. Le premier est rare et demande de la réflexion. Le second a lieu des millions de fois par seconde et doit être très rapide. Si le routage s'arrête un instant, les paquets continuent de passer avec les derniers panneaux connus.",
+    "explanation": "Pense à un carrefour. Le routage, c'est l'équipe qui étudie le plan et installe les panneaux. Le forwarding, c'est chaque voiture qui lit le panneau et tourne. Le routage se fait de temps en temps et demande de la réflexion. Le forwarding a lieu des millions de fois par seconde et doit être très rapide. Si le routage s'arrête un instant, les paquets continuent de passer avec les derniers panneaux connus.",
     "source": "RFC 1812, sections 2.2.3 et 5.2",
     "level": "base",
     "options": [

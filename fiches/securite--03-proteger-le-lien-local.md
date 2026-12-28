@@ -45,7 +45,7 @@ L'administrateur active la **port security** (limite d'adresses par port) et aut
 
 Pour sortir du réseau, Alice doit connaître l'adresse MAC du routeur. Elle la demande avec ARP, et croit la réponse. Elle accepte même parfois une réponse qu'elle n'a pas demandée.
 
-L'**ARP spoofing** (empoisonnement) consiste à annoncer : « l'adresse du routeur, c'est moi ».
+L'**ARP spoofing** (usurpation) consiste à annoncer : « l'adresse du routeur, c'est moi ».
 
 ```echange
 titre: Le trafic d'Alice passe par l'attaquant

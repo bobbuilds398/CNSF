@@ -70,7 +70,7 @@
     "options_explanations": [
       "Faux : le parent signe le DS, dans sa propre zone. Il ne signe jamais les données de la zone fille.",
       "Juste : le parent connaît seulement la KSK. On peut donc changer la ZSK, qui signe les données, quand on veut.",
-      "Faux : les rôles séparent les clés et les données. Les enregistrements A et MX sont signés par la même ZSK.",
+      "Faux : une clé signe la liste des clés, l'autre signe toutes les données. On ne choisit pas une clé par type : A et MX sont signés par la même ZSK.",
       "Faux : une clé publique est faite pour être publiée. Ce sont les clés privées qu'il faut cacher."
     ],
     "fiche": "dnssec--02-chaine-de-confiance"
@@ -206,7 +206,7 @@
     "category": "dnssec",
     "theme": "Preuve d'absence",
     "question": "En DNSSEC, NSEC3 prouve qu'un nom n'existe pas à l'aide d'empreintes des noms. On peut répéter le calcul plusieurs fois (les itérations) et y ajouter une valeur, le sel. Quels réglages la RFC 9276 recommande-t-elle ?",
-    "explanation": "Le but espéré était de ralentir quelqu'un qui essaie de deviner les noms. Mais son ordinateur calcule des milliards d'empreintes par seconde, et les noms courants sont vite trouvés. Le résolveur, lui, paie ce calcul à chaque réponse. Le coût est réel, la protection est faible : on règle donc tout à zéro. La même RFC conseille même NSEC, plus simple, si l'on n'a pas de raison précise d'utiliser NSEC3.",
+    "explanation": "Le but espéré était de ralentir quelqu'un qui essaie de deviner les noms. Mais son ordinateur calcule des milliards d'empreintes par seconde, et les noms courants sont vite trouvés. Le résolveur, lui, paie ce calcul à chaque preuve d'absence. Le coût est réel, la protection est faible : on règle donc tout à zéro. La même RFC conseille même NSEC, plus simple, si l'on n'a pas de raison précise d'utiliser NSEC3.",
     "source": "RFC 9276, section 3.1",
     "level": "avance",
     "options": [
@@ -306,8 +306,8 @@
     "category": "dnssec",
     "theme": "Changement de clé",
     "question": "Une zone DNSSEC remplace sa KSK et fait mettre à jour le DS chez le parent. Pourquoi garder encore l'ancienne clé un certain temps ?",
-    "explanation": "Le danger est de changer la serrure alors que des gens ont encore l'ancienne clé. L'ordre sûr est celui-ci. D'abord, on publie la nouvelle KSK à côté de l'ancienne. Ensuite, le parent remplace le DS. Puis on attend le TTL de l'ancien DS, par exemple une journée, le temps que toutes les copies disparaissent. Enfin, on retire l'ancienne KSK. À chaque instant, tout résolveur trouve une clé qui correspond à son DS.",
-    "source": "RFC 6781, section 4.1.2",
+    "explanation": "Le danger est de changer la serrure alors que des gens ont encore l'ancienne clé. L'ordre sûr est celui-ci. D'abord, on publie la nouvelle KSK à côté de l'ancienne. On attend le TTL des DNSKEY, pour que tous les caches connaissent la nouvelle clé. Ensuite, le parent remplace le DS. Puis on attend le TTL de l'ancien DS, par exemple une journée, le temps que toutes les copies disparaissent. Enfin, on retire l'ancienne KSK. À chaque instant, tout résolveur trouve ainsi une clé qui correspond à son DS.",
+    "source": "RFC 6781, section 4.1.2 ; RFC 7583, section 3.3.1",
     "level": "avance",
     "options": [
       "Des résolveurs ont encore l'ancien DS en cache",
@@ -452,7 +452,7 @@
       3
     ],
     "options_explanations": [
-      "Faux : un seul bit changé donne une empreinte complètement différente. On ne peut donc pas s'approcher du but par essais.",
+      "Faux : un seul bit changé donne une empreinte complètement différente. Une empreinte presque identique ne dit donc pas qu'on est proche du bon fichier.",
       "Faux : l'empreinte a une taille fixe. SHA-256, très utilisée, donne toujours 256 bits, pour un mot comme pour un film entier.",
       "Juste : la fonction est à sens unique : facile à calculer, impossible en pratique à remonter.",
       "Juste : pour vérifier un fichier, on recalcule son empreinte et on compare. Si le résultat variait, la comparaison n'aurait aucun sens."
@@ -527,7 +527,7 @@
       2
     ],
     "options_explanations": [
-      "Faux : personne ne peut vider les caches des autres. Les anciennes copies partiront à la fin de leur TTL.",
+      "Faux : tu ne peux pas vider les caches de tous les résolveurs. Les anciennes copies partiront à la fin de leur TTL.",
       "Faux : le parent signe le DS, et rien d'autre. Il ne connaît pas le contenu de ta zone.",
       "Juste : deux choses dépendent du contenu : le numéro de version, que lisent les secondaires, et la signature de la ligne modifiée.",
       "Faux : la clé est la même, seul le contenu change. On signe de nouveau avec la clé actuelle."

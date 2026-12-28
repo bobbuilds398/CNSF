@@ -62,7 +62,7 @@
       "IOS"
     ],
     "options": [
-      "N'accepter les offres DHCP que sur les ports désignés du switch (commutateur)",
+      "N'accepter les offres DHCP que sur les prises désignées du switch (commutateur)",
       "Allonger la durée des baux distribués par le vrai serveur",
       "Chiffrer les réponses du résolveur DNS avec TLS",
       "Interdire tout broadcast (diffusion) sur tous les ports du switch"
@@ -133,7 +133,7 @@
     "category": "securite",
     "theme": "Attaques sur TCP",
     "question": "Deux machines ont une connexion TCP ouverte. Que doit connaître un attaquant pour la couper avec un faux segment RST ?",
-    "explanation": "Pour couper une conversation, il faut d'abord la désigner : quelles machines, quels ports ? Ensuite, il faut donner le numéro de séquence attendu. S'il est sur le chemin, l'attaquant lit tout cela dans un paquet. S'il est ailleurs, il doit deviner un numéro parmi 4 milliards. Les versions récentes de TCP compliquent encore la tâche : si le numéro est proche sans être exact, elles ne coupent pas. Elles demandent une confirmation à l'autre machine, que l'attaquant éloigné ne verra pas.",
+    "explanation": "Pour couper une conversation, il faut d'abord la désigner : quelles machines, quels ports ? Ensuite, il faut donner le numéro de séquence attendu. S'il est sur le chemin, l'attaquant lit tout cela dans un paquet. S'il est ailleurs, il doit deviner. Dans les anciennes versions de TCP, un numéro proche suffisait : quelques dizaines de milliers d'essais pouvaient couper la connexion. Les versions récentes exigent le numéro exact, parmi 4 milliards. Si le numéro est proche sans être exact, elles ne coupent pas. Elles demandent une confirmation à l'autre machine, que l'attaquant éloigné ne verra pas.",
     "source": "RFC 5961, section 3.2",
     "level": "avance",
     "options": [
@@ -215,7 +215,7 @@
       "IOS"
     ],
     "options": [
-      "Remplir sa table pour que les trames partent sur tous les ports",
+      "Remplir sa table pour que les trames partent sur toutes les prises",
       "Remplacer l'adresse MAC du routeur sur chaque machine",
       "Faire redémarrer le switch sans configuration",
       "Épuiser les adresses IP du serveur DHCP"
@@ -225,7 +225,7 @@
     ],
     "options_explanations": [
       "Juste : quand la table est pleine, le switch ne peut plus apprendre où sont les machines. Il envoie alors leurs trames partout.",
-      "Faux : c'est l'ARP spoofing (empoisonnement), qui trompe les machines. Ici, c'est le switch qui est visé.",
+      "Faux : c'est l'ARP spoofing (usurpation), qui trompe les machines. Ici, c'est le switch qui est visé.",
       "Faux : le switch continue de fonctionner avec sa configuration. Seule sa table d'adresses est remplie.",
       "Faux : cette attaque existe aussi, mais elle consiste à demander de très nombreux baux au serveur DHCP."
     ],
@@ -235,7 +235,7 @@
     "id": "atk-10",
     "category": "securite",
     "theme": "Lien local",
-    "question": "Sur un réseau local, un attaquant se fait passer pour le routeur en envoyant de fausses réponses ARP. Pourquoi cet ARP spoofing (empoisonnement) fonctionne-t-il ?",
+    "question": "Sur un réseau local, un attaquant se fait passer pour le routeur en envoyant de fausses réponses ARP. Pourquoi cet ARP spoofing (usurpation) fonctionne-t-il ?",
     "explanation": "L'attaquant annonce à ta machine : « 192.168.1.1, c'est moi ». Ta machine note cette adresse MAC et lui envoie tout ce qui doit sortir vers Internet. Il fait de même auprès du routeur : « 192.168.1.20, c'est moi ». Il se retrouve au milieu, transmet les paquets et lit au passage ce qui n'est pas chiffré. Pour s'en protéger, un switch (commutateur) peut comparer chaque réponse ARP à la liste des baux DHCP, et jeter celles qui mentent.",
     "source": "RFC 826 ; RFC 5227, section 5",
     "level": "base",
@@ -265,10 +265,10 @@
     "source": "IEEE 802.1X-2020, article 6",
     "level": "avance",
     "options": [
-      "Elle chiffre toutes les trames qui passent par cette prise",
-      "Elle coupe le port quand le trafic dépasse un seuil",
-      "Elle bloque le port tant que la machine n'est pas authentifiée",
-      "Elle limite le port à une seule adresse MAC inscrite à la main"
+      "Il chiffre toutes les trames qui passent par cette prise",
+      "Il coupe le port quand le trafic dépasse un seuil",
+      "Il bloque le port (la prise) tant que la machine n'est pas authentifiée",
+      "Il limite le port à une seule adresse MAC inscrite à la main"
     ],
     "answers": [
       2

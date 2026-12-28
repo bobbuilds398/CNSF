@@ -54,7 +54,7 @@
     "category": "transport",
     "theme": "Ports et sockets",
     "question": "Qu'est-ce qui identifie une connexion TCP de façon unique ?",
-    "explanation": "Exemple : deux onglets ouvrent le même site. Adresse du serveur : la même. Port du serveur : 443 dans les deux cas. Ton adresse : la même. Seul ton port change, 50001 pour l'un et 50002 pour l'autre. Cela suffit à séparer les deux connexions. Une adresse et un port forment ensemble une extrémité, appelée socket. Une connexion relie deux sockets.",
+    "explanation": "Exemple : deux navigateurs, sur le même ordinateur, ouvrent le même site. Adresse du serveur : la même. Port du serveur : 443 dans les deux cas. Ton adresse : la même. Seul ton port change, 50001 pour l'un et 50002 pour l'autre. Cela suffit à séparer les deux connexions. Une adresse et un port forment ensemble une extrémité, appelée socket. Une connexion relie deux sockets.",
     "source": "RFC 9293, sections 3.1 et 4 ; RFC 6056, section 2",
     "level": "base",
     "options": [
@@ -154,7 +154,7 @@
     "category": "transport",
     "theme": "Alternating bit",
     "question": "Dans le protocole alternating bit (bit alterné), un récepteur a déjà livré le message 0 et attend le 1. Il reçoit de nouveau le message 0. Que fait-il ?",
-    "explanation": "Déroulons la scène. L'émetteur envoie 0. Le récepteur le livre et renvoie l'ACK 0, qui se perd. L'émetteur attend, puis renvoie 0. Le récepteur doit faire deux choses à la fois. Pour son application, éviter le doublon : il jette la copie. Pour l'émetteur, le débloquer : il renvoie l'ACK 0. L'émetteur peut alors envoyer le message 1.",
+    "explanation": "Déroulons la scène. L'émetteur envoie 0. Le récepteur le livre et renvoie l'ACK 0, qui se perd. L'émetteur attend, puis renvoie 0. Le récepteur doit faire deux choses à la fois. Pour son application, éviter le doublon : il jette la copie. Pour l'émetteur, le débloquer : il renvoie l'ACK 0. L'émetteur peut alors envoyer le message 1. Attention : dans ce protocole, l'ACK porte le numéro du message reçu. Dans TCP, il porte le numéro du prochain octet attendu.",
     "source": "K. Bartlett, R. Scantlebury et P. Wilkinson, A Note on Reliable Full-Duplex Transmission over Half-Duplex Links, CACM, 1969 ; L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
     "level": "avance",
     "options": [
@@ -229,7 +229,7 @@
     "category": "transport",
     "theme": "Sliding window",
     "question": "Un émetteur attend l'ACK de chaque message avant d'envoyer le suivant. L'envoi d'un message dure 1 ms et le RTT est de 19 ms. Quelle part du temps le lien est-il utilisé ?",
-    "explanation": "Imagine un livreur qui dépose un colis, puis attend chez toi la réponse de l'expéditeur avant de prendre le suivant. Le camion est presque toujours à l'arrêt. Ici, un cycle dure 1 + 19 = 20 ms, pour 1 ms d'envoi. On a supposé un ACK très court. Plus la distance est grande, pire c'est. La solution est d'envoyer d'autres messages pendant l'attente : avec 20 messages en route, le lien serait occupé en permanence. C'est l'idée de la sliding window (fenêtre glissante).",
+    "explanation": "Imagine un magasin qui t'envoie un colis, puis attend ton accusé de réception avant d'envoyer le suivant. Son camion est presque toujours à l'arrêt. Ici, un cycle dure 1 + 19 = 20 ms, pour 1 ms d'envoi. On a supposé un ACK très court. Plus la distance est grande, pire c'est. La solution est d'envoyer d'autres messages pendant l'attente : avec 20 messages en route, le lien serait occupé en permanence. C'est l'idée de la sliding window (fenêtre glissante).",
     "source": "L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
     "level": "avance",
     "options": [
@@ -254,7 +254,7 @@
     "category": "transport",
     "theme": "Sliding window",
     "question": "Avec une sliding window (fenêtre glissante), un émetteur envoie plusieurs messages sans attendre chaque ACK. Que signifie une fenêtre d'émission de 15 messages ?",
-    "explanation": "Avec une fenêtre de 15, l'émetteur envoie les messages 1 à 15 sans s'arrêter. Il doit ensuite attendre. L'ACK du message 1 arrive : une place se libère, et le 16 peut partir. L'ACK du 2 arrive : le 17 part. La fenêtre glisse donc de 1 à 15, puis de 2 à 16, et ainsi de suite. Il faut aussi garder une copie de ces 15 messages, au cas où l'un d'eux serait à renvoyer.",
+    "explanation": "Avec une fenêtre de 15, l'émetteur envoie les messages 1 à 15 sans s'arrêter. Il doit ensuite attendre. L'ACK du message 1 arrive : une place se libère, et le 16 peut partir. L'ACK du 2 arrive : le 17 part. La fenêtre couvre d'abord les messages 1 à 15, puis 2 à 16, et ainsi de suite. Il faut aussi garder une copie de ces 15 messages, au cas où l'un d'eux serait à renvoyer.",
     "source": "L. Peterson et B. Davie, Computer Networks: A Systems Approach, section 2.5",
     "level": "base",
     "options": [
@@ -630,7 +630,7 @@
     "category": "transport",
     "theme": "Tahoe et Reno",
     "question": "Au début d'une connexion, TCP est en slow start (démarrage lent). Comment évolue sa congestion window (fenêtre de congestion) tant qu'aucun segment ne se perd ?",
-    "explanation": "La fenêtre vaut 1, puis 2, puis 4, puis 8, puis 16. En 10 RTT, on dépasserait 1000 segments. Pourquoi l'appeler « lent » ? Parce qu'on part de très bas, au lieu d'envoyer toute la fenêtre du récepteur d'un seul coup. TCP ne connaît pas encore le réseau : il commence prudemment, mais accélère vite. Il s'arrête au premier signe de congestion ou quand il atteint le seuil. Les versions récentes partent de 10 segments environ au lieu de 1, mais le doublement reste le même.",
+    "explanation": "La fenêtre vaut 1, puis 2, puis 4, puis 8, puis 16. En 10 RTT, on dépasserait 1000 segments. Pourquoi l'appeler « lent » ? Parce qu'on part de très bas, au lieu d'envoyer toute la fenêtre du récepteur d'un seul coup. TCP ne connaît pas encore le réseau : il commence prudemment, mais accélère vite. Il s'arrête au premier signe de congestion, ou quand la fenêtre atteint une limite retenue par TCP, le seuil. Les versions récentes partent de 10 segments environ au lieu de 1, mais le doublement reste le même.",
     "source": "RFC 5681, section 3.1",
     "level": "avance",
     "options": [
@@ -654,7 +654,7 @@
     "id": "tra-27",
     "category": "transport",
     "theme": "Tahoe et Reno",
-    "question": "Une connexion TCP Reno a une congestion window (fenêtre de congestion) de 16 segments, tous en route. Le délai de retransmission se termine sans ACK : c'est un timeout (délai expiré). Que deviennent le seuil et la fenêtre ?",
+    "question": "Une connexion TCP Reno a une congestion window (fenêtre de congestion) de 16 segments, tous en route. Le délai de retransmission se termine sans ACK : c'est un timeout (délai expiré). Le seuil est la taille de fenêtre à partir de laquelle TCP cesse de doubler et augmente lentement. Que deviennent le seuil et la fenêtre ?",
     "explanation": "Pendant un timeout, plus aucun ACK n'arrive : TCP suppose que le réseau est très encombré. Il repart donc de zéro ou presque. Le seuil garde un souvenir : « à 16, cela n'allait plus, sois prudent à partir de 8 ». La fenêtre passe à 1, 2, 4, 8, donc vite. Ensuite, elle augmente d'un segment par RTT : 9, 10, 11. Vite en terrain connu, lentement en terrain risqué.",
     "source": "RFC 5681, section 3.1",
     "level": "avance",
@@ -705,7 +705,7 @@
     "category": "transport",
     "theme": "Tahoe et Reno",
     "question": "Lors d'un envoi TCP, un seul segment est perdu et les suivants arrivent. L'émetteur reçoit donc trois duplicate ACK, c'est-à-dire des ACK répétés. Comment réagissent Tahoe et Reno ?",
-    "explanation": "Avec une fenêtre de 16, Tahoe retombe à 1, puis doit remonter par 2, 4 et 8. Reno passe à 8 et continue presque sans ralentir. Les deux renvoient le segment perdu dès le troisième ACK répété. La différence vient après : Reno ajoute le fast recovery (récupération rapide), qui évite le nouveau slow start (démarrage lent). Après un timeout, les deux repartent de 1.",
+    "explanation": "Avec une fenêtre de 16, Tahoe retombe à 1, puis doit remonter par 2, 4 et 8. Reno passe à 8 : il ralentit de moitié environ, mais ne repart pas de 1. Les deux renvoient le segment perdu dès le troisième ACK répété. La différence vient après : Reno ajoute le fast recovery (récupération rapide), qui évite le nouveau slow start (démarrage lent). Après un timeout, les deux repartent de 1.",
     "source": "K. Fall et S. Floyd, Simulation-based Comparisons of Tahoe, Reno, and SACK TCP, 1996",
     "level": "avance",
     "no_expand": [

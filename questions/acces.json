@@ -20,7 +20,7 @@
       "Faux : l'indice ne descend jamais sous 1/N. Avec 4 stations, le minimum est donc 1/4.",
       "Faux : ce serait le cas si deux stations sur quatre se partageaient tout à égalité : 2/4.",
       "Faux : 1 voudrait dire que les quatre stations ont le même débit. C'est le contraire ici.",
-      "Juste : F = x² / (4·x²) = 1/4. C'est la valeur la plus basse possible avec 4 stations."
+      "Juste : avec des débits de 10, 0, 0 et 0, le calcul donne 100 / 400 = 1/4. C'est la valeur la plus basse possible avec 4 stations."
     ],
     "fiche": "acces--03-partager-un-medium"
   },
@@ -204,7 +204,7 @@
     "category": "acces",
     "theme": "Stabilisation",
     "question": "Sur un canal partagé, une station vient de réussir et garde une forte probabilité d'émission. Les autres, après des collisions, ont beaucoup réduit la leur. Comment s'appelle cette domination de la première station ?",
-    "explanation": "Exemple. A et B se heurtent. A tire 0, B tire 1 : A émet et réussit. A remet son compteur à zéro. A et B se heurtent encore. A tire entre 0 et 1, mais B en est à sa deuxième collision et tire entre 0 et 3. A a donc plus de chances de gagner, et ainsi de suite. L'écart se creuse à chaque tour. On limite cet effet en empêchant une station d'émettre trop souvent, ou les autres de trop se retenir. En radio, la même expression a un autre sens : le récepteur comprend le signal le plus fort malgré une collision.",
+    "explanation": "Exemple. A et B se heurtent. A tire 0, B tire 1 : A émet et réussit. A remet son compteur à zéro. A et B se heurtent encore. A tire entre 0 et 1, mais B en est à sa deuxième collision et tire entre 0 et 3. A a donc plus de chances de gagner, et ainsi de suite. L'écart se creuse à chaque tour. Pour limiter cet effet, on peut empêcher une station d'émettre trop souvent de suite. On peut aussi limiter l'attente des autres. En radio, la même expression a un autre sens : le récepteur comprend le signal le plus fort malgré une collision.",
     "source": "K. K. Ramakrishnan et H. Yang, The Ethernet Capture Effect: Analysis and Solution, IEEE Conference on Local Computer Networks, 1994",
     "level": "avance",
     "options": [
@@ -355,7 +355,7 @@
     "category": "acces",
     "theme": "Wi-Fi",
     "question": "En Wi-Fi, une station a trouvé le canal occupé et a tiré un décompte au hasard. Que devient ce décompte si le canal est de nouveau occupé avant la fin ?",
-    "explanation": "La station A a tiré 7. Elle compte 7, 6, 5, 4, puis quelqu'un d'autre émet. Elle s'arrête à 4. Quand le canal se libère, elle attend un DIFS, puis reprend : 4, 3, 2, 1, 0, et elle émet. Une station qui vient de tirer 6 passera donc après elle. Si le compteur repartait de zéro à chaque fois, une station malchanceuse pourrait attendre très longtemps. Seuls les slots (tranches de temps) libres sont comptés.",
+    "explanation": "La station A a tiré 7. Elle compte 7, 6, 5, 4, puis quelqu'un d'autre émet. Elle s'arrête à 4. Quand le canal se libère, elle attend un DIFS, puis reprend : 4, 3, 2, 1, 0, et elle émet. Une station qui vient de tirer 6 passera donc après elle. Si la station devait tirer un nouveau nombre à chaque interruption, elle pourrait attendre très longtemps en cas de malchance. Seuls les slots (tranches de temps) libres sont comptés.",
     "source": "IEEE 802.11-2020, article 10.3.4",
     "level": "avance",
     "options": [
@@ -385,7 +385,7 @@
     "level": "avance",
     "options": [
       "Pour laisser à l'émetteur le temps de détecter une collision",
-      "Pour doubler la fenêtre de contention de ses voisines",
+      "Pour obliger ses voisines à attendre deux fois plus",
       "Pour que les hidden stations (stations cachées) aient le temps d'émettre",
       "Pour passer avant les stations qui attendent un DIFS"
     ],
@@ -394,7 +394,7 @@
     ],
     "options_explanations": [
       "Faux : en Wi-Fi, l'émetteur ne détecte pas les collisions. Il attend l'ACK pour savoir si tout va bien.",
-      "Faux : la fenêtre de contention d'une station dépend de ses propres échecs, pas de ceux des voisines.",
+      "Faux : une station allonge son attente après ses propres échecs, pas à cause de ceux des voisines.",
       "Faux : on veut au contraire qu'elles se taisent, pour que l'ACK passe sans collision.",
       "Juste : les autres stations attendent un DIFS. Quand il se termine, l'ACK est déjà en train de passer."
     ],
@@ -487,7 +487,7 @@
     "options": [
       "Il l'envoie au routeur, qui connaît toutes les adresses",
       "Il la jette et prévient la machine émettrice",
-      "Il l'envoie sur tous les ports, sauf celui d'arrivée",
+      "Il l'envoie sur tous les ports (prises), sauf celui d'arrivée",
       "Il la garde jusqu'à ce que la destination se manifeste"
     ],
     "answers": [
@@ -612,7 +612,7 @@
     "category": "acces",
     "theme": "Trames et erreurs",
     "question": "Un lien peut corriger les erreurs à l'arrivée grâce à des bits ajoutés, ou retransmettre les trames fausses. Quand préfère-t-on la correction ?",
-    "explanation": "Compare deux cas. Entre la Terre et un satellite lointain, l'aller-retour prend environ une demi-seconde. Redemander chaque trame abîmée serait très lent : on ajoute donc assez de bits pour réparer à l'arrivée. Sur un câble de 10 mètres, l'aller-retour est presque instantané et une erreur est très rare. Ajouter 10 % de bits à chaque trame coûterait bien plus que de renvoyer une trame sur un million. L'Ethernet classique sur câble se contente donc de détecter.",
+    "explanation": "Compare deux cas. Entre deux stations au sol reliées par un satellite géostationnaire, l'aller-retour prend environ une demi-seconde. Redemander chaque trame abîmée serait très lent : on ajoute donc assez de bits pour réparer à l'arrivée. Sur un câble de 10 mètres, l'aller-retour est presque instantané et une erreur est très rare. Ajouter 10 % de bits à chaque trame coûterait bien plus que de renvoyer une trame sur un million. L'Ethernet classique sur câble se contente donc de détecter.",
     "source": "A. Tanenbaum et D. Wetherall, Computer Networks, 5e éd., section 3.2",
     "level": "avance",
     "options": [

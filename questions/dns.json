@@ -180,7 +180,7 @@
     "theme": "Résolution",
     "question": "Un résolveur ne connaît encore rien de .fr. Il demande l'adresse de www.exemple.fr à un serveur racine. Que reçoit-il ?",
     "explanation": "Chaque niveau connaît seulement le niveau du dessous. Le résolveur demande donc trois fois. À la racine : « va voir les serveurs de .fr ». À .fr : « va voir les serveurs de exemple.fr ». À exemple.fr : « voici l'adresse ». Il garde ces réponses en cache. La prochaine fois, il pourra s'adresser directement à .fr ou à exemple.fr.",
-    "source": "RFC 1034, section 4.3.1 ; RFC 9499, section 6",
+    "source": "RFC 1034, section 4.3.1 ; RFC 9499, section 4",
     "level": "base",
     "options": [
       "La liste des serveurs qui font autorité pour .fr",
@@ -243,7 +243,7 @@
     ],
     "options_explanations": [
       "Juste : au moment du changement, toutes les copies gardées 24 heures auront déjà été remplacées par des copies de courte durée.",
-      "Faux : chaque cache appartient à son résolveur. La racine ne peut pas les vider, et personne ne le peut à distance.",
+      "Faux : chaque cache appartient à son résolveur. La racine ne peut pas les vider, et tu ne peux pas vider tous ceux du monde.",
       "Faux : c'est trop tard : une copie prise une heure avant porte encore l'ancien TTL et reste en cache 23 heures.",
       "Faux : les caches garderaient l'ancienne adresse encore plus longtemps, c'est l'effet inverse."
     ],
@@ -663,7 +663,7 @@
     "category": "dns",
     "theme": "Codes de réponse",
     "question": "L'outil dig interroge un serveur DNS, attend quelques secondes, puis affiche qu'aucun serveur n'a pu être joint. Quel code de réponse le serveur a-t-il donné ?",
-    "explanation": "Il faut séparer deux situations. Le serveur répond, même mal : le problème est dans le DNS, et le code aide à le trouver. Rien ne répond : le problème est avant le DNS. On vérifie alors l'adresse du serveur, la connexion, et le pare-feu qui bloque peut-être le port 53. Dans le premier cas dig affiche « status: », dans le second il affiche seulement qu'aucun serveur n'a pu être joint.",
+    "explanation": "Il faut séparer deux situations. Le serveur répond, même mal : le problème est dans le DNS, et le code aide à le trouver. Rien ne répond : la question ou la réponse n'est pas passée, ou le serveur DNS est arrêté. On vérifie alors l'adresse du serveur, son fonctionnement, la connexion, et le pare-feu qui bloque peut-être le port 53. Dans le premier cas dig affiche « status: », dans le second il affiche seulement qu'aucun serveur n'a pu être joint.",
     "source": "RFC 1035, section 4.1.1 ; manuel de dig (BIND 9)",
     "level": "base",
     "options": [
@@ -702,7 +702,7 @@
     ],
     "options_explanations": [
       "Faux : ces serveurs disent « je ne m'occupe pas de cette zone », et non « ce nom n'existe pas ».",
-      "Faux : le refus lui était adressé, à lui. Le client, lui, a le droit d'utiliser ce résolveur : REFUSED serait trompeur.",
+      "Faux : les serveurs ont refusé la question du résolveur, pas celle du client. Le client a le droit d'utiliser ce résolveur : lui répondre REFUSED serait trompeur.",
       "Faux : .fr a seulement dit où chercher. La question du client reste sans réponse.",
       "Juste : il a frappé à toutes les portes sans obtenir de donnée. Il annonce donc son propre échec."
     ],
