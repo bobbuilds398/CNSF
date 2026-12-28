@@ -21,7 +21,8 @@
       "Faux : le client ne peut pas choisir avant d'avoir reçu une offre.",
       "Juste : le client cherche, le serveur propose, le client choisit, le serveur confirme.",
       "Faux : le serveur ne propose rien sans avoir été sollicité."
-    ]
+    ],
+    "fiche": "securite--01-configuration-du-reseau"
   },
   {
     "id": "atk-02",
@@ -46,7 +47,8 @@
       "Faux : DHCP ne modifie pas cette liste.",
       "Faux : DHCP configure IP, pas l'adresse de la carte.",
       "Juste : tout le trafic vers l'extérieur passe alors par lui."
-    ]
+    ],
+    "fiche": "securite--01-configuration-du-reseau"
   },
   {
     "id": "atk-03",
@@ -73,7 +75,8 @@
       "Faux : un nouvel arrivant peut toujours être trompé.",
       "Faux : l'attaque a lieu avant, au moment de la configuration.",
       "Faux : cela casserait DHCP et d'autres services légitimes."
-    ]
+    ],
+    "fiche": "securite--01-configuration-du-reseau"
   },
   {
     "id": "atk-04",
@@ -97,7 +100,8 @@
       "Faux : ce site peut tromper un visiteur distrait, mais il ne voit pas passer le trafic du vrai serveur.",
       "Faux : une adresse proche ne montre pas le trafic.",
       "Faux : il doit deviner ce qu'il ne voit pas."
-    ]
+    ],
+    "fiche": "securite--02-attaques-sur-tcp"
   },
   {
     "id": "atk-05",
@@ -121,7 +125,8 @@
       "Faux : c'est le rôle du FIN.",
       "Faux : TCP le fait avec ses ACK et ses délais.",
       "Juste : par exemple après le redémarrage d'une machine."
-    ]
+    ],
+    "fiche": "securite--02-attaques-sur-tcp"
   },
   {
     "id": "atk-06",
@@ -145,7 +150,8 @@
       "Juste : il les lit facilement s'il est sur le chemin.",
       "Faux : le RST est traité par TCP, sous le chiffrement.",
       "Faux : elle n'intervient pas dans l'acceptation d'un RST."
-    ]
+    ],
+    "fiche": "securite--02-attaques-sur-tcp"
   },
   {
     "id": "atk-07",
@@ -169,7 +175,8 @@
       "Faux : le navigateur affiche un avertissement.",
       "Juste : TLS protège les données transportées, pas l'en-tête TCP, où se trouve le flag (drapeau) RST.",
       "Faux : une donnée altérée est détectée et rejetée."
-    ]
+    ],
+    "fiche": "securite--02-attaques-sur-tcp"
   },
   {
     "id": "atk-08",
@@ -193,7 +200,8 @@
       "Faux : la situation ressemble à une retransmission ordinaire.",
       "Juste : ses numéros de séquence sont déjà considérés comme reçus.",
       "Faux : un même numéro de séquence n'est livré qu'une fois."
-    ]
+    ],
+    "fiche": "securite--02-attaques-sur-tcp"
   },
   {
     "id": "atk-09",
@@ -220,7 +228,8 @@
       "Faux : c'est l'ARP spoofing (empoisonnement).",
       "Faux : la configuration n'est pas effacée par cette attaque.",
       "Faux : c'est une autre attaque, avec de fausses demandes de bail."
-    ]
+    ],
+    "fiche": "securite--03-proteger-le-lien-local"
   },
   {
     "id": "atk-10",
@@ -244,7 +253,8 @@
       "Faux : elles expirent, mais l'attaquant les renouvelle.",
       "Faux : ARP ne transporte aucun secret.",
       "Juste : l'attaquant associe sa propre adresse MAC à l'adresse IP du routeur."
-    ]
+    ],
+    "fiche": "securite--03-proteger-le-lien-local"
   },
   {
     "id": "atk-11",
@@ -268,7 +278,8 @@
       "Faux : c'est une limitation de débit.",
       "Juste : un serveur central vérifie l'identité.",
       "Faux : c'est le filtrage par adresse, facile à contourner."
-    ]
+    ],
+    "fiche": "securite--03-proteger-le-lien-local"
   },
   {
     "id": "atk-12",
@@ -292,7 +303,8 @@
       "Faux : un broadcast (diffusion) reste dans son VLAN.",
       "Faux : c'est possible si un routeur l'autorise.",
       "Faux : le switch isole justement les VLAN."
-    ]
+    ],
+    "fiche": "securite--04-vlan"
   },
   {
     "id": "atk-13",
@@ -316,7 +328,8 @@
       "Juste : dans ce tag (étiquette), le numéro occupe 12 bits.",
       "Faux : le tag évite justement cela.",
       "Faux : une adresse MAC désigne une carte réseau. Elle ne contient aucun numéro de VLAN."
-    ]
+    ],
+    "fiche": "securite--04-vlan"
   },
   {
     "id": "atk-14",
@@ -343,7 +356,8 @@
       "Faux : le chiffrement n'était pas en cause.",
       "Juste : il renvoyait alors aussi le contenu voisin de sa mémoire.",
       "Faux : les certificats n'étaient pas en cause."
-    ]
+    ],
+    "fiche": "securite--05-anatomie-d-une-attaque"
   },
   {
     "id": "atk-15",
@@ -367,7 +381,8 @@
       "Faux : les mises à jour se font machine par machine.",
       "Faux : elles ont le même logiciel, mais fonctionnent chacune de leur côté.",
       "Faux : c'est un risque commercial, pas une faille."
-    ]
+    ],
+    "fiche": "securite--05-anatomie-d-une-attaque"
   },
   {
     "id": "atk-16",
@@ -391,7 +406,8 @@
       "Faux : une coupure ne révèle pas la clé.",
       "Juste : son trafic devient alors exploitable.",
       "Faux : le certificat ne dépend pas des coupures."
-    ]
+    ],
+    "fiche": "securite--05-anatomie-d-une-attaque"
   },
   {
     "id": "atk-17",
@@ -415,7 +431,8 @@
       "Faux : une copie peut être identique à l'original.",
       "Faux : il peut installer un résolveur ou une autorité malveillants.",
       "Juste : une erreur du VPN peut signaler une attaque."
-    ]
+    ],
+    "fiche": "securite--05-anatomie-d-une-attaque"
   },
   {
     "id": "atk-18",
@@ -442,7 +459,8 @@
       "Faux : une DMZ héberge des services actifs.",
       "Faux : ils sont au contraire protégés et surveillés.",
       "Faux : ils restent à l'intérieur, hors d'atteinte directe."
-    ]
+    ],
+    "fiche": "securite--06-pare-feu-et-dmz"
   },
   {
     "id": "atk-19",
@@ -469,7 +487,8 @@
       "Juste : aucune connexion ne part de la DMZ vers l'intérieur.",
       "Faux : s'il est compromis, il atteint directement cette base.",
       "Faux : cela ouvre une porte dans le mauvais sens."
-    ]
+    ],
+    "fiche": "securite--06-pare-feu-et-dmz"
   },
   {
     "id": "atk-20",
@@ -496,7 +515,8 @@
       "Faux : c'est une fonction de capture.",
       "Faux : c'est la fonction d'un NAT.",
       "Faux : c'est une fonction de filtrage applicatif."
-    ]
+    ],
+    "fiche": "securite--06-pare-feu-et-dmz"
   },
   {
     "id": "atk-21",
@@ -520,7 +540,8 @@
       "Faux : le but est justement d'utiliser Internet.",
       "Faux : la destination d'origine serait perdue.",
       "Juste : le contenu est en général chiffré avant l'envoi."
-    ]
+    ],
+    "fiche": "securite--07-vpn"
   },
   {
     "id": "atk-22",
@@ -544,7 +565,8 @@
       "Faux : il ne dépend pas des adresses.",
       "Juste : les clés sont négociées au début, puis renouvelées.",
       "Faux : il repose au contraire sur une clé partagée."
-    ]
+    ],
+    "fiche": "securite--07-vpn"
   },
   {
     "id": "atk-23",
@@ -568,7 +590,8 @@
       "Faux : chacun peut utiliser l'une ou l'autre.",
       "Faux : les rôles sont inversés.",
       "Faux : le chiffrement est fait par le programme VPN."
-    ]
+    ],
+    "fiche": "securite--07-vpn"
   },
   {
     "id": "atk-24",
@@ -592,7 +615,8 @@
       "Faux : c'est un ancien protocole, conçu pour IPv4.",
       "Juste : un attaquant peut retrouver les secrets et entrer sur le réseau.",
       "Faux : il était au contraire très utilisé pour cela."
-    ]
+    ],
+    "fiche": "securite--07-vpn"
   },
   {
     "id": "atk-25",
@@ -616,6 +640,7 @@
       "Juste : le VPN protège le transport, pas la machine.",
       "Faux : les autres machines ne dépendent pas de lui.",
       "Faux : le tunnel est chiffré, même sur un Wi-Fi public."
-    ]
+    ],
+    "fiche": "securite--07-vpn"
   }
 ]

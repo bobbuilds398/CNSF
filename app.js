@@ -4,8 +4,8 @@
   var CATS = window.QUIZ_CATEGORIES || [];
   var ALL = window.QUIZ_QUESTIONS || [];
   var COUNTS = [10, 20, 40, 0]; // 0 = toutes
-  var LEVELS = [["tous", "Tous"], ["base", "Bases"], ["avance", "Avancé"]];
   var LEVEL_NAMES = { base: "Bases", avance: "Avancé" };
+  var LEVEL_IDS = Object.keys(LEVEL_NAMES);
   var LETTERS = ["1", "2", "3", "4", "5", "6"];
 
   var GLOSSARY = window.QUIZ_GLOSSARY || {};
@@ -79,7 +79,7 @@
   }
   var state = {
     selectedCats: CATS.map(function (c) { return c.id; }),
-    level: "tous",
+    level: "tous", // "base", "avance" ou "tous"
     count: 20,
     queue: [],
     index: 0,
@@ -153,8 +153,8 @@
     });
     var isMenu = name === "home" || name === "revise";
     $("mode-tabs").hidden = !isMenu;
-    $("btn-home").hidden = isMenu || !!retour;
-    if (name !== "fiche") { retour = null; showRetour(); }
+    $("btn-home").hidden = isMenu || (name === "fiche" && retours.length > 0);
+    if (name !== "fiche") { retours = []; showRetour(); }
     $("tab-revise").classList.toggle("active", name === "revise");
     $("tab-test").classList.toggle("active", name === "home");
     if (isMenu) {
@@ -176,7 +176,10 @@
   function saveSession() {
     if (restoring) return;
     var s = { screen: currentScreen, scroll: window.scrollY || 0 };
-    if (currentScreen === "fiche" && FICHES[currentFiche]) s.fiche = FICHES[currentFiche].id;
+    if (currentScreen === "fiche" && FICHES[currentFiche]) {
+      s.fiche = FICHES[currentFiche].id;
+      s.retours = retours;
+    }
     if ((currentScreen === "quiz" || currentScreen === "result") && state.queue.length) {
       s.quiz = {
         queue: state.queue.map(function (it) { return { id: it.q.id, order: it.order, attempt: it.attempt }; }),
@@ -190,45 +193,64 @@
         mastered: state.mastered,
         doShuffle: state.doShuffle
       };
+      // Gardé à part : on peut quitter le quiz, lire des fiches et le reprendre plus tard.
+      if (currentScreen === "quiz") store("reseau-quiz", s.quiz);
     }
     store("reseau-session", s);
+  }
+  // Remet en mémoire et affiche un quiz enregistré. Renvoie faux s'il n'est plus utilisable.
+  function loadQuiz(z, screen) {
+    var byId = {};
+    ALL.forEach(function (q) { byId[q.id] = q; });
+    var ok = z && Array.isArray(z.queue) && z.queue.length &&
+      z.queue.every(function (it) { return byId[it.id] && byId[it.id].options.length === it.order.length; }) &&
+      z.results.every(function (r) { return byId[r.id]; });
+    if (!ok) return false;
+    state.queue = z.queue.map(function (it) { return { q: byId[it.id], order: it.order, attempt: it.attempt }; });
+    state.index = Math.min(z.index, state.queue.length - 1);
+    state.results = z.results.map(function (r) { return { q: byId[r.id], ok: r.ok, tries: r.tries }; });
+    state.byId = {};
+    state.results.forEach(function (r) { state.byId[r.q.id] = r; });
+    state.total = z.total;
+    state.mastered = z.mastered;
+    state.doShuffle = z.doShuffle;
+    if (screen === "result") { renderResult(); return true; }
+    var picked = (z.picked || []).slice();
+    show("quiz");
+    renderQuestion();
+    picked.forEach(function (orig) { togglePick(orig); });
+    if (z.answered) {
+      state.answered = true;
+      state.lastOk = z.lastOk;
+      state.comeBack = z.comeBack;
+      renderFeedback();
+    }
+    saveSession();
+    return true;
+  }
+  function resumeQuiz(y) {
+    if (!loadQuiz(store("reseau-quiz"))) {
+      forgetQuiz();
+      renderHome();
+      show("home");
+      return;
+    }
+    window.scrollTo(0, y || 0);
+  }
+  function forgetQuiz() {
+    try { localStorage.removeItem("reseau-quiz"); } catch (e) {}
   }
   function restoreSession() {
     var s = store("reseau-session");
     if (!s || !s.screen) return false;
-    var byId = {};
-    ALL.forEach(function (q) { byId[q.id] = q; });
     try {
       restoring = true;
       if (s.screen === "fiche") {
         var i = FICHES.map(function (f) { return f.id; }).indexOf(s.fiche);
         if (i === -1) return false;
-        openFiche(i);
+        openFiche(i, { retours: Array.isArray(s.retours) ? s.retours : [] });
       } else if ((s.screen === "quiz" || s.screen === "result") && s.quiz) {
-        var z = s.quiz;
-        var ok = z.queue.every(function (it) { return byId[it.id]; }) &&
-          z.results.every(function (r) { return byId[r.id]; });
-        if (!ok || !z.queue.length) return false;
-        state.queue = z.queue.map(function (it) { return { q: byId[it.id], order: it.order, attempt: it.attempt }; });
-        state.index = Math.min(z.index, state.queue.length - 1);
-        state.results = z.results.map(function (r) { return { q: byId[r.id], ok: r.ok, tries: r.tries }; });
-        state.byId = {};
-        state.results.forEach(function (r) { state.byId[r.q.id] = r; });
-        state.total = z.total;
-        state.mastered = z.mastered;
-        state.doShuffle = z.doShuffle;
-        if (s.screen === "result") { renderResult(); }
-        else {
-          show("quiz");
-          renderQuestion();
-          (z.picked || []).forEach(function (orig) { togglePick(orig); });
-          if (z.answered) {
-            state.answered = true;
-            state.lastOk = z.lastOk;
-            state.comeBack = z.comeBack;
-            renderFeedback();
-          }
-        }
+        if (!loadQuiz(s.quiz, s.screen)) return false;
       } else if (s.screen === "home") {
         show("home");
       } else {
@@ -355,27 +377,35 @@
     });
     return best || Array.prototype.filter.call(root.querySelectorAll("figure"), function (f) { return re.test(f.textContent); })[0] || null;
   }
-  var retour = null; // liste d'où l'on vient par un lien : { id, y }
+  // Écrans d'où l'on vient par un lien, du plus ancien au plus récent :
+  // { quiz: true, y } pour une question, { id, y } pour une fiche.
+  var retours = [];
   function showRetour() {
-    $("btn-retour").hidden = !retour;
-    $("app-title").hidden = !!retour;
+    var r = retours[retours.length - 1];
+    $("btn-retour").hidden = !r;
+    $("app-title").hidden = !!r;
+    if (r) $("btn-retour").textContent = "← " + (r.quiz ? "Retour au quiz" : "Retour aux acronymes");
   }
+  function ficheIndex(id) { return FICHES.map(function (f) { return f.id; }).indexOf(id); }
   function followLink(id, term) {
-    var ids = FICHES.map(function (f) { return f.id; });
-    var i = ids.indexOf(id);
+    var i = ficheIndex(id);
     if (i === -1) return;
-    retour = { id: FICHES[currentFiche].id, y: window.scrollY || 0 };
-    openFiche(i, term);
-    showRetour();
+    openFiche(i, { term: term, retours: retours.concat({ id: FICHES[currentFiche].id, y: window.scrollY || 0 }) });
+  }
+  function openQuestionFiche() {
+    var q = state.queue[state.index].q;
+    openFiche(ficheIndex(q.fiche), { term: q.fiche_terme, retours: [{ quiz: true, y: window.scrollY || 0 }] });
   }
   function goBack() {
-    var r = retour;
-    var i = FICHES.map(function (f) { return f.id; }).indexOf(r.id);
-    openFiche(i);
+    var r = retours[retours.length - 1];
+    if (r.quiz) { resumeQuiz(r.y); return; }
+    openFiche(ficheIndex(r.id), { retours: retours.slice(0, -1) });
     window.scrollTo(0, r.y);
   }
-  function openFiche(i, term) {
-    retour = term ? retour : null;
+  // opts.term : terme à montrer ; opts.retours : écrans où le bouton de retour ramène.
+  function openFiche(i, opts) {
+    var term = opts && opts.term;
+    retours = (opts && opts.retours) || [];
     showRetour();
     currentFiche = i;
     var f = FICHES[i];
@@ -459,6 +489,12 @@
 
   // ---------- Accueil ----------
   function renderHome() {
+    var paused = store("reseau-quiz");
+    $("resume-box").hidden = !paused;
+    if (paused) {
+      $("resume-text").textContent = paused.mastered + " / " + paused.total + " acquises. Tu reprendras à la question où tu t'es arrêté, avec tes réponses.";
+    }
+    resetStart();
     var saved = store("reseau-prefs");
     if (saved && Array.isArray(saved.cats)) {
       state.selectedCats = saved.cats.filter(function (id) {
@@ -469,7 +505,7 @@
         CATS.forEach(function (c) { if (saved.known.indexOf(c.id) === -1) state.selectedCats.push(c.id); });
       } else state.selectedCats = CATS.map(function (c) { return c.id; });
       if (typeof saved.count === "number") state.count = saved.count;
-      if (LEVELS.some(function (l) { return l[0] === saved.level; })) state.level = saved.level;
+      if (saved.level === "tous" || LEVEL_NAMES[saved.level]) state.level = saved.level;
     }
     var list = $("category-list");
     list.innerHTML = "";
@@ -483,8 +519,9 @@
       box.addEventListener("change", function () {
         if (box.checked) state.selectedCats.push(c.id);
         else state.selectedCats = state.selectedCats.filter(function (x) { return x !== c.id; });
-        label.classList.toggle("selected", box.checked);
         savePrefs();
+        renderLevels();
+        label.classList.toggle("selected", box.checked);
         updateStart();
       });
       label.classList.toggle("selected", box.checked);
@@ -497,16 +534,7 @@
       list.appendChild(label);
     });
 
-    var levels = $("level-list");
-    levels.innerHTML = "";
-    LEVELS.forEach(function (l) {
-      var b = document.createElement("button");
-      b.className = "chip" + (state.level === l[0] ? " selected" : "");
-      b.textContent = l[1];
-      b.setAttribute("aria-pressed", String(state.level === l[0]));
-      b.addEventListener("click", function () { state.level = l[0]; savePrefs(); renderHome(); });
-      levels.appendChild(b);
-    });
+    renderLevels();
 
     var chips = $("count-list");
     chips.innerHTML = "";
@@ -525,15 +553,54 @@
     updateStart();
   }
 
+  // Deux cases à cocher : bases, avancé, ou les deux.
+  function renderLevels() {
+    var levels = $("level-list");
+    levels.innerHTML = "";
+    LEVEL_IDS.forEach(function (id) {
+      var on = state.level === "tous" || state.level === id;
+      var n = ALL.filter(function (q) { return q.level === id && state.selectedCats.indexOf(q.category) !== -1; }).length;
+      var b = document.createElement("button");
+      b.className = "chip" + (on ? " selected" : "");
+      b.textContent = (on ? "✓ " : "") + LEVEL_NAMES[id] + " (" + n + ")";
+      b.setAttribute("aria-pressed", String(on));
+      b.addEventListener("click", function () {
+        var other = LEVEL_IDS.filter(function (x) { return x !== id; })[0];
+        if (on && state.level !== "tous") return; // au moins un niveau reste coché
+        state.level = on ? other : "tous";
+        savePrefs();
+        renderHome();
+      });
+      levels.appendChild(b);
+    });
+  }
+
   function updateStart() {
     var pool = selection();
     $("btn-start").disabled = pool.length === 0;
+    $("pool-size").textContent = pool.length ? pool.length + (pool.length > 1 ? " questions correspondent" : " question correspond") + " à ton choix." : "Aucune question ne correspond à ton choix.";
     var due = countDue(pool);
     var best = store("reseau-best");
     var lines = [];
     if (due) lines.push(due + (due > 1 ? " questions ratées ou à revoir passeront" : " question ratée ou à revoir passera") + " en premier.");
     if (best) lines.push("Dernier score : " + best.score + " / " + best.total + " (" + best.date + ").");
     $("best-score").textContent = lines.join(" ");
+  }
+
+  // Un quiz commencé ne se remplace qu'après confirmation.
+  var startTimer = null;
+  function resetStart() {
+    clearTimeout(startTimer); startTimer = null;
+    $("btn-start").textContent = store("reseau-quiz") ? "Commencer un nouveau quiz" : "Commencer";
+  }
+  function askStart() {
+    if (store("reseau-quiz") && !startTimer) {
+      $("btn-start").textContent = "Confirmer : remplacer le quiz commencé";
+      startTimer = setTimeout(resetStart, 4000);
+      return;
+    }
+    resetStart();
+    start();
   }
 
   function savePrefs() {
@@ -741,12 +808,16 @@
     $("r-wrong-title").hidden = wrong.length === 0;
     $("btn-retry-wrong").hidden = wrong.length === 0;
     show("result");
+    forgetQuiz();
     $("progress-label").textContent = "Terminé";
     setBar(1);
   }
 
   // ---------- Événements ----------
-  $("btn-start").addEventListener("click", function () { start(); });
+  $("btn-start").addEventListener("click", askStart);
+  $("btn-resume").addEventListener("click", function () { resumeQuiz(); });
+  $("btn-quit").addEventListener("click", function () { renderHome(); show("home"); });
+  $("btn-q-fiche").addEventListener("click", openQuestionFiche);
   $("btn-validate").addEventListener("click", validate);
   $("btn-next").addEventListener("click", next);
   $("btn-home").addEventListener("click", function () {
@@ -755,8 +826,8 @@
   });
   $("tab-revise").addEventListener("click", function () { show("revise"); });
   $("tab-test").addEventListener("click", function () { renderHome(); show("home"); });
-  $("btn-fiche-prev").addEventListener("click", function () { if (currentFiche > 0) openFiche(currentFiche - 1); });
-  $("btn-fiche-next").addEventListener("click", function () { if (currentFiche < FICHES.length - 1) openFiche(currentFiche + 1); });
+  $("btn-fiche-prev").addEventListener("click", function () { if (currentFiche > 0) openFiche(currentFiche - 1, { retours: retours }); });
+  $("btn-fiche-next").addEventListener("click", function () { if (currentFiche < FICHES.length - 1) openFiche(currentFiche + 1, { retours: retours }); });
   $("btn-retour").addEventListener("click", goBack);
   $("btn-reset").addEventListener("click", resetCompletion);
   $("btn-restart").addEventListener("click", function () { renderHome(); show("home"); });

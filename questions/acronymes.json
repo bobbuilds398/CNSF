@@ -22,6 +22,8 @@
       "Faux : en cryptographie, le même sigle signifie Message Authentication Code, un autre sens.",
       "Faux : ce sigle ne désigne pas un type de canal."
     ],
+    "fiche": "acces--01-situer-la-couche-liaison",
+    "fiche_terme": "MAC",
     "no_expand": [
       "MAC"
     ]
@@ -49,6 +51,8 @@
       "Faux : le partage du canal en parts fixes est une autre famille de méthodes.",
       "Faux : attendre que le canal soit libre fait déjà partie de CSMA."
     ],
+    "fiche": "acces--06-csma",
+    "fiche_terme": "CSMA/CD",
     "no_expand": [
       "CSMA/CD"
     ]
@@ -76,6 +80,8 @@
       "Juste : on cherche à éviter les collisions, faute de pouvoir les détecter.",
       "Faux : l'acquittement confirme une trame reçue, pas une collision."
     ],
+    "fiche": "acces--08-wifi",
+    "fiche_terme": "CSMA/CA",
     "no_expand": [
       "CSMA/CA"
     ]
@@ -103,6 +109,8 @@
       "Juste : chaque station reçoit des slots (tranches de temps).",
       "Faux : il n'est pas question de retard, mais de découpage."
     ],
+    "fiche": "acces--03-partager-un-medium",
+    "fiche_terme": "TDMA",
     "no_expand": [
       "TDMA"
     ]
@@ -130,6 +138,8 @@
       "Faux : aucune vérification d'identité n'est en jeu.",
       "Faux : la station ne tient pas une liste de ses voisines."
     ],
+    "fiche": "acces--08-wifi",
+    "fiche_terme": "NAV",
     "no_expand": [
       "NAV"
     ]
@@ -162,7 +172,9 @@
       "Faux : c'est un compteur de réservation, pas un silence.",
       "Faux : c'est la fenêtre dans laquelle on tire le backoff (recul), une attente aléatoire.",
       "Juste : il est réservé aux réponses prioritaires."
-    ]
+    ],
+    "fiche": "acces--08-wifi",
+    "fiche_terme": "SIFS"
   },
   {
     "id": "acr-07",
@@ -187,6 +199,8 @@
       "Faux : il ne s'agit pas de synchronisation.",
       "Faux : aucune répétition n'est demandée."
     ],
+    "fiche": "acces--08-wifi",
+    "fiche_terme": "RTS/CTS",
     "no_expand": [
       "CTS",
       "RTS",
@@ -216,6 +230,8 @@
       "Juste : un anneau double à jeton sur fibre optique.",
       "Faux : ce n'est pas un format d'échange."
     ],
+    "fiche": "acces--09-anneau-a-jeton",
+    "fiche_terme": "FDDI",
     "no_expand": [
       "FDDI"
     ]
@@ -243,6 +259,8 @@
       "Faux : le modèle ne décrit pas des services en ligne.",
       "Faux : l'expression décrit l'idée, mais ce n'est pas le nom."
     ],
+    "fiche": "couches--01-modele-en-couches",
+    "fiche_terme": "OSI",
     "no_expand": [
       "OSI"
     ]
@@ -270,6 +288,8 @@
       "Juste : chaque message est un datagramme indépendant.",
       "Faux : il n'unifie pas d'autres protocoles."
     ],
+    "fiche": "transport--01-role",
+    "fiche_terme": "UDP",
     "no_expand": [
       "UDP"
     ]
@@ -297,6 +317,8 @@
       "Faux : il établit une connexion, mais ce n'est pas son nom.",
       "Juste : il contrôle la transmission end-to-end (de bout en bout)."
     ],
+    "fiche": "transport--01-role",
+    "fiche_terme": "TCP",
     "no_expand": [
       "TCP"
     ]
@@ -329,7 +351,9 @@
       "Juste : il envoie la question en broadcast (diffusion) sur le réseau local, et la machine concernée répond.",
       "Faux : il associe des noms à des valeurs.",
       "Faux : il transporte des messages d'erreur et de diagnostic."
-    ]
+    ],
+    "fiche": "securite--03-proteger-le-lien-local",
+    "fiche_terme": "ARP"
   },
   {
     "id": "acr-13",
@@ -354,6 +378,8 @@
       "Faux : les adresses internes sont privées, mais ce n'est pas le sens de la lettre.",
       "Faux : le protocole de transport n'est pas modifié."
     ],
+    "fiche": "ip--07-nat",
+    "fiche_terme": "NAPT",
     "no_expand": [
       "NAPT"
     ]
@@ -381,6 +407,8 @@
       "Faux : ce n'est pas un réseau commun de passerelles.",
       "Faux : au contraire, l'équipement est chez l'opérateur."
     ],
+    "fiche": "ip--07-nat",
+    "fiche_terme": "CGN",
     "no_expand": [
       "CGN"
     ]
@@ -407,7 +435,9 @@
       "Faux : c'est le NAT lui-même qui traduit.",
       "Juste : ce sont ceux que le NAT a choisis.",
       "Faux : c'est le rôle de TURN, un serveur de secours quand aucun chemin direct ne marche."
-    ]
+    ],
+    "fiche": "ip--08-traverser-un-nat",
+    "fiche_terme": "STUN"
   },
   {
     "id": "acr-16",
@@ -432,6 +462,8 @@
       "Faux : aucune compression n'est en jeu.",
       "Juste : un routage sans les anciennes classes A, B et C."
     ],
+    "fiche": "ip--04-prefixes",
+    "fiche_terme": "CIDR",
     "no_expand": [
       "CIDR"
     ]
@@ -459,6 +491,8 @@
       "Juste : les routeurs échangent leurs informations de routage.",
       "Faux : il ne fiabilise pas les échanges."
     ],
+    "fiche": "routage--02-vecteur-de-distances",
+    "fiche_terme": "RIP",
     "no_expand": [
       "RIP"
     ]
@@ -486,6 +520,8 @@
       "Faux : ce n'est pas une règle de nommage des données.",
       "Faux : ce service attribuerait plutôt des adresses."
     ],
+    "fiche": "dns--01-espace-de-noms",
+    "fiche_terme": "DNS",
     "no_expand": [
       "DNS"
     ]
@@ -513,6 +549,8 @@
       "Faux : l'ordre d'interrogation n'est pas en jeu.",
       "Faux : c'est un nom, pas une requête."
     ],
+    "fiche": "dns--01-espace-de-noms",
+    "fiche_terme": "FQDN",
     "no_expand": [
       "FQDN"
     ]
@@ -540,6 +578,8 @@
       "Faux : aucune certification n'est en jeu.",
       "Faux : .com est un domaine générique."
     ],
+    "fiche": "dns--01-espace-de-noms",
+    "fiche_terme": "ccTLD",
     "no_expand": [
       "TLD",
       "ccTLD",
@@ -569,6 +609,8 @@
       "Faux : ce sens existe en génie logiciel, pas dans le DNS.",
       "Faux : il décrit une zone, pas une adresse."
     ],
+    "fiche": "dns--02-enregistrements",
+    "fiche_terme": "SOA",
     "no_expand": [
       "SOA"
     ]
@@ -601,7 +643,9 @@
       "Faux : il indique les serveurs de courrier d'un domaine.",
       "Faux : il indique les serveurs de noms d'une zone.",
       "Faux : il associe un nom à un autre nom."
-    ]
+    ],
+    "fiche": "dns--04-inverse-et-attaques",
+    "fiche_terme": "PTR"
   },
   {
     "id": "acr-23",
@@ -626,6 +670,8 @@
       "Juste : un cadre pour déclarer les expéditeurs autorisés.",
       "Faux : au contraire, la redirection de messages le met souvent en échec."
     ],
+    "fiche": "dns--02-enregistrements",
+    "fiche_terme": "SPF",
     "no_expand": [
       "SPF"
     ]
@@ -653,6 +699,8 @@
       "Faux : ce n'est pas une taille.",
       "Faux : aucun lien avec la sécurité."
     ],
+    "fiche": "dns--03-resolution-et-cache",
+    "fiche_terme": "TTL",
     "no_expand": [
       "TTL"
     ]
@@ -685,7 +733,9 @@
       "Faux : il contient une signature.",
       "Faux : il prouve l'absence d'un nom ou d'un type.",
       "Faux : il décrit la zone elle-même."
-    ]
+    ],
+    "fiche": "dnssec--02-chaine-de-confiance",
+    "fiche_terme": "DS"
   },
   {
     "id": "acr-26",
@@ -710,6 +760,8 @@
       "Faux : une clé connue d'avance est une ancre de confiance.",
       "Faux : aucun lien avec le système d'exploitation."
     ],
+    "fiche": "dnssec--02-chaine-de-confiance",
+    "fiche_terme": "KSK",
     "no_expand": [
       "KSK"
     ]
@@ -737,6 +789,8 @@
       "Faux : les requêtes ne sont pas signées par DNSSEC.",
       "Faux : un résolveur ne signe rien, il vérifie."
     ],
+    "fiche": "dnssec--02-chaine-de-confiance",
+    "fiche_terme": "RRSIG",
     "no_expand": [
       "RRSIG"
     ]
@@ -768,7 +822,9 @@
       "Faux : ce sigle appartient au Wi-Fi, pas au DNS.",
       "Juste : il signale que le client sait recevoir les données DNSSEC.",
       "Faux : il demande au résolveur de ne pas bloquer une donnée non valide."
-    ]
+    ],
+    "fiche": "dnssec--04-exploitation-et-pannes",
+    "fiche_terme": "DO"
   },
   {
     "id": "acr-29",
@@ -798,7 +854,9 @@
       "Faux : elle rédige les normes techniques d'Internet, sans gérer la racine.",
       "Faux : elle coordonne les télécommunications internationales, dont les fréquences.",
       "Juste : elle coordonne les noms et les numéros uniques d'Internet."
-    ]
+    ],
+    "fiche": "dns--01-espace-de-noms",
+    "fiche_terme": "ICANN"
   },
   {
     "id": "acr-30",
@@ -823,6 +881,8 @@
       "Faux : ce n'est pas un renvoi vers un autre domaine.",
       "Faux : un nom expiré peut conduire à ce code, mais ce n'est pas son sens."
     ],
+    "fiche": "dns--07-codes-de-reponse",
+    "fiche_terme": "NXDOMAIN",
     "no_expand": [
       "NXDOMAIN",
       "SERVFAIL"
@@ -851,6 +911,8 @@
       "Faux : ce n'est pas une unité de la couche transport.",
       "Juste : la plus grande taille de paquet transportable dans une trame."
     ],
+    "fiche": "acces--02-trames-mtu-erreurs",
+    "fiche_terme": "MTU",
     "no_expand": [
       "MTU"
     ]
@@ -878,6 +940,8 @@
       "Faux : ces expressions n'existent pas en TCP.",
       "Faux : ces notions ne concernent pas le routage."
     ],
+    "fiche": "transport--02-bit-alterne",
+    "fiche_terme": "RTO",
     "no_expand": [
       "RTO",
       "RTT"
@@ -909,7 +973,9 @@
       "Faux : une connexion TCP ne porte qu'un flux par sens.",
       "Juste : la durée maximale de survie d'un segment dans le réseau.",
       "Faux : la taille maximale d'un segment se dit autrement, avec le sigle MSS."
-    ]
+    ],
+    "fiche": "transport--04-etats-de-tcp",
+    "fiche_terme": "MSL"
   },
   {
     "id": "acr-34",
@@ -934,6 +1000,8 @@
       "Faux : OSPF ne vient pas du modèle OSI.",
       "Faux : une annonce contient des coûts, pas une vitesse moyenne."
     ],
+    "fiche": "routage--05-etat-de-liens",
+    "fiche_terme": "OSPF",
     "no_expand": [
       "LSA",
       "OSPF"
@@ -962,6 +1030,8 @@
       "Faux : BGP sert aux frontières entre réseaux.",
       "Faux : la politique compte dans BGP, mais ce n'est pas son nom."
     ],
+    "fiche": "routage--04-vecteur-de-chemins",
+    "fiche_terme": "BGP",
     "no_expand": [
       "AS",
       "BGP"
@@ -990,6 +1060,8 @@
       "Faux : le B désigne une base d'informations.",
       "Faux : ces sigles ne désignent pas des adresses."
     ],
+    "fiche": "ip--01-role",
+    "fiche_terme": "RIB",
     "no_expand": [
       "FIB",
       "RIB"
@@ -1018,6 +1090,8 @@
       "Faux : répartir la charge est un usage possible, pas le nom.",
       "Faux : ce n'est pas un protocole link state (état de liens)."
     ],
+    "fiche": "ip--02-circuits-virtuels",
+    "fiche_terme": "MPLS",
     "no_expand": [
       "LER",
       "LSR",
@@ -1047,6 +1121,8 @@
       "Faux : il configure les machines, il ne les connecte pas entre elles.",
       "Juste : il donne à une machine son adresse et ses réglages."
     ],
+    "fiche": "securite--01-configuration-du-reseau",
+    "fiche_terme": "DHCP",
     "no_expand": [
       "DHCP"
     ]
@@ -1077,7 +1153,9 @@
       "Faux : la surveillance y est utile, mais ce n'est pas son nom.",
       "Faux : elle ne sert pas à l'administration.",
       "Faux : ce sigle n'a pas de lien avec le DNS."
-    ]
+    ],
+    "fiche": "securite--06-pare-feu-et-dmz",
+    "fiche_terme": "DMZ"
   },
   {
     "id": "acr-40",
@@ -1102,6 +1180,8 @@
       "Faux : ces sigles ne désignent pas des identifiants.",
       "Faux : le P signifie privé, et non public."
     ],
+    "fiche": "securite--07-vpn",
+    "fiche_terme": "VPN",
     "no_expand": [
       "VLAN",
       "VPN"
@@ -1130,6 +1210,8 @@
       "Faux : le I désigne Internet dans les deux cas.",
       "Faux : ces expressions n'existent pas."
     ],
+    "fiche": "securite--07-vpn",
+    "fiche_terme": "IPsec",
     "no_expand": [
       "IKE",
       "IPsec"
@@ -1158,6 +1240,8 @@
       "Juste : ceux qui écrivent les standards, et le groupe qui les approuve.",
       "Faux : le I désigne Internet, pas international."
     ],
+    "fiche": "couches--04-sablier-et-bout-en-bout",
+    "fiche_terme": "IETF",
     "no_expand": [
       "IESG",
       "IETF"

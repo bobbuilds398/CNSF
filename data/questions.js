@@ -22,7 +22,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : il s'agit de la pile elle-même, qui met en œuvre plusieurs protocoles.",
    "Faux : cette interaction verticale est l'interface de service, pas le protocole.",
    "Faux : ce n'est qu'un aspect de la couche la plus basse."
-  ]
+  ],
+  "fiche": "couches--01-modele-en-couches"
  },
  {
   "id": "cou-02",
@@ -46,7 +47,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : leurs règles pour partager le canal sont différentes. De toute façon, le navigateur ne les voit pas.",
    "Faux : elle ne manipule pas de trames et ignore le type de lien.",
    "Juste : l'indépendance des couches repose sur la stabilité du service."
-  ]
+  ],
+  "fiche": "couches--01-modele-en-couches"
  },
  {
   "id": "cou-03",
@@ -70,7 +72,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : IP traite chaque paquet séparément, sans réservation.",
    "Faux : c'est le rôle de la couche liaison.",
    "Juste : c'est le service best effort (au mieux)."
-  ]
+  ],
+  "fiche": "couches--01-modele-en-couches"
  },
  {
   "id": "cou-04",
@@ -95,7 +98,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : UDP utilise aussi des ports.",
    "Faux : c'est la couche réseau qui s'en charge.",
    "Juste : l'absence d'acquittement déclenche une nouvelle émission."
-  ]
+  ],
+  "fiche": "transport--01-role"
  },
  {
   "id": "cou-05",
@@ -119,7 +123,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est le cas d'un switch (commutateur), qui ne lit pas les adresses IP.",
    "Faux : seules les extrémités ont besoin de toute la pile pour cet échange.",
    "Juste : il reçoit une trame, lit la destination IP, puis émet une nouvelle trame."
-  ]
+  ],
+  "fiche": "couches--01-modele-en-couches"
  },
  {
   "id": "cou-06",
@@ -143,7 +148,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : les adresses IP désignent les extrémités et ne bougent pas.",
    "Juste : chaque lien a sa propre trame, alors que le paquet garde ses extrémités.",
    "Faux : une adresse MAC n'a de sens que sur un lien."
-  ]
+  ],
+  "fiche": "couches--02-encapsulation"
  },
  {
   "id": "cou-07",
@@ -167,7 +173,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : IP transporte TCP, et non l'inverse.",
    "Faux : c'est l'ordre de construction, pas l'ordre d'émission.",
    "Juste : la couche la plus basse enveloppe toutes les autres."
-  ]
+  ],
+  "fiche": "couches--02-encapsulation"
  },
  {
   "id": "cou-08",
@@ -191,7 +198,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le port sert ensuite, à l'intérieur de TCP ou d'UDP.",
    "Faux : il indique le protocole réseau, par exemple IPv4 ou IPv6.",
    "Faux : aucun essai n'est nécessaire, l'en-tête est explicite."
-  ]
+  ],
+  "fiche": "couches--02-encapsulation"
  },
  {
   "id": "cou-09",
@@ -215,7 +223,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : chaque connexion utilise un port local différent.",
    "Faux : elle est la même pour les deux programmes.",
    "Faux : elle désigne la carte réseau, commune aux deux."
-  ]
+  ],
+  "fiche": "couches--03-de-l-interface-a-l-application"
  },
  {
   "id": "cou-10",
@@ -239,7 +248,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : la trame Ethernet a besoin d'une destination de niveau liaison.",
    "Faux : aucun routeur n'intervient entre deux voisines. RIP est un protocole que les routeurs utilisent entre eux.",
    "Faux : le nom ne sert à rien une fois l'adresse IP connue."
-  ]
+  ],
+  "fiche": "couches--02-encapsulation"
  },
  {
   "id": "cou-11",
@@ -263,7 +273,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : toutes les machines recevraient le paquet sans devoir le relayer.",
    "Faux : elle n'est pas joignable directement et son adresse MAC reste inconnue.",
    "Faux : il ne sert qu'à résoudre les noms."
-  ]
+  ],
+  "fiche": "couches--02-encapsulation"
  },
  {
   "id": "cou-12",
@@ -287,7 +298,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : elles seules savent si l'application a tout reçu.",
    "Faux : un routeur peut tomber après avoir confirmé un paquet.",
    "Faux : ils ne voient qu'une partie du trajet."
-  ]
+  ],
+  "fiche": "couches--04-sablier-et-bout-en-bout"
  },
  {
   "id": "cou-13",
@@ -311,7 +323,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : ils n'ont pas à connaître chaque machine, et leurs tables restent petites.",
    "Faux : au contraire, l'adresse dépend du point d'attache.",
    "Faux : l'adressage n'a aucun effet sur la confidentialité."
-  ]
+  ],
+  "fiche": "ip--06-attribution-des-adresses"
  },
  {
   "id": "cou-14",
@@ -336,7 +349,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : ses fonctions sont laissées à l'application.",
    "Faux : elle existe dans les deux modèles, avec TCP et UDP.",
    "Juste : ses fonctions sont laissées à l'application."
-  ]
+  ],
+  "fiche": "couches--01-modele-en-couches"
  },
  {
   "id": "cou-15",
@@ -360,7 +374,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : la couche application est au contraire très large.",
    "Faux : la couche liaison compte de nombreuses technologies différentes.",
    "Faux : le transport offre plusieurs choix, comme TCP et UDP."
-  ]
+  ],
+  "fiche": "couches--04-sablier-et-bout-en-bout"
  },
  {
   "id": "cou-16",
@@ -385,7 +400,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : une retransmission arrive souvent trop tard pour la voix.",
    "Juste : les routeurs n'ont pas à le connaître.",
    "Faux : ils le peuvent, c'est le principe du service best effort (au mieux)."
-  ]
+  ],
+  "fiche": "couches--04-sablier-et-bout-en-bout"
  },
  {
   "id": "cou-17",
@@ -409,7 +425,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ces champs disent à qui est le message ou quel est son rang, pas à quel composant le remettre.",
    "Juste : chaque en-tête désigne la couche du dessus.",
    "Faux : l'ordre est inversé, on commence par l'en-tête le plus externe."
-  ]
+  ],
+  "fiche": "couches--03-de-l-interface-a-l-application"
  },
  {
   "id": "cou-18",
@@ -434,7 +451,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : il comprend le protocole d'échange de courrier.",
    "Faux : il s'arrête à l'en-tête IP.",
    "Faux : il se contente de l'adresse MAC, en couche liaison."
-  ]
+  ],
+  "fiche": "couches--03-de-l-interface-a-l-application"
  },
  {
   "id": "cou-19",
@@ -458,7 +476,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : TCP lit ces adresses, il ne les modifie pas.",
    "Juste : changer d'adresses oblige alors à recalculer un champ de TCP.",
    "Faux : la route dépend de l'adresse de destination."
-  ]
+  ],
+  "fiche": "couches--03-de-l-interface-a-l-application"
  },
  {
   "id": "cou-20",
@@ -482,7 +501,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : TCP découpe un flux en segments.",
    "Faux : IP transporte des datagrammes, ou paquets.",
    "Juste : c'est le terme utilisé pour Ethernet ou le Wi-Fi."
-  ]
+  ],
+  "fiche": "couches--03-de-l-interface-a-l-application"
  },
  {
   "id": "cou-21",
@@ -506,7 +526,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : l'en-tête Host est obligatoire en version 1.1.",
    "Faux : la faute vient du client, donc le code commence par 4.",
    "Faux : aucune redirection n'est prévue dans ce cas."
-  ]
+  ],
+  "fiche": "couches--05-http"
  },
  {
   "id": "cou-22",
@@ -530,7 +551,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est ce que provoque 304, pas 302.",
    "Juste : 302 est une redirection temporaire.",
    "Faux : les erreurs commencent par 4 ou 5."
-  ]
+  ],
+  "fiche": "couches--05-http"
  },
  {
   "id": "cou-23",
@@ -554,7 +576,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : l'ICANN coordonne les noms et les numéros, pas les protocoles.",
    "Juste : chaque membre de l'IESG exprime ensuite une position, par exemple Yes, No Objection ou Discuss.",
    "Faux : l'IETF ne vote pas et ne dépend pas des États."
-  ]
+  ],
+  "fiche": "couches--04-sablier-et-bout-en-bout"
  },
  {
   "id": "cou-24",
@@ -578,7 +601,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : chaque couche garde sa responsabilité.",
    "Juste : les sons deviennent des gestes, la couche du dessus reste la même.",
    "Faux : un bon interprète conserve le sens."
-  ]
+  ],
+  "fiche": "couches--01-modele-en-couches"
  },
  {
   "id": "cou-25",
@@ -602,7 +626,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : elle n'a pas à lire ce contenu.",
    "Faux : le chiffrement n'est pas une étape imposée à chaque couche.",
    "Faux : ce serait une entorse au modèle en couches."
-  ]
+  ],
+  "fiche": "couches--02-encapsulation"
  },
  {
   "id": "cou-26",
@@ -626,7 +651,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est l'accès au médium.",
    "Faux : c'est la remise en ordre.",
    "Juste : par exemple TCP ou UDP au-dessus d'IP."
-  ]
+  ],
+  "fiche": "couches--02-encapsulation"
  },
  {
   "id": "cou-27",
@@ -650,7 +676,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : il se trouve sur la toute première ligne.",
    "Juste : les en-têtes sont des lignes de texte, et la ligne vide marque leur fin.",
    "Faux : il donne la taille du corps, pas l'endroit où il commence."
-  ]
+  ],
+  "fiche": "couches--05-http"
  },
  {
   "id": "cou-28",
@@ -674,7 +701,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : elle est permise si la source est citée et la licence respectée.",
    "Juste : réutiliser est admis, cacher l'origine ne l'est pas.",
    "Faux : accessible à tous ne veut pas dire sans auteur."
-  ]
+  ],
+  "fiche": "couches--07-citer-ses-sources"
  },
  {
   "id": "cou-29",
@@ -701,7 +729,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce n'est pas une syntaxe valide pour un filtre d'affichage.",
    "Faux : Wireshark n'utilise pas de commande de ce type.",
    "Faux : une adresse seule n'est pas un filtre, il faut écrire ip.addr == 192.168.1.53."
-  ]
+  ],
+  "fiche": "couches--06-observer-le-trafic"
  },
  {
   "id": "cou-30",
@@ -725,7 +754,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : Ethernet ne chiffre rien par défaut.",
    "Faux : il affiche tout ce que la carte reçoit.",
    "Faux : ces trames n'arrivent même pas jusqu'à elle."
-  ]
+  ],
+  "fiche": "couches--06-observer-le-trafic"
  },
  {
   "id": "dns-01",
@@ -749,7 +779,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : la gestion est répartie par délégation, à tous les niveaux.",
    "Faux : les zones publiques sont interrogeables par tous.",
    "Faux : une zone contient des enregistrements de tous types."
-  ]
+  ],
+  "fiche": "dns--01-espace-de-noms"
  },
  {
   "id": "dns-02",
@@ -773,7 +804,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : il fallait écrire le point final pour obtenir ce nom.",
    "Faux : la syntaxe est valide, d'où un piège difficile à repérer.",
    "Faux : l'origine s'ajoute au nom, elle ne le raccourcit pas."
-  ]
+  ],
+  "fiche": "dns--01-espace-de-noms"
  },
  {
   "id": "dns-03",
@@ -797,7 +829,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : sans son adresse, la résolution tournerait en rond.",
    "Faux : leur nombre ne crée pas de dépendance circulaire.",
    "Faux : c'est le DS qui est alors nécessaire."
-  ]
+  ],
+  "fiche": "dns--01-espace-de-noms"
  },
  {
   "id": "dns-04",
@@ -821,7 +854,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : il a un TTL, comme les autres enregistrements.",
    "Faux : aucun enregistrement A n'est obligatoire au sommet.",
    "Juste : un alias ne doit porter aucune autre donnée."
-  ]
+  ],
+  "fiche": "dns--02-enregistrements"
  },
  {
   "id": "dns-05",
@@ -845,7 +879,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : les valeurs ne sont pas des poids.",
    "Faux : une seule remise réussie suffit.",
    "Juste : la valeur la plus basse est prioritaire."
-  ]
+  ],
+  "fiche": "dns--02-enregistrements"
  },
  {
   "id": "dns-06",
@@ -869,7 +904,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le parent ne surveille pas ce numéro.",
    "Faux : ils n'utilisent pas ce numéro pour gérer leur cache.",
    "Juste : ils comparent les numéros et ne voient aucun changement."
-  ]
+  ],
+  "fiche": "dns--02-enregistrements"
  },
  {
   "id": "dns-07",
@@ -893,7 +929,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est le sens de « ?all ».",
    "Faux : c'est le sens de « -all ».",
    "Faux : c'est le sens de « +all »."
-  ]
+  ],
+  "fiche": "dns--02-enregistrements"
  },
  {
   "id": "dns-08",
@@ -917,7 +954,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : la racine ne connaît que les TLD.",
    "Faux : elle répond normalement, par un renvoi.",
    "Faux : les serveurs racine ne font pas de récursion."
-  ]
+  ],
+  "fiche": "dns--03-resolution-et-cache"
  },
  {
   "id": "dns-09",
@@ -941,7 +979,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : elle attend une réponse complète.",
    "Faux : un serveur racine n'interroge personne.",
    "Faux : ils échangent par transferts de zone."
-  ]
+  ],
+  "fiche": "dns--03-resolution-et-cache"
  },
  {
   "id": "dns-10",
@@ -965,7 +1004,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : la racine n'a aucun contrôle sur les caches des résolveurs.",
    "Faux : les caches gardent l'ancienne valeur avec l'ancien TTL.",
    "Faux : l'ancienne adresse resterait encore plus longtemps en cache."
-  ]
+  ],
+  "fiche": "dns--03-resolution-et-cache"
  },
  {
   "id": "dns-11",
@@ -989,7 +1029,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce code signifie que le nom n'existe pour aucun type.",
    "Faux : le serveur ne remplace pas un type par un autre.",
    "Juste : le nom existe, mais pas avec ce type. On appelle ce cas NODATA, mais ce n'est pas un code : le serveur répond NOERROR, sans aucune ligne de réponse."
-  ]
+  ],
+  "fiche": "dns--07-codes-de-reponse"
  },
  {
   "id": "dns-12",
@@ -1013,7 +1054,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : les octets sont inversés.",
    "Faux : les octets doivent aller du plus précis au plus général.",
    "Faux : ce domaine est réservé à IPv6."
-  ]
+  ],
+  "fiche": "dns--04-inverse-et-attaques"
  },
  {
   "id": "dns-13",
@@ -1037,7 +1079,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : la zone inverse ne dépend pas de .fr.",
    "Faux : un PTR placé là ne serait jamais consulté pour cette adresse.",
    "Juste : la zone inverse suit la délégation des adresses."
-  ]
+  ],
+  "fiche": "dns--04-inverse-et-attaques"
  },
  {
   "id": "dns-14",
@@ -1062,7 +1105,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : un attaquant pourrait déclencher des requêtes à volonté.",
    "Juste : un serveur ne peut pas parler au nom d'une autre zone.",
    "Juste : l'attaquant doit le deviner en plus de l'identifiant."
-  ]
+  ],
+  "fiche": "dns--04-inverse-et-attaques"
  },
  {
   "id": "dns-15",
@@ -1087,7 +1131,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : chaque machine téléchargeait le fichier entier.",
    "Faux : le fichier acceptait plusieurs noms pour une machine.",
    "Faux : une copie locale marchait au contraire hors connexion."
-  ]
+  ],
+  "fiche": "dns--05-place-dans-la-pile"
  },
  {
   "id": "dns-16",
@@ -1111,7 +1156,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : un numéro de port sert justement à désigner une application.",
    "Faux : donner des adresses ne suffit pas, il n'achemine aucun paquet.",
    "Juste : il utilise les services de la couche transport."
-  ]
+  ],
+  "fiche": "dns--05-place-dans-la-pile"
  },
  {
   "id": "dns-17",
@@ -1136,7 +1182,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : une réponse négative n'impose pas TCP, sauf si elle est tronquée.",
    "Juste : ce transfert peut être volumineux et doit être complet.",
    "Juste : le bit TC invite à recommencer avec TCP."
-  ]
+  ],
+  "fiche": "dns--05-place-dans-la-pile"
  },
  {
   "id": "dns-18",
@@ -1160,7 +1207,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est l'inverse, rd signale la demande du client.",
    "Faux : l'autorité est indiquée par aa, absent ici.",
    "Juste : rd est recopié de la requête, ra serait posé par le serveur."
-  ]
+  ],
+  "fiche": "dns--06-outil-dig"
  },
  {
   "id": "dns-19",
@@ -1184,7 +1232,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : il connaît l'identifiant et le port, et il est plus proche.",
    "Faux : il ne modifie pas cette réponse, il en envoie une autre avant elle.",
    "Faux : une réponse DNS classique n'est ni signée ni chiffrée."
-  ]
+  ],
+  "fiche": "dns--04-inverse-et-attaques"
  },
  {
   "id": "dns-20",
@@ -1208,7 +1257,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce serait le flag ra.",
    "Faux : ce serait le flag ad.",
    "Juste : la réponse vient de sa zone, pas d'un cache."
-  ]
+  ],
+  "fiche": "dns--06-outil-dig"
  },
  {
   "id": "dns-21",
@@ -1232,7 +1282,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : cette option réduit l'affichage à la réponse.",
    "Faux : elle pose la question à un seul résolveur, ici celui de Google, à l'adresse 8.8.8.8.",
    "Faux : cette option attend une adresse, pour une recherche inverse."
-  ]
+  ],
+  "fiche": "dns--06-outil-dig"
  },
  {
   "id": "dns-22",
@@ -1256,7 +1307,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : les données sont réparties entre de nombreux serveurs.",
    "Juste : les adresses IP ne sont qu'un type parmi d'autres.",
    "Faux : le DNS ne connaît pas les chemins."
-  ]
+  ],
+  "fiche": "dns--01-espace-de-noms"
  },
  {
   "id": "dns-23",
@@ -1280,7 +1332,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce serait NOERROR, avec une réponse vide.",
    "Faux : un refus voulu correspond plutôt au code REFUSED.",
    "Faux : ce serait le code NXDOMAIN."
-  ]
+  ],
+  "fiche": "dns--07-codes-de-reponse"
  },
  {
   "id": "dns-24",
@@ -1304,7 +1357,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le résolveur aurait cherché, puis répondu SERVFAIL.",
    "Faux : le code serait NXDOMAIN.",
    "Faux : un message incompréhensible donne plutôt FORMERR."
-  ]
+  ],
+  "fiche": "dns--07-codes-de-reponse"
  },
  {
   "id": "dns-25",
@@ -1328,7 +1382,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le DNS ne teste jamais le serveur web.",
    "Faux : le DNS ne corrige pas les noms, il répondrait NXDOMAIN.",
    "Juste : le DNS a fait son travail, la suite dépend du réseau et du serveur web."
-  ]
+  ],
+  "fiche": "dns--07-codes-de-reponse"
  },
  {
   "id": "dns-26",
@@ -1353,6 +1408,7 @@ window.QUIZ_QUESTIONS = [
    "Juste : le serveur n'arrive pas à interpréter le message.",
    "Faux : le serveur a compris l'opération demandée, mais ne sait pas la faire."
   ],
+  "fiche": "dns--07-codes-de-reponse",
   "no_expand": [
    "FORMERR",
    "NOTIMP",
@@ -1382,7 +1438,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce code arrive dans une réponse, il faut donc un serveur joignable.",
    "Faux : un serveur qui refuse avec ce code envoie une réponse.",
    "Faux : ce code suppose une réponse claire : « ce nom n'existe pas »."
-  ]
+  ],
+  "fiche": "dns--07-codes-de-reponse"
  },
  {
   "id": "dns-28",
@@ -1406,7 +1463,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce refus visait le résolveur, pas le client.",
    "Faux : ce renvoi n'était qu'une étape de la recherche.",
    "Juste : il signale son propre échec, sans se prononcer sur le nom."
-  ]
+  ],
+  "fiche": "dns--07-codes-de-reponse"
  },
  {
   "id": "dns-29",
@@ -1430,7 +1488,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : 3600 secondes est la plus grande des deux valeurs, on retient la plus petite.",
    "Faux : la durée est comptée depuis la réponse, pas depuis la création du nom.",
    "Juste : la plus petite des deux valeurs, 900 secondes, est comptée depuis 10 h 00."
-  ]
+  ],
+  "fiche": "dns--07-codes-de-reponse"
  },
  {
   "id": "dns-30",
@@ -1454,7 +1513,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : le client garde le même code, mais l'administrateur sait où chercher.",
    "Faux : l'information s'ajoute, le code reste dans l'en-tête.",
    "Faux : elle décrit la cause, sans donner d'ordre au client."
-  ]
+  ],
+  "fiche": "dns--07-codes-de-reponse"
  },
  {
   "id": "sec-01",
@@ -1479,7 +1539,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : c'est l'intégrité.",
    "Faux : les réponses signées, plus grosses, peuvent même aggraver l'amplification.",
    "Juste : c'est l'authentification de l'origine."
-  ]
+  ],
+  "fiche": "dnssec--02-chaine-de-confiance"
  },
  {
   "id": "sec-02",
@@ -1503,7 +1564,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est le rôle de la ZSK.",
    "Faux : il est signé par le parent, avec sa propre clé.",
    "Faux : la signature porte sur l'ensemble DNSKEY entier."
-  ]
+  ],
+  "fiche": "dnssec--02-chaine-de-confiance"
  },
  {
   "id": "sec-03",
@@ -1527,7 +1589,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : seul un changement de KSK impose de modifier le DS.",
    "Faux : les rôles des clés ne dépendent pas du type d'enregistrement.",
    "Faux : les clés publiques sont toutes publiées dans la zone."
-  ]
+  ],
+  "fiche": "dnssec--02-chaine-de-confiance"
  },
  {
   "id": "sec-04",
@@ -1551,7 +1614,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : la zone se garantirait elle-même, sans lien avec le parent.",
    "Juste : le parent garantit ainsi la clé de sa fille.",
    "Faux : la racine ne contient que les DS des TLD."
-  ]
+  ],
+  "fiche": "dnssec--02-chaine-de-confiance"
  },
  {
   "id": "sec-05",
@@ -1575,7 +1639,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : les signatures se trouvent dans les RRSIG.",
    "Juste : elle porte sur le nom et sur le contenu du DNSKEY.",
    "Faux : une clé privée n'est jamais publiée."
-  ]
+  ],
+  "fiche": "dnssec--02-chaine-de-confiance"
  },
  {
   "id": "sec-06",
@@ -1599,7 +1664,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : il les obtient en suivant la chaîne.",
    "Juste : c'est l'ancre de confiance.",
    "Faux : il l'obtient dans la zone et la valide avec la KSK."
-  ]
+  ],
+  "fiche": "dnssec--02-chaine-de-confiance"
  },
  {
   "id": "sec-07",
@@ -1624,7 +1690,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : les NSEC et NSEC3 sont toujours signés.",
    "Juste : seule la zone fille fait autorité sur eux.",
    "Faux : il est signé, c'est le lien de confiance."
-  ]
+  ],
+  "fiche": "dnssec--02-chaine-de-confiance"
  },
  {
   "id": "sec-08",
@@ -1648,7 +1715,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : les NSEC sont signés à l'avance.",
    "Faux : elles sont gardées selon le SOA.",
    "Faux : elles le sont, avec NSEC comme avec NSEC3."
-  ]
+  ],
+  "fiche": "dnssec--03-prouver-l-absence"
  },
  {
   "id": "sec-09",
@@ -1672,7 +1740,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est une ancienne habitude, désormais déconseillée.",
    "Juste : ils coûtent du calcul sans réelle protection.",
    "Faux : le sel est publié dans la zone, il ne peut pas être secret."
-  ]
+  ],
+  "fiche": "dnssec--03-prouver-l-absence"
  },
  {
   "id": "sec-10",
@@ -1696,7 +1765,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : rien n'a été authentifié pour cette zone.",
    "Juste : c'est l'état insecure (non sécurisé) : rien n'est authentifié, rien n'est bloqué.",
    "Faux : cet état, dit bogus (invalide), suppose une chaîne qui aurait dû fonctionner."
-  ]
+  ],
+  "fiche": "dnssec--03-prouver-l-absence"
  },
  {
   "id": "sec-11",
@@ -1720,7 +1790,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : la seconde requête échouerait aussi, sauf copie en cache.",
    "Faux : on obtiendrait NXDOMAIN dans les deux cas.",
    "Faux : un TTL court ne provoque pas d'échec."
-  ]
+  ],
+  "fiche": "dnssec--04-exploitation-et-pannes"
  },
  {
   "id": "sec-12",
@@ -1744,7 +1815,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le SOA appartient à la zone, pas au parent.",
    "Faux : un DNSKEY ne contient pas de date de validité.",
    "Juste : chaque RRSIG a une date de fin."
-  ]
+  ],
+  "fiche": "dnssec--04-exploitation-et-pannes"
  },
  {
   "id": "sec-13",
@@ -1768,7 +1840,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le parent n'utilise que ses propres clés.",
    "Faux : DNSSEC ne chiffre pas les clés.",
    "Faux : ce délai concerne les ancres suivies avec la RFC 5011."
-  ]
+  ],
+  "fiche": "dnssec--04-exploitation-et-pannes"
  },
  {
   "id": "sec-14",
@@ -1792,7 +1865,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : la révocation est prévue en 2027.",
    "Faux : elle y figure depuis le 11 janvier 2025.",
    "Juste : son key tag (étiquette) est 38696, celui de l'ancienne 20326."
-  ]
+  ],
+  "fiche": "dnssec--04-exploitation-et-pannes"
  },
  {
   "id": "sec-15",
@@ -1816,7 +1890,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : elle ne pourrait alors pas être validée.",
    "Juste : DNSSEC garantit l'adresse publiée, pas l'honnêteté du site.",
    "Faux : il ne pourrait pas produire une signature valide."
-  ]
+  ],
+  "fiche": "dnssec--02-chaine-de-confiance"
  },
  {
   "id": "sec-16",
@@ -1840,7 +1915,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : l'ordinateur croit la réponse reçue, sans pouvoir la vérifier.",
    "Faux : c'est justement ce que la validation protège.",
    "Faux : le résolveur vérifie les données signées par la racine."
-  ]
+  ],
+  "fiche": "dnssec--05-zone-signee-et-resolveur"
  },
  {
   "id": "sec-17",
@@ -1867,7 +1943,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : la vérification échoue si l'un ou l'autre ne correspond pas.",
    "Faux : la clé privée sert à signer et ne quitte pas son propriétaire.",
    "Faux : le destinataire n'intervient pas dans la signature."
-  ]
+  ],
+  "fiche": "dnssec--01-cryptographie"
  },
  {
   "id": "sec-18",
@@ -1896,7 +1973,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : l'empreinte a une taille fixe. Elle fait par exemple 256 bits avec SHA-256, une fonction de hachage très utilisée.",
    "Juste : la fonction est à sens unique.",
    "Juste : sans cela, aucune vérification ne serait possible."
-  ]
+  ],
+  "fiche": "dnssec--01-cryptographie"
  },
  {
   "id": "sec-19",
@@ -1920,7 +1998,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : il n'atteste rien sur le contenu.",
    "Faux : il contient la clé publique, jamais la clé privée, et ne dit rien du transport de celle-ci.",
    "Juste : le tiers signe cette association avec sa propre clé privée."
-  ]
+  ],
+  "fiche": "dnssec--01-cryptographie"
  },
  {
   "id": "sec-20",
@@ -1944,7 +2023,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : une clé plus grande résiste au contraire plus longtemps.",
    "Faux : c'est l'inverse, à algorithme égal.",
    "Juste : chaque réponse signée en paie le prix."
-  ]
+  ],
+  "fiche": "dnssec--01-cryptographie"
  },
  {
   "id": "sec-21",
@@ -1968,7 +2048,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le parent ne signe que le DS, pas le contenu de la zone.",
    "Juste : sinon les secondaires ne copient rien et l'ancienne signature ne correspond plus.",
    "Faux : les clés ne changent pas quand les données changent."
-  ]
+  ],
+  "fiche": "dnssec--05-zone-signee-et-resolveur"
  },
  {
   "id": "sec-22",
@@ -1992,7 +2073,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce serait le cas avec un DS qui ne correspond à aucune clé.",
    "Faux : la délégation repose sur les NS, qui existent toujours.",
    "Faux : rien ne prouve que ses clés sont les bonnes."
-  ]
+  ],
+  "fiche": "dnssec--05-zone-signee-et-resolveur"
  },
  {
   "id": "sec-23",
@@ -2019,7 +2101,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : il signifie que le résolveur a vérifié les signatures.",
    "Faux : un nom non signé donne aussi NOERROR.",
    "Faux : il indique que le serveur fait autorité."
-  ]
+  ],
+  "fiche": "dnssec--05-zone-signee-et-resolveur"
  },
  {
   "id": "tra-01",
@@ -2043,7 +2126,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : elle relie deux programmes, situés sur deux machines, sans que les routeurs s'en occupent.",
    "Faux : c'est ce que fait TCP, mais pas UDP.",
    "Faux : c'est le rôle de la couche réseau."
-  ]
+  ],
+  "fiche": "transport--01-role"
  },
  {
   "id": "tra-02",
@@ -2067,7 +2151,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : UDP ne remet rien dans l'ordre.",
    "Juste : mieux vaut perdre une syllabe que figer la conversation.",
    "Faux : aucun de ces protocoles ne réserve de débit."
-  ]
+  ],
+  "fiche": "transport--01-role"
  },
  {
   "id": "tra-03",
@@ -2091,7 +2176,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : les adresses MAC changent à chaque saut.",
    "Faux : deux connexions peuvent par hasard utiliser le même.",
    "Juste : ces quatre valeurs distinguent deux connexions vers le même serveur."
-  ]
+  ],
+  "fiche": "transport--01-role"
  },
  {
   "id": "tra-04",
@@ -2115,7 +2201,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : cet état est ensuite libéré à la fermeture.",
    "Faux : TCP découvre le débit pendant le transfert.",
    "Faux : les routeurs ignorent la connexion."
-  ]
+  ],
+  "fiche": "transport--01-role"
  },
  {
   "id": "tra-05",
@@ -2139,7 +2226,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : l'autre machine peut disparaître à tout moment.",
    "Faux : les routeurs ne suivent pas les connexions.",
    "Faux : le choix du chemin revient à la couche réseau."
-  ]
+  ],
+  "fiche": "transport--01-role"
  },
  {
   "id": "tra-06",
@@ -2163,7 +2251,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : une retransmission garde le même numéro.",
    "Faux : le type du message est indiqué autrement.",
    "Faux : ce compteur reste chez l'émetteur."
-  ]
+  ],
+  "fiche": "transport--02-bit-alterne"
  },
  {
   "id": "tra-07",
@@ -2187,7 +2276,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : l'ACK précédent s'est sans doute perdu.",
    "Faux : l'application recevrait deux fois le même message.",
    "Faux : l'émetteur continuerait à retransmettre sans fin."
-  ]
+  ],
+  "fiche": "transport--02-bit-alterne"
  },
  {
   "id": "tra-08",
@@ -2211,7 +2301,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le désordre vient des chemins et des files d'attente.",
    "Faux : la livraison ne dépend pas de ce délai.",
    "Juste : ces copies sont inutiles et chargent le réseau."
-  ]
+  ],
+  "fiche": "transport--02-bit-alterne"
  },
  {
   "id": "tra-09",
@@ -2235,7 +2326,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : la mesure pourrait être bien trop longue ou trop courte.",
    "Faux : ce n'est pas la raison, et l'horodatage lève justement le doute.",
    "Faux : le chemin ne dépend pas de la retransmission."
-  ]
+  ],
+  "fiche": "transport--02-bit-alterne"
  },
  {
   "id": "tra-10",
@@ -2259,7 +2351,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce serait le cas avec un RTT de 1 ms.",
    "Faux : c'est la part du temps passée à attendre.",
    "Faux : 19 est une durée en millisecondes, pas un pourcentage."
-  ]
+  ],
+  "fiche": "transport--02-bit-alterne"
  },
  {
   "id": "tra-11",
@@ -2283,7 +2376,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le rythme des ACK est décidé par le récepteur.",
    "Faux : la limite d'essais est un autre réglage.",
    "Faux : la fenêtre est une quantité, pas un numéro."
-  ]
+  ],
+  "fiche": "transport--03-fenetre-glissante"
  },
  {
   "id": "tra-12",
@@ -2307,7 +2401,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : un ACK cumulatif ne laisse pas de trou derrière lui.",
    "Faux : 6 est le numéro attendu, pas le dernier reçu.",
    "Faux : l'ACK ne connaît pas la quantité restante."
-  ]
+  ],
+  "fiche": "transport--03-fenetre-glissante"
  },
  {
   "id": "tra-13",
@@ -2331,7 +2426,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : le récepteur a jeté tout ce qui suivait le message manquant.",
    "Faux : 1 et 2 sont déjà acquittés.",
    "Faux : ce serait le selective repeat (retransmission sélective)."
-  ]
+  ],
+  "fiche": "transport--03-fenetre-glissante"
  },
  {
   "id": "tra-14",
@@ -2355,7 +2451,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : TCP ne garantit aucun débit.",
    "Juste : le récepteur annonce sa place libre dans chaque segment qu'il envoie.",
    "Faux : c'est le congestion control (contrôle de congestion)."
-  ]
+  ],
+  "fiche": "transport--03-fenetre-glissante"
  },
  {
   "id": "tra-15",
@@ -2379,7 +2476,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est le résultat avec 20 ms, soit la moitié du RTT.",
    "Faux : 4 Mbit doivent être divisés par 8 pour obtenir des octets.",
    "Faux : c'est la limite de TCP sans l'option d'agrandissement de la fenêtre."
-  ]
+  ],
+  "fiche": "transport--03-fenetre-glissante"
  },
  {
   "id": "tra-16",
@@ -2403,7 +2501,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le serveur n'envoie pas d'ACK séparé, il le réunit avec son SYN.",
    "Faux : il n'y a encore rien à acquitter au départ.",
    "Juste : chaque côté annonce son numéro initial et acquitte celui de l'autre."
-  ]
+  ],
+  "fiche": "transport--04-etats-de-tcp"
  },
  {
   "id": "tra-17",
@@ -2427,7 +2526,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : les numéros partent du numéro initial, pas de zéro.",
    "Faux : c'est le numéro du dernier octet reçu, l'ACK donne le suivant.",
    "Juste : le SYN compte pour un numéro, les données vont donc de 1001 à 1500."
-  ]
+  ],
+  "fiche": "transport--08-tcp-en-resume"
  },
  {
   "id": "tra-18",
@@ -2451,7 +2551,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : on peut encore en recevoir de l'autre côté.",
    "Faux : c'est le rôle d'un ACK.",
    "Faux : l'autre côté peut continuer à envoyer."
-  ]
+  ],
+  "fiche": "transport--04-etats-de-tcp"
  },
  {
   "id": "tra-19",
@@ -2476,7 +2577,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : les données restent lisibles sans cet état.",
    "Faux : aucune mesure n'est faite dans cet état.",
    "Juste : ils pourraient être pris pour ceux d'une nouvelle connexion identique."
-  ]
+  ],
+  "fiche": "transport--04-etats-de-tcp"
  },
  {
   "id": "tra-20",
@@ -2500,7 +2602,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : leur FIN est bien arrivé.",
    "Juste : l'autre côté a envoyé son FIN, et TCP attend l'ordre de fermer.",
    "Faux : ce cas retient le serveur en LAST-ACK."
-  ]
+  ],
+  "fiche": "transport--04-etats-de-tcp"
  },
  {
   "id": "tra-21",
@@ -2524,7 +2627,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est le rôle du numéro de séquence.",
    "Juste : l'en-tête mesure de 20 à 60 octets.",
    "Faux : la fragmentation est gérée par IP."
-  ]
+  ],
+  "fiche": "transport--08-tcp-en-resume"
  },
  {
   "id": "tra-22",
@@ -2548,7 +2652,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : UDP n'offre ni l'un ni l'autre.",
    "Faux : les rôles sont inversés.",
    "Faux : les deux sont assurés par les machines d'extrémité."
-  ]
+  ],
+  "fiche": "transport--05-congestion"
  },
  {
   "id": "tra-23",
@@ -2572,7 +2677,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : la limite est la plus petite des deux fenêtres, 8, moins les 5 déjà en route.",
    "Faux : ce calcul oublie la congestion window.",
    "Faux : les deux fenêtres ne s'additionnent pas."
-  ]
+  ],
+  "fiche": "transport--05-congestion"
  },
  {
   "id": "tra-24",
@@ -2596,7 +2702,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : une copie est simplement ignorée.",
    "Faux : le routage n'est pas la cause ici.",
    "Juste : le réseau est plein, mais presque rien d'utile n'arrive."
-  ]
+  ],
+  "fiche": "transport--05-congestion"
  },
  {
   "id": "tra-25",
@@ -2620,7 +2727,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : une file ordinaire jette quand elle est pleine.",
    "Faux : une file simple respecte l'ordre d'arrivée.",
    "Faux : un routeur ne renvoie pas les paquets."
-  ]
+  ],
+  "fiche": "transport--05-congestion"
  },
  {
   "id": "tra-26",
@@ -2644,7 +2752,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : sans perte, elle grandit pendant cette phase.",
    "Juste : elle augmente d'un segment pour chaque segment acquitté.",
    "Faux : c'est la phase suivante, la congestion avoidance (évitement de congestion)."
-  ]
+  ],
+  "fiche": "transport--06-tahoe-et-reno"
  },
  {
   "id": "tra-27",
@@ -2668,7 +2777,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : le seuil prend la moitié, et le slow start (démarrage lent) recommence.",
    "Faux : le seuil doit passer sous la valeur qui a posé problème.",
    "Faux : les deux valeurs sont inversées, et 1 est trop bas pour le seuil."
-  ]
+  ],
+  "fiche": "transport--06-tahoe-et-reno"
  },
  {
   "id": "tra-28",
@@ -2692,7 +2802,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : les routeurs ne réservent rien.",
    "Faux : on le considère au contraire comme perdu, et on le renvoie.",
    "Faux : ce signal ne décrit pas la mémoire du récepteur."
-  ]
+  ],
+  "fiche": "transport--06-tahoe-et-reno"
  },
  {
   "id": "tra-29",
@@ -2719,7 +2830,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est l'inverse.",
    "Faux : c'est vrai après un timeout (délai expiré), pas ici.",
    "Juste : Reno traite une perte isolée avec plus de souplesse."
-  ]
+  ],
+  "fiche": "transport--06-tahoe-et-reno"
  },
  {
   "id": "tra-30",
@@ -2746,7 +2858,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : elle révèle que les files des routeurs se remplissent.",
    "Faux : Tahoe et Reno attendent les pertes, Vegas cherche à les éviter.",
    "Faux : elle sert au flow control (contrôle de flux), dans toutes les versions de TCP."
-  ]
+  ],
+  "fiche": "transport--07-vegas"
  },
  {
   "id": "tra-31",
@@ -2773,7 +2886,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : attendre la perte est le comportement de Reno.",
    "Faux : c'est la réaction à un petit écart.",
    "Juste : un grand écart signifie un RTT bien au-dessus du minimum."
-  ]
+  ],
+  "fiche": "transport--07-vegas"
  },
  {
   "id": "tra-32",
@@ -2798,7 +2912,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : TCP élimine les doublons.",
    "Juste : une lecture rend ce qui est disponible à cet instant.",
    "Juste : TCP transporte un flux d'octets et ne garde pas les limites des messages."
-  ]
+  ],
+  "fiche": "transport--08-tcp-en-resume"
  },
  {
   "id": "tra-33",
@@ -2823,7 +2938,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : les pertes ne viennent pas seulement des liens.",
    "Faux : il fonctionne aussi très bien sans perte.",
    "Faux : des paquets peuvent encore prendre des chemins différents."
-  ]
+  ],
+  "fiche": "transport--08-tcp-en-resume"
  },
  {
   "id": "ip-01",
@@ -2847,7 +2963,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le bloc privé s'arrête à 10.255.255.255.",
    "Faux : elle se trouve juste après la fin du bloc privé.",
    "Faux : le bloc privé est 192.168.0.0/16, les chiffres sont inversés ici."
-  ]
+  ],
+  "fiche": "ip--07-nat"
  },
  {
   "id": "ip-02",
@@ -2871,7 +2988,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : les blocs privés de la RFC 1918 suffisent pour cela.",
    "Faux : d'autres blocs sont réservés à cet usage, comme 192.0.2.0/24.",
    "Juste : ce bloc évite les conflits avec les adresses privées des abonnés."
-  ]
+  ],
+  "fiche": "ip--07-nat"
  },
  {
   "id": "ip-03",
@@ -2895,7 +3013,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : 64 − 56 = 8 bits, donc 2⁸ sous-réseaux.",
    "Faux : ce serait le cas avec un préfixe en /48.",
    "Faux : c'est le nombre de bits disponibles, pas le nombre de sous-réseaux."
-  ]
+  ],
+  "fiche": "ip--07-nat"
  },
  {
   "id": "ip-04",
@@ -2919,7 +3038,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : NAPT sert justement à partager une seule adresse.",
    "Juste : le port distingue les deux flux au retour.",
    "Faux : les deux flux coexistent sans difficulté."
-  ]
+  ],
+  "fiche": "ip--07-nat"
  },
  {
   "id": "ip-05",
@@ -2943,7 +3063,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : l'adresse source est celle du serveur et doit rester visible.",
    "Faux : le port public choisi à l'aller doit aussi être rétabli.",
    "Faux : ce sont ceux du serveur. Ils sont remplacés à l'aller seulement, quand la source est interne."
-  ]
+  ],
+  "fiche": "ip--07-nat"
  },
  {
   "id": "ip-06",
@@ -2968,7 +3089,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : en général, seuls les en-têtes sont traduits.",
    "Juste : la table des correspondances est perdue.",
    "Faux : le NAPT ne chiffre rien."
-  ]
+  ],
+  "fiche": "ip--07-nat"
  },
  {
   "id": "ip-07",
@@ -2992,7 +3114,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : il ne crée aucune correspondance dans le NAT.",
    "Juste : les deux machines ouvrent une connexion sortante vers lui.",
    "Faux : elle donne un nom, pas un accès."
-  ]
+  ],
+  "fiche": "ip--08-traverser-un-nat"
  },
  {
   "id": "ip-08",
@@ -3016,7 +3139,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : quand Lina écrit à Marc, son NAT utilise encore 40001. Marc écrit donc au bon port, et ses paquets peuvent arriver jusqu'à Lina.",
    "Faux : cette première réponse est celle du serveur STUN. Le port 40001 serait donc déjà fermé quand Marc l'utiliserait.",
    "Faux : le hasard ne change rien ici. Ce qui compte, c'est que le port reste le même ensuite, pour tous les destinataires."
-  ]
+  ],
+  "fiche": "ip--08-traverser-un-nat"
  },
  {
   "id": "ip-15",
@@ -3040,7 +3164,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : c'est sa raison d'être.",
    "Faux : c'est le congestion control (contrôle de congestion), assuré par le transport.",
    "Faux : TCP s'en charge, dans la machine de destination."
-  ]
+  ],
+  "fiche": "ip--01-role"
  },
  {
   "id": "ip-16",
@@ -3065,7 +3190,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le TTL borne le nombre de sauts.",
    "Faux : le payload (charge utile) n'est pas à lui.",
    "Juste : IP ne promet pas la livraison."
-  ]
+  ],
+  "fiche": "ip--01-role"
  },
  {
   "id": "ip-17",
@@ -3089,7 +3215,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : chaque groupe est en hexadécimal, de 0 à ffff.",
    "Juste : par exemple 2001:db8::1, où :: remplace des groupes de zéros.",
    "Faux : c'est la description d'une adresse IPv4."
-  ]
+  ],
+  "fiche": "ip--03-datagrammes-et-en-tete"
  },
  {
   "id": "ip-18",
@@ -3113,7 +3240,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : il compte des sauts et ne revient pas à l'émetteur.",
    "Faux : c'est le TTL du DNS, qui porte le même nom.",
    "Juste : chaque routeur le diminue de 1, et le paquet est jeté à 0."
-  ]
+  ],
+  "fiche": "ip--03-datagrammes-et-en-tete"
  },
  {
   "id": "ip-19",
@@ -3137,7 +3265,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : IP ne contrôle pas ce qu'il transporte.",
    "Juste : il est recalculé à chaque saut, car le TTL change.",
    "Faux : tous les champs de l'en-tête sont couverts."
-  ]
+  ],
+  "fiche": "ip--03-datagrammes-et-en-tete"
  },
  {
   "id": "ip-20",
@@ -3161,7 +3290,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce serait 192.168.2.0/24.",
    "Faux : 25 est un nombre de bits, pas un nombre d'adresses.",
    "Faux : c'est l'autre moitié, 192.168.2.0/25."
-  ]
+  ],
+  "fiche": "ip--04-prefixes"
  },
  {
   "id": "ip-21",
@@ -3185,7 +3315,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : elle est dans le bloc suivant, qui commence à 10.0.5.128.",
    "Juste : elle est dans le même bloc, de 10.0.5.64 à 10.0.5.127.",
    "Faux : le troisième nombre diffère, et il fait partie du préfixe."
-  ]
+  ],
+  "fiche": "ip--04-prefixes"
  },
  {
   "id": "ip-22",
@@ -3210,7 +3341,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : elle couvre seulement 192.168.1.0 à 192.168.1.255.",
    "Faux : elle correspond aussi, mais son préfixe est plus court.",
    "Juste : 0.0.0.0/1 couvre de 0.0.0.0 à 127.255.255.255, et elle est plus précise que la ligne 1."
-  ]
+  ],
+  "fiche": "ip--05-plus-long-prefixe"
  },
  {
   "id": "ip-23",
@@ -3235,7 +3367,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : il doit au contraire le recevoir.",
    "Faux : une route ne chiffre rien.",
    "Faux : elle ne concerne qu'une seule adresse."
-  ]
+  ],
+  "fiche": "ip--05-plus-long-prefixe"
  },
  {
   "id": "ip-24",
@@ -3259,7 +3392,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : la FIB est tirée de la RIB.",
    "Faux : les rôles sont inversés.",
    "Faux : une route manuelle entre aussi dans la RIB."
-  ]
+  ],
+  "fiche": "ip--01-role"
  },
  {
   "id": "ip-25",
@@ -3284,7 +3418,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : un routeur ordinaire ne garde pas d'état par échange.",
    "Faux : c'est le propre d'un circuit.",
    "Juste : une capacité inutilisée par l'un sert aux autres."
-  ]
+  ],
+  "fiche": "ip--03-datagrammes-et-en-tete"
  },
  {
   "id": "ip-26",
@@ -3308,7 +3443,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : la machine émettrice ne connaît pas ces routeurs. C'est l'opérateur qui prépare le chemin.",
    "Faux : MPLS évite cette recherche à chaque saut.",
    "Juste : c'est l'échange de labels."
-  ]
+  ],
+  "fiche": "ip--02-circuits-virtuels"
  },
  {
   "id": "ip-27",
@@ -3332,7 +3468,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : MPLS ne chiffre rien.",
    "Faux : il est remplacé à chaque saut, par principe.",
    "Faux : un label est un simple numéro."
-  ]
+  ],
+  "fiche": "ip--02-circuits-virtuels"
  },
  {
   "id": "ip-28",
@@ -3359,7 +3496,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : ils suivent le même chemin et reçoivent le même label (étiquette).",
    "Faux : une FEC décrit un trafic, pas un chemin de secours.",
    "Faux : c'est l'autre sens du sigle, en théorie des codes."
-  ]
+  ],
+  "fiche": "ip--02-circuits-virtuels"
  },
  {
   "id": "ip-29",
@@ -3383,7 +3521,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : chaque niveau délègue une partie de ses blocs.",
    "Faux : l'IANA est au sommet.",
    "Faux : c'est la logique des noms, pas des adresses."
-  ]
+  ],
+  "fiche": "ip--06-attribution-des-adresses"
  },
  {
   "id": "ip-30",
@@ -3407,7 +3546,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : il gère des noms, pas des adresses.",
    "Faux : elle a distribué ses derniers grands blocs en 2011.",
    "Juste : la réserve libre du registre européen est épuisée depuis 2019."
-  ]
+  ],
+  "fiche": "ip--06-attribution-des-adresses"
  },
  {
   "id": "ip-31",
@@ -3431,7 +3571,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : aucun mécanisme de ce type n'existe.",
    "Faux : il se fie à sa table, pas à l'activité récente.",
    "Juste : les lignes de la table sont créées par le trafic sortant."
-  ]
+  ],
+  "fiche": "ip--08-traverser-un-nat"
  },
  {
   "id": "ip-09",
@@ -3455,7 +3596,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : il faut ajouter le coût du lien vers y.",
    "Juste : 3 + 4 = 7, contre 1 + 7 = 8 par z.",
    "Faux : le lien vers z est moins cher, mais le total est plus élevé."
-  ]
+  ],
+  "fiche": "routage--02-vecteur-de-distances"
  },
  {
   "id": "ip-10",
@@ -3479,7 +3621,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est le cas d'un protocole link state (état de liens).",
    "Faux : il apprend aussi les destinations lointaines.",
    "Juste : la distance vient de l'annonce, et le next hop est le voisin qui l'a envoyée."
-  ]
+  ],
+  "fiche": "routage--02-vecteur-de-distances"
  },
  {
   "id": "ip-11",
@@ -3503,7 +3646,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : cette route passe par y lui-même, qui ne le sait pas.",
    "Faux : un distance vector ne décrit pas les liens.",
    "Faux : cette information est exacte et sans danger."
-  ]
+  ],
+  "fiche": "routage--03-comptage-a-l-infini"
  },
  {
   "id": "ip-12",
@@ -3527,7 +3671,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce découpage existe dans d'autres protocoles, comme les zones d'OSPF.",
    "Faux : c'est la limite de RIP, une autre parade.",
    "Faux : le choix dépend de l'origine de la route, pas d'un partage."
-  ]
+  ],
+  "fiche": "routage--03-comptage-a-l-infini"
  },
  {
   "id": "ip-13",
@@ -3551,7 +3696,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : chacun annonce la route à un voisin qui ne la lui a pas fournie.",
    "Faux : c'est justement le cas qu'il règle.",
    "Faux : une bonne nouvelle se propage sans boucle."
-  ]
+  ],
+  "fiche": "routage--03-comptage-a-l-infini"
  },
  {
   "id": "ip-14",
@@ -3576,7 +3722,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : RIP compte les sauts, quel que soit le débit.",
    "Faux : ce port est celui de BGP. RIP utilise UDP, sur le port 520.",
    "Juste : un léger décalage aléatoire évite leur synchronisation."
-  ]
+  ],
+  "fiche": "routage--02-vecteur-de-distances"
  },
  {
   "id": "rou-01",
@@ -3600,7 +3747,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : les paquets de données ne servent pas à explorer.",
    "Faux : les routeurs calculent eux-mêmes leurs routes.",
    "Faux : les routes ne dépendent pas des échanges."
-  ]
+  ],
+  "fiche": "routage--01-principe-et-histoire"
  },
  {
   "id": "rou-02",
@@ -3624,7 +3772,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est la base des protocoles distance vector (vecteur de distances).",
    "Faux : il sert à lisser un débit.",
    "Juste : chaque routeur l'applique à la carte complète du réseau."
-  ]
+  ],
+  "fiche": "routage--05-etat-de-liens"
  },
  {
   "id": "rou-03",
@@ -3648,7 +3797,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : le premier reste local, le second est transmis partout par flooding (inondation).",
    "Faux : aucun routeur central ne calcule la carte.",
    "Faux : envoyer sa table est le propre du distance vector (vecteur de distances)."
-  ]
+  ],
+  "fiche": "routage--05-etat-de-liens"
  },
  {
   "id": "rou-04",
@@ -3672,7 +3822,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce n'est pas la raison, et ce n'est pas le cas par défaut.",
    "Faux : il ne liste que les voisins entendus.",
    "Juste : relayé, il ferait passer un routeur lointain pour un voisin."
-  ]
+  ],
+  "fiche": "routage--05-etat-de-liens"
  },
  {
   "id": "rou-05",
@@ -3697,7 +3848,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : elles arrivent par des voisins différents.",
    "Faux : chaque routeur décrit ses liens dans son propre LSA.",
    "Faux : le flooding ne dépend pas des routes, qui restent à calculer."
-  ]
+  ],
+  "fiche": "routage--05-etat-de-liens"
  },
  {
   "id": "rou-06",
@@ -3721,7 +3873,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : il ne change pas pendant le flooding (inondation).",
    "Faux : le coût de chaque lien est donné à part.",
    "Faux : cela relève du transport."
-  ]
+  ],
+  "fiche": "routage--05-etat-de-liens"
  },
  {
   "id": "rou-07",
@@ -3746,7 +3899,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le lien direct existe, mais il est plus cher.",
    "Juste : A–D coûte 1 et D–B coûte 3.",
    "Faux : A–D–E–B coûte 1 + 4 + 2. Passer directement de D à B coûte moins cher."
-  ]
+  ],
+  "fiche": "routage--05-etat-de-liens"
  },
  {
   "id": "rou-08",
@@ -3771,7 +3925,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : les routeurs restants forment l'arbre C–A–B–E, sans boucle.",
    "Faux : la boucle B–D–E subsiste.",
    "Faux : la boucle A–C–D subsiste."
-  ]
+  ],
+  "fiche": "routage--06-comparer"
  },
  {
   "id": "rou-09",
@@ -3795,7 +3950,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est l'un des défauts du distance vector.",
    "Juste : en échange, la convergence est plus rapide.",
    "Faux : tous finissent avec la même carte."
-  ]
+  ],
+  "fiche": "routage--06-comparer"
  },
  {
   "id": "rou-10",
@@ -3819,7 +3975,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : les routeurs convergent d'eux-mêmes.",
    "Faux : Dijkstra évite les boucles si tous ont la même carte, mais les cartes diffèrent un instant.",
    "Faux : les routeurs continuent de relayer."
-  ]
+  ],
+  "fiche": "routage--05-etat-de-liens"
  },
  {
   "id": "rou-11",
@@ -3843,7 +4000,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : cette limite est celle de RIP.",
    "Juste : chaque annonce porte la liste des AS traversés.",
    "Faux : ce délai vient aussi de RIP."
-  ]
+  ],
+  "fiche": "routage--04-vecteur-de-chemins"
  },
  {
   "id": "rou-12",
@@ -3867,7 +4025,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : BGP ne mesure pas le délai.",
    "Faux : BGP compte des AS, et seulement après la politique.",
    "Juste : elle est examinée avant la longueur du chemin."
-  ]
+  ],
+  "fiche": "routage--04-vecteur-de-chemins"
  },
  {
   "id": "rou-13",
@@ -3891,7 +4050,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : les opérateurs de rang 1 font du peering entre eux.",
    "Juste : le transit est payé par le client.",
    "Faux : le peering peut lier des réseaux de toutes tailles."
-  ]
+  ],
+  "fiche": "routage--04-vecteur-de-chemins"
  },
  {
   "id": "rou-14",
@@ -3915,7 +4075,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : personne n'attribue ce statut.",
    "Faux : la taille de la clientèle n'entre pas dans la définition.",
    "Faux : sans peering, il ne pourrait pas tout atteindre."
-  ]
+  ],
+  "fiche": "routage--04-vecteur-de-chemins"
  },
  {
   "id": "rou-15",
@@ -3939,7 +4100,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le calcul deviendrait trop long.",
    "Juste : chaque routeur ne connaît en détail que sa zone.",
    "Faux : la convergence deviendrait trop lente."
-  ]
+  ],
+  "fiche": "routage--01-principe-et-histoire"
  },
  {
   "id": "rou-16",
@@ -3963,7 +4125,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : un routeur fait les deux, partout.",
    "Faux : les deux fonctions sont dans le routeur. Un switch (commutateur) ordinaire ne lit pas l'adresse IP.",
    "Juste : le premier lit la table, le second la prépare."
-  ]
+  ],
+  "fiche": "ip--01-role"
  },
  {
   "id": "rou-17",
@@ -3987,7 +4150,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est le passage à IPv6, bien plus récent.",
    "Faux : le link state demande au contraire plus de mémoire.",
    "Juste : la croissance du réseau aggravait les deux problèmes."
-  ]
+  ],
+  "fiche": "routage--01-principe-et-histoire"
  },
  {
   "id": "rou-18",
@@ -4011,7 +4175,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : chaque routeur refait son calcul à chaque annonce, jusqu'à ce que plus rien ne change.",
    "Faux : seul le nombre d'étapes peut changer.",
    "Faux : ils reçoivent aussi toutes les annonces."
-  ]
+  ],
+  "fiche": "routage--02-vecteur-de-distances"
  },
  {
   "id": "acc-01",
@@ -4035,7 +4200,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce serait le cas si deux stations se partageaient tout également.",
    "Faux : cette valeur correspond à une équité parfaite.",
    "Juste : F = x² / (4·x²) = 1/4, la valeur minimale pour 4 stations."
-  ]
+  ],
+  "fiche": "acces--03-partager-un-medium"
  },
  {
   "id": "acc-02",
@@ -4059,7 +4225,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : elle reste limitée à son slot.",
    "Faux : il faudrait recalculer la répartition en permanence.",
    "Faux : la plupart des slots resteraient vides."
-  ]
+  ],
+  "fiche": "acces--03-partager-un-medium"
  },
  {
   "id": "acc-03",
@@ -4083,7 +4250,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : l'acquittement n'entre pas dans ce calcul.",
    "Faux : ALOHA ne réémet qu'après un échec.",
    "Faux : cette contrainte concerne la détection de collision de CSMA/CD."
-  ]
+  ],
+  "fiche": "acces--04-aloha"
  },
  {
   "id": "acc-04",
@@ -4107,7 +4275,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce serait 2/e, un doublement appliqué à la mauvaise variante.",
    "Faux : aucune des deux variantes n'atteint cette valeur dans ce modèle.",
    "Faux : c'est 1/(2e), le maximum de pure ALOHA (ALOHA pur)."
-  ]
+  ],
+  "fiche": "acces--04-aloha"
  },
  {
   "id": "acc-05",
@@ -4131,7 +4300,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce maximum est celui de slotted ALOHA (ALOHA discrétisé).",
    "Juste : le maximum est atteint à G = 0,5.",
    "Faux : la courbe redescend au lieu de former un plateau."
-  ]
+  ],
+  "fiche": "acces--04-aloha"
  },
  {
   "id": "acc-06",
@@ -4155,7 +4325,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : les stations seraient trop prudentes et laisseraient trop de slots vides.",
    "Faux : c'est la limite de l'utilisation, pas la probabilité à choisir.",
    "Juste : en moyenne, une seule station émet par slot."
-  ]
+  ],
+  "fiche": "acces--04-aloha"
  },
  {
   "id": "acc-07",
@@ -4179,7 +4350,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est le débit maximal de pure ALOHA (ALOHA pur).",
    "Faux : c'est la part des slots en collision.",
    "Juste : e^(−1), autant que de slots réussis."
-  ]
+  ],
+  "fiche": "acces--04-aloha"
  },
  {
   "id": "acc-08",
@@ -4203,7 +4375,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : la taille n'est pas modifiée par ce mécanisme.",
    "Faux : aucun ordre n'est imposé, le tirage reste aléatoire.",
    "Faux : aucun lien avec la puissance."
-  ]
+  ],
+  "fiche": "acces--05-stabilisation"
  },
  {
   "id": "acc-09",
@@ -4227,7 +4400,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : cette station (cachée) pose un problème de portée radio, pas de backoff (recul).",
    "Faux : c'est ce que subissent les stations perdantes, pas la domination de l'autre.",
    "Faux : cette station (exposée) pose un problème de portée radio : elle se tait alors qu'elle ne gênerait personne."
-  ]
+  ],
+  "fiche": "acces--05-stabilisation"
  },
  {
   "id": "acc-10",
@@ -4251,7 +4425,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est la variante 1-persistante.",
    "Faux : c'est la variante p-persistante, avec des slots (tranches de temps).",
    "Juste : elle évite ainsi de partir en même temps que les autres."
-  ]
+  ],
+  "fiche": "acces--06-csma"
  },
  {
   "id": "acc-11",
@@ -4276,7 +4451,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est l'inverse, elles écoutent juste avant d'émettre.",
    "Juste : elles peuvent démarrer ensemble.",
    "Faux : une collision vient de deux signaux simultanés, quelles que soient les adresses."
-  ]
+  ],
+  "fiche": "acces--06-csma"
  },
  {
   "id": "acc-12",
@@ -4300,7 +4476,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce maximum est atteint à partir de la 10e collision.",
    "Faux : le nombre de valeurs n'est pas égal au nombre de collisions.",
    "Juste : de 0 à 2³ − 1 = 7."
-  ]
+  ],
+  "fiche": "acces--07-ethernet"
  },
  {
   "id": "acc-13",
@@ -4324,7 +4501,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : la détection ne dépend pas de ce minimum.",
    "Faux : l'adresse se trouve dans les premiers octets.",
    "Juste : la durée de la trame doit couvrir l'aller-retour."
-  ]
+  ],
+  "fiche": "acces--07-ethernet"
  },
  {
   "id": "acc-14",
@@ -4348,7 +4526,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : il synchronise l'horloge et ne règle pas l'accès au canal.",
    "Faux : A et C ne peuvent pas détecter une collision qui a lieu chez B.",
    "Juste : C entend le CTS de B et se tait pendant la durée annoncée."
-  ]
+  ],
+  "fiche": "acces--08-wifi"
  },
  {
   "id": "acc-15",
@@ -4372,7 +4551,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : elle provoquerait une collision certaine.",
    "Juste : la station conserve ainsi l'avantage de l'attente déjà faite.",
    "Faux : plusieurs stations arriveraient à zéro pendant la trame et partiraient ensemble."
-  ]
+  ],
+  "fiche": "acces--08-wifi"
  },
  {
   "id": "acc-16",
@@ -4396,7 +4576,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : cette fenêtre dépend de leurs propres échecs.",
    "Faux : au contraire, on veut qu'elles se taisent.",
    "Juste : l'intervalle plus court donne la priorité à l'acquittement."
-  ]
+  ],
+  "fiche": "acces--08-wifi"
  },
  {
   "id": "acc-17",
@@ -4420,7 +4601,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : elle devrait attendre le jeton pour rien.",
    "Faux : chaque changement perturbe l'anneau.",
    "Juste : chaque station est sûre de recevoir le jeton."
-  ]
+  ],
+  "fiche": "acces--09-anneau-a-jeton"
  },
  {
   "id": "acc-18",
@@ -4445,7 +4627,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : elle ne connaît que le lien, et Ethernet ne garantit même pas cette étape.",
    "Juste : au-delà, la couche réseau prend le relais.",
    "Faux : c'est le rôle de la couche réseau."
-  ]
+  ],
+  "fiche": "acces--01-situer-la-couche-liaison"
  },
  {
   "id": "acc-19",
@@ -4469,7 +4652,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : cette limite dépend du support physique.",
    "Faux : la MTU ne concerne que la taille des données.",
    "Faux : la taille minimale d'une trame est une autre règle. Sur Ethernet, elle vaut 64 octets."
-  ]
+  ],
+  "fiche": "acces--02-trames-mtu-erreurs"
  },
  {
   "id": "acc-20",
@@ -4493,7 +4677,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : un switch ne renvoie pas d'erreur à l'émetteur.",
    "Juste : c'est le flooding (inondation), la destination la recevra si elle est là.",
    "Faux : il n'attend pas pour relayer."
-  ]
+  ],
+  "fiche": "acces--01-situer-la-couche-liaison"
  },
  {
   "id": "acc-21",
@@ -4517,7 +4702,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : un chemin peut traverser plusieurs liens.",
    "Faux : un lien peut réunir beaucoup de machines, avec ou sans fil.",
    "Juste : un paquet y circule sans que son TTL diminue."
-  ]
+  ],
+  "fiche": "acces--01-situer-la-couche-liaison"
  },
  {
   "id": "acc-22",
@@ -4544,7 +4730,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est la structure d'une adresse IP.",
    "Faux : son début peut indiquer le fabricant, mais l'adresse entière désigne une interface.",
    "Faux : chaque interface a au contraire la sienne."
-  ]
+  ],
+  "fiche": "acces--01-situer-la-couche-liaison"
  },
  {
   "id": "acc-23",
@@ -4571,7 +4758,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : une couche supérieure, comme TCP, retransmettra si besoin.",
    "Faux : une trame corrompue n'est pas remise à IP.",
    "Faux : ce code sert à détecter, pas à corriger."
-  ]
+  ],
+  "fiche": "acces--02-trames-mtu-erreurs"
  },
  {
   "id": "acc-24",
@@ -4595,7 +4783,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : une distance de 3 permet déjà de corriger 1 bit.",
    "Faux : ces valeurs dépassent la distance du code.",
    "Juste : on détecte d − 1 erreurs, ou bien on en corrige (d − 1) / 2, arrondi en dessous."
-  ]
+  ],
+  "fiche": "acces--02-trames-mtu-erreurs"
  },
  {
   "id": "acc-25",
@@ -4619,7 +4808,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : attendre une nouvelle copie coûterait trop de temps.",
    "Faux : la redondance ajoutée à chaque trame serait gaspillée.",
    "Faux : pour corriger, il faut d'abord détecter."
-  ]
+  ],
+  "fiche": "acces--02-trames-mtu-erreurs"
  },
  {
   "id": "acc-26",
@@ -4643,7 +4833,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le récepteur ne pourrait pas le retrouver.",
    "Faux : toutes les données doivent pouvoir être envoyées.",
    "Faux : l'octet resterait à transmettre."
-  ]
+  ],
+  "fiche": "acces--02-trames-mtu-erreurs"
  },
  {
   "id": "acc-27",
@@ -4667,7 +4858,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : les fragments peuvent prendre des chemins différents.",
    "Faux : un switch (commutateur) ne traite pas les paquets IP.",
    "Faux : rien n'oblige tous les fragments à passer par lui."
-  ]
+  ],
+  "fiche": "acces--02-trames-mtu-erreurs"
  },
  {
   "id": "acc-28",
@@ -4691,7 +4883,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : en IPv6, seule la source peut fragmenter.",
    "Faux : IPv6 ne prévoit pas cette opération.",
    "Juste : la source réduit alors la taille de ses paquets."
-  ]
+  ],
+  "fiche": "acces--02-trames-mtu-erreurs"
  },
  {
   "id": "acc-29",
@@ -4715,7 +4908,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : il détecte les collisions, il ne les empêche pas.",
    "Faux : deux stations peuvent choisir le même slot (tranche de temps).",
    "Faux : deux stations peuvent démarrer ensemble quand le canal se libère."
-  ]
+  ],
+  "fiche": "acces--03-partager-un-medium"
  },
  {
   "id": "atk-01",
@@ -4739,7 +4933,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le client ne peut pas choisir avant d'avoir reçu une offre.",
    "Juste : le client cherche, le serveur propose, le client choisit, le serveur confirme.",
    "Faux : le serveur ne propose rien sans avoir été sollicité."
-  ]
+  ],
+  "fiche": "securite--01-configuration-du-reseau"
  },
  {
   "id": "atk-02",
@@ -4764,7 +4959,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : DHCP ne modifie pas cette liste.",
    "Faux : DHCP configure IP, pas l'adresse de la carte.",
    "Juste : tout le trafic vers l'extérieur passe alors par lui."
-  ]
+  ],
+  "fiche": "securite--01-configuration-du-reseau"
  },
  {
   "id": "atk-03",
@@ -4791,7 +4987,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : un nouvel arrivant peut toujours être trompé.",
    "Faux : l'attaque a lieu avant, au moment de la configuration.",
    "Faux : cela casserait DHCP et d'autres services légitimes."
-  ]
+  ],
+  "fiche": "securite--01-configuration-du-reseau"
  },
  {
   "id": "atk-04",
@@ -4815,7 +5012,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce site peut tromper un visiteur distrait, mais il ne voit pas passer le trafic du vrai serveur.",
    "Faux : une adresse proche ne montre pas le trafic.",
    "Faux : il doit deviner ce qu'il ne voit pas."
-  ]
+  ],
+  "fiche": "securite--02-attaques-sur-tcp"
  },
  {
   "id": "atk-05",
@@ -4839,7 +5037,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est le rôle du FIN.",
    "Faux : TCP le fait avec ses ACK et ses délais.",
    "Juste : par exemple après le redémarrage d'une machine."
-  ]
+  ],
+  "fiche": "securite--02-attaques-sur-tcp"
  },
  {
   "id": "atk-06",
@@ -4863,7 +5062,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : il les lit facilement s'il est sur le chemin.",
    "Faux : le RST est traité par TCP, sous le chiffrement.",
    "Faux : elle n'intervient pas dans l'acceptation d'un RST."
-  ]
+  ],
+  "fiche": "securite--02-attaques-sur-tcp"
  },
  {
   "id": "atk-07",
@@ -4887,7 +5087,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le navigateur affiche un avertissement.",
    "Juste : TLS protège les données transportées, pas l'en-tête TCP, où se trouve le flag (drapeau) RST.",
    "Faux : une donnée altérée est détectée et rejetée."
-  ]
+  ],
+  "fiche": "securite--02-attaques-sur-tcp"
  },
  {
   "id": "atk-08",
@@ -4911,7 +5112,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : la situation ressemble à une retransmission ordinaire.",
    "Juste : ses numéros de séquence sont déjà considérés comme reçus.",
    "Faux : un même numéro de séquence n'est livré qu'une fois."
-  ]
+  ],
+  "fiche": "securite--02-attaques-sur-tcp"
  },
  {
   "id": "atk-09",
@@ -4938,7 +5140,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est l'ARP spoofing (empoisonnement).",
    "Faux : la configuration n'est pas effacée par cette attaque.",
    "Faux : c'est une autre attaque, avec de fausses demandes de bail."
-  ]
+  ],
+  "fiche": "securite--03-proteger-le-lien-local"
  },
  {
   "id": "atk-10",
@@ -4962,7 +5165,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : elles expirent, mais l'attaquant les renouvelle.",
    "Faux : ARP ne transporte aucun secret.",
    "Juste : l'attaquant associe sa propre adresse MAC à l'adresse IP du routeur."
-  ]
+  ],
+  "fiche": "securite--03-proteger-le-lien-local"
  },
  {
   "id": "atk-11",
@@ -4986,7 +5190,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est une limitation de débit.",
    "Juste : un serveur central vérifie l'identité.",
    "Faux : c'est le filtrage par adresse, facile à contourner."
-  ]
+  ],
+  "fiche": "securite--03-proteger-le-lien-local"
  },
  {
   "id": "atk-12",
@@ -5010,7 +5215,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : un broadcast (diffusion) reste dans son VLAN.",
    "Faux : c'est possible si un routeur l'autorise.",
    "Faux : le switch isole justement les VLAN."
-  ]
+  ],
+  "fiche": "securite--04-vlan"
  },
  {
   "id": "atk-13",
@@ -5034,7 +5240,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : dans ce tag (étiquette), le numéro occupe 12 bits.",
    "Faux : le tag évite justement cela.",
    "Faux : une adresse MAC désigne une carte réseau. Elle ne contient aucun numéro de VLAN."
-  ]
+  ],
+  "fiche": "securite--04-vlan"
  },
  {
   "id": "atk-14",
@@ -5061,7 +5268,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le chiffrement n'était pas en cause.",
    "Juste : il renvoyait alors aussi le contenu voisin de sa mémoire.",
    "Faux : les certificats n'étaient pas en cause."
-  ]
+  ],
+  "fiche": "securite--05-anatomie-d-une-attaque"
  },
  {
   "id": "atk-15",
@@ -5085,7 +5293,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : les mises à jour se font machine par machine.",
    "Faux : elles ont le même logiciel, mais fonctionnent chacune de leur côté.",
    "Faux : c'est un risque commercial, pas une faille."
-  ]
+  ],
+  "fiche": "securite--05-anatomie-d-une-attaque"
  },
  {
   "id": "atk-16",
@@ -5109,7 +5318,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : une coupure ne révèle pas la clé.",
    "Juste : son trafic devient alors exploitable.",
    "Faux : le certificat ne dépend pas des coupures."
-  ]
+  ],
+  "fiche": "securite--05-anatomie-d-une-attaque"
  },
  {
   "id": "atk-17",
@@ -5133,7 +5343,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : une copie peut être identique à l'original.",
    "Faux : il peut installer un résolveur ou une autorité malveillants.",
    "Juste : une erreur du VPN peut signaler une attaque."
-  ]
+  ],
+  "fiche": "securite--05-anatomie-d-une-attaque"
  },
  {
   "id": "atk-18",
@@ -5160,7 +5371,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : une DMZ héberge des services actifs.",
    "Faux : ils sont au contraire protégés et surveillés.",
    "Faux : ils restent à l'intérieur, hors d'atteinte directe."
-  ]
+  ],
+  "fiche": "securite--06-pare-feu-et-dmz"
  },
  {
   "id": "atk-19",
@@ -5187,7 +5399,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : aucune connexion ne part de la DMZ vers l'intérieur.",
    "Faux : s'il est compromis, il atteint directement cette base.",
    "Faux : cela ouvre une porte dans le mauvais sens."
-  ]
+  ],
+  "fiche": "securite--06-pare-feu-et-dmz"
  },
  {
   "id": "atk-20",
@@ -5214,7 +5427,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est une fonction de capture.",
    "Faux : c'est la fonction d'un NAT.",
    "Faux : c'est une fonction de filtrage applicatif."
-  ]
+  ],
+  "fiche": "securite--06-pare-feu-et-dmz"
  },
  {
   "id": "atk-21",
@@ -5238,7 +5452,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le but est justement d'utiliser Internet.",
    "Faux : la destination d'origine serait perdue.",
    "Juste : le contenu est en général chiffré avant l'envoi."
-  ]
+  ],
+  "fiche": "securite--07-vpn"
  },
  {
   "id": "atk-22",
@@ -5262,7 +5477,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : il ne dépend pas des adresses.",
    "Juste : les clés sont négociées au début, puis renouvelées.",
    "Faux : il repose au contraire sur une clé partagée."
-  ]
+  ],
+  "fiche": "securite--07-vpn"
  },
  {
   "id": "atk-23",
@@ -5286,7 +5502,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : chacun peut utiliser l'une ou l'autre.",
    "Faux : les rôles sont inversés.",
    "Faux : le chiffrement est fait par le programme VPN."
-  ]
+  ],
+  "fiche": "securite--07-vpn"
  },
  {
   "id": "atk-24",
@@ -5310,7 +5527,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est un ancien protocole, conçu pour IPv4.",
    "Juste : un attaquant peut retrouver les secrets et entrer sur le réseau.",
    "Faux : il était au contraire très utilisé pour cela."
-  ]
+  ],
+  "fiche": "securite--07-vpn"
  },
  {
   "id": "atk-25",
@@ -5334,7 +5552,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : le VPN protège le transport, pas la machine.",
    "Faux : les autres machines ne dépendent pas de lui.",
    "Faux : le tunnel est chiffré, même sur un Wi-Fi public."
-  ]
+  ],
+  "fiche": "securite--07-vpn"
  },
  {
   "id": "acr-01",
@@ -5359,6 +5578,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : en cryptographie, le même sigle signifie Message Authentication Code, un autre sens.",
    "Faux : ce sigle ne désigne pas un type de canal."
   ],
+  "fiche": "acces--01-situer-la-couche-liaison",
+  "fiche_terme": "MAC",
   "no_expand": [
    "MAC"
   ]
@@ -5386,6 +5607,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le partage du canal en parts fixes est une autre famille de méthodes.",
    "Faux : attendre que le canal soit libre fait déjà partie de CSMA."
   ],
+  "fiche": "acces--06-csma",
+  "fiche_terme": "CSMA/CD",
   "no_expand": [
    "CSMA/CD"
   ]
@@ -5413,6 +5636,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : on cherche à éviter les collisions, faute de pouvoir les détecter.",
    "Faux : l'acquittement confirme une trame reçue, pas une collision."
   ],
+  "fiche": "acces--08-wifi",
+  "fiche_terme": "CSMA/CA",
   "no_expand": [
    "CSMA/CA"
   ]
@@ -5440,6 +5665,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : chaque station reçoit des slots (tranches de temps).",
    "Faux : il n'est pas question de retard, mais de découpage."
   ],
+  "fiche": "acces--03-partager-un-medium",
+  "fiche_terme": "TDMA",
   "no_expand": [
    "TDMA"
   ]
@@ -5467,6 +5694,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : aucune vérification d'identité n'est en jeu.",
    "Faux : la station ne tient pas une liste de ses voisines."
   ],
+  "fiche": "acces--08-wifi",
+  "fiche_terme": "NAV",
   "no_expand": [
    "NAV"
   ]
@@ -5499,7 +5728,9 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est un compteur de réservation, pas un silence.",
    "Faux : c'est la fenêtre dans laquelle on tire le backoff (recul), une attente aléatoire.",
    "Juste : il est réservé aux réponses prioritaires."
-  ]
+  ],
+  "fiche": "acces--08-wifi",
+  "fiche_terme": "SIFS"
  },
  {
   "id": "acr-07",
@@ -5524,6 +5755,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : il ne s'agit pas de synchronisation.",
    "Faux : aucune répétition n'est demandée."
   ],
+  "fiche": "acces--08-wifi",
+  "fiche_terme": "RTS/CTS",
   "no_expand": [
    "CTS",
    "RTS",
@@ -5553,6 +5786,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : un anneau double à jeton sur fibre optique.",
    "Faux : ce n'est pas un format d'échange."
   ],
+  "fiche": "acces--09-anneau-a-jeton",
+  "fiche_terme": "FDDI",
   "no_expand": [
    "FDDI"
   ]
@@ -5580,6 +5815,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le modèle ne décrit pas des services en ligne.",
    "Faux : l'expression décrit l'idée, mais ce n'est pas le nom."
   ],
+  "fiche": "couches--01-modele-en-couches",
+  "fiche_terme": "OSI",
   "no_expand": [
    "OSI"
   ]
@@ -5607,6 +5844,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : chaque message est un datagramme indépendant.",
    "Faux : il n'unifie pas d'autres protocoles."
   ],
+  "fiche": "transport--01-role",
+  "fiche_terme": "UDP",
   "no_expand": [
    "UDP"
   ]
@@ -5634,6 +5873,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : il établit une connexion, mais ce n'est pas son nom.",
    "Juste : il contrôle la transmission end-to-end (de bout en bout)."
   ],
+  "fiche": "transport--01-role",
+  "fiche_terme": "TCP",
   "no_expand": [
    "TCP"
   ]
@@ -5666,7 +5907,9 @@ window.QUIZ_QUESTIONS = [
    "Juste : il envoie la question en broadcast (diffusion) sur le réseau local, et la machine concernée répond.",
    "Faux : il associe des noms à des valeurs.",
    "Faux : il transporte des messages d'erreur et de diagnostic."
-  ]
+  ],
+  "fiche": "securite--03-proteger-le-lien-local",
+  "fiche_terme": "ARP"
  },
  {
   "id": "acr-13",
@@ -5691,6 +5934,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : les adresses internes sont privées, mais ce n'est pas le sens de la lettre.",
    "Faux : le protocole de transport n'est pas modifié."
   ],
+  "fiche": "ip--07-nat",
+  "fiche_terme": "NAPT",
   "no_expand": [
    "NAPT"
   ]
@@ -5718,6 +5963,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce n'est pas un réseau commun de passerelles.",
    "Faux : au contraire, l'équipement est chez l'opérateur."
   ],
+  "fiche": "ip--07-nat",
+  "fiche_terme": "CGN",
   "no_expand": [
    "CGN"
   ]
@@ -5744,7 +5991,9 @@ window.QUIZ_QUESTIONS = [
    "Faux : c'est le NAT lui-même qui traduit.",
    "Juste : ce sont ceux que le NAT a choisis.",
    "Faux : c'est le rôle de TURN, un serveur de secours quand aucun chemin direct ne marche."
-  ]
+  ],
+  "fiche": "ip--08-traverser-un-nat",
+  "fiche_terme": "STUN"
  },
  {
   "id": "acr-16",
@@ -5769,6 +6018,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : aucune compression n'est en jeu.",
    "Juste : un routage sans les anciennes classes A, B et C."
   ],
+  "fiche": "ip--04-prefixes",
+  "fiche_terme": "CIDR",
   "no_expand": [
    "CIDR"
   ]
@@ -5796,6 +6047,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : les routeurs échangent leurs informations de routage.",
    "Faux : il ne fiabilise pas les échanges."
   ],
+  "fiche": "routage--02-vecteur-de-distances",
+  "fiche_terme": "RIP",
   "no_expand": [
    "RIP"
   ]
@@ -5823,6 +6076,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce n'est pas une règle de nommage des données.",
    "Faux : ce service attribuerait plutôt des adresses."
   ],
+  "fiche": "dns--01-espace-de-noms",
+  "fiche_terme": "DNS",
   "no_expand": [
    "DNS"
   ]
@@ -5850,6 +6105,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : l'ordre d'interrogation n'est pas en jeu.",
    "Faux : c'est un nom, pas une requête."
   ],
+  "fiche": "dns--01-espace-de-noms",
+  "fiche_terme": "FQDN",
   "no_expand": [
    "FQDN"
   ]
@@ -5877,6 +6134,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : aucune certification n'est en jeu.",
    "Faux : .com est un domaine générique."
   ],
+  "fiche": "dns--01-espace-de-noms",
+  "fiche_terme": "ccTLD",
   "no_expand": [
    "TLD",
    "ccTLD",
@@ -5906,6 +6165,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce sens existe en génie logiciel, pas dans le DNS.",
    "Faux : il décrit une zone, pas une adresse."
   ],
+  "fiche": "dns--02-enregistrements",
+  "fiche_terme": "SOA",
   "no_expand": [
    "SOA"
   ]
@@ -5938,7 +6199,9 @@ window.QUIZ_QUESTIONS = [
    "Faux : il indique les serveurs de courrier d'un domaine.",
    "Faux : il indique les serveurs de noms d'une zone.",
    "Faux : il associe un nom à un autre nom."
-  ]
+  ],
+  "fiche": "dns--04-inverse-et-attaques",
+  "fiche_terme": "PTR"
  },
  {
   "id": "acr-23",
@@ -5963,6 +6226,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : un cadre pour déclarer les expéditeurs autorisés.",
    "Faux : au contraire, la redirection de messages le met souvent en échec."
   ],
+  "fiche": "dns--02-enregistrements",
+  "fiche_terme": "SPF",
   "no_expand": [
    "SPF"
   ]
@@ -5990,6 +6255,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce n'est pas une taille.",
    "Faux : aucun lien avec la sécurité."
   ],
+  "fiche": "dns--03-resolution-et-cache",
+  "fiche_terme": "TTL",
   "no_expand": [
    "TTL"
   ]
@@ -6022,7 +6289,9 @@ window.QUIZ_QUESTIONS = [
    "Faux : il contient une signature.",
    "Faux : il prouve l'absence d'un nom ou d'un type.",
    "Faux : il décrit la zone elle-même."
-  ]
+  ],
+  "fiche": "dnssec--02-chaine-de-confiance",
+  "fiche_terme": "DS"
  },
  {
   "id": "acr-26",
@@ -6047,6 +6316,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : une clé connue d'avance est une ancre de confiance.",
    "Faux : aucun lien avec le système d'exploitation."
   ],
+  "fiche": "dnssec--02-chaine-de-confiance",
+  "fiche_terme": "KSK",
   "no_expand": [
    "KSK"
   ]
@@ -6074,6 +6345,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : les requêtes ne sont pas signées par DNSSEC.",
    "Faux : un résolveur ne signe rien, il vérifie."
   ],
+  "fiche": "dnssec--02-chaine-de-confiance",
+  "fiche_terme": "RRSIG",
   "no_expand": [
    "RRSIG"
   ]
@@ -6105,7 +6378,9 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce sigle appartient au Wi-Fi, pas au DNS.",
    "Juste : il signale que le client sait recevoir les données DNSSEC.",
    "Faux : il demande au résolveur de ne pas bloquer une donnée non valide."
-  ]
+  ],
+  "fiche": "dnssec--04-exploitation-et-pannes",
+  "fiche_terme": "DO"
  },
  {
   "id": "acr-29",
@@ -6135,7 +6410,9 @@ window.QUIZ_QUESTIONS = [
    "Faux : elle rédige les normes techniques d'Internet, sans gérer la racine.",
    "Faux : elle coordonne les télécommunications internationales, dont les fréquences.",
    "Juste : elle coordonne les noms et les numéros uniques d'Internet."
-  ]
+  ],
+  "fiche": "dns--01-espace-de-noms",
+  "fiche_terme": "ICANN"
  },
  {
   "id": "acr-30",
@@ -6160,6 +6437,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce n'est pas un renvoi vers un autre domaine.",
    "Faux : un nom expiré peut conduire à ce code, mais ce n'est pas son sens."
   ],
+  "fiche": "dns--07-codes-de-reponse",
+  "fiche_terme": "NXDOMAIN",
   "no_expand": [
    "NXDOMAIN",
    "SERVFAIL"
@@ -6188,6 +6467,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ce n'est pas une unité de la couche transport.",
    "Juste : la plus grande taille de paquet transportable dans une trame."
   ],
+  "fiche": "acces--02-trames-mtu-erreurs",
+  "fiche_terme": "MTU",
   "no_expand": [
    "MTU"
   ]
@@ -6215,6 +6496,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ces expressions n'existent pas en TCP.",
    "Faux : ces notions ne concernent pas le routage."
   ],
+  "fiche": "transport--02-bit-alterne",
+  "fiche_terme": "RTO",
   "no_expand": [
    "RTO",
    "RTT"
@@ -6246,7 +6529,9 @@ window.QUIZ_QUESTIONS = [
    "Faux : une connexion TCP ne porte qu'un flux par sens.",
    "Juste : la durée maximale de survie d'un segment dans le réseau.",
    "Faux : la taille maximale d'un segment se dit autrement, avec le sigle MSS."
-  ]
+  ],
+  "fiche": "transport--04-etats-de-tcp",
+  "fiche_terme": "MSL"
  },
  {
   "id": "acr-34",
@@ -6271,6 +6556,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : OSPF ne vient pas du modèle OSI.",
    "Faux : une annonce contient des coûts, pas une vitesse moyenne."
   ],
+  "fiche": "routage--05-etat-de-liens",
+  "fiche_terme": "OSPF",
   "no_expand": [
    "LSA",
    "OSPF"
@@ -6299,6 +6586,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : BGP sert aux frontières entre réseaux.",
    "Faux : la politique compte dans BGP, mais ce n'est pas son nom."
   ],
+  "fiche": "routage--04-vecteur-de-chemins",
+  "fiche_terme": "BGP",
   "no_expand": [
    "AS",
    "BGP"
@@ -6327,6 +6616,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le B désigne une base d'informations.",
    "Faux : ces sigles ne désignent pas des adresses."
   ],
+  "fiche": "ip--01-role",
+  "fiche_terme": "RIB",
   "no_expand": [
    "FIB",
    "RIB"
@@ -6355,6 +6646,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : répartir la charge est un usage possible, pas le nom.",
    "Faux : ce n'est pas un protocole link state (état de liens)."
   ],
+  "fiche": "ip--02-circuits-virtuels",
+  "fiche_terme": "MPLS",
   "no_expand": [
    "LER",
    "LSR",
@@ -6384,6 +6677,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : il configure les machines, il ne les connecte pas entre elles.",
    "Juste : il donne à une machine son adresse et ses réglages."
   ],
+  "fiche": "securite--01-configuration-du-reseau",
+  "fiche_terme": "DHCP",
   "no_expand": [
    "DHCP"
   ]
@@ -6414,7 +6709,9 @@ window.QUIZ_QUESTIONS = [
    "Faux : la surveillance y est utile, mais ce n'est pas son nom.",
    "Faux : elle ne sert pas à l'administration.",
    "Faux : ce sigle n'a pas de lien avec le DNS."
-  ]
+  ],
+  "fiche": "securite--06-pare-feu-et-dmz",
+  "fiche_terme": "DMZ"
  },
  {
   "id": "acr-40",
@@ -6439,6 +6736,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : ces sigles ne désignent pas des identifiants.",
    "Faux : le P signifie privé, et non public."
   ],
+  "fiche": "securite--07-vpn",
+  "fiche_terme": "VPN",
   "no_expand": [
    "VLAN",
    "VPN"
@@ -6467,6 +6766,8 @@ window.QUIZ_QUESTIONS = [
    "Faux : le I désigne Internet dans les deux cas.",
    "Faux : ces expressions n'existent pas."
   ],
+  "fiche": "securite--07-vpn",
+  "fiche_terme": "IPsec",
   "no_expand": [
    "IKE",
    "IPsec"
@@ -6495,6 +6796,8 @@ window.QUIZ_QUESTIONS = [
    "Juste : ceux qui écrivent les standards, et le groupe qui les approuve.",
    "Faux : le I désigne Internet, pas international."
   ],
+  "fiche": "couches--04-sablier-et-bout-en-bout",
+  "fiche_terme": "IETF",
   "no_expand": [
    "IESG",
    "IETF"

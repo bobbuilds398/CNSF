@@ -21,7 +21,8 @@
       "Faux : il s'agit de la pile elle-même, qui met en œuvre plusieurs protocoles.",
       "Faux : cette interaction verticale est l'interface de service, pas le protocole.",
       "Faux : ce n'est qu'un aspect de la couche la plus basse."
-    ]
+    ],
+    "fiche": "couches--01-modele-en-couches"
   },
   {
     "id": "cou-02",
@@ -45,7 +46,8 @@
       "Faux : leurs règles pour partager le canal sont différentes. De toute façon, le navigateur ne les voit pas.",
       "Faux : elle ne manipule pas de trames et ignore le type de lien.",
       "Juste : l'indépendance des couches repose sur la stabilité du service."
-    ]
+    ],
+    "fiche": "couches--01-modele-en-couches"
   },
   {
     "id": "cou-03",
@@ -69,7 +71,8 @@
       "Faux : IP traite chaque paquet séparément, sans réservation.",
       "Faux : c'est le rôle de la couche liaison.",
       "Juste : c'est le service best effort (au mieux)."
-    ]
+    ],
+    "fiche": "couches--01-modele-en-couches"
   },
   {
     "id": "cou-04",
@@ -94,7 +97,8 @@
       "Faux : UDP utilise aussi des ports.",
       "Faux : c'est la couche réseau qui s'en charge.",
       "Juste : l'absence d'acquittement déclenche une nouvelle émission."
-    ]
+    ],
+    "fiche": "transport--01-role"
   },
   {
     "id": "cou-05",
@@ -118,7 +122,8 @@
       "Faux : c'est le cas d'un switch (commutateur), qui ne lit pas les adresses IP.",
       "Faux : seules les extrémités ont besoin de toute la pile pour cet échange.",
       "Juste : il reçoit une trame, lit la destination IP, puis émet une nouvelle trame."
-    ]
+    ],
+    "fiche": "couches--01-modele-en-couches"
   },
   {
     "id": "cou-06",
@@ -142,7 +147,8 @@
       "Faux : les adresses IP désignent les extrémités et ne bougent pas.",
       "Juste : chaque lien a sa propre trame, alors que le paquet garde ses extrémités.",
       "Faux : une adresse MAC n'a de sens que sur un lien."
-    ]
+    ],
+    "fiche": "couches--02-encapsulation"
   },
   {
     "id": "cou-07",
@@ -166,7 +172,8 @@
       "Faux : IP transporte TCP, et non l'inverse.",
       "Faux : c'est l'ordre de construction, pas l'ordre d'émission.",
       "Juste : la couche la plus basse enveloppe toutes les autres."
-    ]
+    ],
+    "fiche": "couches--02-encapsulation"
   },
   {
     "id": "cou-08",
@@ -190,7 +197,8 @@
       "Faux : le port sert ensuite, à l'intérieur de TCP ou d'UDP.",
       "Faux : il indique le protocole réseau, par exemple IPv4 ou IPv6.",
       "Faux : aucun essai n'est nécessaire, l'en-tête est explicite."
-    ]
+    ],
+    "fiche": "couches--02-encapsulation"
   },
   {
     "id": "cou-09",
@@ -214,7 +222,8 @@
       "Juste : chaque connexion utilise un port local différent.",
       "Faux : elle est la même pour les deux programmes.",
       "Faux : elle désigne la carte réseau, commune aux deux."
-    ]
+    ],
+    "fiche": "couches--03-de-l-interface-a-l-application"
   },
   {
     "id": "cou-10",
@@ -238,7 +247,8 @@
       "Juste : la trame Ethernet a besoin d'une destination de niveau liaison.",
       "Faux : aucun routeur n'intervient entre deux voisines. RIP est un protocole que les routeurs utilisent entre eux.",
       "Faux : le nom ne sert à rien une fois l'adresse IP connue."
-    ]
+    ],
+    "fiche": "couches--02-encapsulation"
   },
   {
     "id": "cou-11",
@@ -262,7 +272,8 @@
       "Faux : toutes les machines recevraient le paquet sans devoir le relayer.",
       "Faux : elle n'est pas joignable directement et son adresse MAC reste inconnue.",
       "Faux : il ne sert qu'à résoudre les noms."
-    ]
+    ],
+    "fiche": "couches--02-encapsulation"
   },
   {
     "id": "cou-12",
@@ -286,7 +297,8 @@
       "Juste : elles seules savent si l'application a tout reçu.",
       "Faux : un routeur peut tomber après avoir confirmé un paquet.",
       "Faux : ils ne voient qu'une partie du trajet."
-    ]
+    ],
+    "fiche": "couches--04-sablier-et-bout-en-bout"
   },
   {
     "id": "cou-13",
@@ -310,7 +322,8 @@
       "Juste : ils n'ont pas à connaître chaque machine, et leurs tables restent petites.",
       "Faux : au contraire, l'adresse dépend du point d'attache.",
       "Faux : l'adressage n'a aucun effet sur la confidentialité."
-    ]
+    ],
+    "fiche": "ip--06-attribution-des-adresses"
   },
   {
     "id": "cou-14",
@@ -335,7 +348,8 @@
       "Juste : ses fonctions sont laissées à l'application.",
       "Faux : elle existe dans les deux modèles, avec TCP et UDP.",
       "Juste : ses fonctions sont laissées à l'application."
-    ]
+    ],
+    "fiche": "couches--01-modele-en-couches"
   },
   {
     "id": "cou-15",
@@ -359,7 +373,8 @@
       "Faux : la couche application est au contraire très large.",
       "Faux : la couche liaison compte de nombreuses technologies différentes.",
       "Faux : le transport offre plusieurs choix, comme TCP et UDP."
-    ]
+    ],
+    "fiche": "couches--04-sablier-et-bout-en-bout"
   },
   {
     "id": "cou-16",
@@ -384,7 +399,8 @@
       "Juste : une retransmission arrive souvent trop tard pour la voix.",
       "Juste : les routeurs n'ont pas à le connaître.",
       "Faux : ils le peuvent, c'est le principe du service best effort (au mieux)."
-    ]
+    ],
+    "fiche": "couches--04-sablier-et-bout-en-bout"
   },
   {
     "id": "cou-17",
@@ -408,7 +424,8 @@
       "Faux : ces champs disent à qui est le message ou quel est son rang, pas à quel composant le remettre.",
       "Juste : chaque en-tête désigne la couche du dessus.",
       "Faux : l'ordre est inversé, on commence par l'en-tête le plus externe."
-    ]
+    ],
+    "fiche": "couches--03-de-l-interface-a-l-application"
   },
   {
     "id": "cou-18",
@@ -433,7 +450,8 @@
       "Juste : il comprend le protocole d'échange de courrier.",
       "Faux : il s'arrête à l'en-tête IP.",
       "Faux : il se contente de l'adresse MAC, en couche liaison."
-    ]
+    ],
+    "fiche": "couches--03-de-l-interface-a-l-application"
   },
   {
     "id": "cou-19",
@@ -457,7 +475,8 @@
       "Faux : TCP lit ces adresses, il ne les modifie pas.",
       "Juste : changer d'adresses oblige alors à recalculer un champ de TCP.",
       "Faux : la route dépend de l'adresse de destination."
-    ]
+    ],
+    "fiche": "couches--03-de-l-interface-a-l-application"
   },
   {
     "id": "cou-20",
@@ -481,7 +500,8 @@
       "Faux : TCP découpe un flux en segments.",
       "Faux : IP transporte des datagrammes, ou paquets.",
       "Juste : c'est le terme utilisé pour Ethernet ou le Wi-Fi."
-    ]
+    ],
+    "fiche": "couches--03-de-l-interface-a-l-application"
   },
   {
     "id": "cou-21",
@@ -505,7 +525,8 @@
       "Juste : l'en-tête Host est obligatoire en version 1.1.",
       "Faux : la faute vient du client, donc le code commence par 4.",
       "Faux : aucune redirection n'est prévue dans ce cas."
-    ]
+    ],
+    "fiche": "couches--05-http"
   },
   {
     "id": "cou-22",
@@ -529,7 +550,8 @@
       "Faux : c'est ce que provoque 304, pas 302.",
       "Juste : 302 est une redirection temporaire.",
       "Faux : les erreurs commencent par 4 ou 5."
-    ]
+    ],
+    "fiche": "couches--05-http"
   },
   {
     "id": "cou-23",
@@ -553,7 +575,8 @@
       "Faux : l'ICANN coordonne les noms et les numéros, pas les protocoles.",
       "Juste : chaque membre de l'IESG exprime ensuite une position, par exemple Yes, No Objection ou Discuss.",
       "Faux : l'IETF ne vote pas et ne dépend pas des États."
-    ]
+    ],
+    "fiche": "couches--04-sablier-et-bout-en-bout"
   },
   {
     "id": "cou-24",
@@ -577,7 +600,8 @@
       "Faux : chaque couche garde sa responsabilité.",
       "Juste : les sons deviennent des gestes, la couche du dessus reste la même.",
       "Faux : un bon interprète conserve le sens."
-    ]
+    ],
+    "fiche": "couches--01-modele-en-couches"
   },
   {
     "id": "cou-25",
@@ -601,7 +625,8 @@
       "Juste : elle n'a pas à lire ce contenu.",
       "Faux : le chiffrement n'est pas une étape imposée à chaque couche.",
       "Faux : ce serait une entorse au modèle en couches."
-    ]
+    ],
+    "fiche": "couches--02-encapsulation"
   },
   {
     "id": "cou-26",
@@ -625,7 +650,8 @@
       "Faux : c'est l'accès au médium.",
       "Faux : c'est la remise en ordre.",
       "Juste : par exemple TCP ou UDP au-dessus d'IP."
-    ]
+    ],
+    "fiche": "couches--02-encapsulation"
   },
   {
     "id": "cou-27",
@@ -649,7 +675,8 @@
       "Faux : il se trouve sur la toute première ligne.",
       "Juste : les en-têtes sont des lignes de texte, et la ligne vide marque leur fin.",
       "Faux : il donne la taille du corps, pas l'endroit où il commence."
-    ]
+    ],
+    "fiche": "couches--05-http"
   },
   {
     "id": "cou-28",
@@ -673,7 +700,8 @@
       "Faux : elle est permise si la source est citée et la licence respectée.",
       "Juste : réutiliser est admis, cacher l'origine ne l'est pas.",
       "Faux : accessible à tous ne veut pas dire sans auteur."
-    ]
+    ],
+    "fiche": "couches--07-citer-ses-sources"
   },
   {
     "id": "cou-29",
@@ -700,7 +728,8 @@
       "Faux : ce n'est pas une syntaxe valide pour un filtre d'affichage.",
       "Faux : Wireshark n'utilise pas de commande de ce type.",
       "Faux : une adresse seule n'est pas un filtre, il faut écrire ip.addr == 192.168.1.53."
-    ]
+    ],
+    "fiche": "couches--06-observer-le-trafic"
   },
   {
     "id": "cou-30",
@@ -724,6 +753,7 @@
       "Faux : Ethernet ne chiffre rien par défaut.",
       "Faux : il affiche tout ce que la carte reçoit.",
       "Faux : ces trames n'arrivent même pas jusqu'à elle."
-    ]
+    ],
+    "fiche": "couches--06-observer-le-trafic"
   }
 ]

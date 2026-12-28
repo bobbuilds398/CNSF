@@ -21,7 +21,8 @@
       "Faux : la gestion est répartie par délégation, à tous les niveaux.",
       "Faux : les zones publiques sont interrogeables par tous.",
       "Faux : une zone contient des enregistrements de tous types."
-    ]
+    ],
+    "fiche": "dns--01-espace-de-noms"
   },
   {
     "id": "dns-02",
@@ -45,7 +46,8 @@
       "Faux : il fallait écrire le point final pour obtenir ce nom.",
       "Faux : la syntaxe est valide, d'où un piège difficile à repérer.",
       "Faux : l'origine s'ajoute au nom, elle ne le raccourcit pas."
-    ]
+    ],
+    "fiche": "dns--01-espace-de-noms"
   },
   {
     "id": "dns-03",
@@ -69,7 +71,8 @@
       "Juste : sans son adresse, la résolution tournerait en rond.",
       "Faux : leur nombre ne crée pas de dépendance circulaire.",
       "Faux : c'est le DS qui est alors nécessaire."
-    ]
+    ],
+    "fiche": "dns--01-espace-de-noms"
   },
   {
     "id": "dns-04",
@@ -93,7 +96,8 @@
       "Faux : il a un TTL, comme les autres enregistrements.",
       "Faux : aucun enregistrement A n'est obligatoire au sommet.",
       "Juste : un alias ne doit porter aucune autre donnée."
-    ]
+    ],
+    "fiche": "dns--02-enregistrements"
   },
   {
     "id": "dns-05",
@@ -117,7 +121,8 @@
       "Faux : les valeurs ne sont pas des poids.",
       "Faux : une seule remise réussie suffit.",
       "Juste : la valeur la plus basse est prioritaire."
-    ]
+    ],
+    "fiche": "dns--02-enregistrements"
   },
   {
     "id": "dns-06",
@@ -141,7 +146,8 @@
       "Faux : le parent ne surveille pas ce numéro.",
       "Faux : ils n'utilisent pas ce numéro pour gérer leur cache.",
       "Juste : ils comparent les numéros et ne voient aucun changement."
-    ]
+    ],
+    "fiche": "dns--02-enregistrements"
   },
   {
     "id": "dns-07",
@@ -165,7 +171,8 @@
       "Faux : c'est le sens de « ?all ».",
       "Faux : c'est le sens de « -all ».",
       "Faux : c'est le sens de « +all »."
-    ]
+    ],
+    "fiche": "dns--02-enregistrements"
   },
   {
     "id": "dns-08",
@@ -189,7 +196,8 @@
       "Faux : la racine ne connaît que les TLD.",
       "Faux : elle répond normalement, par un renvoi.",
       "Faux : les serveurs racine ne font pas de récursion."
-    ]
+    ],
+    "fiche": "dns--03-resolution-et-cache"
   },
   {
     "id": "dns-09",
@@ -213,7 +221,8 @@
       "Juste : elle attend une réponse complète.",
       "Faux : un serveur racine n'interroge personne.",
       "Faux : ils échangent par transferts de zone."
-    ]
+    ],
+    "fiche": "dns--03-resolution-et-cache"
   },
   {
     "id": "dns-10",
@@ -237,7 +246,8 @@
       "Faux : la racine n'a aucun contrôle sur les caches des résolveurs.",
       "Faux : les caches gardent l'ancienne valeur avec l'ancien TTL.",
       "Faux : l'ancienne adresse resterait encore plus longtemps en cache."
-    ]
+    ],
+    "fiche": "dns--03-resolution-et-cache"
   },
   {
     "id": "dns-11",
@@ -261,7 +271,8 @@
       "Faux : ce code signifie que le nom n'existe pour aucun type.",
       "Faux : le serveur ne remplace pas un type par un autre.",
       "Juste : le nom existe, mais pas avec ce type. On appelle ce cas NODATA, mais ce n'est pas un code : le serveur répond NOERROR, sans aucune ligne de réponse."
-    ]
+    ],
+    "fiche": "dns--07-codes-de-reponse"
   },
   {
     "id": "dns-12",
@@ -285,7 +296,8 @@
       "Juste : les octets sont inversés.",
       "Faux : les octets doivent aller du plus précis au plus général.",
       "Faux : ce domaine est réservé à IPv6."
-    ]
+    ],
+    "fiche": "dns--04-inverse-et-attaques"
   },
   {
     "id": "dns-13",
@@ -309,7 +321,8 @@
       "Faux : la zone inverse ne dépend pas de .fr.",
       "Faux : un PTR placé là ne serait jamais consulté pour cette adresse.",
       "Juste : la zone inverse suit la délégation des adresses."
-    ]
+    ],
+    "fiche": "dns--04-inverse-et-attaques"
   },
   {
     "id": "dns-14",
@@ -334,7 +347,8 @@
       "Faux : un attaquant pourrait déclencher des requêtes à volonté.",
       "Juste : un serveur ne peut pas parler au nom d'une autre zone.",
       "Juste : l'attaquant doit le deviner en plus de l'identifiant."
-    ]
+    ],
+    "fiche": "dns--04-inverse-et-attaques"
   },
   {
     "id": "dns-15",
@@ -359,7 +373,8 @@
       "Juste : chaque machine téléchargeait le fichier entier.",
       "Faux : le fichier acceptait plusieurs noms pour une machine.",
       "Faux : une copie locale marchait au contraire hors connexion."
-    ]
+    ],
+    "fiche": "dns--05-place-dans-la-pile"
   },
   {
     "id": "dns-16",
@@ -383,7 +398,8 @@
       "Faux : un numéro de port sert justement à désigner une application.",
       "Faux : donner des adresses ne suffit pas, il n'achemine aucun paquet.",
       "Juste : il utilise les services de la couche transport."
-    ]
+    ],
+    "fiche": "dns--05-place-dans-la-pile"
   },
   {
     "id": "dns-17",
@@ -408,7 +424,8 @@
       "Faux : une réponse négative n'impose pas TCP, sauf si elle est tronquée.",
       "Juste : ce transfert peut être volumineux et doit être complet.",
       "Juste : le bit TC invite à recommencer avec TCP."
-    ]
+    ],
+    "fiche": "dns--05-place-dans-la-pile"
   },
   {
     "id": "dns-18",
@@ -432,7 +449,8 @@
       "Faux : c'est l'inverse, rd signale la demande du client.",
       "Faux : l'autorité est indiquée par aa, absent ici.",
       "Juste : rd est recopié de la requête, ra serait posé par le serveur."
-    ]
+    ],
+    "fiche": "dns--06-outil-dig"
   },
   {
     "id": "dns-19",
@@ -456,7 +474,8 @@
       "Juste : il connaît l'identifiant et le port, et il est plus proche.",
       "Faux : il ne modifie pas cette réponse, il en envoie une autre avant elle.",
       "Faux : une réponse DNS classique n'est ni signée ni chiffrée."
-    ]
+    ],
+    "fiche": "dns--04-inverse-et-attaques"
   },
   {
     "id": "dns-20",
@@ -480,7 +499,8 @@
       "Faux : ce serait le flag ra.",
       "Faux : ce serait le flag ad.",
       "Juste : la réponse vient de sa zone, pas d'un cache."
-    ]
+    ],
+    "fiche": "dns--06-outil-dig"
   },
   {
     "id": "dns-21",
@@ -504,7 +524,8 @@
       "Faux : cette option réduit l'affichage à la réponse.",
       "Faux : elle pose la question à un seul résolveur, ici celui de Google, à l'adresse 8.8.8.8.",
       "Faux : cette option attend une adresse, pour une recherche inverse."
-    ]
+    ],
+    "fiche": "dns--06-outil-dig"
   },
   {
     "id": "dns-22",
@@ -528,7 +549,8 @@
       "Faux : les données sont réparties entre de nombreux serveurs.",
       "Juste : les adresses IP ne sont qu'un type parmi d'autres.",
       "Faux : le DNS ne connaît pas les chemins."
-    ]
+    ],
+    "fiche": "dns--01-espace-de-noms"
   },
   {
     "id": "dns-23",
@@ -552,7 +574,8 @@
       "Faux : ce serait NOERROR, avec une réponse vide.",
       "Faux : un refus voulu correspond plutôt au code REFUSED.",
       "Faux : ce serait le code NXDOMAIN."
-    ]
+    ],
+    "fiche": "dns--07-codes-de-reponse"
   },
   {
     "id": "dns-24",
@@ -576,7 +599,8 @@
       "Faux : le résolveur aurait cherché, puis répondu SERVFAIL.",
       "Faux : le code serait NXDOMAIN.",
       "Faux : un message incompréhensible donne plutôt FORMERR."
-    ]
+    ],
+    "fiche": "dns--07-codes-de-reponse"
   },
   {
     "id": "dns-25",
@@ -600,7 +624,8 @@
       "Faux : le DNS ne teste jamais le serveur web.",
       "Faux : le DNS ne corrige pas les noms, il répondrait NXDOMAIN.",
       "Juste : le DNS a fait son travail, la suite dépend du réseau et du serveur web."
-    ]
+    ],
+    "fiche": "dns--07-codes-de-reponse"
   },
   {
     "id": "dns-26",
@@ -625,6 +650,7 @@
       "Juste : le serveur n'arrive pas à interpréter le message.",
       "Faux : le serveur a compris l'opération demandée, mais ne sait pas la faire."
     ],
+    "fiche": "dns--07-codes-de-reponse",
     "no_expand": [
       "FORMERR",
       "NOTIMP",
@@ -654,7 +680,8 @@
       "Faux : ce code arrive dans une réponse, il faut donc un serveur joignable.",
       "Faux : un serveur qui refuse avec ce code envoie une réponse.",
       "Faux : ce code suppose une réponse claire : « ce nom n'existe pas »."
-    ]
+    ],
+    "fiche": "dns--07-codes-de-reponse"
   },
   {
     "id": "dns-28",
@@ -678,7 +705,8 @@
       "Faux : ce refus visait le résolveur, pas le client.",
       "Faux : ce renvoi n'était qu'une étape de la recherche.",
       "Juste : il signale son propre échec, sans se prononcer sur le nom."
-    ]
+    ],
+    "fiche": "dns--07-codes-de-reponse"
   },
   {
     "id": "dns-29",
@@ -702,7 +730,8 @@
       "Faux : 3600 secondes est la plus grande des deux valeurs, on retient la plus petite.",
       "Faux : la durée est comptée depuis la réponse, pas depuis la création du nom.",
       "Juste : la plus petite des deux valeurs, 900 secondes, est comptée depuis 10 h 00."
-    ]
+    ],
+    "fiche": "dns--07-codes-de-reponse"
   },
   {
     "id": "dns-30",
@@ -726,6 +755,7 @@
       "Juste : le client garde le même code, mais l'administrateur sait où chercher.",
       "Faux : l'information s'ajoute, le code reste dans l'en-tête.",
       "Faux : elle décrit la cause, sans donner d'ordre au client."
-    ]
+    ],
+    "fiche": "dns--07-codes-de-reponse"
   }
 ]

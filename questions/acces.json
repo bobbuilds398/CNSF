@@ -21,7 +21,8 @@
       "Faux : ce serait le cas si deux stations se partageaient tout également.",
       "Faux : cette valeur correspond à une équité parfaite.",
       "Juste : F = x² / (4·x²) = 1/4, la valeur minimale pour 4 stations."
-    ]
+    ],
+    "fiche": "acces--03-partager-un-medium"
   },
   {
     "id": "acc-02",
@@ -45,7 +46,8 @@
       "Faux : elle reste limitée à son slot.",
       "Faux : il faudrait recalculer la répartition en permanence.",
       "Faux : la plupart des slots resteraient vides."
-    ]
+    ],
+    "fiche": "acces--03-partager-un-medium"
   },
   {
     "id": "acc-03",
@@ -69,7 +71,8 @@
       "Faux : l'acquittement n'entre pas dans ce calcul.",
       "Faux : ALOHA ne réémet qu'après un échec.",
       "Faux : cette contrainte concerne la détection de collision de CSMA/CD."
-    ]
+    ],
+    "fiche": "acces--04-aloha"
   },
   {
     "id": "acc-04",
@@ -93,7 +96,8 @@
       "Faux : ce serait 2/e, un doublement appliqué à la mauvaise variante.",
       "Faux : aucune des deux variantes n'atteint cette valeur dans ce modèle.",
       "Faux : c'est 1/(2e), le maximum de pure ALOHA (ALOHA pur)."
-    ]
+    ],
+    "fiche": "acces--04-aloha"
   },
   {
     "id": "acc-05",
@@ -117,7 +121,8 @@
       "Faux : ce maximum est celui de slotted ALOHA (ALOHA discrétisé).",
       "Juste : le maximum est atteint à G = 0,5.",
       "Faux : la courbe redescend au lieu de former un plateau."
-    ]
+    ],
+    "fiche": "acces--04-aloha"
   },
   {
     "id": "acc-06",
@@ -141,7 +146,8 @@
       "Faux : les stations seraient trop prudentes et laisseraient trop de slots vides.",
       "Faux : c'est la limite de l'utilisation, pas la probabilité à choisir.",
       "Juste : en moyenne, une seule station émet par slot."
-    ]
+    ],
+    "fiche": "acces--04-aloha"
   },
   {
     "id": "acc-07",
@@ -165,7 +171,8 @@
       "Faux : c'est le débit maximal de pure ALOHA (ALOHA pur).",
       "Faux : c'est la part des slots en collision.",
       "Juste : e^(−1), autant que de slots réussis."
-    ]
+    ],
+    "fiche": "acces--04-aloha"
   },
   {
     "id": "acc-08",
@@ -189,7 +196,8 @@
       "Faux : la taille n'est pas modifiée par ce mécanisme.",
       "Faux : aucun ordre n'est imposé, le tirage reste aléatoire.",
       "Faux : aucun lien avec la puissance."
-    ]
+    ],
+    "fiche": "acces--05-stabilisation"
   },
   {
     "id": "acc-09",
@@ -213,7 +221,8 @@
       "Faux : cette station (cachée) pose un problème de portée radio, pas de backoff (recul).",
       "Faux : c'est ce que subissent les stations perdantes, pas la domination de l'autre.",
       "Faux : cette station (exposée) pose un problème de portée radio : elle se tait alors qu'elle ne gênerait personne."
-    ]
+    ],
+    "fiche": "acces--05-stabilisation"
   },
   {
     "id": "acc-10",
@@ -237,7 +246,8 @@
       "Faux : c'est la variante 1-persistante.",
       "Faux : c'est la variante p-persistante, avec des slots (tranches de temps).",
       "Juste : elle évite ainsi de partir en même temps que les autres."
-    ]
+    ],
+    "fiche": "acces--06-csma"
   },
   {
     "id": "acc-11",
@@ -262,7 +272,8 @@
       "Faux : c'est l'inverse, elles écoutent juste avant d'émettre.",
       "Juste : elles peuvent démarrer ensemble.",
       "Faux : une collision vient de deux signaux simultanés, quelles que soient les adresses."
-    ]
+    ],
+    "fiche": "acces--06-csma"
   },
   {
     "id": "acc-12",
@@ -286,7 +297,8 @@
       "Faux : ce maximum est atteint à partir de la 10e collision.",
       "Faux : le nombre de valeurs n'est pas égal au nombre de collisions.",
       "Juste : de 0 à 2³ − 1 = 7."
-    ]
+    ],
+    "fiche": "acces--07-ethernet"
   },
   {
     "id": "acc-13",
@@ -310,7 +322,8 @@
       "Faux : la détection ne dépend pas de ce minimum.",
       "Faux : l'adresse se trouve dans les premiers octets.",
       "Juste : la durée de la trame doit couvrir l'aller-retour."
-    ]
+    ],
+    "fiche": "acces--07-ethernet"
   },
   {
     "id": "acc-14",
@@ -334,7 +347,8 @@
       "Faux : il synchronise l'horloge et ne règle pas l'accès au canal.",
       "Faux : A et C ne peuvent pas détecter une collision qui a lieu chez B.",
       "Juste : C entend le CTS de B et se tait pendant la durée annoncée."
-    ]
+    ],
+    "fiche": "acces--08-wifi"
   },
   {
     "id": "acc-15",
@@ -358,7 +372,8 @@
       "Faux : elle provoquerait une collision certaine.",
       "Juste : la station conserve ainsi l'avantage de l'attente déjà faite.",
       "Faux : plusieurs stations arriveraient à zéro pendant la trame et partiraient ensemble."
-    ]
+    ],
+    "fiche": "acces--08-wifi"
   },
   {
     "id": "acc-16",
@@ -382,7 +397,8 @@
       "Faux : cette fenêtre dépend de leurs propres échecs.",
       "Faux : au contraire, on veut qu'elles se taisent.",
       "Juste : l'intervalle plus court donne la priorité à l'acquittement."
-    ]
+    ],
+    "fiche": "acces--08-wifi"
   },
   {
     "id": "acc-17",
@@ -406,7 +422,8 @@
       "Faux : elle devrait attendre le jeton pour rien.",
       "Faux : chaque changement perturbe l'anneau.",
       "Juste : chaque station est sûre de recevoir le jeton."
-    ]
+    ],
+    "fiche": "acces--09-anneau-a-jeton"
   },
   {
     "id": "acc-18",
@@ -431,7 +448,8 @@
       "Faux : elle ne connaît que le lien, et Ethernet ne garantit même pas cette étape.",
       "Juste : au-delà, la couche réseau prend le relais.",
       "Faux : c'est le rôle de la couche réseau."
-    ]
+    ],
+    "fiche": "acces--01-situer-la-couche-liaison"
   },
   {
     "id": "acc-19",
@@ -455,7 +473,8 @@
       "Faux : cette limite dépend du support physique.",
       "Faux : la MTU ne concerne que la taille des données.",
       "Faux : la taille minimale d'une trame est une autre règle. Sur Ethernet, elle vaut 64 octets."
-    ]
+    ],
+    "fiche": "acces--02-trames-mtu-erreurs"
   },
   {
     "id": "acc-20",
@@ -479,7 +498,8 @@
       "Faux : un switch ne renvoie pas d'erreur à l'émetteur.",
       "Juste : c'est le flooding (inondation), la destination la recevra si elle est là.",
       "Faux : il n'attend pas pour relayer."
-    ]
+    ],
+    "fiche": "acces--01-situer-la-couche-liaison"
   },
   {
     "id": "acc-21",
@@ -503,7 +523,8 @@
       "Faux : un chemin peut traverser plusieurs liens.",
       "Faux : un lien peut réunir beaucoup de machines, avec ou sans fil.",
       "Juste : un paquet y circule sans que son TTL diminue."
-    ]
+    ],
+    "fiche": "acces--01-situer-la-couche-liaison"
   },
   {
     "id": "acc-22",
@@ -530,7 +551,8 @@
       "Faux : c'est la structure d'une adresse IP.",
       "Faux : son début peut indiquer le fabricant, mais l'adresse entière désigne une interface.",
       "Faux : chaque interface a au contraire la sienne."
-    ]
+    ],
+    "fiche": "acces--01-situer-la-couche-liaison"
   },
   {
     "id": "acc-23",
@@ -557,7 +579,8 @@
       "Juste : une couche supérieure, comme TCP, retransmettra si besoin.",
       "Faux : une trame corrompue n'est pas remise à IP.",
       "Faux : ce code sert à détecter, pas à corriger."
-    ]
+    ],
+    "fiche": "acces--02-trames-mtu-erreurs"
   },
   {
     "id": "acc-24",
@@ -581,7 +604,8 @@
       "Faux : une distance de 3 permet déjà de corriger 1 bit.",
       "Faux : ces valeurs dépassent la distance du code.",
       "Juste : on détecte d − 1 erreurs, ou bien on en corrige (d − 1) / 2, arrondi en dessous."
-    ]
+    ],
+    "fiche": "acces--02-trames-mtu-erreurs"
   },
   {
     "id": "acc-25",
@@ -605,7 +629,8 @@
       "Juste : attendre une nouvelle copie coûterait trop de temps.",
       "Faux : la redondance ajoutée à chaque trame serait gaspillée.",
       "Faux : pour corriger, il faut d'abord détecter."
-    ]
+    ],
+    "fiche": "acces--02-trames-mtu-erreurs"
   },
   {
     "id": "acc-26",
@@ -629,7 +654,8 @@
       "Faux : le récepteur ne pourrait pas le retrouver.",
       "Faux : toutes les données doivent pouvoir être envoyées.",
       "Faux : l'octet resterait à transmettre."
-    ]
+    ],
+    "fiche": "acces--02-trames-mtu-erreurs"
   },
   {
     "id": "acc-27",
@@ -653,7 +679,8 @@
       "Juste : les fragments peuvent prendre des chemins différents.",
       "Faux : un switch (commutateur) ne traite pas les paquets IP.",
       "Faux : rien n'oblige tous les fragments à passer par lui."
-    ]
+    ],
+    "fiche": "acces--02-trames-mtu-erreurs"
   },
   {
     "id": "acc-28",
@@ -677,7 +704,8 @@
       "Faux : en IPv6, seule la source peut fragmenter.",
       "Faux : IPv6 ne prévoit pas cette opération.",
       "Juste : la source réduit alors la taille de ses paquets."
-    ]
+    ],
+    "fiche": "acces--02-trames-mtu-erreurs"
   },
   {
     "id": "acc-29",
@@ -701,6 +729,7 @@
       "Faux : il détecte les collisions, il ne les empêche pas.",
       "Faux : deux stations peuvent choisir le même slot (tranche de temps).",
       "Faux : deux stations peuvent démarrer ensemble quand le canal se libère."
-    ]
+    ],
+    "fiche": "acces--03-partager-un-medium"
   }
 ]

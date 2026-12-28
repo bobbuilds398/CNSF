@@ -23,7 +23,7 @@ import schemas
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REQUIRED = {"id", "category", "theme", "question", "options", "answers",
-            "explanation", "options_explanations", "source", "level"}
+            "explanation", "options_explanations", "source", "level", "fiche"}
 # Le contenu parle du sujet, jamais du support dont il vient.
 FORBIDDEN = re.compile(r"\b(cours|slides?|diapos?|diapositives?|vidéos?|polycopié|chapitre|professeur|support de|PDF)\b", re.I)
 # Sigles compris sans développé : codes, types à une lettre, noms propres.
@@ -264,6 +264,12 @@ def main():
     errors += check_questions(questions, glossary, cats)
     fiches, fiche_errors = load_fiches(glossary, cats)
     errors += fiche_errors
+    texts = {f["id"]: f["html"] for f in fiches}
+    for q in questions:
+        if q.get("fiche") not in texts:
+            errors.append(f"{q['id']} : fiche « {q.get('fiche')} » introuvable")
+        elif q.get("fiche_terme", "") not in texts[q["fiche"]]:
+            errors.append(f"{q['id']} : « {q['fiche_terme']} » n'apparaît pas dans {q['fiche']}")
     if errors:
         sys.exit("\n".join(errors) + f"\n{len(errors)} erreur(s), rien n'a été écrit.")
     write_js("questions.js", "QUIZ_QUESTIONS", inline_figures(questions))

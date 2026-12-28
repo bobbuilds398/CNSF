@@ -21,7 +21,8 @@
       "Faux : le bloc privé s'arrête à 10.255.255.255.",
       "Faux : elle se trouve juste après la fin du bloc privé.",
       "Faux : le bloc privé est 192.168.0.0/16, les chiffres sont inversés ici."
-    ]
+    ],
+    "fiche": "ip--07-nat"
   },
   {
     "id": "ip-02",
@@ -45,7 +46,8 @@
       "Faux : les blocs privés de la RFC 1918 suffisent pour cela.",
       "Faux : d'autres blocs sont réservés à cet usage, comme 192.0.2.0/24.",
       "Juste : ce bloc évite les conflits avec les adresses privées des abonnés."
-    ]
+    ],
+    "fiche": "ip--07-nat"
   },
   {
     "id": "ip-03",
@@ -69,7 +71,8 @@
       "Juste : 64 − 56 = 8 bits, donc 2⁸ sous-réseaux.",
       "Faux : ce serait le cas avec un préfixe en /48.",
       "Faux : c'est le nombre de bits disponibles, pas le nombre de sous-réseaux."
-    ]
+    ],
+    "fiche": "ip--07-nat"
   },
   {
     "id": "ip-04",
@@ -93,7 +96,8 @@
       "Faux : NAPT sert justement à partager une seule adresse.",
       "Juste : le port distingue les deux flux au retour.",
       "Faux : les deux flux coexistent sans difficulté."
-    ]
+    ],
+    "fiche": "ip--07-nat"
   },
   {
     "id": "ip-05",
@@ -117,7 +121,8 @@
       "Faux : l'adresse source est celle du serveur et doit rester visible.",
       "Faux : le port public choisi à l'aller doit aussi être rétabli.",
       "Faux : ce sont ceux du serveur. Ils sont remplacés à l'aller seulement, quand la source est interne."
-    ]
+    ],
+    "fiche": "ip--07-nat"
   },
   {
     "id": "ip-06",
@@ -142,7 +147,8 @@
       "Juste : en général, seuls les en-têtes sont traduits.",
       "Juste : la table des correspondances est perdue.",
       "Faux : le NAPT ne chiffre rien."
-    ]
+    ],
+    "fiche": "ip--07-nat"
   },
   {
     "id": "ip-07",
@@ -166,7 +172,8 @@
       "Faux : il ne crée aucune correspondance dans le NAT.",
       "Juste : les deux machines ouvrent une connexion sortante vers lui.",
       "Faux : elle donne un nom, pas un accès."
-    ]
+    ],
+    "fiche": "ip--08-traverser-un-nat"
   },
   {
     "id": "ip-08",
@@ -190,7 +197,8 @@
       "Juste : quand Lina écrit à Marc, son NAT utilise encore 40001. Marc écrit donc au bon port, et ses paquets peuvent arriver jusqu'à Lina.",
       "Faux : cette première réponse est celle du serveur STUN. Le port 40001 serait donc déjà fermé quand Marc l'utiliserait.",
       "Faux : le hasard ne change rien ici. Ce qui compte, c'est que le port reste le même ensuite, pour tous les destinataires."
-    ]
+    ],
+    "fiche": "ip--08-traverser-un-nat"
   },
   {
     "id": "ip-15",
@@ -214,7 +222,8 @@
       "Juste : c'est sa raison d'être.",
       "Faux : c'est le congestion control (contrôle de congestion), assuré par le transport.",
       "Faux : TCP s'en charge, dans la machine de destination."
-    ]
+    ],
+    "fiche": "ip--01-role"
   },
   {
     "id": "ip-16",
@@ -239,7 +248,8 @@
       "Faux : le TTL borne le nombre de sauts.",
       "Faux : le payload (charge utile) n'est pas à lui.",
       "Juste : IP ne promet pas la livraison."
-    ]
+    ],
+    "fiche": "ip--01-role"
   },
   {
     "id": "ip-17",
@@ -263,7 +273,8 @@
       "Faux : chaque groupe est en hexadécimal, de 0 à ffff.",
       "Juste : par exemple 2001:db8::1, où :: remplace des groupes de zéros.",
       "Faux : c'est la description d'une adresse IPv4."
-    ]
+    ],
+    "fiche": "ip--03-datagrammes-et-en-tete"
   },
   {
     "id": "ip-18",
@@ -287,7 +298,8 @@
       "Faux : il compte des sauts et ne revient pas à l'émetteur.",
       "Faux : c'est le TTL du DNS, qui porte le même nom.",
       "Juste : chaque routeur le diminue de 1, et le paquet est jeté à 0."
-    ]
+    ],
+    "fiche": "ip--03-datagrammes-et-en-tete"
   },
   {
     "id": "ip-19",
@@ -311,7 +323,8 @@
       "Faux : IP ne contrôle pas ce qu'il transporte.",
       "Juste : il est recalculé à chaque saut, car le TTL change.",
       "Faux : tous les champs de l'en-tête sont couverts."
-    ]
+    ],
+    "fiche": "ip--03-datagrammes-et-en-tete"
   },
   {
     "id": "ip-20",
@@ -335,7 +348,8 @@
       "Faux : ce serait 192.168.2.0/24.",
       "Faux : 25 est un nombre de bits, pas un nombre d'adresses.",
       "Faux : c'est l'autre moitié, 192.168.2.0/25."
-    ]
+    ],
+    "fiche": "ip--04-prefixes"
   },
   {
     "id": "ip-21",
@@ -359,7 +373,8 @@
       "Faux : elle est dans le bloc suivant, qui commence à 10.0.5.128.",
       "Juste : elle est dans le même bloc, de 10.0.5.64 à 10.0.5.127.",
       "Faux : le troisième nombre diffère, et il fait partie du préfixe."
-    ]
+    ],
+    "fiche": "ip--04-prefixes"
   },
   {
     "id": "ip-22",
@@ -384,7 +399,8 @@
       "Faux : elle couvre seulement 192.168.1.0 à 192.168.1.255.",
       "Faux : elle correspond aussi, mais son préfixe est plus court.",
       "Juste : 0.0.0.0/1 couvre de 0.0.0.0 à 127.255.255.255, et elle est plus précise que la ligne 1."
-    ]
+    ],
+    "fiche": "ip--05-plus-long-prefixe"
   },
   {
     "id": "ip-23",
@@ -409,7 +425,8 @@
       "Faux : il doit au contraire le recevoir.",
       "Faux : une route ne chiffre rien.",
       "Faux : elle ne concerne qu'une seule adresse."
-    ]
+    ],
+    "fiche": "ip--05-plus-long-prefixe"
   },
   {
     "id": "ip-24",
@@ -433,7 +450,8 @@
       "Juste : la FIB est tirée de la RIB.",
       "Faux : les rôles sont inversés.",
       "Faux : une route manuelle entre aussi dans la RIB."
-    ]
+    ],
+    "fiche": "ip--01-role"
   },
   {
     "id": "ip-25",
@@ -458,7 +476,8 @@
       "Faux : un routeur ordinaire ne garde pas d'état par échange.",
       "Faux : c'est le propre d'un circuit.",
       "Juste : une capacité inutilisée par l'un sert aux autres."
-    ]
+    ],
+    "fiche": "ip--03-datagrammes-et-en-tete"
   },
   {
     "id": "ip-26",
@@ -482,7 +501,8 @@
       "Faux : la machine émettrice ne connaît pas ces routeurs. C'est l'opérateur qui prépare le chemin.",
       "Faux : MPLS évite cette recherche à chaque saut.",
       "Juste : c'est l'échange de labels."
-    ]
+    ],
+    "fiche": "ip--02-circuits-virtuels"
   },
   {
     "id": "ip-27",
@@ -506,7 +526,8 @@
       "Faux : MPLS ne chiffre rien.",
       "Faux : il est remplacé à chaque saut, par principe.",
       "Faux : un label est un simple numéro."
-    ]
+    ],
+    "fiche": "ip--02-circuits-virtuels"
   },
   {
     "id": "ip-28",
@@ -533,7 +554,8 @@
       "Juste : ils suivent le même chemin et reçoivent le même label (étiquette).",
       "Faux : une FEC décrit un trafic, pas un chemin de secours.",
       "Faux : c'est l'autre sens du sigle, en théorie des codes."
-    ]
+    ],
+    "fiche": "ip--02-circuits-virtuels"
   },
   {
     "id": "ip-29",
@@ -557,7 +579,8 @@
       "Juste : chaque niveau délègue une partie de ses blocs.",
       "Faux : l'IANA est au sommet.",
       "Faux : c'est la logique des noms, pas des adresses."
-    ]
+    ],
+    "fiche": "ip--06-attribution-des-adresses"
   },
   {
     "id": "ip-30",
@@ -581,7 +604,8 @@
       "Faux : il gère des noms, pas des adresses.",
       "Faux : elle a distribué ses derniers grands blocs en 2011.",
       "Juste : la réserve libre du registre européen est épuisée depuis 2019."
-    ]
+    ],
+    "fiche": "ip--06-attribution-des-adresses"
   },
   {
     "id": "ip-31",
@@ -605,6 +629,7 @@
       "Faux : aucun mécanisme de ce type n'existe.",
       "Faux : il se fie à sa table, pas à l'activité récente.",
       "Juste : les lignes de la table sont créées par le trafic sortant."
-    ]
+    ],
+    "fiche": "ip--08-traverser-un-nat"
   }
 ]

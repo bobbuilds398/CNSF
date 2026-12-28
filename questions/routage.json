@@ -21,7 +21,8 @@
       "Faux : il faut ajouter le coût du lien vers y.",
       "Juste : 3 + 4 = 7, contre 1 + 7 = 8 par z.",
       "Faux : le lien vers z est moins cher, mais le total est plus élevé."
-    ]
+    ],
+    "fiche": "routage--02-vecteur-de-distances"
   },
   {
     "id": "ip-10",
@@ -45,7 +46,8 @@
       "Faux : c'est le cas d'un protocole link state (état de liens).",
       "Faux : il apprend aussi les destinations lointaines.",
       "Juste : la distance vient de l'annonce, et le next hop est le voisin qui l'a envoyée."
-    ]
+    ],
+    "fiche": "routage--02-vecteur-de-distances"
   },
   {
     "id": "ip-11",
@@ -69,7 +71,8 @@
       "Juste : cette route passe par y lui-même, qui ne le sait pas.",
       "Faux : un distance vector ne décrit pas les liens.",
       "Faux : cette information est exacte et sans danger."
-    ]
+    ],
+    "fiche": "routage--03-comptage-a-l-infini"
   },
   {
     "id": "ip-12",
@@ -93,7 +96,8 @@
       "Faux : ce découpage existe dans d'autres protocoles, comme les zones d'OSPF.",
       "Faux : c'est la limite de RIP, une autre parade.",
       "Faux : le choix dépend de l'origine de la route, pas d'un partage."
-    ]
+    ],
+    "fiche": "routage--03-comptage-a-l-infini"
   },
   {
     "id": "ip-13",
@@ -117,7 +121,8 @@
       "Juste : chacun annonce la route à un voisin qui ne la lui a pas fournie.",
       "Faux : c'est justement le cas qu'il règle.",
       "Faux : une bonne nouvelle se propage sans boucle."
-    ]
+    ],
+    "fiche": "routage--03-comptage-a-l-infini"
   },
   {
     "id": "ip-14",
@@ -142,7 +147,8 @@
       "Faux : RIP compte les sauts, quel que soit le débit.",
       "Faux : ce port est celui de BGP. RIP utilise UDP, sur le port 520.",
       "Juste : un léger décalage aléatoire évite leur synchronisation."
-    ]
+    ],
+    "fiche": "routage--02-vecteur-de-distances"
   },
   {
     "id": "rou-01",
@@ -166,7 +172,8 @@
       "Faux : les paquets de données ne servent pas à explorer.",
       "Faux : les routeurs calculent eux-mêmes leurs routes.",
       "Faux : les routes ne dépendent pas des échanges."
-    ]
+    ],
+    "fiche": "routage--01-principe-et-histoire"
   },
   {
     "id": "rou-02",
@@ -190,7 +197,8 @@
       "Faux : c'est la base des protocoles distance vector (vecteur de distances).",
       "Faux : il sert à lisser un débit.",
       "Juste : chaque routeur l'applique à la carte complète du réseau."
-    ]
+    ],
+    "fiche": "routage--05-etat-de-liens"
   },
   {
     "id": "rou-03",
@@ -214,7 +222,8 @@
       "Juste : le premier reste local, le second est transmis partout par flooding (inondation).",
       "Faux : aucun routeur central ne calcule la carte.",
       "Faux : envoyer sa table est le propre du distance vector (vecteur de distances)."
-    ]
+    ],
+    "fiche": "routage--05-etat-de-liens"
   },
   {
     "id": "rou-04",
@@ -238,7 +247,8 @@
       "Faux : ce n'est pas la raison, et ce n'est pas le cas par défaut.",
       "Faux : il ne liste que les voisins entendus.",
       "Juste : relayé, il ferait passer un routeur lointain pour un voisin."
-    ]
+    ],
+    "fiche": "routage--05-etat-de-liens"
   },
   {
     "id": "rou-05",
@@ -263,7 +273,8 @@
       "Juste : elles arrivent par des voisins différents.",
       "Faux : chaque routeur décrit ses liens dans son propre LSA.",
       "Faux : le flooding ne dépend pas des routes, qui restent à calculer."
-    ]
+    ],
+    "fiche": "routage--05-etat-de-liens"
   },
   {
     "id": "rou-06",
@@ -287,7 +298,8 @@
       "Faux : il ne change pas pendant le flooding (inondation).",
       "Faux : le coût de chaque lien est donné à part.",
       "Faux : cela relève du transport."
-    ]
+    ],
+    "fiche": "routage--05-etat-de-liens"
   },
   {
     "id": "rou-07",
@@ -312,7 +324,8 @@
       "Faux : le lien direct existe, mais il est plus cher.",
       "Juste : A–D coûte 1 et D–B coûte 3.",
       "Faux : A–D–E–B coûte 1 + 4 + 2. Passer directement de D à B coûte moins cher."
-    ]
+    ],
+    "fiche": "routage--05-etat-de-liens"
   },
   {
     "id": "rou-08",
@@ -337,7 +350,8 @@
       "Juste : les routeurs restants forment l'arbre C–A–B–E, sans boucle.",
       "Faux : la boucle B–D–E subsiste.",
       "Faux : la boucle A–C–D subsiste."
-    ]
+    ],
+    "fiche": "routage--06-comparer"
   },
   {
     "id": "rou-09",
@@ -361,7 +375,8 @@
       "Faux : c'est l'un des défauts du distance vector.",
       "Juste : en échange, la convergence est plus rapide.",
       "Faux : tous finissent avec la même carte."
-    ]
+    ],
+    "fiche": "routage--06-comparer"
   },
   {
     "id": "rou-10",
@@ -385,7 +400,8 @@
       "Faux : les routeurs convergent d'eux-mêmes.",
       "Faux : Dijkstra évite les boucles si tous ont la même carte, mais les cartes diffèrent un instant.",
       "Faux : les routeurs continuent de relayer."
-    ]
+    ],
+    "fiche": "routage--05-etat-de-liens"
   },
   {
     "id": "rou-11",
@@ -409,7 +425,8 @@
       "Faux : cette limite est celle de RIP.",
       "Juste : chaque annonce porte la liste des AS traversés.",
       "Faux : ce délai vient aussi de RIP."
-    ]
+    ],
+    "fiche": "routage--04-vecteur-de-chemins"
   },
   {
     "id": "rou-12",
@@ -433,7 +450,8 @@
       "Faux : BGP ne mesure pas le délai.",
       "Faux : BGP compte des AS, et seulement après la politique.",
       "Juste : elle est examinée avant la longueur du chemin."
-    ]
+    ],
+    "fiche": "routage--04-vecteur-de-chemins"
   },
   {
     "id": "rou-13",
@@ -457,7 +475,8 @@
       "Faux : les opérateurs de rang 1 font du peering entre eux.",
       "Juste : le transit est payé par le client.",
       "Faux : le peering peut lier des réseaux de toutes tailles."
-    ]
+    ],
+    "fiche": "routage--04-vecteur-de-chemins"
   },
   {
     "id": "rou-14",
@@ -481,7 +500,8 @@
       "Faux : personne n'attribue ce statut.",
       "Faux : la taille de la clientèle n'entre pas dans la définition.",
       "Faux : sans peering, il ne pourrait pas tout atteindre."
-    ]
+    ],
+    "fiche": "routage--04-vecteur-de-chemins"
   },
   {
     "id": "rou-15",
@@ -505,7 +525,8 @@
       "Faux : le calcul deviendrait trop long.",
       "Juste : chaque routeur ne connaît en détail que sa zone.",
       "Faux : la convergence deviendrait trop lente."
-    ]
+    ],
+    "fiche": "routage--01-principe-et-histoire"
   },
   {
     "id": "rou-16",
@@ -529,7 +550,8 @@
       "Faux : un routeur fait les deux, partout.",
       "Faux : les deux fonctions sont dans le routeur. Un switch (commutateur) ordinaire ne lit pas l'adresse IP.",
       "Juste : le premier lit la table, le second la prépare."
-    ]
+    ],
+    "fiche": "ip--01-role"
   },
   {
     "id": "rou-17",
@@ -553,7 +575,8 @@
       "Faux : c'est le passage à IPv6, bien plus récent.",
       "Faux : le link state demande au contraire plus de mémoire.",
       "Juste : la croissance du réseau aggravait les deux problèmes."
-    ]
+    ],
+    "fiche": "routage--01-principe-et-histoire"
   },
   {
     "id": "rou-18",
@@ -577,6 +600,7 @@
       "Juste : chaque routeur refait son calcul à chaque annonce, jusqu'à ce que plus rien ne change.",
       "Faux : seul le nombre d'étapes peut changer.",
       "Faux : ils reçoivent aussi toutes les annonces."
-    ]
+    ],
+    "fiche": "routage--02-vecteur-de-distances"
   }
 ]

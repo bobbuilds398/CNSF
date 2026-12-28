@@ -22,7 +22,8 @@
       "Juste : c'est l'intégrité.",
       "Faux : les réponses signées, plus grosses, peuvent même aggraver l'amplification.",
       "Juste : c'est l'authentification de l'origine."
-    ]
+    ],
+    "fiche": "dnssec--02-chaine-de-confiance"
   },
   {
     "id": "sec-02",
@@ -46,7 +47,8 @@
       "Faux : c'est le rôle de la ZSK.",
       "Faux : il est signé par le parent, avec sa propre clé.",
       "Faux : la signature porte sur l'ensemble DNSKEY entier."
-    ]
+    ],
+    "fiche": "dnssec--02-chaine-de-confiance"
   },
   {
     "id": "sec-03",
@@ -70,7 +72,8 @@
       "Juste : seul un changement de KSK impose de modifier le DS.",
       "Faux : les rôles des clés ne dépendent pas du type d'enregistrement.",
       "Faux : les clés publiques sont toutes publiées dans la zone."
-    ]
+    ],
+    "fiche": "dnssec--02-chaine-de-confiance"
   },
   {
     "id": "sec-04",
@@ -94,7 +97,8 @@
       "Faux : la zone se garantirait elle-même, sans lien avec le parent.",
       "Juste : le parent garantit ainsi la clé de sa fille.",
       "Faux : la racine ne contient que les DS des TLD."
-    ]
+    ],
+    "fiche": "dnssec--02-chaine-de-confiance"
   },
   {
     "id": "sec-05",
@@ -118,7 +122,8 @@
       "Faux : les signatures se trouvent dans les RRSIG.",
       "Juste : elle porte sur le nom et sur le contenu du DNSKEY.",
       "Faux : une clé privée n'est jamais publiée."
-    ]
+    ],
+    "fiche": "dnssec--02-chaine-de-confiance"
   },
   {
     "id": "sec-06",
@@ -142,7 +147,8 @@
       "Faux : il les obtient en suivant la chaîne.",
       "Juste : c'est l'ancre de confiance.",
       "Faux : il l'obtient dans la zone et la valide avec la KSK."
-    ]
+    ],
+    "fiche": "dnssec--02-chaine-de-confiance"
   },
   {
     "id": "sec-07",
@@ -167,7 +173,8 @@
       "Faux : les NSEC et NSEC3 sont toujours signés.",
       "Juste : seule la zone fille fait autorité sur eux.",
       "Faux : il est signé, c'est le lien de confiance."
-    ]
+    ],
+    "fiche": "dnssec--02-chaine-de-confiance"
   },
   {
     "id": "sec-08",
@@ -191,7 +198,8 @@
       "Faux : les NSEC sont signés à l'avance.",
       "Faux : elles sont gardées selon le SOA.",
       "Faux : elles le sont, avec NSEC comme avec NSEC3."
-    ]
+    ],
+    "fiche": "dnssec--03-prouver-l-absence"
   },
   {
     "id": "sec-09",
@@ -215,7 +223,8 @@
       "Faux : c'est une ancienne habitude, désormais déconseillée.",
       "Juste : ils coûtent du calcul sans réelle protection.",
       "Faux : le sel est publié dans la zone, il ne peut pas être secret."
-    ]
+    ],
+    "fiche": "dnssec--03-prouver-l-absence"
   },
   {
     "id": "sec-10",
@@ -239,7 +248,8 @@
       "Faux : rien n'a été authentifié pour cette zone.",
       "Juste : c'est l'état insecure (non sécurisé) : rien n'est authentifié, rien n'est bloqué.",
       "Faux : cet état, dit bogus (invalide), suppose une chaîne qui aurait dû fonctionner."
-    ]
+    ],
+    "fiche": "dnssec--03-prouver-l-absence"
   },
   {
     "id": "sec-11",
@@ -263,7 +273,8 @@
       "Faux : la seconde requête échouerait aussi, sauf copie en cache.",
       "Faux : on obtiendrait NXDOMAIN dans les deux cas.",
       "Faux : un TTL court ne provoque pas d'échec."
-    ]
+    ],
+    "fiche": "dnssec--04-exploitation-et-pannes"
   },
   {
     "id": "sec-12",
@@ -287,7 +298,8 @@
       "Faux : le SOA appartient à la zone, pas au parent.",
       "Faux : un DNSKEY ne contient pas de date de validité.",
       "Juste : chaque RRSIG a une date de fin."
-    ]
+    ],
+    "fiche": "dnssec--04-exploitation-et-pannes"
   },
   {
     "id": "sec-13",
@@ -311,7 +323,8 @@
       "Faux : le parent n'utilise que ses propres clés.",
       "Faux : DNSSEC ne chiffre pas les clés.",
       "Faux : ce délai concerne les ancres suivies avec la RFC 5011."
-    ]
+    ],
+    "fiche": "dnssec--04-exploitation-et-pannes"
   },
   {
     "id": "sec-14",
@@ -335,7 +348,8 @@
       "Faux : la révocation est prévue en 2027.",
       "Faux : elle y figure depuis le 11 janvier 2025.",
       "Juste : son key tag (étiquette) est 38696, celui de l'ancienne 20326."
-    ]
+    ],
+    "fiche": "dnssec--04-exploitation-et-pannes"
   },
   {
     "id": "sec-15",
@@ -359,7 +373,8 @@
       "Faux : elle ne pourrait alors pas être validée.",
       "Juste : DNSSEC garantit l'adresse publiée, pas l'honnêteté du site.",
       "Faux : il ne pourrait pas produire une signature valide."
-    ]
+    ],
+    "fiche": "dnssec--02-chaine-de-confiance"
   },
   {
     "id": "sec-16",
@@ -383,7 +398,8 @@
       "Juste : l'ordinateur croit la réponse reçue, sans pouvoir la vérifier.",
       "Faux : c'est justement ce que la validation protège.",
       "Faux : le résolveur vérifie les données signées par la racine."
-    ]
+    ],
+    "fiche": "dnssec--05-zone-signee-et-resolveur"
   },
   {
     "id": "sec-17",
@@ -410,7 +426,8 @@
       "Juste : la vérification échoue si l'un ou l'autre ne correspond pas.",
       "Faux : la clé privée sert à signer et ne quitte pas son propriétaire.",
       "Faux : le destinataire n'intervient pas dans la signature."
-    ]
+    ],
+    "fiche": "dnssec--01-cryptographie"
   },
   {
     "id": "sec-18",
@@ -439,7 +456,8 @@
       "Faux : l'empreinte a une taille fixe. Elle fait par exemple 256 bits avec SHA-256, une fonction de hachage très utilisée.",
       "Juste : la fonction est à sens unique.",
       "Juste : sans cela, aucune vérification ne serait possible."
-    ]
+    ],
+    "fiche": "dnssec--01-cryptographie"
   },
   {
     "id": "sec-19",
@@ -463,7 +481,8 @@
       "Faux : il n'atteste rien sur le contenu.",
       "Faux : il contient la clé publique, jamais la clé privée, et ne dit rien du transport de celle-ci.",
       "Juste : le tiers signe cette association avec sa propre clé privée."
-    ]
+    ],
+    "fiche": "dnssec--01-cryptographie"
   },
   {
     "id": "sec-20",
@@ -487,7 +506,8 @@
       "Faux : une clé plus grande résiste au contraire plus longtemps.",
       "Faux : c'est l'inverse, à algorithme égal.",
       "Juste : chaque réponse signée en paie le prix."
-    ]
+    ],
+    "fiche": "dnssec--01-cryptographie"
   },
   {
     "id": "sec-21",
@@ -511,7 +531,8 @@
       "Faux : le parent ne signe que le DS, pas le contenu de la zone.",
       "Juste : sinon les secondaires ne copient rien et l'ancienne signature ne correspond plus.",
       "Faux : les clés ne changent pas quand les données changent."
-    ]
+    ],
+    "fiche": "dnssec--05-zone-signee-et-resolveur"
   },
   {
     "id": "sec-22",
@@ -535,7 +556,8 @@
       "Faux : ce serait le cas avec un DS qui ne correspond à aucune clé.",
       "Faux : la délégation repose sur les NS, qui existent toujours.",
       "Faux : rien ne prouve que ses clés sont les bonnes."
-    ]
+    ],
+    "fiche": "dnssec--05-zone-signee-et-resolveur"
   },
   {
     "id": "sec-23",
@@ -562,6 +584,7 @@
       "Juste : il signifie que le résolveur a vérifié les signatures.",
       "Faux : un nom non signé donne aussi NOERROR.",
       "Faux : il indique que le serveur fait autorité."
-    ]
+    ],
+    "fiche": "dnssec--05-zone-signee-et-resolveur"
   }
 ]

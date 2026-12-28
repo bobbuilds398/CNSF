@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0a6470">
   <title>Révision réseau</title>
   <meta name="claude:search" content="Application de révision sur les réseaux, en français. On lit des fiches avec schémas et questions types, puis on se teste avec un quiz à répétition espacée, dans le style d'Anki. Niveaux bases et avancé. Sujets : couches, HTTP, DNS, DNSSEC, TCP et congestion, IP, NAT, routage, Ethernet, Wi-Fi, VLAN, attaques, DMZ et VPN. Présentation sobre, adaptée au téléphone.">
-  <link rel="stylesheet" href="style.css?v=4bd3097d">
+  <link rel="stylesheet" href="style.css?v=382c0342">
 </head>
 <body>
   <header class="top">
@@ -41,6 +41,11 @@
 
     <!-- Se tester : accueil -->
     <section id="screen-home" class="screen" hidden>
+      <div id="resume-box" class="completion" hidden>
+        <h2>Quiz commencé</h2>
+        <p id="resume-text"></p>
+        <button id="btn-resume" class="primary">Reprendre le quiz</button>
+      </div>
       <div class="completion">
         <div class="completion-head">
           <h2>Complétion</h2>
@@ -52,13 +57,15 @@
         <p class="muted">Une question est acquise quand ta dernière réponse du premier coup est juste.</p>
       </div>
       <p class="intro">Choisis un niveau, une ou plusieurs catégories, le nombre de questions, puis lance le quiz. Certaines questions ont plusieurs bonnes réponses : coche tout ce qui est juste, puis valide. Une question ratée revient quelques questions plus tard, jusqu'à ce que tu la réussisses, et elle repassera en priorité lors des sessions suivantes. Ta progression reste dans ce navigateur.</p>
-      <h2>Niveau</h2>
+      <h2>Niveau des questions</h2>
+      <p class="muted">Coche un niveau ou les deux. Le choix porte sur les questions de toutes les catégories sélectionnées.</p>
       <div id="level-list" class="chips"></div>
       <h2>Catégories</h2>
       <div id="category-list" class="cards"></div>
       <h2>Nombre de questions</h2>
       <div id="count-list" class="chips"></div>
       <label class="toggle"><input type="checkbox" id="opt-shuffle" checked> Mélanger les questions et les propositions</label>
+      <p id="pool-size" class="muted"></p>
       <button id="btn-start" class="primary">Commencer</button>
       <p id="best-score" class="muted"></p>
     </section>
@@ -80,6 +87,8 @@
       <div class="actions">
         <button id="btn-validate" class="primary" disabled>Valider</button>
         <button id="btn-next" class="primary" hidden>Question suivante</button>
+        <button id="btn-q-fiche" class="secondary">Lire la fiche de cette question</button>
+        <button id="btn-quit" class="link-btn calm">Quitter et reprendre plus tard</button>
       </div>
     </section>
 
@@ -97,10 +106,10 @@
     </section>
   </main>
 
-  <script src="data/categories.js?v=4bd3097d"></script>
-  <script src="data/glossaire.js?v=4bd3097d"></script>
-  <script src="data/questions.js?v=4bd3097d"></script>
-  <script src="data/fiches.js?v=4bd3097d"></script>
-  <script src="app.js?v=4bd3097d"></script>
+  <script src="data/categories.js?v=382c0342"></script>
+  <script src="data/glossaire.js?v=382c0342"></script>
+  <script src="data/questions.js?v=382c0342"></script>
+  <script src="data/fiches.js?v=382c0342"></script>
+  <script src="app.js?v=382c0342"></script>
 </body>
 </html>

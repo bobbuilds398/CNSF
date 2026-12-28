@@ -21,7 +21,8 @@
       "Juste : elle relie deux programmes, situés sur deux machines, sans que les routeurs s'en occupent.",
       "Faux : c'est ce que fait TCP, mais pas UDP.",
       "Faux : c'est le rôle de la couche réseau."
-    ]
+    ],
+    "fiche": "transport--01-role"
   },
   {
     "id": "tra-02",
@@ -45,7 +46,8 @@
       "Faux : UDP ne remet rien dans l'ordre.",
       "Juste : mieux vaut perdre une syllabe que figer la conversation.",
       "Faux : aucun de ces protocoles ne réserve de débit."
-    ]
+    ],
+    "fiche": "transport--01-role"
   },
   {
     "id": "tra-03",
@@ -69,7 +71,8 @@
       "Faux : les adresses MAC changent à chaque saut.",
       "Faux : deux connexions peuvent par hasard utiliser le même.",
       "Juste : ces quatre valeurs distinguent deux connexions vers le même serveur."
-    ]
+    ],
+    "fiche": "transport--01-role"
   },
   {
     "id": "tra-04",
@@ -93,7 +96,8 @@
       "Juste : cet état est ensuite libéré à la fermeture.",
       "Faux : TCP découvre le débit pendant le transfert.",
       "Faux : les routeurs ignorent la connexion."
-    ]
+    ],
+    "fiche": "transport--01-role"
   },
   {
     "id": "tra-05",
@@ -117,7 +121,8 @@
       "Juste : l'autre machine peut disparaître à tout moment.",
       "Faux : les routeurs ne suivent pas les connexions.",
       "Faux : le choix du chemin revient à la couche réseau."
-    ]
+    ],
+    "fiche": "transport--01-role"
   },
   {
     "id": "tra-06",
@@ -141,7 +146,8 @@
       "Juste : une retransmission garde le même numéro.",
       "Faux : le type du message est indiqué autrement.",
       "Faux : ce compteur reste chez l'émetteur."
-    ]
+    ],
+    "fiche": "transport--02-bit-alterne"
   },
   {
     "id": "tra-07",
@@ -165,7 +171,8 @@
       "Juste : l'ACK précédent s'est sans doute perdu.",
       "Faux : l'application recevrait deux fois le même message.",
       "Faux : l'émetteur continuerait à retransmettre sans fin."
-    ]
+    ],
+    "fiche": "transport--02-bit-alterne"
   },
   {
     "id": "tra-08",
@@ -189,7 +196,8 @@
       "Faux : le désordre vient des chemins et des files d'attente.",
       "Faux : la livraison ne dépend pas de ce délai.",
       "Juste : ces copies sont inutiles et chargent le réseau."
-    ]
+    ],
+    "fiche": "transport--02-bit-alterne"
   },
   {
     "id": "tra-09",
@@ -213,7 +221,8 @@
       "Juste : la mesure pourrait être bien trop longue ou trop courte.",
       "Faux : ce n'est pas la raison, et l'horodatage lève justement le doute.",
       "Faux : le chemin ne dépend pas de la retransmission."
-    ]
+    ],
+    "fiche": "transport--02-bit-alterne"
   },
   {
     "id": "tra-10",
@@ -237,7 +246,8 @@
       "Faux : ce serait le cas avec un RTT de 1 ms.",
       "Faux : c'est la part du temps passée à attendre.",
       "Faux : 19 est une durée en millisecondes, pas un pourcentage."
-    ]
+    ],
+    "fiche": "transport--02-bit-alterne"
   },
   {
     "id": "tra-11",
@@ -261,7 +271,8 @@
       "Faux : le rythme des ACK est décidé par le récepteur.",
       "Faux : la limite d'essais est un autre réglage.",
       "Faux : la fenêtre est une quantité, pas un numéro."
-    ]
+    ],
+    "fiche": "transport--03-fenetre-glissante"
   },
   {
     "id": "tra-12",
@@ -285,7 +296,8 @@
       "Faux : un ACK cumulatif ne laisse pas de trou derrière lui.",
       "Faux : 6 est le numéro attendu, pas le dernier reçu.",
       "Faux : l'ACK ne connaît pas la quantité restante."
-    ]
+    ],
+    "fiche": "transport--03-fenetre-glissante"
   },
   {
     "id": "tra-13",
@@ -309,7 +321,8 @@
       "Juste : le récepteur a jeté tout ce qui suivait le message manquant.",
       "Faux : 1 et 2 sont déjà acquittés.",
       "Faux : ce serait le selective repeat (retransmission sélective)."
-    ]
+    ],
+    "fiche": "transport--03-fenetre-glissante"
   },
   {
     "id": "tra-14",
@@ -333,7 +346,8 @@
       "Faux : TCP ne garantit aucun débit.",
       "Juste : le récepteur annonce sa place libre dans chaque segment qu'il envoie.",
       "Faux : c'est le congestion control (contrôle de congestion)."
-    ]
+    ],
+    "fiche": "transport--03-fenetre-glissante"
   },
   {
     "id": "tra-15",
@@ -357,7 +371,8 @@
       "Faux : c'est le résultat avec 20 ms, soit la moitié du RTT.",
       "Faux : 4 Mbit doivent être divisés par 8 pour obtenir des octets.",
       "Faux : c'est la limite de TCP sans l'option d'agrandissement de la fenêtre."
-    ]
+    ],
+    "fiche": "transport--03-fenetre-glissante"
   },
   {
     "id": "tra-16",
@@ -381,7 +396,8 @@
       "Faux : le serveur n'envoie pas d'ACK séparé, il le réunit avec son SYN.",
       "Faux : il n'y a encore rien à acquitter au départ.",
       "Juste : chaque côté annonce son numéro initial et acquitte celui de l'autre."
-    ]
+    ],
+    "fiche": "transport--04-etats-de-tcp"
   },
   {
     "id": "tra-17",
@@ -405,7 +421,8 @@
       "Faux : les numéros partent du numéro initial, pas de zéro.",
       "Faux : c'est le numéro du dernier octet reçu, l'ACK donne le suivant.",
       "Juste : le SYN compte pour un numéro, les données vont donc de 1001 à 1500."
-    ]
+    ],
+    "fiche": "transport--08-tcp-en-resume"
   },
   {
     "id": "tra-18",
@@ -429,7 +446,8 @@
       "Juste : on peut encore en recevoir de l'autre côté.",
       "Faux : c'est le rôle d'un ACK.",
       "Faux : l'autre côté peut continuer à envoyer."
-    ]
+    ],
+    "fiche": "transport--04-etats-de-tcp"
   },
   {
     "id": "tra-19",
@@ -454,7 +472,8 @@
       "Faux : les données restent lisibles sans cet état.",
       "Faux : aucune mesure n'est faite dans cet état.",
       "Juste : ils pourraient être pris pour ceux d'une nouvelle connexion identique."
-    ]
+    ],
+    "fiche": "transport--04-etats-de-tcp"
   },
   {
     "id": "tra-20",
@@ -478,7 +497,8 @@
       "Faux : leur FIN est bien arrivé.",
       "Juste : l'autre côté a envoyé son FIN, et TCP attend l'ordre de fermer.",
       "Faux : ce cas retient le serveur en LAST-ACK."
-    ]
+    ],
+    "fiche": "transport--04-etats-de-tcp"
   },
   {
     "id": "tra-21",
@@ -502,7 +522,8 @@
       "Faux : c'est le rôle du numéro de séquence.",
       "Juste : l'en-tête mesure de 20 à 60 octets.",
       "Faux : la fragmentation est gérée par IP."
-    ]
+    ],
+    "fiche": "transport--08-tcp-en-resume"
   },
   {
     "id": "tra-22",
@@ -526,7 +547,8 @@
       "Faux : UDP n'offre ni l'un ni l'autre.",
       "Faux : les rôles sont inversés.",
       "Faux : les deux sont assurés par les machines d'extrémité."
-    ]
+    ],
+    "fiche": "transport--05-congestion"
   },
   {
     "id": "tra-23",
@@ -550,7 +572,8 @@
       "Juste : la limite est la plus petite des deux fenêtres, 8, moins les 5 déjà en route.",
       "Faux : ce calcul oublie la congestion window.",
       "Faux : les deux fenêtres ne s'additionnent pas."
-    ]
+    ],
+    "fiche": "transport--05-congestion"
   },
   {
     "id": "tra-24",
@@ -574,7 +597,8 @@
       "Faux : une copie est simplement ignorée.",
       "Faux : le routage n'est pas la cause ici.",
       "Juste : le réseau est plein, mais presque rien d'utile n'arrive."
-    ]
+    ],
+    "fiche": "transport--05-congestion"
   },
   {
     "id": "tra-25",
@@ -598,7 +622,8 @@
       "Faux : une file ordinaire jette quand elle est pleine.",
       "Faux : une file simple respecte l'ordre d'arrivée.",
       "Faux : un routeur ne renvoie pas les paquets."
-    ]
+    ],
+    "fiche": "transport--05-congestion"
   },
   {
     "id": "tra-26",
@@ -622,7 +647,8 @@
       "Faux : sans perte, elle grandit pendant cette phase.",
       "Juste : elle augmente d'un segment pour chaque segment acquitté.",
       "Faux : c'est la phase suivante, la congestion avoidance (évitement de congestion)."
-    ]
+    ],
+    "fiche": "transport--06-tahoe-et-reno"
   },
   {
     "id": "tra-27",
@@ -646,7 +672,8 @@
       "Juste : le seuil prend la moitié, et le slow start (démarrage lent) recommence.",
       "Faux : le seuil doit passer sous la valeur qui a posé problème.",
       "Faux : les deux valeurs sont inversées, et 1 est trop bas pour le seuil."
-    ]
+    ],
+    "fiche": "transport--06-tahoe-et-reno"
   },
   {
     "id": "tra-28",
@@ -670,7 +697,8 @@
       "Faux : les routeurs ne réservent rien.",
       "Faux : on le considère au contraire comme perdu, et on le renvoie.",
       "Faux : ce signal ne décrit pas la mémoire du récepteur."
-    ]
+    ],
+    "fiche": "transport--06-tahoe-et-reno"
   },
   {
     "id": "tra-29",
@@ -697,7 +725,8 @@
       "Faux : c'est l'inverse.",
       "Faux : c'est vrai après un timeout (délai expiré), pas ici.",
       "Juste : Reno traite une perte isolée avec plus de souplesse."
-    ]
+    ],
+    "fiche": "transport--06-tahoe-et-reno"
   },
   {
     "id": "tra-30",
@@ -724,7 +753,8 @@
       "Juste : elle révèle que les files des routeurs se remplissent.",
       "Faux : Tahoe et Reno attendent les pertes, Vegas cherche à les éviter.",
       "Faux : elle sert au flow control (contrôle de flux), dans toutes les versions de TCP."
-    ]
+    ],
+    "fiche": "transport--07-vegas"
   },
   {
     "id": "tra-31",
@@ -751,7 +781,8 @@
       "Faux : attendre la perte est le comportement de Reno.",
       "Faux : c'est la réaction à un petit écart.",
       "Juste : un grand écart signifie un RTT bien au-dessus du minimum."
-    ]
+    ],
+    "fiche": "transport--07-vegas"
   },
   {
     "id": "tra-32",
@@ -776,7 +807,8 @@
       "Faux : TCP élimine les doublons.",
       "Juste : une lecture rend ce qui est disponible à cet instant.",
       "Juste : TCP transporte un flux d'octets et ne garde pas les limites des messages."
-    ]
+    ],
+    "fiche": "transport--08-tcp-en-resume"
   },
   {
     "id": "tra-33",
@@ -801,6 +833,7 @@
       "Juste : les pertes ne viennent pas seulement des liens.",
       "Faux : il fonctionne aussi très bien sans perte.",
       "Faux : des paquets peuvent encore prendre des chemins différents."
-    ]
+    ],
+    "fiche": "transport--08-tcp-en-resume"
   }
 ]
