@@ -25,7 +25,9 @@ Réseau : IP! {1} | TCP~ {1} | Demande HTTP~ {3} :: IP ajoute les adresses des d
 Liaison : Ethernet! {1.4} | IP~ {.7} | TCP~ {.8} | Demande HTTP~ {2.3} | CRC! {.8} :: Ethernet ajoute devant les adresses MAC, valables sur ce seul lien. Il ajoute derrière un code qui détecte les erreurs, le CRC. L'ensemble s'appelle une **trame**.
 ```
 
-La trame est émise de gauche à droite. L'ordre sur le câble est donc Ethernet, IP, TCP, puis HTTP. Le dernier en-tête ajouté part en premier, car c'est le premier dont le voisin a besoin.
+La trame est émise de gauche à droite. L'ordre des en-têtes sur le câble est donc Ethernet, IP, TCP, puis HTTP. Le dernier en-tête ajouté part en premier, car c'est le premier dont le voisin a besoin.
+
+Et les codes qui détectent les erreurs ? Les **checksums** (sommes de contrôle) d'IPv4 et de TCP sont des champs rangés **dans** leurs en-têtes : ils n'ajoutent aucun bloc. Le CRC d'Ethernet, lui, part en tout dernier, après les données, dans un champ nommé Frame Check Sequence. C'est un **trailer** (fin de trame), pas un en-tête. La carte réseau le calcule sur les octets qui précèdent, il est donc logique de le placer après eux.
 
 :::analogie
 Tu glisses une lettre dans une enveloppe, puis l'enveloppe dans un sac postal. Le facteur lit l'étiquette du sac, pas ta lettre. À l'arrivée, on ouvre dans l'ordre inverse. L'image s'arrête là : rien n'est caché. Sans chiffrement, un en-tête n'empêche personne de lire le contenu.
@@ -107,7 +109,7 @@ IPv4 et IPv6 sont deux versions d'IP : l'ancienne, encore très utilisée, et la
 
 ## À retenir
 
-- L'ordre sur le câble est Ethernet, IP, TCP, HTTP : l'en-tête le plus bas est à l'extérieur.
+- Les en-têtes se suivent dans l'ordre Ethernet, IP, TCP, HTTP. Le CRC d'Ethernet ferme la trame.
 - Sans NAT, les adresses MAC changent à chaque saut et les adresses IP restent les mêmes.
 - Avant d'envoyer, on résout : le nom avec DNS, le next hop avec la table de routage, l'adresse MAC avec ARP.
 - Sans identifiant dans l'en-tête, le récepteur ne saurait pas à qui remettre le contenu.

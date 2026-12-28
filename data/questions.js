@@ -155,9 +155,9 @@ window.QUIZ_QUESTIONS = [
   "id": "cou-07",
   "category": "couches",
   "theme": "Encapsulation",
-  "question": "Une requête HTTP part sur Ethernet. Dans quel ordre trouve-t-on les en-têtes, du premier octet émis au dernier ?",
-  "explanation": "Chaque couche place son en-tête devant ce qu'elle reçoit. Le dernier ajouté, celui de la liaison, est donc le premier émis.",
-  "source": "RFC 894 ; RFC 791 ; RFC 9293",
+  "question": "Ton navigateur envoie une requête HTTP non chiffrée, dans une trame Ethernet. Chaque couche a placé un en-tête devant les données. En lisant la trame depuis son début, dans quel ordre rencontre-t-on ces en-têtes ?",
+  "explanation": "Les checksums (sommes de contrôle) ne changent pas cet ordre. Ceux d'IPv4 et de TCP sont des champs situés à l'intérieur de leurs en-têtes. Ethernet, lui, place son code de contrôle, un CRC de 4 octets, tout à la fin de la trame, dans un champ nommé Frame Check Sequence. C'est un trailer (fin de trame), pas un en-tête. La trame complète est donc : en-tête Ethernet, en-tête IP, en-tête TCP, requête HTTP, puis CRC.",
+  "source": "IEEE 802.3, clause 3 (format de trame) ; RFC 894 ; RFC 791, section 3.1 ; RFC 9293, section 3.1",
   "level": "base",
   "options": [
    "IP, Ethernet, TCP, HTTP",
@@ -169,10 +169,10 @@ window.QUIZ_QUESTIONS = [
    3
   ],
   "options_explanations": [
-   "Faux : la trame Ethernet contient le paquet IP.",
-   "Faux : IP transporte TCP, et non l'inverse.",
-   "Faux : c'est l'ordre de construction, pas l'ordre d'émission.",
-   "Juste : la couche la plus basse enveloppe toutes les autres."
+   "Faux : la trame Ethernet contient le paquet IP. Son en-tête est donc le premier.",
+   "Faux : IP transporte TCP, et non l'inverse. L'en-tête IP est donc avant celui de TCP.",
+   "Faux : c'est l'ordre dans lequel les couches ajoutent leurs en-têtes. Le dernier ajouté se retrouve devant.",
+   "Juste : Ethernet contient le paquet IP, qui contient le segment TCP, qui contient la requête HTTP."
   ],
   "fiche": "couches--02-encapsulation"
  },
