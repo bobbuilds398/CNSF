@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0a6470">
   <title>Révision réseau</title>
   <meta name="claude:search" content="Application de révision sur les réseaux, en français. On lit des fiches avec schémas et questions types, puis on se teste avec un quiz à répétition espacée, dans le style d'Anki. Niveaux bases et avancé. Sujets : couches, HTTP, DNS, DNSSEC, TCP et congestion, IP, NAT, routage, Ethernet, Wi-Fi, VLAN, attaques, DMZ et VPN. Présentation sobre, adaptée au téléphone.">
-  <link rel="stylesheet" href="style.css?v=5fee6aa6">
+  <link rel="stylesheet" href="style.css?v=e7c4b6b8">
 </head>
 <body>
   <header class="top">
@@ -55,8 +55,18 @@
         <div class="meter"><div id="c-bar"></div></div>
         <ul id="c-detail" class="c-detail"></ul>
         <p class="muted">Une question est acquise quand ta dernière réponse du premier coup est juste.</p>
+        <p id="c-seen" class="muted"></p>
+        <details id="history">
+          <summary>Historique des questions posées</summary>
+          <ol id="history-list" class="wrong-list"></ol>
+        </details>
       </div>
-      <p class="intro">Choisis un niveau, une ou plusieurs catégories, le nombre de questions, puis lance le quiz. Certaines questions ont plusieurs bonnes réponses : coche tout ce qui est juste, puis valide. Une question ratée revient quelques questions plus tard, jusqu'à ce que tu la réussisses, et elle repassera en priorité lors des sessions suivantes. Ta progression reste dans ce navigateur.</p>
+      <div id="pass-box" class="completion" hidden>
+        <h2>Passe finale</h2>
+        <p id="pass-text"></p>
+        <button id="btn-pass" class="secondary">Faire la passe finale</button>
+      </div>
+      <p class="intro">Choisis un niveau, une ou plusieurs catégories, le nombre de questions, puis lance le quiz. Certaines questions ont plusieurs bonnes réponses : coche tout ce qui est juste, puis valide. Une question ratée revient quelques questions plus tard, jusqu'à ce que tu la réussisses. Chaque nouveau quiz donne la priorité aux questions jamais posées. Quelques anciennes erreurs s'y glissent, une sur cinq au maximum et jamais au début. Ta progression reste dans ce navigateur.</p>
       <h2>Niveau des questions</h2>
       <p class="muted">Coche un niveau ou les deux. Le choix porte sur les questions de toutes les catégories sélectionnées.</p>
       <div id="level-list" class="chips"></div>
@@ -66,6 +76,7 @@
       <div id="count-list" class="chips"></div>
       <label class="toggle"><input type="checkbox" id="opt-shuffle" checked> Mélanger les questions et les propositions</label>
       <p id="pool-size" class="muted"></p>
+      <p id="mix"></p>
       <button id="btn-start" class="primary">Commencer</button>
       <p id="best-score" class="muted"></p>
     </section>
@@ -82,6 +93,7 @@
         <p id="q-verdict" class="verdict"></p>
         <p id="q-explanation"></p>
         <p id="q-source" class="muted"></p>
+        <p id="q-history" class="muted"></p>
         <p id="q-again" class="again" hidden></p>
       </div>
       <div class="actions">
@@ -106,10 +118,10 @@
     </section>
   </main>
 
-  <script src="data/categories.js?v=5fee6aa6"></script>
-  <script src="data/glossaire.js?v=5fee6aa6"></script>
-  <script src="data/questions.js?v=5fee6aa6"></script>
-  <script src="data/fiches.js?v=5fee6aa6"></script>
-  <script src="app.js?v=5fee6aa6"></script>
+  <script src="data/categories.js?v=e7c4b6b8"></script>
+  <script src="data/glossaire.js?v=e7c4b6b8"></script>
+  <script src="data/questions.js?v=e7c4b6b8"></script>
+  <script src="data/fiches.js?v=e7c4b6b8"></script>
+  <script src="app.js?v=e7c4b6b8"></script>
 </body>
 </html>

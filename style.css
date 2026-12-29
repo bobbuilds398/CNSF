@@ -296,3 +296,8 @@ button:focus-visible, .option:focus-visible, summary:focus-visible, a:focus-visi
 }
 .retour[hidden] { display: none; }
 #resume-box h2 { margin-top: 0; }
+#pass-box h2 { margin-top: 0; }
+#history summary { cursor: pointer; font-weight: 600; color: var(--accent); min-height: 44px; display: flex; align-items: center; }
+.hist-ok, .hist-ko { font-size: .9rem; font-weight: 600; margin-top: 4px; }
+.hist-ok { color: var(--ok); }
+.hist-ko { color: var(--ko); }

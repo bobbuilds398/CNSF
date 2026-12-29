@@ -5,7 +5,9 @@
 Site de révision en français, pensé pour le téléphone : 59 fiches (dont la liste des acronymes et celle des termes anglais et français) et 261 questions en 9 catégories, sur deux niveaux, bases et avancé. HTML, CSS et JavaScript, sans dépendance. `index.html` s'ouvre aussi directement.
 
 - **Réviser** : une fiche par sujet, construite pour l'apprentissage visuel. Une situation concrète, les mots à connaître, le mécanisme en schémas (250 environ, dont la plupart se lisent étape par étape), un exemple déroulé, le piège fréquent, l'essentiel à retenir et des questions types.
-- **Se tester** : choix du niveau, des catégories et du nombre de questions. 4 propositions, une ou plusieurs justes, chaque proposition est justifiée. Une question ratée revient 3 à 5 questions plus tard, puis selon des délais de 1, 3, 7, 14 et 30 jours.
+- **Se tester** : choix du niveau, des catégories et du nombre de questions. 4 propositions, une ou plusieurs justes, chaque proposition est justifiée. Une question ratée revient 3 à 5 questions plus tard.
+- Chaque nouveau quiz donne la priorité aux questions jamais posées. Les anciennes erreurs reviennent en nombre limité (une sur cinq au maximum), jamais au début. Les questions déjà réussies ne reviennent que lorsqu'il n'y a plus assez de nouvelles.
+- L'historique de chaque question est gardé : nombre de fois posée, bonnes et mauvaises réponses du premier coup, date. Une passe finale reprend toutes les questions non trouvées du premier coup, à la fin d'un quiz ou depuis l'accueil.
 - Niveau des questions au choix : bases, avancé, ou les deux.
 - Un quiz peut être quitté puis repris, même après avoir fermé la page. Chaque question ouvre sa fiche, avec un retour direct au quiz.
 - La progression est gardée dans le navigateur, donc propre à chaque appareil.

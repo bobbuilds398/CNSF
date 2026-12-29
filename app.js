@@ -92,40 +92,77 @@
   // ---------- Répétition espacée (inspirée d'Anki) ----------
   // Pendant une session : une question ratée revient quelques questions plus tard,
   // jusqu'à ce qu'elle soit réussie.
-  // D'une session à l'autre : chaque question a une « boîte ». Réussie, elle monte d'une
-  // boîte et revient plus tard ; ratée, elle retombe dans la boîte 0 et redevient prioritaire.
+  // D'un quiz à l'autre : les questions jamais posées passent d'abord. Quelques anciennes
+  // erreurs s'y ajoutent, jamais au début. Une question réussie ne revient que lorsqu'il
+  // n'y a plus assez de nouvelles.
   var RELEARN_GAP = [3, 5];          // une question ratée revient après 3 à 5 questions
   var INTERVALS = [0, 1, 3, 7, 14, 30]; // délai en jours avant de revoir, selon la boîte
   var DAY = 86400000;
 
   function loadStats() { return store("reseau-srs") || {}; }
   function saveStats(stats) { store("reseau-srs", stats); }
+  // Historique d'une question : n = fois posée, ok et ko = bonnes et mauvaises réponses du
+  // premier coup, last = date de la dernière réponse. box vaut 0 si cette réponse était fausse.
+  function history(stats, id) {
+    var s = stats[id];
+    if (!s) return null;
+    if (s.n === undefined) { // enregistré avant l'historique : on reconstitue le minimum connu
+      s.ok = s.box;
+      s.ko = s.box ? 0 : 1;
+      s.n = s.ok + s.ko;
+      s.last = s.due - INTERVALS[s.box] * DAY;
+    }
+    return s;
+  }
   function recordFirstTry(id, ok) {
     var stats = loadStats();
-    var s = stats[id] || { box: 0, due: 0 };
+    var s = history(stats, id) || { box: 0, due: 0, n: 0, ok: 0, ko: 0 };
+    s.n++;
+    if (ok) s.ok++; else s.ko++;
+    s.last = Date.now();
     s.box = ok ? Math.min(s.box + 1, INTERVALS.length - 1) : 0;
-    s.due = Date.now() + INTERVALS[s.box] * DAY;
+    s.due = s.last + INTERVALS[s.box] * DAY;
     stats[id] = s;
     saveStats(stats);
   }
-  // Ordre de tirage : d'abord les questions à revoir (ratées ou échues), puis les nouvelles,
-  // puis celles qu'il n'est pas encore temps de revoir.
-  function prioritize(pool) {
-    var stats = loadStats(), now = Date.now();
-    var due = [], fresh = [], later = [];
-    pool.forEach(function (q) {
-      var s = stats[q.id];
-      if (!s) fresh.push(q);
-      else if (s.due <= now) due.push(q);
-      else later.push(q);
-    });
-    due = shuffle(due).sort(function (a, b) { return stats[a.id].box - stats[b.id].box; });
-    later.sort(function (a, b) { return stats[a.id].due - stats[b.id].due; });
-    return due.concat(shuffle(fresh), later);
+  function plural(n, one, many) { return n + " " + (n > 1 ? many : one); }
+  function historyText(s) {
+    return "posée " + s.n + " fois, " + plural(s.ok, "bonne réponse", "bonnes réponses") + " et " +
+      plural(s.ko, "mauvaise", "mauvaises") + " du premier coup";
   }
-  function countDue(pool) {
+  // Questions dont la dernière réponse du premier coup était fausse.
+  function missed(pool) {
+    var stats = loadStats();
+    return pool.filter(function (q) { return stats[q.id] && stats[q.id].box === 0; });
+  }
+
+  var OLD_ERRORS = 0.2; // part maximale d'anciennes erreurs dans un quiz
+  // Choisit les questions d'un quiz (count = 0 : toutes celles du choix).
+  function compose(pool, count, mix) {
     var stats = loadStats(), now = Date.now();
-    return pool.filter(function (q) { return stats[q.id] && stats[q.id].due <= now; }).length;
+    var order = mix ? shuffle : function (a) { return a.slice(); };
+    var fresh = [], errors = [], relapse = [], known = [];
+    order(pool).forEach(function (q) {
+      var s = history(stats, q.id);
+      if (!s) fresh.push(q);
+      else if (s.box === 0) errors.push(q);
+      else if (s.ko && s.due <= now) relapse.push(q); // ratée autrefois, réussie depuis, à vérifier
+      else known.push(q);
+    });
+    var byAge = function (a, b) { return stats[a.id].last - stats[b.id].last; };
+    errors = errors.sort(byAge).concat(relapse.sort(byAge));
+    known.sort(byAge);
+    var size = count ? Math.min(count, pool.length) : pool.length;
+    var old = errors.slice(0, count ? Math.floor(size * OLD_ERRORS) : errors.length);
+    var main = fresh.concat(known).slice(0, size - old.length);
+    // Choix trop petit pour respecter la limite : on complète avec d'autres erreurs.
+    old = errors.slice(0, size - main.length);
+    var nbNew = Math.min(fresh.length, main.length);
+    var list = main.slice(), start = Math.ceil(main.length / 4);
+    old.forEach(function (q) {
+      list.splice(start + Math.floor(Math.random() * (list.length - start + 1)), 0, q);
+    });
+    return { list: list, fresh: nbNew, old: old.length, known: main.length - nbNew };
   }
 
   function store(key, val) {
@@ -182,7 +219,7 @@
     }
     if ((currentScreen === "quiz" || currentScreen === "result") && state.queue.length) {
       s.quiz = {
-        queue: state.queue.map(function (it) { return { id: it.q.id, order: it.order, attempt: it.attempt }; }),
+        queue: state.queue.map(function (it) { return { id: it.q.id, order: it.order, attempt: it.attempt, tag: it.tag }; }),
         index: state.index,
         picked: state.picked,
         answered: state.answered,
@@ -191,7 +228,8 @@
         results: state.results.map(function (r) { return { id: r.q.id, ok: r.ok, tries: r.tries }; }),
         total: state.total,
         mastered: state.mastered,
-        doShuffle: state.doShuffle
+        doShuffle: state.doShuffle,
+        pass: state.pass
       };
       // Gardé à part : on peut quitter le quiz, lire des fiches et le reprendre plus tard.
       if (currentScreen === "quiz") store("reseau-quiz", s.quiz);
@@ -206,7 +244,7 @@
       z.queue.every(function (it) { return byId[it.id] && byId[it.id].options.length === it.order.length; }) &&
       z.results.every(function (r) { return byId[r.id]; });
     if (!ok) return false;
-    state.queue = z.queue.map(function (it) { return { q: byId[it.id], order: it.order, attempt: it.attempt }; });
+    state.queue = z.queue.map(function (it) { return { q: byId[it.id], order: it.order, attempt: it.attempt, tag: it.tag }; });
     state.index = Math.min(z.index, state.queue.length - 1);
     state.results = z.results.map(function (r) { return { q: byId[r.id], ok: r.ok, tries: r.tries }; });
     state.byId = {};
@@ -214,6 +252,7 @@
     state.total = z.total;
     state.mastered = z.mastered;
     state.doShuffle = z.doShuffle;
+    state.pass = !!z.pass;
     if (screen === "result") { renderResult(); return true; }
     var picked = (z.picked || []).slice();
     show("quiz");
@@ -448,6 +487,10 @@
     var acquired = function (q) { return stats[q.id] && stats[q.id].box > 0; };
     var n = ALL.filter(acquired).length;
     $("c-score").textContent = n + " / " + ALL.length + " questions acquises (" + Math.round(n / ALL.length * 100) + " %)";
+    var seen = ALL.filter(function (q) { return stats[q.id]; }).length;
+    $("c-seen").textContent = plural(ALL.length - seen, "question jamais posée", "questions jamais posées") + ", " +
+      plural(seen - n, "à revoir", "à revoir") + ".";
+    renderHistory();
     $("c-bar").style.width = (n / ALL.length * 100) + "%";
     var ul = $("c-detail");
     ul.innerHTML = "";
@@ -476,6 +519,32 @@
     try { localStorage.removeItem("reseau-srs"); localStorage.removeItem("reseau-best"); } catch (e) {}
     renderCompletion();
     updateStart();
+  }
+
+  // Liste des questions déjà posées, les erreurs d'abord, puis les plus récentes.
+  function renderHistory() {
+    var ul = $("history-list");
+    ul.innerHTML = "";
+    if (!$("history").open) return;
+    var stats = loadStats();
+    ALL.filter(function (q) { return history(stats, q.id); }).sort(function (a, b) {
+      var x = stats[a.id], y = stats[b.id];
+      return (x.box > 0) - (y.box > 0) || y.last - x.last;
+    }).forEach(function (q) {
+      var s = stats[q.id];
+      var li = document.createElement("li");
+      var p = document.createElement("div");
+      p.appendChild(withAcronyms(q.question, q, stemSkip(q)));
+      var d = document.createElement("div");
+      d.className = s.box ? "hist-ok" : "hist-ko";
+      d.textContent = "Dernière réponse " + (s.box ? "juste" : "fausse") + ", le " + new Date(s.last).toLocaleDateString("fr-FR") + ".";
+      var h = document.createElement("div");
+      h.className = "muted";
+      h.textContent = "Question " + historyText(s) + ".";
+      li.appendChild(p); li.appendChild(d); li.appendChild(h);
+      ul.appendChild(li);
+    });
+    if (!ul.children.length) ul.textContent = "Aucune question posée pour l'instant.";
   }
 
   // Questions des catégories et du niveau choisis.
@@ -546,6 +615,7 @@
         state.count = n;
         Array.prototype.forEach.call(chips.children, function (el) { el.classList.remove("selected"); });
         b.classList.add("selected");
+        updateStart();
       });
       chips.appendChild(b);
     });
@@ -579,28 +649,39 @@
     var pool = selection();
     $("btn-start").disabled = pool.length === 0;
     $("pool-size").textContent = pool.length ? pool.length + (pool.length > 1 ? " questions correspondent" : " question correspond") + " à ton choix." : "Aucune question ne correspond à ton choix.";
-    var due = countDue(pool);
+    var c = compose(pool, state.count, true);
+    var parts = [];
+    if (c.fresh) parts.push(plural(c.fresh, "nouvelle question", "nouvelles questions"));
+    if (c.old) parts.push(plural(c.old, "ancienne erreur", "anciennes erreurs"));
+    if (c.known) parts.push(plural(c.known, "question déjà réussie", "questions déjà réussies"));
+    $("mix").textContent = parts.length ? "Ton prochain quiz : " + parts.join(", ") + "." : "";
+    var nbMissed = missed(ALL).length;
+    $("pass-box").hidden = !nbMissed;
+    $("pass-text").textContent = plural(nbMissed, "question n'a pas été trouvée", "questions n'ont pas été trouvées") +
+      " du premier coup la dernière fois, toutes catégories confondues.";
     var best = store("reseau-best");
     var lines = [];
-    if (due) lines.push(due + (due > 1 ? " questions ratées ou à revoir passeront" : " question ratée ou à revoir passera") + " en premier.");
     if (best) lines.push("Dernier score : " + best.score + " / " + best.total + " (" + best.date + ").");
     $("best-score").textContent = lines.join(" ");
   }
 
   // Un quiz commencé ne se remplace qu'après confirmation.
-  var startTimer = null;
+  var startTimer = null, startAsked = null;
   function resetStart() {
-    clearTimeout(startTimer); startTimer = null;
+    clearTimeout(startTimer); startTimer = startAsked = null;
     $("btn-start").textContent = store("reseau-quiz") ? "Commencer un nouveau quiz" : "Commencer";
+    $("btn-pass").textContent = "Faire la passe finale";
   }
-  function askStart() {
-    if (store("reseau-quiz") && !startTimer) {
-      $("btn-start").textContent = "Confirmer : remplacer le quiz commencé";
+  function askStart(btn, go) {
+    if (store("reseau-quiz") && startAsked !== btn) {
+      resetStart();
+      startAsked = btn;
+      btn.textContent = "Confirmer : remplacer le quiz commencé";
       startTimer = setTimeout(resetStart, 4000);
       return;
     }
     resetStart();
-    start();
+    go();
   }
 
   function savePrefs() {
@@ -610,14 +691,13 @@
     });
   }
 
+  // Sans argument : nouveau quiz. Avec une liste : passe finale sur ces questions.
   function start(questions) {
     savePrefs();
-    var pool = questions || selection();
     var doShuffle = $("opt-shuffle").checked;
     state.doShuffle = doShuffle;
-    if (!questions) pool = doShuffle ? prioritize(pool) : pool.slice();
-    else if (doShuffle) pool = shuffle(pool);
-    if (!questions && state.count > 0) pool = pool.slice(0, state.count);
+    state.pass = !!questions;
+    var pool = !questions ? compose(selection(), state.count, doShuffle).list : doShuffle ? shuffle(questions) : questions;
     state.queue = pool.map(function (q) { return makeItem(q, 1); });
     state.index = 0;
     state.results = [];
@@ -632,7 +712,10 @@
   function makeItem(q, attempt) {
     var order = q.options.map(function (_, i) { return i; });
     if (state.doShuffle) order = shuffle(order);
-    return { q: q, order: order, attempt: attempt };
+    // Étiquette fixée au tirage : elle décrit ce qui était connu avant ce quiz.
+    var past = loadStats()[q.id];
+    var tag = attempt > 1 ? "À revoir" : !past ? "Nouvelle" : past.ko || !past.box ? "Ancienne erreur" : "Déjà réussie";
+    return { q: q, order: order, attempt: attempt, tag: tag };
   }
 
   function updateProgress(extra) {
@@ -651,7 +734,7 @@
     state.lastOk = null;
     state.comeBack = "";
     updateProgress();
-    fill($("q-theme"), (item.attempt > 1 ? "À revoir · " : "") + LEVEL_NAMES[q.level] + " · " + (q.theme || ""), q, stemSkip(q));
+    fill($("q-theme"), (item.tag ? item.tag + " · " : "") + LEVEL_NAMES[q.level] + " · " + (q.theme || ""), q, stemSkip(q));
     fill($("q-text"), q.question, q, stemSkip(q));
     $("q-figure").innerHTML = q.figure || ""; // SVG du dépôt, inséré par tools/build.py
     $("q-figure").hidden = !q.figure;
@@ -765,6 +848,8 @@
     v.className = "verdict " + (ok ? "ok" : "ko");
     fill($("q-explanation"), q.explanation || "", q);
     fill($("q-source"), q.source ? "Source : " + q.source : "", q);
+    var past = history(loadStats(), q.id);
+    $("q-history").textContent = past ? "Historique : " + historyText(past) + "." : "";
     $("q-again").textContent = comeBack;
     $("q-again").hidden = !comeBack;
     $("q-feedback").hidden = false;
@@ -786,7 +871,7 @@
     var total = state.results.length;
     $("r-score").textContent = good + " / " + total;
     $("r-detail").textContent = Math.round((good / total) * 100) + " % de réussite du premier coup. Toutes les questions ratées ont été reposées jusqu'à être réussies.";
-    if (!restoring) store("reseau-best", { score: good, total: total, date: new Date().toLocaleDateString("fr-FR") });
+    if (!restoring && !state.pass) store("reseau-best", { score: good, total: total, date: new Date().toLocaleDateString("fr-FR") });
     var wrong = state.results.filter(function (r) { return !r.ok; });
     var ol = $("r-wrong");
     ol.innerHTML = "";
@@ -807,6 +892,7 @@
     });
     $("r-wrong-title").hidden = wrong.length === 0;
     $("btn-retry-wrong").hidden = wrong.length === 0;
+    $("btn-retry-wrong").textContent = "Passe finale : refaire " + (wrong.length > 1 ? "les " + wrong.length + " questions ratées" : "la question ratée") + " du premier coup";
     show("result");
     forgetQuiz();
     $("progress-label").textContent = "Terminé";
@@ -814,7 +900,9 @@
   }
 
   // ---------- Événements ----------
-  $("btn-start").addEventListener("click", askStart);
+  $("btn-start").addEventListener("click", function () { askStart(this, function () { start(); }); });
+  $("btn-pass").addEventListener("click", function () { askStart(this, function () { start(missed(ALL)); }); });
+  $("history").addEventListener("toggle", renderHistory);
   $("btn-resume").addEventListener("click", function () { resumeQuiz(); });
   $("btn-quit").addEventListener("click", function () { renderHome(); show("home"); });
   $("btn-q-fiche").addEventListener("click", openQuestionFiche);
